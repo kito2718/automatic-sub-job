@@ -17,9 +17,9 @@
 - **Active Sprint**: *(未開始)* -> [スプリントテンプレート](04_sprints/_template-sprint.md)
 - **Sprint Goal**: *(最初のSpikeテーマを決定し、調査を完了する)*
 
-| ステータス | 現在数 / WIP上限 | 状態 | 対象アイテム |
+| ステータス | 現在数 / [WIP上限](README.md#アジャイル開発用語クイックリファレンス-学習用) | 状態 | 対象アイテム |
 | :--- | :---: | :---: | :--- |
-| **Ideation (ブレスト中)** | 0 / 上限なし | 🟢 | [アイデア出しフォルダ](01_ideation/) |
+| **Ideation (ブレスト中)** | **1** / 上限なし | 🟢 | [アイデア出しフォルダ](01_ideation/) |
 | **Spike (調査中)** | 0 / **2** | 🟢 | [Spikeフォルダ](03_spikes/) |
 | **In Progress (実装中)** | 0 / **1** | 🟢 | [カンバンボード](02_product-backlog/kanban-board.md) |
 | **Validation (実験・計測中)** | 0 / **3** | 🟢 | [実験ログフォルダ](05_experiments/) |
@@ -30,7 +30,7 @@
 ## 3. パイプライン一覧 (全フェーズの進捗)
 
 ### 💡 01_ideation (ブレスト・付箋まとめ)
-*(まだセッションはありません。新しいブレストを始める場合は `01_ideation/_template-brainstorm.md` をコピーして作成します)*
+- `IDEA-001`: [収益形態・収入帯・自律性の整理](01_ideation/IDEA-001-revenue-models-and-autonomy.md) (Spike候補5件を抽出)
 
 ### 📋 02_product-backlog (優先順位付きバックログ)
 - `PBI-001`: 副業候補の選定と初期Spikeテーマ決定 ([副業カタログ](02_product-backlog/sidejob-catalog.md))
