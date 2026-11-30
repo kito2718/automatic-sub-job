@@ -39,4 +39,4 @@
 ---
 
 ## 4. 次のアクション (Backlogへの登録)
-- 選ばれたアイデアを `01_product-backlog/kanban-board.md` に **PBI** として登録し、必要なら `02_spikes/` で調査を開始する。
+- 選ばれたアイデアを `02_product-backlog/kanban-board.md` に **PBI** として登録し、必要なら `03_spikes/` で調査を開始する。

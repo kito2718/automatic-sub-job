@@ -18,14 +18,14 @@ Scrumban × Experiment-Drivenの形式で進めます。
 
 ```mermaid
 flowchart LR
-    I[00_ideation<br/>ブレスト・付箋出し] --> A[01_product-backlog<br/>アイデア・PBI]
-    A --> B[02_spikes<br/>調査・フィージビリティ検証]
-    B -->|Go| C[03_sprints<br/>設計・実装 / WIP制限]
+    I[01_ideation<br/>ブレスト・付箋出し] --> A[02_product-backlog<br/>アイデア・PBI]
+    A --> B[03_spikes<br/>調査・フィージビリティ検証]
+    B -->|Go| C[04_sprints<br/>設計・実装 / WIP制限]
     B -->|No-Go| X[Archive / Kill]
-    C --> D[04_experiments<br/>公開・仮説検証]
+    C --> D[05_experiments<br/>公開・仮説検証]
     D -->|Pivot / Improve| A
-    D -->|Scale| E[05_products<br/>ルールベース自律稼働]
-    E --> F[06_operations<br/>収益回収・監視]
+    D -->|Scale| E[06_products<br/>ルールベース自律稼働]
+    E --> F[07_operations<br/>収益回収・監視]
 ```
 
 ---
@@ -36,13 +36,13 @@ flowchart LR
 | :--- | :--- | :--- |
 | `PROJECT_DASHBOARD.md` | 全フォルダ統合ダッシュボード | 進捗・WIP・収益の統合ビュー |
 | `00_governance/` | 運用ルール、DoR/DoD、WIP制限 | Working Agreements / チーム憲章 |
-| `00_ideation/` | ブレスト・付箋出し・グルーピング | Ideation / Upstream Discovery (上流工程) |
-| `01_product-backlog/` | 副業アイデア、PBI、カンバンボード | Product Backlog & Kanban Board |
-| `02_spikes/` | 技術調査・市場調査・実現性検証 | Spike (タイムボックス付き調査タスク) |
-| `03_sprints/` | 実装サイクルの計画・振り返り | Sprint / Iteration (Planning, Review, Retro) |
-| `04_experiments/` | MVP公開後の数値計測と仮説検証 | Build-Measure-Learn (仮説検証ログ) |
-| `05_products/` | 検証を通過した本番プログラム群 | Increment / Production Assets |
-| `06_operations/` | 収益管理、定期実行、障害対応手順 | Operations / Revenue Ledger |
+| `01_ideation/` | ブレスト・付箋出し・グルーピング | Ideation / Upstream Discovery (上流工程) |
+| `02_product-backlog/` | 副業アイデア、PBI、カンバンボード | Product Backlog & Kanban Board |
+| `03_spikes/` | 技術調査・市場調査・実現性検証 | Spike (タイムボックス付き調査タスク) |
+| `04_sprints/` | 実装サイクルの計画・振り返り | Sprint / Iteration (Planning, Review, Retro) |
+| `05_experiments/` | MVP公開後の数値計測と仮説検証 | Build-Measure-Learn (仮説検証ログ) |
+| `06_products/` | 検証を通過した本番プログラム群 | Increment / Production Assets |
+| `07_operations/` | 収益管理、定期実行、障害対応手順 | Operations / Revenue Ledger |
 
 ---
 
