@@ -22,13 +22,15 @@ flowchart LR
         I["_ideation/ideas.md<br/>アイデアのネタ帳<br/>(いつでも都度追加)"]
     end
 
-    I -.->|"つまむ・組み合わせる"| C["プロジェクト起案<br/>00_PROJECT_CHARTER.md<br/>(迷った時の道標)"]
+    I -.->|"つまむ・組み合わせる"| C["1. 起案 (Proposed)<br/>ID採番 & 00_PROJECT_CHARTER.md"]
 
     subgraph Process ["メインプロセス (Scrumban × Experiment-Driven / WIP制限なし)"]
-        C --> B["01_BACKLOG.md<br/>タスク整理・優先順位付け"]
-        B --> S["sprint-xxx.md<br/>調査・実装(src/)・仮説検証・学び"]
+        C --> A{"2. オーナー承認"}
+        A -->|見送り| X["Archived"]
+        A -->|Go| B["01_BACKLOG.md<br/>タスク整理・優先順位付け"]
+        B --> S["3. sprint-xxx.md<br/>調査・実装(src/)・仮説検証・学び"]
         S -->|Pivot / Improve| B
-        S -->|Archived| X["学びを残してクローズ"]
+        S -->|Archived| X
         S -->|Scale| P["Production<br/>ルールベース自律稼働"]
         P --> O["02_operations/<br/>収益回収・監視"]
     end

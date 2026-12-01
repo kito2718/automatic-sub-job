@@ -16,11 +16,11 @@
 ## 2. プロジェクト一覧 (並行稼働管理)
 
 > WIP制限は設けず並行稼働を前提としています。各プロジェクトのステータスはここで一元管理します。
-> ステータス目安: `Chartering (憲章作成)` / `Discovery & Build (調査・実装)` / `Experimenting (仮説検証中)` / `Production (自律稼働中)` / `Paused (保留)` / `Archived (撤退・学び完了)`
+> ステータス目安: `Proposed (承認待ち)` / `Discovery & Build (調査・実装)` / `Experimenting (仮説検証中)` / `Production (自律稼働中)` / `Paused (保留)` / `Archived (撤退・学び完了)`
 
 | ID | プロジェクト名 | ステータス | 現在のスプリント / 焦点 | 自律Lv | 月間売上 | フォルダ |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| `PJ-001` | [セール・値下げ監視 × 自動配信アフィリエイトBot](01_projects/PJ-001_auto-deal-affiliate/00_PROJECT_CHARTER.md) | `Discovery & Build` | [sprint-001](01_projects/PJ-001_auto-deal-affiliate/sprint-001.md): EC・SNS API規約調査とプロトタイプ実装 | Lv1 (予定Lv4) | `0円` | [PJ-001](01_projects/PJ-001_auto-deal-affiliate/) |
+| `PJ-001` | [セール・値下げ監視 × 自動配信アフィリエイトBot](01_projects/PJ-001_auto-deal-affiliate/00_PROJECT_CHARTER.md) | `Proposed` | 憲章レビュー・オーナー承認待ち | Lv1 (予定Lv4) | `0円` | [PJ-001](01_projects/PJ-001_auto-deal-affiliate/) |
 
 ---
 
