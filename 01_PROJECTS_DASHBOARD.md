@@ -19,13 +19,13 @@
 
 | ID | プロジェクト名 | ステータス | 現在のスプリント / 焦点 | 自律Lv | 月間売上 | フォルダ |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| *(なし)* | *(最初のプロジェクトを起案予定)* | - | `_ideation/` からアイデアを選定・組み合わせ | - | - | - |
+| `PJ-001` | [セール・値下げ監視 × 自動配信アフィリエイトBot](01_projects/PJ-001_auto-deal-affiliate/00_PROJECT_CHARTER.md) | `Discovery & Build` | [sprint-001](01_projects/PJ-001_auto-deal-affiliate/sprint-001.md): EC・SNS API規約調査とプロトタイプ実装 | Lv1 (予定Lv4) | `0円` | [PJ-001](01_projects/PJ-001_auto-deal-affiliate/) |
 
 ---
 
 ## 3. ラボ全体サマリー
 
-- **稼働中プロジェクト数**: `0`
+- **稼働中プロジェクト数**: `1`
 - **自律稼働中 (`Production`)**: `0`
 - **撤退・学び完了 (`Archived`)**: `0`
 
