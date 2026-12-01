@@ -20,7 +20,7 @@
 
 | ID | プロジェクト名 | ステータス | 現在のスプリント / 焦点 | 自律Lv | 月間売上 | フォルダ |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| `PJ-001` | [セール・値下げ監視 × 自動配信アフィリエイトBot](01_projects/PJ-001_auto-deal-affiliate/00_PROJECT_CHARTER.md) | `Proposed` | 憲章レビュー・オーナー承認待ち | Lv1 (予定Lv4) | `0円` | [PJ-001](01_projects/PJ-001_auto-deal-affiliate/) |
+| `PJ-001` | [セール・値下げ監視 × 自動配信アフィリエイトBot](01_projects/PJ-001_auto-deal-affiliate/00_PROJECT_CHARTER.md) | `Discovery & Build` | [sprint-001](01_projects/PJ-001_auto-deal-affiliate/sprint-001.md): EC・SNS API調査完了 → 楽天新API×Web/Blueskyプロトタイプ実装 | Lv1 (予定Lv4) | `0円` | [PJ-001](01_projects/PJ-001_auto-deal-affiliate/) |
 
 ---
 

@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PJ-001 generated artifacts & local state
+01_projects/*/src/output/
+01_projects/*/src/state/
