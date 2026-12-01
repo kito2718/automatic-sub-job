@@ -1,59 +1,79 @@
-# automatic-sub-job
+﻿# automatic-sub-job
+
 ※この名称はちょっと英語オンチのネーミングらしい。ぼく日本人だからちょうどいい。
 
-目的: 自律で収益改修するシステムへの挑戦
-Google Antigravityを最大限に活用し、**調査(Spike) → 設計・実装(Build) → 公開・回収(Release & Monetize)** を回しながら、最終的に **「生成AIのランニングコストすら不要な、ルールベースプログラムによる自律収益」** を目指す自律収益実験プロジェクトです。
-Scrumban × Experiment-Drivenの形式で進めます。
+目的: 自律で収益回収するシステムへの挑戦。
+Google Antigravityを最大限に活用し、**プロジェクト憲章の策定 → スプリントによる調査・実装 → 仮説検証(Experiment) → 本番自律稼働** を回しながら、最終的に **「生成AIのランニングコストすら不要な、ルールベースプログラムによる自律収益」** を目指す自律収益実験ラボです。
 
+- **North Star (最終ビジョン)**: AIが「仕組み(ルールベースプログラム)」を作り、人間も生成AIもほぼ動かさずにプログラムが自律稼働して収益を生む状態
+- **Initial Milestone (初期目標)**: 月商 30,000円 (Google AI Ultra 20x プラン相当の回収)
+- **基本文化**: 失敗許容・無駄あり・挑戦しないのなし
+- **運用体制**: プロジェクト憲章起点 × スクラムバン(Scrumban) × 仮説・実験ドリブン(Experiment-Driven) ※WIP制限なし・並行稼働前提
 
-- **North Star(最終ビジョン)**: AIが「仕組み(ルールベースプログラム)」を作り、人間も生成AIもほぼ動かさずにプログラムが自律稼働して収益を生む状態
-- **Initial Milestone(初期目標)**: 月商 30,000円(Google AI Ultra 20x プラン相当の回収)
-- **運用体制**: スクラムバン(Scrumban) × 仮説・実験ドリブン(Experiment-Driven)
-
-> **全体の最新状況を一目で確認したい場合は [PROJECT_DASHBOARD.md](PROJECT_DASHBOARD.md) を開いてください。**
+> **全プロジェクトの最新状況を一目で確認したい場合は [01_PROJECTS_DASHBOARD.md](01_PROJECTS_DASHBOARD.md) を開いてください。**
 
 ---
 
-## 全体ワークフロー (Scrumban × Experiment-Driven)
+## 全体ワークフロー
 
 ```mermaid
 flowchart LR
-    I[01_ideation<br/>ブレスト・付箋出し] --> A[02_product-backlog<br/>アイデア・PBI]
-    A --> B[03_spikes<br/>調査・フィージビリティ検証]
-    B -->|Go| C[04_sprints<br/>設計・実装 / WIP制限]
-    B -->|No-Go| X[Archive / Kill]
-    C --> D[05_experiments<br/>公開・仮説検証]
-    D -->|Pivot / Improve| A
-    D -->|Scale| E[06_products<br/>ルールベース自律稼働]
-    E --> F[07_operations<br/>収益回収・監視]
+    subgraph Pool ["プロセス外 (常時・浮いたタスク)"]
+        I["_ideation/ideas.md<br/>アイデアのネタ帳<br/>(いつでも都度追加)"]
+    end
+
+    I -.->|"つまむ・組み合わせる"| C["プロジェクト起案<br/>00_PROJECT_CHARTER.md<br/>(迷った時の道標)"]
+
+    subgraph Process ["メインプロセス (Scrumban × Experiment-Driven / WIP制限なし)"]
+        C --> B["01_BACKLOG.md<br/>タスク整理・優先順位付け"]
+        B --> S["sprint-xxx.md<br/>調査・実装(src/)・仮説検証・学び"]
+        S -->|Pivot / Improve| B
+        S -->|Archived| X["学びを残してクローズ"]
+        S -->|Scale| P["Production<br/>ルールベース自律稼働"]
+        P --> O["02_operations/<br/>収益回収・監視"]
+    end
 ```
 
 ---
 
 ## フォルダ構成
 
-| フォルダ / ファイル | 役割 | アジャイル/スクラムバンでの位置づけ |
-| :--- | :--- | :--- |
-| `PROJECT_DASHBOARD.md` | 全フォルダ統合ダッシュボード | 進捗・WIP・収益の統合ビュー |
-| `00_governance/` | 運用ルール、DoR/DoD、WIP制限 | Working Agreements / チーム憲章 |
-| `01_ideation/` | ブレスト・付箋出し・グルーピング | Ideation / Upstream Discovery (上流工程) |
-| `02_product-backlog/` | 副業アイデア、PBI、カンバンボード | Product Backlog & Kanban Board |
-| `03_spikes/` | 技術調査・市場調査・実現性検証 | Spike (タイムボックス付き調査タスク) |
-| `04_sprints/` | 実装サイクルの計画・振り返り | Sprint / Iteration (Planning, Review, Retro) |
-| `05_experiments/` | MVP公開後の数値計測と仮説検証 | Build-Measure-Learn (仮説検証ログ) |
-| `06_products/` | 検証を通過した本番プログラム群 | Increment / Production Assets |
-| `07_operations/` | 収益管理、定期実行、障害対応手順 | Operations / Revenue Ledger |
+| フォルダ / ファイル | 役割 |
+| :--- | :--- |
+| `00_GOVERNANCE.md` | ラボ全体の文化（失敗許容・挑戦重視）と共通運用ルール |
+| `01_PROJECTS_DASHBOARD.md` | 並行稼働する全プロジェクトのステータス・進捗・収益の統合ビュー |
+| `README.md` | 全体像、ワークフロー、命名規則、用語集 |
+| `01_projects/` | 起案した個別プロジェクト群 (`PJ-001_xxx/` 形式で格納) |
+| `02_operations/` | 全プロジェクト横断の収支台帳・自律レベル管理 |
+| `_ideation/` | **【プロセス外】** アイデアのネタ帳 (`ideas.md` に集約) |
+| `_templates/` | 新規プロジェクト立ち上げ時にコピーして使うテンプレート群 |
+
+### 個別プロジェクト (`01_projects/PJ-XXX_xxx/`) の構成例
+フォルダは `src/` のみを置き、憲章・バックログ・スプリント（調査・実装・仮説検証を統合）を直下に並べる簡素な構成です。
+
+```text
+01_projects/PJ-001_example/
+├── 00_PROJECT_CHARTER.md # プロジェクト憲章 (迷った時の道標 / ステータスは書かない)
+├── 01_BACKLOG.md         # プロジェクト全体のタスク一覧
+├── sprint-001.md         # スプリント計画・調査・実装・仮説検証・学び
+└── src/                  # 実装コード・本番スクリプト群
+```
 
 ---
 
-## アジャイル開発用語クイックリファレンス (学習用)
+## ファイル命名規則
 
-- **Ideation / Discovery (アイデア出し・発散と収束)**: バックログに入れる前のスタート地点。ブレストで付箋を大量に出し(発散)、親和図法などでグルーピング・評価して(収束)、価値がありそうなものだけをPBIに昇格させる。
-- **Product Backlog (プロダクトバックログ)**: やりたい副業アイデアや機能改善を優先順位付きで並べたリスト。アイテム1つを **PBI (Product Backlog Item)** と呼ぶ。
-- **Spike (スパイク)**: 不確実性を減らすための「調査・実験専用のタイムボックス(期限付き)活動」。コードを書く前に「本当に儲かるか？」「APIや規約上できるか？」を数時間〜数日で調べる。
-- **Sprint (スプリント)**: 1〜2週間などの固定期間で成果物(Increment)を作るサイクル。スクラムバンでは「スプリントの規律(振り返り等)」と「カンバンのフロー制御」を併用する。
-- **WIP Limit (Work In Progress 制限 / 仕掛品制限)**: **WIP** は **Work In Progress** (または Work In Process)の略で、トヨタ生産方式などの製造業に由来する「着手したが、まだ完成していない途中状態のモノ(仕掛品)」を意味する。開発においては「同時に進行中にしてよいタスク数の上限」を指し、副業で一番危険な「あれもこれも手を付けて全部中途半端になる」を防ぐために設ける。
-- **DoR (Definition of Ready / 着手可能の定義)**: バックログから開発に着手してよい条件(例: 市場調査Spikeが完了し、収益導線が明確であること)。
-- **DoD (Definition of Done / 完了の定義)**: タスクが完了したとみなす条件(例: 自動テスト通過、デプロイ完了、監視設定済み)。
-- **MVP (Minimum Viable Product / 実用最小限の製品)**: 価値検証ができる「最小限の機能だけを備えた試作品」。最初から完璧なもの(例: いきなり瀬戸内海を走る本格潜水艇や多機能アプリ)を作ろうとすると時間や予算が尽きるため、まず最小単位(例: 1機能だけのアプリ、卓上サイズの実験機)を素早く作って動かし、結果から学ぶために作る。
-- **Retrospective (レトロスペクティブ / ふりかえり)**: スプリントや実験の終わりに「Keep(続けること) / Problem(課題) / Try(次に試すこと)」を整理する活動。
+- **全大文字 (`UPPER_SNAKE_CASE`)**: `README.md`, `00_GOVERNANCE.md`, `01_PROJECTS_DASHBOARD.md`, `00_PROJECT_CHARTER.md`, `01_BACKLOG.md` のように、**ルート直下やプロジェクト直下に置く恒久的な基準・管理ファイル**に使用します。
+- **ケバブケース (`kebab-case`, 全小文字+ハイフン)**: `sprint-001.md`, `revenue-tracker.md` のように、**イテレーションごとに増えるファイルや一般ドキュメント**に使用します。
+- **スネークケース (`snake_case`, 全小文字+アンダースコア)**: `src/` 内の Python スクリプトや、番号プレフィックス付きのディレクトリ名（`01_projects/` 等）に使用します。
+
+---
+
+## アジャイル開発用語クイックリファレンス
+
+- **Ideation (アイデア出し)**: メインプロセス外の常時ストック活動。実現性を気にせず付箋としてネタを溜め、必要な時につまんで組み合わせる。
+- **Project Charter (プロジェクト憲章)**: プロジェクト起案時に作る道標。「なぜやるか」「誰に何を届けるか」「どう自律化するか」「迷った時の判断基準」を明記する (`00_PROJECT_CHARTER.md`)。
+- **Product Backlog (プロダクトバックログ)**: 憲章を実現するための調査・実装・改善タスクを並べたプロジェクト全体の貯蔵庫 (`01_BACKLOG.md`)。
+- **Sprint (スプリント)**: 調査・設計・実装・仮説検証・振り返りをまとめて進める作業サイクル (`sprint-xxx.md`)。
+- **MVP (Minimum Viable Product / 実用最小限の製品)**: 価値検証ができる最小限の試作品。まず小さく作って動かし、結果から学ぶために作る。
+- **Retrospective (レトロスペクティブ / ふりかえり)**: スプリントの終わりに「Keep(続けること) / Problem(課題) / Try(次に試すこと)」と学びを整理する活動。
