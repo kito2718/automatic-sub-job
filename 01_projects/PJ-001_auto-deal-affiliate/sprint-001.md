@@ -15,6 +15,13 @@
 - [x] [調査] 配信チャネルの調査（X API Freeプランの月間投稿上限・自動化ポリシー、および代替手段としてのBluesky / Threads / Web自動更新等の比較）
 - [x] [設計] 最初に狙うニッチジャンル（ガジェット・PC周辺機器）と判定ルールの決定
 - [x] [実装] `src/` にデータ取得＋フィルタリング＋テスト出力スクリプトを作成
+- [x] [PO作業 / 最優先ブロッカー] PJ-001 用の公開URL (GitHub Pages) の準備 (公開完了: `https://kito2718.github.io/today-sale-info/`)
+- [ ] [PO作業 / ブロッカー] Rakuten Developers へのアプリ登録・認証情報取得 (既存楽天IDで上記公開URLと許可ドメインを登録し、`applicationId` / `accessKey` を取得)
+- [ ] [PO作業 / ブロッカー] 楽天アフィリエイト管理画面で `affiliateId` を確認し、サイト情報に公開URL (GitHub Pages / SNSプロフィールURL) を登録
+- [ ] [PO作業] 配信先SNS (Bluesky) の専用アカウント準備・アプリパスワード発行 (SNSテスト投稿を行う場合)
+- [ ] [PO作業] Bitwarden への認証情報・パスワード登録と `src/.env` 設定 (楽天 `applicationId` / `accessKey` / `affiliateId` / `RAKUTEN_REFERER`、Bluesky認証情報等)
+- [ ] [実装 / Blocked] `src/deal_watcher.py` への Bluesky 実投稿機能追加 (SNS自動投稿を行う場合)
+- [ ] [検証 / Blocked] 楽天新API実疎通確認・GitHub Pages公開およびテスト投稿の実施 (上記PO作業完了後)
 
 ---
 
@@ -34,6 +41,10 @@
   - 初期ジャンル（暫定デフォルト）: ガジェット・PC周辺機器（高単価・高ポイント還元・レビュー数フィルタが効きやすいため）。
   - 判定ルール: 価格 `2,000円〜30,000円` / レビュー `20件以上` / 評価 `★4.0以上` / ポイント `5倍以上` / 重複 `itemCode` 除外 / 1回最大3件。
 - 2026-12-01: `src/deal_watcher.py` 実装完了。`--mock --dry-run` にて5件のサンプルから条件合致の2件を正常抽出し、`#PR` 表記付き投稿テキスト（167文字・149文字）および静的HTML生成を確認（終了コード0）。
+- 2026-12-02: PO作業(楽天ウェブサービスへのアプリ登録)をブロッカータスクとしてスプリントバックログおよび `01_BACKLOG.md` に追加。
+- 2026-12-02: 認証情報・パスワード管理のため、Bitwarden への登録作業を POタスク (`PBI-009`) としてスプリントバックログおよび `01_BACKLOG.md` に追加。
+- 2026-12-02: Sprint 001 完了までの前提タスクの抜け漏れを棚卸しし、GitHub Pages 公開URL準備 (`PBI-010`)、楽天アフィリエイトのサイト情報登録 (`PBI-011`)、Blueskyアカウント準備 (`PBI-012`)、および `deal_watcher.py` のBluesky実投稿実装を依存関係順にバックログへ反映。
+- 2026-12-02: PBI-010 完了。GitHub Pages 公開URL (https://kito2718.github.io/today-sale-info/) の公開を確認。
 
 ### 実験・計測結果 (MVP公開時など)
 - **現在のAI依存度**: 構築のみAI（運用は完全ルールベース）

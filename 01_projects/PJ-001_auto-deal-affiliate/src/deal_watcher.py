@@ -243,6 +243,8 @@ def render_html(items: list[dict[str, Any]], keyword: str, updated_at: str) -> s
     .meta {{ font-size: 0.85rem; color: #57606a; margin: 0; }}
     .price {{ font-size: 1.25rem; font-weight: 700; color: #bf0000; margin: 0.25rem 0; }}
     .cta {{ margin-top: auto; display: inline-block; text-align: center; background: #0969da; color: #fff; text-decoration: none; padding: 0.6rem 0.9rem; border-radius: 6px; font-weight: 600; }}
+    .site-footer {{ margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #d0d7de; font-size: 0.8rem; color: #57606a; line-height: 1.6; }}
+    .site-footer a {{ color: #0969da; text-decoration: none; }}
   </style>
 </head>
 <body>
@@ -252,6 +254,10 @@ def render_html(items: list[dict[str, Any]], keyword: str, updated_at: str) -> s
     <section class="grid">
 {cards_block}
     </section>
+    <footer class="site-footer">
+      <p>※掲載の価格・ポイント倍率・レビュー評価は取得時点の情報です。購入前に必ず楽天市場の販売ページで最新情報をご確認ください。</p>
+      <p>商品データは楽天ウェブサービスを利用して取得しています。<a href="https://developers.rakuten.com/" target="_blank" rel="noopener noreferrer">Supported by Rakuten Developers</a></p>
+    </footer>
   </main>
 </body>
 </html>
