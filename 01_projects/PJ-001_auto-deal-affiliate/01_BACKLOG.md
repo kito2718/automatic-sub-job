@@ -3,11 +3,15 @@
 > `00_PROJECT_CHARTER.md` の実現に向けた調査・設計・実装・改善タスクの一覧です（優先順位順）。
 
 ## Ready / Next (次に取り組むタスク)
-- [ ] PBI-008: [PO作業 / ブロッカー] Rakuten Developers へのアプリ登録・認証情報取得 (既存楽天IDで公開URL・許可ドメインを登録し `applicationId` / `accessKey` を取得)
-- [ ] PBI-011: [PO作業 / ブロッカー] 楽天アフィリエイト管理画面での `affiliateId` 確認およびサイト情報登録 (GitHub Pages URL / 配信先SNSプロフィールURL) ※規約上必須
+- [ ] PBI-013: [PO作業 / 最優先ブロッカー] Yahoo!デベロッパーネットワークでのアプリ登録・Client ID (`appid`) 発行 (`https://kito2718.github.io/today-sale-info/` 登録、審査なし)
+- [ ] PBI-014: [Dev作業] `src/deal_watcher.py` の Yahoo!ショッピング API (v3) 対応 (`--source yahoo` / `rakuten` 切替、`affiliate_type=vc` 対応、必須クレジット表記 `Web Services by Yahoo! JAPAN` 対応)
+- [ ] PBI-015: [PO作業 / Blocked] バリューコマース (ASP) 登録および Yahoo!ショッピング提携申請・`affiliate_id` 取得 (実商品ページ公開後に申請)
+- [ ] PBI-016: [PO & Dev継続監視] 楽天ウェブサービス (`webservice.rakuten.co.jp`) の 503 復旧チェック (PO・Google Antigravity 双方で随時確認)
+- [ ] PBI-009: [PO作業] Bitwarden への認証情報・パスワード登録・管理および `src/.env` 設定 (Yahoo! Client ID / バリューコマース ID / 楽天APIキー / Blueskyアプリパスワード等)
 - [ ] PBI-012: [PO作業] 配信先SNS (Bluesky) 専用アカウント準備・アプリパスワード発行 (SNSテスト投稿を行う場合)
-- [ ] PBI-009: [PO作業] Bitwarden への認証情報・パスワード登録・管理および `src/.env` 設定 (楽天APIキー・アカウント情報、配信先SNSアプリパスワード等)
-- [ ] PBI-003: データ取得 → ルール判定 → 自動投稿までの最小プロトタイプ(MVP)実装 (`src/`) ※モック検証完了、残りは Bluesky実投稿実装・実API疎通・テスト公開 (PBI-008/009/011/012 待ちでブロック中)
+- [ ] PBI-003: データ取得 → ルール判定 → 自動投稿までの最小プロトタイプ(MVP)実装 (`src/`) ※モック検証完了、残りは Yahoo! API 実疎通・テスト公開・Bluesky実投稿連携 (PBI-013〜015 等待ち)
+- [ ] PBI-008: [PO作業 / 保留(楽天503待ち)] Rakuten Developers へのアプリ登録・認証情報取得 (`applicationId` / `accessKey` 取得) ※503復旧次第再開
+- [ ] PBI-011: [PO作業 / 保留(楽天503待ち)] 楽天アフィリエイトの `affiliateId` 確認 ※サイト情報登録 (`Today Sale Info` / 1位) は完了済み
 - [ ] PBI-004: GitHub Actions 等を用いた定期自動実行・重複投稿防止の仕組み構築 (※自動化時に GitHub Secrets への認証情報登録が必要)
 
 ## Backlog (アイデア・今後の改善候補)

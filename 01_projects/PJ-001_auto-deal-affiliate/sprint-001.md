@@ -16,12 +16,23 @@
 - [x] [設計] 最初に狙うニッチジャンル（ガジェット・PC周辺機器）と判定ルールの決定
 - [x] [実装] `src/` にデータ取得＋フィルタリング＋テスト出力スクリプトを作成
 - [x] [PO作業 / 最優先ブロッカー] PJ-001 用の公開URL (GitHub Pages) の準備 (公開完了: `https://kito2718.github.io/today-sale-info/`)
-- [ ] [PO作業 / ブロッカー] Rakuten Developers へのアプリ登録・認証情報取得 (既存楽天IDで上記公開URLと許可ドメインを登録し、`applicationId` / `accessKey` を取得)
-- [ ] [PO作業 / ブロッカー] 楽天アフィリエイト管理画面で `affiliateId` を確認し、サイト情報に公開URL (GitHub Pages / SNSプロフィールURL) を登録
-- [ ] [PO作業] 配信先SNS (Bluesky) の専用アカウント準備・アプリパスワード発行 (SNSテスト投稿を行う場合)
-- [ ] [PO作業] Bitwarden への認証情報・パスワード登録と `src/.env` 設定 (楽天 `applicationId` / `accessKey` / `affiliateId` / `RAKUTEN_REFERER`、Bluesky認証情報等)
+- [x] [PO作業] 楽天アフィリエイト管理画面のサイト情報登録 (`Today Sale Info` / `https://kito2718.github.io/today-sale-info/` / 1位)
+
+### Yahoo!ショッピング API (v3) 先行ルート (案A・最優先)
+- [ ] [PO作業 / 最優先ブロッカー] Yahoo!デベロッパーネットワークでのアプリ登録・Client ID (`appid`) 発行 (`https://kito2718.github.io/today-sale-info/` を登録、審査なし・即時発行) と Bitwarden / `src/.env` 設定 (`PBI-013`)
+- [ ] [Dev作業] `src/deal_watcher.py` の Yahoo!ショッピング API (v3) 対応 (`--source yahoo` / `rakuten` 切替、`affiliate_type=vc` 対応、必須クレジット表記 `Web Services by Yahoo! JAPAN` 対応) (`PBI-014`)
+- [ ] [検証 / Blocked] Yahoo!ショッピング API (v3) 実疎通確認・`today-sale-info` (`docs/index.html`) への実商品データ公開 (`PBI-013` / `PBI-014` 完了後)
+- [ ] [PO作業 / Blocked] バリューコマース (ASP) 登録および Yahoo!ショッピング提携申請・`affiliate_id` 取得と Bitwarden / `src/.env` 設定 (実商品公開後に申請) (`PBI-015`)
+
+### SNS 配信・認証管理・最終検証
+- [ ] [PO作業] 配信先SNS (Bluesky) の専用アカウント準備・アプリパスワード発行 (SNSテスト投稿を行う場合) (`PBI-012`)
+- [ ] [PO作業] Bitwarden への認証情報・パスワード登録と `src/.env` 設定 (Yahoo! Client ID / バリューコマース ID / 楽天キー / Bluesky 認証情報等を随時管理) (`PBI-009`)
 - [ ] [実装 / Blocked] `src/deal_watcher.py` への Bluesky 実投稿機能追加 (SNS自動投稿を行う場合)
-- [ ] [検証 / Blocked] 楽天新API実疎通確認・GitHub Pages公開およびテスト投稿の実施 (上記PO作業完了後)
+- [ ] [検証 / Blocked] アフィリエイトリンク付きでの最終テスト公開・テスト投稿の実施
+
+### 楽天ルート (503 復旧待ち・継続監視)
+- [ ] [PO & Dev継続監視] 楽天ウェブサービス (`webservice.rakuten.co.jp`) の 503 復旧チェック (PO・Google Antigravity 双方で随時確認、必要に応じて `webservice.faq.rakuten.net` へ問い合わせ) (`PBI-016`)
+- [ ] [PO作業 / 保留(楽天503待ち)] Rakuten Developers へのアプリ登録・認証情報取得 (`applicationId` / `accessKey` および `affiliateId` 確認) ※503復旧次第再開 (`PBI-008` / `PBI-011` 残)
 
 ---
 
@@ -45,6 +56,8 @@
 - 2026-12-02: 認証情報・パスワード管理のため、Bitwarden への登録作業を POタスク (`PBI-009`) としてスプリントバックログおよび `01_BACKLOG.md` に追加。
 - 2026-12-02: Sprint 001 完了までの前提タスクの抜け漏れを棚卸しし、GitHub Pages 公開URL準備 (`PBI-010`)、楽天アフィリエイトのサイト情報登録 (`PBI-011`)、Blueskyアカウント準備 (`PBI-012`)、および `deal_watcher.py` のBluesky実投稿実装を依存関係順にバックログへ反映。
 - 2026-12-02: PBI-010 完了。GitHub Pages 公開URL (https://kito2718.github.io/today-sale-info/) の公開を確認。
+- 2026-12-02: 楽天アフィリエイト管理画面にて `Today Sale Info` (`https://kito2718.github.io/today-sale-info/` / 1位) のサイト情報登録を完了。一方、`webservice.rakuten.co.jp` が 503 エラーでアクセス不可。
+- 2026-12-03: `webservice.rakuten.co.jp` の 503 が継続しているため、PO判断で「案A」を採用。楽天 503 は PO・Google Antigravity 双方で継続監視 (`PBI-016`) しつつ、先行して Yahoo!ショッピング API (v3) ルート (`PBI-013`〜`PBI-015`) で実データ取得・サイト公開・バリューコマース申請へ進める方針に変更。
 
 ### 実験・計測結果 (MVP公開時など)
 - **現在のAI依存度**: 構築のみAI（運用は完全ルールベース）
