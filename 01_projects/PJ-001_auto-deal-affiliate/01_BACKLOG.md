@@ -4,7 +4,6 @@
 
 ## Ready / Next (次に取り組むタスク)
 - [ ] PBI-013: [PO作業 / 最優先ブロッカー] Yahoo!デベロッパーネットワークでのアプリ登録・Client ID (`appid`) 発行 (`https://kito2718.github.io/today-sale-info/` 登録、審査なし)
-- [ ] PBI-014: [Dev作業] `src/deal_watcher.py` の Yahoo!ショッピング API (v3) 対応 (`--source yahoo` / `rakuten` 切替、`affiliate_type=vc` 対応、必須クレジット表記 `Web Services by Yahoo! JAPAN` 対応)
 - [ ] PBI-015: [PO作業 / Blocked] バリューコマース (ASP) 登録および Yahoo!ショッピング提携申請・`affiliate_id` 取得 (実商品ページ公開後に申請)
 - [ ] PBI-016: [PO & Dev継続監視] 楽天ウェブサービス (`webservice.rakuten.co.jp`) の 503 復旧チェック (PO・Google Antigravity 双方で随時確認)
 - [ ] PBI-009: [PO作業] Bitwarden への認証情報・パスワード登録・管理および `src/.env` 設定 (Yahoo! Client ID / バリューコマース ID / 楽天APIキー / Blueskyアプリパスワード等)
@@ -23,3 +22,4 @@
 - [x] PBI-001: 取得対象EC・アフィリエイトAPI(楽天、Amazon、Yahoo!等)と配信先SNS APIの規約・利用条件調査
 - [x] PBI-002: 初期ターゲットジャンルと「お得判定ルール」の定義
 - [x] PBI-010: [PO作業] PJ-001 用の公開URL (GitHub Pages) の準備 (`https://kito2718.github.io/today-sale-info/`)
+- [x] PBI-014: [Dev作業] `src/deal_watcher.py` の Yahoo!ショッピング API (v3) 対応 (`--source yahoo` / `rakuten` 切替、`affiliate_type=vc` 対応、必須クレジット表記 `Web Services by Yahoo! JAPAN` 対応)

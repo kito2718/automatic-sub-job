@@ -39,3 +39,4 @@
 - [アイデアのネタ帳 (プロセス外・随時追加)](_ideation/ideas.md)
 - [新規プロジェクト用テンプレート](_templates/)
 - [収支・自律レベルトラッカー](02_operations/revenue-tracker.md)
+- [外部サービス・認証情報マップ (Bitwarden対応表)](02_operations/accounts-inventory.md)

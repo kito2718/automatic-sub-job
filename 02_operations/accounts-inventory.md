@@ -1,0 +1,39 @@
+# 外部サービス・認証情報マップ (Bitwarden対応表)
+
+> **絶対ルール: このファイルにパスワード、APIキー、シークレット、個人の電話番号、個人メールアドレスなどの秘密情報・個人情報は絶対に書かないでください。**
+> 秘密情報の実体はすべて **Bitwarden** に保存し、このファイルは「どのプロジェクトで何のアカウントを使い、Bitwardenのどのアイテムを見ればよいか」を示す地図 (インベントリ) として運用します。
+
+---
+
+## 1. Bitwarden 運用ルール
+
+1. **フォルダ分け**
+   - Bitwarden 内に `automatic-sub-job` フォルダを作成し、ラボ関連のアカウントをまとめます。
+2. **アイテム名の命名規則**
+   - 先頭にプロジェクトIDを付けて検索しやすくします (例: `[PJ-001] サービス名`)。
+   - 複数プロジェクトで共用するアカウントは `[共通]` を付けます (例: `[共通] GitHub (kito2718)`)。
+3. **APIキー・トークンの保存方法**
+   - ログインID・パスワード・管理画面URLに加えて、APIキー類は Bitwarden の **カスタムフィールド (非表示 / Hidden)** に `.env` と同じキー名で保存します (例: `YAHOO_CLIENT_ID`)。
+4. **メモ欄の活用**
+   - 「SMS認証に使った回線(例: メイン携帯 / サブ回線)」「連絡用メールアドレスの種別」「登録したサイトURL」「アフィリエイト登録順位」をメモ欄に書いておくと、ログインや再確認時に迷いません。
+
+---
+
+## 2. 外部サービス・認証情報マップ
+
+| サービス | 対象PJ | 用途・登録URL / 設定内容 | ステータス | Bitwarden アイテム名 | 対応 `.env` / Secret キー |
+| :--- | :---: | :--- | :---: | :--- | :--- |
+| **GitHub Pages** (`today-sale-info`) | `PJ-001` | 公開Webサイト (`https://kito2718.github.io/today-sale-info/`) | 公開済み | `[共通] GitHub (kito2718)` | - |
+| **Yahoo! JAPAN / Developer Network** | `PJ-001` | 商品検索 API (v3) 用 Client ID 発行 (`https://developer.yahoo.co.jp/`) / 登録URL: `https://kito2718.github.io/today-sale-info/` | `PBI-013` 登録待ち | `[PJ-001] Yahoo! JAPAN / Developer Network` | `YAHOO_CLIENT_ID` |
+| **バリューコマース (ASP)** | `PJ-001` | Yahoo!ショッピング提携・アフィリエイトID発行 (`affiliate_type=vc`) | `PBI-015` 実商品公開後に申請 | `[PJ-001] ValueCommerce (Yahoo! Affiliate)` | `YAHOO_VC_AFFILIATE_ID` |
+| **楽天アフィリエイト** | `PJ-001` | サイト情報登録 (`Today Sale Info` / `https://kito2718.github.io/today-sale-info/` / 1位) | サイト登録済み (`affiliateId` 確認待ち) | `[PJ-001] Rakuten / Developers & Affiliate` | `RAKUTEN_AFFILIATE_ID` |
+| **Rakuten Developers** | `PJ-001` | 楽天市場API用アプリ登録 (`https://webservice.rakuten.co.jp/`) / 許可ドメイン: `kito2718.github.io` | 503復旧待ち (`PBI-016` 監視中) | `[PJ-001] Rakuten / Developers & Affiliate` | `RAKUTEN_APPLICATION_ID`, `RAKUTEN_ACCESS_KEY`, `RAKUTEN_REFERER` |
+| **Bluesky** | `PJ-001` | 自動SNS配信用アカウント・アプリパスワード | `PBI-012` 未着手 | `[PJ-001] Bluesky (Today Sale Info)` | `BSKY_HANDLE`, `BSKY_APP_PASSWORD` |
+
+---
+
+## 3. 紐づけ・規約メモ (秘密情報なし)
+
+- **楽天会員ID**: 規約上「1人1アカウント厳守」のため、既存の個人メインIDで統一する。
+- **Yahoo! JAPAN ID**: 1つの携帯電話番号につき1IDのSMS認証制約があるため、別回線がない限り既存IDを活用する (連絡先メールアドレスは Developer Network 側で別途指定可)。
+- **GitHub Actions 自動化時 (`PBI-004`)**: Bitwarden に保存した値を対象リポジトリの `Settings > Secrets and variables > Actions` に転記する。

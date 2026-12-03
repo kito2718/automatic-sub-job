@@ -20,7 +20,7 @@
 
 ### Yahoo!ショッピング API (v3) 先行ルート (案A・最優先)
 - [ ] [PO作業 / 最優先ブロッカー] Yahoo!デベロッパーネットワークでのアプリ登録・Client ID (`appid`) 発行 (`https://kito2718.github.io/today-sale-info/` を登録、審査なし・即時発行) と Bitwarden / `src/.env` 設定 (`PBI-013`)
-- [ ] [Dev作業] `src/deal_watcher.py` の Yahoo!ショッピング API (v3) 対応 (`--source yahoo` / `rakuten` 切替、`affiliate_type=vc` 対応、必須クレジット表記 `Web Services by Yahoo! JAPAN` 対応) (`PBI-014`)
+- [x] [Dev作業] `src/deal_watcher.py` の Yahoo!ショッピング API (v3) 対応 (`--source yahoo` / `rakuten` 切替、`affiliate_type=vc` 対応、必須クレジット表記 `Web Services by Yahoo! JAPAN` 対応) (`PBI-014`)
 - [ ] [検証 / Blocked] Yahoo!ショッピング API (v3) 実疎通確認・`today-sale-info` (`docs/index.html`) への実商品データ公開 (`PBI-013` / `PBI-014` 完了後)
 - [ ] [PO作業 / Blocked] バリューコマース (ASP) 登録および Yahoo!ショッピング提携申請・`affiliate_id` 取得と Bitwarden / `src/.env` 設定 (実商品公開後に申請) (`PBI-015`)
 
@@ -58,6 +58,7 @@
 - 2026-12-02: PBI-010 完了。GitHub Pages 公開URL (https://kito2718.github.io/today-sale-info/) の公開を確認。
 - 2026-12-02: 楽天アフィリエイト管理画面にて `Today Sale Info` (`https://kito2718.github.io/today-sale-info/` / 1位) のサイト情報登録を完了。一方、`webservice.rakuten.co.jp` が 503 エラーでアクセス不可。
 - 2026-12-03: `webservice.rakuten.co.jp` の 503 が継続しているため、PO判断で「案A」を採用。楽天 503 は PO・Google Antigravity 双方で継続監視 (`PBI-016`) しつつ、先行して Yahoo!ショッピング API (v3) ルート (`PBI-013`〜`PBI-015`) で実データ取得・サイト公開・バリューコマース申請へ進める方針に変更。
+- 2026-12-03: PBI-014 完了。`src/deal_watcher.py` に Yahoo!ショッピング API (v3) 対応 (`--source yahoo` / `rakuten` 切替、`--min-point-rate`、`--output-html`、`affiliate_type=vc`、Yahoo!規定クレジット表記、モック検証) を実装し、`src/.env.example` と `src/README.md` を更新。
 
 ### 実験・計測結果 (MVP公開時など)
 - **現在のAI依存度**: 構築のみAI（運用は完全ルールベース）
