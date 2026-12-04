@@ -17,6 +17,7 @@
 4. **メモ欄の活用**
    - 「SMS認証に使った回線(例: メイン携帯 / サブ回線)」「連絡用メールアドレスの種別」「登録したサイトURL」「アフィリエイト登録順位」をメモ欄に書いておくと、ログインや再確認時に迷いません。
 
+
 ---
 
 ## 2. 外部サービス・認証情報マップ
@@ -29,6 +30,14 @@
 | **楽天アフィリエイト** | `PJ-001` | サイト情報登録 (`Today Sale Info` / `https://kito2718.github.io/today-sale-info/` / 1位) | サイト登録済み (`affiliateId` 確認待ち) | `[PJ-001] Rakuten / Developers & Affiliate` | `RAKUTEN_AFFILIATE_ID` |
 | **Rakuten Developers** | `PJ-001` | 楽天市場API用アプリ登録 (`https://webservice.rakuten.co.jp/`) / 許可ドメイン: `kito2718.github.io` | 503復旧待ち (`PBI-016` 監視中) | `[PJ-001] Rakuten / Developers & Affiliate` | `RAKUTEN_APPLICATION_ID`, `RAKUTEN_ACCESS_KEY`, `RAKUTEN_REFERER` |
 | **Bluesky** | `PJ-001` | 自動SNS配信用アカウント・アプリパスワード | `PBI-012` 未着手 | `[PJ-001] Bluesky (Today Sale Info)` | `BSKY_HANDLE`, `BSKY_APP_PASSWORD` |
+
+確認中
+- 楽天WebService
+   https://webservice.rakuten.co.jp/
+- yahoo Japan ID
+  https://login.yahoo.co.jp/config/login?.src=www&.done=https://www.yahoo.co.jp/
+   banadd001@yahoo.co.jp
+   fgtmce09 → fgtmce09[]fgtmce09[]
 
 ---
 
