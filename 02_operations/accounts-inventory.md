@@ -36,8 +36,6 @@
    https://webservice.rakuten.co.jp/
 - yahoo Japan ID
   https://login.yahoo.co.jp/config/login?.src=www&.done=https://www.yahoo.co.jp/
-   banadd001@yahoo.co.jp
-   fgtmce09 → fgtmce09[]fgtmce09[]
 
 ---
 
