@@ -17,13 +17,13 @@
 
 > WIP制限は設けず並行稼働を前提としています。各プロジェクトのステータスはここで一元管理します。
 > 採番目安: `PJ-001〜699` = 短期・収益化検証プロジェクト / `PJ-700番台` = 中期育成プロジェクト (情報発信・メディア等) / `PJ-800番台` = 長期育成プロジェクト (動画・映像制作・大型資産等)
-> ステータス目安: `Proposed (承認待ち)` / `Discovery & Build (調査・実装)` / `Experimenting (仮説検証中)` / `Production (自律稼働中)` / `Paused (保留)` / `Archived (撤退・学び完了)`
+> ステータス目安: `Proposed (承認待ち)` / `Discovery & Build (調査・実装)` / `Experimenting (公開済・仮説検証中)` / `Production (自律稼働中)` / `Paused (保留)` / `Archived (撤退・学び完了)`
 
 | ID | プロジェクト名 | ステータス | 現在のスプリント / 焦点 | 自律Lv | 月間売上 | フォルダ |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| `PJ-001` | [セール・値下げ監視 × 自動配信アフィリエイトBot](01_projects/PJ-001_auto-deal-affiliate/00_PROJECT_CHARTER.md) | `Discovery & Build` | [sprint-001](01_projects/PJ-001_auto-deal-affiliate/sprint-001.md): 一時停止・楽天503/Yahoo!確認継続中 (別ルート案①〜③はアイデア保持) | Lv1 (予定Lv4) | `0円` | [PJ-001](01_projects/PJ-001_auto-deal-affiliate/) |
-| `PJ-002` | [完全ローカルWebツール群 × 自動化パック販売 (LocalBox Tools)](01_projects/PJ-002_local-web-tools/00_PROJECT_CHARTER.md) | `Experimenting` | [sprint-001](01_projects/PJ-002_local-web-tools/sprint-001.md): Web版(GitHub Pages)→BOOTH有料パック導線開通完了 → 初流入・初成約検証中 (次: 集客/PBI-006) | Lv4 (検証中) | `0円` | [PJ-002](01_projects/PJ-002_local-web-tools/) |
-| `PJ-701` | [中期育成: 情報発信メディア (「2都物語」制作メイキング)](01_projects/PJ-701_2to-making-media/00_PROJECT_CHARTER.md) | `Discovery & Build` | [sprint-001](01_projects/PJ-701_2to-making-media/sprint-001.md): ネタ3承認 → 媒体設計・第1回メイキング記事執筆準備 | Lv1 | `0円` | [PJ-701](01_projects/PJ-701_2to-making-media/) |
+| `PJ-001` | [セール・値下げ監視 × 自動配信アフィリエイトBot](01_projects/PJ-001_auto-deal-affiliate/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-001_auto-deal-affiliate/sprint-001.md): 一時停止・楽天503/Yahoo!確認継続中 (別ルート案①〜③はアイデア保持) | Lv1 (予定Lv4) | `0円` | [PJ-001](01_projects/PJ-001_auto-deal-affiliate/) |
+| `PJ-002` | [完全ローカルWebツール群 × 自動化パック販売 (LocalBox Tools)](01_projects/PJ-002_local-web-tools/00_PROJECT_CHARTER.md) | `Experimenting (公開済・置き資産)` | ~~[sprint-001](01_projects/PJ-002_local-web-tools/sprint-001.md) 完了~~ (置き資産化): Web版＋BOOTH公開＆導線開通済み・維持費0円で静観中 (次PJ検討へ) | Lv4 (自律稼働) | `0円` | [PJ-002](01_projects/PJ-002_local-web-tools/) |
+| `PJ-701` | [中期育成: 情報発信メディア (「2都物語」制作メイキング)](01_projects/PJ-701_2to-making-media/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-701_2to-making-media/sprint-001.md): ネタ3承認 → 媒体設計・第1回メイキング記事執筆準備 | Lv1 | `0円` | [PJ-701](01_projects/PJ-701_2to-making-media/) |
 
 ---
 
