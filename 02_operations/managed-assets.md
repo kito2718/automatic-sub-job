@@ -1,0 +1,58 @@
+# 管理対象一覧 (Managed Assets & Operational Links)
+
+> 全プロジェクト横断で「運用・保守・定期確認すべき対象(公開URL・管理画面・配布アセット・経理/法務・計測チャネル)」を一元管理するための台帳です。
+> ※パスワードやAPIキー、個人の電話番号・メールアドレス・口座番号・T番号などの秘密情報・個人情報はここには書かず、[外部サービス・認証情報マップ](accounts-inventory.md) と **Bitwarden** で管理します。
+
+---
+
+## 1. Web公開サイト・GitHub リポジトリ
+
+| 対象PJ | 名称 | 公開URL | リポジトリ・管理URL | 運用メモ |
+| :--- | :--- | :--- | :--- | :--- |
+| `共通` | ラボ本体 (`automatic-sub-job` / Private) | - | `https://github.com/kito2718/automatic-sub-job` | ローカル作業場所: `D:\BizOwn\000_Biw2\53_SideJob-with-AI_0xx\automatic-sub-job` |
+| `PJ-002` | LocalBox Tools (無料 Web 版) | `https://kito2718.github.io/localbox-tools/` | `https://github.com/kito2718/localbox-tools` | `main` / `/docs` で GitHub Pages 公開。⚠️ 有料パック (`batch_pack/`) は絶対に置かない |
+| `PJ-001` | Today Sale Info (一時停止中) | `https://kito2718.github.io/today-sale-info/` | `https://github.com/kito2718/today-sale-info` | `main` / `/docs` で公開。楽天アフィリエイト登録済みサイト |
+
+---
+
+## 2. 販売チャネル・商品管理 (BOOTH)
+
+| 対象PJ | 項目 | URL | 用途・注意点 |
+| :--- | :--- | :--- | :--- |
+| `PJ-002 (汎用)` | ショップ公開ページ (`kito2718 Lab`) | `https://kito2718.booth.pm/` | 汎用ショップ (サブドメインは公開後変更不可) |
+| `PJ-002` | 商品公開ページ (`LocalBox Batch Image Pack v1.0`) | `https://kito2718.booth.pm/items/9305439` | ダウンロード販売 (500円 / 現行 `v1.0`) |
+| `共通` | BOOTH 管理画面トップ (商品管理・ショップ設定・メッセージ) | `https://manage.booth.pm/` | 商品編集、ZIP 差し替え(アップデート配布)、購入者メッセージ確認 |
+| `共通` | BOOTH 売上管理・振込申請 | `https://manage.booth.pm/sales` | 5,000円以上は自動振込 / 5,000円未満は手動振込申請・失効確認 |
+| `共通` | BOOTH 売上 CSV 発行 | `https://manage.booth.pm/sales/csv_requests` | 確定申告・収支台帳 (`revenue-tracker.md`) 転記用 |
+
+---
+
+## 3. 配布アセット・バージョン管理対象 (ローカル保管物)
+
+- **`PJ-002` 有料配布パック元ソース**: `01_projects/PJ-002_local-web-tools/src/batch_pack/`
+  - 配布4ファイル: `localbox_batch_image.py`, `run_windows.bat`, `requirements.txt`, `README_USER.md`
+  - 現行配布 ZIP 名: `localbox_batch_image_v1.0.zip`
+  - ⚠️ `test_batch_image.py` と `SALES_PAGE_DRAFT.md` は配布 ZIP に含めない (除外)
+- **`PJ-002` BOOTH 商品サムネイル画像**: 生成済み `1:1` 画像
+  - リポジトリ内 `01_projects/PJ-002_local-web-tools/assets/` 等への長期保管を推奨
+
+---
+
+## 4. 経理・法務・サポート保守 (見落とし防止チェック)
+
+| 管理項目 | 確認頻度 | 対応内容 |
+| :--- | :--- | :--- |
+| **インボイス領収書の写し保存 (BOOTH 媒介者交付特例)** | 月次〜確定申告時 | BOOTH 管理画面から領収書の写しをダウンロードし、法定年数 (原則7年間) 保存する |
+| **BOOTH メッセージ受信確認 (不具合連絡・特商法開示請求窓口)** | 週1回 / 通知時 | 問い合わせや特商法に基づく開示請求を見落とさないよう確認する |
+| **売上・振込の収支記録** | 月1回 | BOOTH 売上管理を確認し、[収支・自律レベルトラッカー](revenue-tracker.md) へ反映する |
+| **アカウント・認証情報の棚卸し** | サービス追加・変更時 | 詳細は [外部サービス・認証情報マップ](accounts-inventory.md) と **Bitwarden** (`automatic-sub-job` フォルダ) で一元管理する |
+
+---
+
+## 5. 今後増える管理対象 (未設定・準備中)
+
+- **検索・アクセス解析**:
+  - Google Search Console (`https://kito2718.github.io/localbox-tools/` のインデックス登録・検索クエリ監視)
+  - Google アナリティクス (GA4 / Web版・BOOTH 測定ID)
+- **集客・告知チャネル**: Zenn / Qiita / note / X / Bluesky 等の記事・告知投稿 URL
+- **定期自動実行 (GitHub Actions)**: `PJ-001` 再開時や将来の定期実行ジョブ

@@ -30,6 +30,8 @@
 | **楽天アフィリエイト** | `PJ-001` | サイト情報登録 (`Today Sale Info` / `https://kito2718.github.io/today-sale-info/` / 1位) | サイト登録済み (`affiliateId` 確認待ち) | `[PJ-001] Rakuten / Developers & Affiliate` | `RAKUTEN_AFFILIATE_ID` |
 | **Rakuten Developers** | `PJ-001` | 楽天市場API用アプリ登録 (`https://webservice.rakuten.co.jp/`) / 許可ドメイン: `kito2718.github.io` | 503復旧待ち (`PBI-016` 監視中) | `[PJ-001] Rakuten / Developers & Affiliate` | `RAKUTEN_APPLICATION_ID`, `RAKUTEN_ACCESS_KEY`, `RAKUTEN_REFERER` |
 | **Bluesky** | `PJ-001` | 自動SNS配信用アカウント・アプリパスワード | `PBI-012` 未着手 | `[PJ-001] Bluesky (Today Sale Info)` | `BSKY_HANDLE`, `BSKY_APP_PASSWORD` |
+| **GitHub Pages** (`localbox-tools`) | `PJ-002` | 公開Webツール (`https://kito2718.github.io/localbox-tools/`) / Repo: `https://github.com/kito2718/localbox-tools` | 公開済み | `[共通] GitHub (kito2718)` | - |
+| **BOOTH** (`kito2718 Lab`) | `PJ-002` (汎用) | ショップ (`https://kito2718.booth.pm/`) / 商品: LocalBox Batch Pack (`https://kito2718.booth.pm/items/9305439`, 500円) / 銀行振込・インボイス媒介者交付特例適用 | 公開済み | `[共通] BOOTH / pixiv (kito2718 Lab)` | - |
 
 確認中
 - 楽天WebService
@@ -44,3 +46,4 @@
 - **楽天会員ID**: 規約上「1人1アカウント厳守」のため、既存の個人メインIDで統一する。
 - **Yahoo! JAPAN ID**: 1つの携帯電話番号につき1IDのSMS認証制約があるため、別回線がない限り既存IDを活用する (連絡先メールアドレスは Developer Network 側で別途指定可)。
 - **GitHub Actions 自動化時 (`PBI-004`)**: Bitwarden に保存した値を対象リポジトリの `Settings > Secrets and variables > Actions` に転記する。
+- **BOOTH (pixiv)**: サブドメイン (`kito2718.booth.pm`) は汎用名義として運用し、将来別ジャンルを展開する際は商品リスト機能または別ショップ・別サービスで棲み分ける。インボイス媒介者交付特例により発行される領収書の写しは法定年数(原則7年間)保存対象。
