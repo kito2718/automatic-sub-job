@@ -11,7 +11,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `共通` | ラボ本体 (`automatic-sub-job` / Private) | - | `https://github.com/kito2718/automatic-sub-job` | ローカル作業場所: `D:\BizOwn\000_Biw2\53_SideJob-with-AI_0xx\automatic-sub-job` |
 | `PJ-002` | LocalBox Tools (無料 Web 版) | `https://kito2718.github.io/localbox-tools/` | `https://github.com/kito2718/localbox-tools` | `main` / `/docs` で GitHub Pages 公開。⚠️ 有料パック (`batch_pack/`) は絶対に置かない |
-| `PJ-001` | Today Sale Info (一時停止中) | `https://kito2718.github.io/today-sale-info/` | `https://github.com/kito2718/today-sale-info` | `main` / `/docs` で公開。楽天アフィリエイト登録済みサイト |
+| `PJ-001` | Today Sale Info (Archived・静置) | `https://kito2718.github.io/today-sale-info/` | `https://github.com/kito2718/today-sale-info` | `main` / `/docs` で公開。PJ-001撤退済み (維持費0円のため静置・不要時に削除可) |
 
 ---
 
@@ -55,4 +55,4 @@
   - Google Search Console (`https://kito2718.github.io/localbox-tools/` のインデックス登録・検索クエリ監視)
   - Google アナリティクス (GA4 / Web版・BOOTH 測定ID)
 - **集客・告知チャネル**: Zenn / Qiita / note / X / Bluesky 等の記事・告知投稿 URL
-- **定期自動実行 (GitHub Actions)**: `PJ-001` 再開時や将来の定期実行ジョブ
+- **定期自動実行 (GitHub Actions)**: 将来の定期実行ジョブ (`PJ-001` は `Archived`)

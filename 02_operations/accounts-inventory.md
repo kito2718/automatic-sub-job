@@ -24,16 +24,16 @@
 
 | サービス | 対象PJ | 用途・登録URL / 設定内容 | ステータス | Bitwarden アイテム名 | 対応 `.env` / Secret キー |
 | :--- | :---: | :--- | :---: | :--- | :--- |
-| **GitHub Pages** (`today-sale-info`) | `PJ-001` | 公開Webサイト (`https://kito2718.github.io/today-sale-info/`) | 公開済み | `[共通] GitHub (kito2718)` | - |
-| **Yahoo! JAPAN / Developer Network** | `PJ-001` | 商品検索 API (v3) 用 Client ID 発行 (`https://developer.yahoo.co.jp/`) / 登録URL: `https://kito2718.github.io/today-sale-info/` | `PBI-013` 登録待ち | `[PJ-001] Yahoo! JAPAN / Developer Network` | `YAHOO_CLIENT_ID` |
-| **バリューコマース (ASP)** | `PJ-001` | Yahoo!ショッピング提携・アフィリエイトID発行 (`affiliate_type=vc`) | `PBI-015` 実商品公開後に申請 | `[PJ-001] ValueCommerce (Yahoo! Affiliate)` | `YAHOO_VC_AFFILIATE_ID` |
-| **楽天アフィリエイト** | `PJ-001` | サイト情報登録 (`Today Sale Info` / `https://kito2718.github.io/today-sale-info/` / 1位) | サイト登録済み (`affiliateId` 確認待ち) | `[PJ-001] Rakuten / Developers & Affiliate` | `RAKUTEN_AFFILIATE_ID` |
-| **Rakuten Developers** | `PJ-001` | 楽天市場API用アプリ登録 (`https://webservice.rakuten.co.jp/`) / 許可ドメイン: `kito2718.github.io` | 503復旧待ち (`PBI-016` 監視中) | `[PJ-001] Rakuten / Developers & Affiliate` | `RAKUTEN_APPLICATION_ID`, `RAKUTEN_ACCESS_KEY`, `RAKUTEN_REFERER` |
-| **Bluesky** | `PJ-001` | 自動SNS配信用アカウント・アプリパスワード | `PBI-012` 未着手 | `[PJ-001] Bluesky (Today Sale Info)` | `BSKY_HANDLE`, `BSKY_APP_PASSWORD` |
+| **GitHub Pages** (`today-sale-info`) | `PJ-001` | 公開Webサイト (`https://kito2718.github.io/today-sale-info/`) | 公開済み (PJ-001 Archived・静置) | `[共通] GitHub (kito2718)` | - |
+| **Yahoo! JAPAN / Developer Network** | `PJ-001` | 商品検索 API (v3) 用 Client ID 発行 (`https://developer.yahoo.co.jp/`) / 登録URL: `https://kito2718.github.io/today-sale-info/` | 終了 (PJ-001 Archived / 登録見送り) | `[PJ-001] Yahoo! JAPAN / Developer Network` | `YAHOO_CLIENT_ID` |
+| **バリューコマース (ASP)** | `PJ-001` | Yahoo!ショッピング提携・アフィリエイトID発行 (`affiliate_type=vc`) | 終了 (PJ-001 Archived / 未申請) | `[PJ-001] ValueCommerce (Yahoo! Affiliate)` | `YAHOO_VC_AFFILIATE_ID` |
+| **楽天アフィリエイト** | `PJ-001` | サイト情報登録 (`Today Sale Info` / `https://kito2718.github.io/today-sale-info/` / 1位) | サイト登録済み (PJ-001 Archived) | `[PJ-001] Rakuten / Developers & Affiliate` | `RAKUTEN_AFFILIATE_ID` |
+| **Rakuten Developers** | `PJ-001` | 楽天市場API用アプリ登録 (`https://webservice.rakuten.co.jp/`) / 許可ドメイン: `kito2718.github.io` | 終了 (PJ-001 Archived / 503のまま終了) | `[PJ-001] Rakuten / Developers & Affiliate` | `RAKUTEN_APPLICATION_ID`, `RAKUTEN_ACCESS_KEY`, `RAKUTEN_REFERER` |
+| **Bluesky** | `PJ-001` | 自動SNS配信用アカウント・アプリパスワード | 終了 (PJ-001 Archived / 未着手) | `[PJ-001] Bluesky (Today Sale Info)` | `BSKY_HANDLE`, `BSKY_APP_PASSWORD` |
 | **GitHub Pages** (`localbox-tools`) | `PJ-002` | 公開Webツール (`https://kito2718.github.io/localbox-tools/`) / Repo: `https://github.com/kito2718/localbox-tools` | 公開済み | `[共通] GitHub (kito2718)` | - |
 | **BOOTH** (`kito2718 Lab`) | `PJ-002` (汎用) | ショップ (`https://kito2718.booth.pm/`) / 商品: LocalBox Batch Pack (`https://kito2718.booth.pm/items/9305439`, 500円) / 銀行振込・インボイス媒介者交付特例適用 | 公開済み | `[共通] BOOTH / pixiv (kito2718 Lab)` | - |
 
-確認中
+確認終了 (PJ-001 Archived により確認打ち切り)
 - 楽天WebService
    https://webservice.rakuten.co.jp/
 - yahoo Japan ID
