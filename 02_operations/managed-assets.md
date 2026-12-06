@@ -19,11 +19,11 @@
 
 | 対象PJ | 項目 | URL | 用途・注意点 |
 | :--- | :--- | :--- | :--- |
-| `共通 (汎用 / PJ-003再利用可)` | ショップ公開ページ (`kito2718 Lab`) | `https://kito2718.booth.pm/` | 汎用ショップ (サブドメインは公開後変更不可) |
-| `PJ-002` | 商品公開ページ (`LocalBox Batch Image Pack v1.0`) | `https://kito2718.booth.pm/items/9305439` | ダウンロード販売 (500円 / 現行 `v1.0` / PJ-002 失敗終了・維持費0円静置) |
-| `共通` | BOOTH 管理画面トップ (商品管理・ショップ設定・メッセージ) | `https://manage.booth.pm/` | 商品編集、ZIP 差し替え(アップデート配布)、購入者メッセージ確認 |
-| `共通` | BOOTH 売上管理・振込申請 | `https://manage.booth.pm/sales` | 5,000円以上は自動振込 / 5,000円未満は手動振込申請・失効確認 |
-| `共通` | BOOTH 売上 CSV 発行 | `https://manage.booth.pm/sales/csv_requests` | 確定申告・収支台帳 (`revenue-tracker.md`) 転記用 |
+| `共通 (汎用 / PJ-003再利用可)` | BOOTH<br/>ショップ公開ページ (`kito2718 Lab`) | `https://kito2718.booth.pm/` | 汎用ショップ (サブドメインは公開後変更不可) |
+| `PJ-002` | BOOTH<br/>商品公開ページ (`LocalBox Batch Image Pack v1.0`) | `https://kito2718.booth.pm/items/9305439` | ダウンロード販売 (500円 / 現行 `v1.0` / PJ-002 失敗終了・維持費0円静置) |
+| `共通` | BOOTH<br/>管理画面トップ (商品管理・ショップ設定・メッセージ) | `https://manage.booth.pm/` | 商品編集、ZIP 差し替え(アップデート配布)、購入者メッセージ確認 |
+| `共通` | BOOTH<br/>売上管理・振込申請 | `https://manage.booth.pm/sales` | 5,000円以上は自動振込 / 5,000円未満は手動振込申請・失効確認 |
+| `共通` | BOOTH<br/>売上 CSV 発行 | `https://manage.booth.pm/sales/csv_requests` | 確定申告・収支台帳 (`revenue-tracker.md`) 転記用 |
 
 ---
 
