@@ -24,7 +24,7 @@
 
 | サービス | 対象PJ | 用途・登録URL / 設定内容 | ステータス | Bitwarden アイテム名 | 対応 `.env` / Secret キー |
 | :--- | :---: | :--- | :---: | :--- | :--- |
-| **ココナラ** | `[共通]` | `higash2026@gmail.com` | 登録済 | - | - |
+| **ココナラ** (`kito2718｜自動化ツール開発`) | `[共通]` / `PJ-003` | `higash2026@gmail.com` / 受託出品 (`https://coconala.com/services/4561268`, `https://coconala.com/services/4561325`) / 本人確認・振込先口座・プロフィール設定済み | 公開済み (2サービス稼働中) | `[PJ-003] ココナラ (kito2718)` | - |
 | **GitHub Pages** (`today-sale-info`) | `PJ-001` | 公開Webサイト (`https://kito2718.github.io/today-sale-info/`) | 公開済み (PJ-001 Archived・静置) | `[共通] GitHub (kito2718)` | - |
 | **Yahoo! JAPAN / Developer Network** | `PJ-001` | 商品検索 API (v3) 用 Client ID 発行 (`https://developer.yahoo.co.jp/`) / 登録URL: `https://kito2718.github.io/today-sale-info/` | 終了 (PJ-001 Archived / 登録見送り) | `[PJ-001] Yahoo! JAPAN / Developer Network` | `YAHOO_CLIENT_ID` |
 | **バリューコマース (ASP)** | `PJ-001` | Yahoo!ショッピング提携・アフィリエイトID発行 (`affiliate_type=vc`) | 終了 (PJ-001 Archived / 未申請) | `[PJ-001] ValueCommerce (Yahoo! Affiliate)` | `YAHOO_VC_AFFILIATE_ID` |
