@@ -1,6 +1,7 @@
 /**
  * PJ-004 Zero-Cost LP Contact Form Client
- * - Sends POST as text/plain;charset=utf-8 to avoid GAS Web App CORS preflight (OPTIONS) errors.
+ * - Pattern A (GAS Web App): Sends POST as text/plain;charset=utf-8 to avoid CORS preflight (OPTIONS) errors.
+ * - Pattern B (Cloudflare Pages Functions + Resend): Sends POST as application/json to /api/contact.
  * - Supports local demo mode automatically when endpoint placeholder is not replaced yet.
  */
 
@@ -93,19 +94,34 @@ export function buildSubmissionPayload(validatedData, source = "PJ-004-LP-POC") 
 }
 
 /**
- * Checks whether the configured GAS endpoint is live (not a placeholder).
+ * Detects which backend mode the configured endpoint targets.
  * @param {string} endpoint
+ * @returns {"gas" | "pages_function" | "demo"}
  */
-export function isConfiguredEndpoint(endpoint) {
+export function detectBackendType(endpoint) {
   const value = String(endpoint ?? "").trim();
   if (!value || value === PLACEHOLDER_ENDPOINT) {
-    return false;
+    return "demo";
   }
-  return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(value);
+  if (/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(value)) {
+    return "gas";
+  }
+  if (/^\/[a-zA-Z0-9/_-]+$/.test(value)) {
+    return "pages_function";
+  }
+  return "demo";
 }
 
 /**
- * Submits inquiry payload to GAS Web App (or returns demo result if unconfigured).
+ * Checks whether the configured endpoint is live (GAS or Pages Function).
+ * @param {string} endpoint
+ */
+export function isConfiguredEndpoint(endpoint) {
+  return detectBackendType(endpoint) !== "demo";
+}
+
+/**
+ * Submits inquiry payload to GAS Web App or Pages Function (or returns demo result if unconfigured).
  * @param {{
  *   endpoint: string,
  *   input: Record<string, unknown>,
@@ -134,12 +150,14 @@ export async function submitInquiry(params) {
   }
 
   const payload = buildSubmissionPayload(validation.data, source);
+  const backendType = detectBackendType(endpoint);
 
-  if (!isConfiguredEndpoint(endpoint)) {
+  if (backendType === "demo") {
     return {
       ok: true,
       mode: "demo",
-      message: "デモモード: 入力チェックに合格しました (GAS WebアプリURL設定後に実送信へ切り替わります)。",
+      backend: "demo",
+      message: "デモモード: 入力チェックに合格しました (GAS WebアプリURL または /api/contact 設定後に実送信へ切り替わります)。",
       payload,
     };
   }
@@ -148,11 +166,17 @@ export async function submitInquiry(params) {
     throw new Error("fetch implementation is not available.");
   }
 
-  // Use text/plain to prevent CORS preflight OPTIONS requests that GAS Web Apps cannot handle.
+  // Pattern A (GAS) uses text/plain to prevent CORS preflight OPTIONS requests.
+  // Pattern B (Pages Functions) uses standard application/json on the same origin.
+  const contentType =
+    backendType === "pages_function"
+      ? "application/json"
+      : "text/plain;charset=utf-8";
+
   const response = await fetchImpl(endpoint, {
     method: "POST",
     headers: {
-      "Content-Type": "text/plain;charset=utf-8",
+      "Content-Type": contentType,
     },
     body: JSON.stringify(payload),
   });
@@ -161,6 +185,7 @@ export async function submitInquiry(params) {
     return {
       ok: false,
       mode: "http_error",
+      backend: backendType,
       message: `送信に失敗しました (HTTP ${response.status})。時間をおいて再度お試しください。`,
     };
   }
@@ -169,7 +194,8 @@ export async function submitInquiry(params) {
   if (!result || result.ok !== true) {
     return {
       ok: false,
-      mode: "gas_error",
+      mode: "backend_error",
+      backend: backendType,
       message: result?.error || "サーバー側でエラーが発生しました。",
     };
   }
@@ -177,6 +203,7 @@ export async function submitInquiry(params) {
   return {
     ok: true,
     mode: "live",
+    backend: backendType,
     message: "お問い合わせを受け付けました。確認メールまたは担当者からのご連絡をお待ちください。",
     result,
   };

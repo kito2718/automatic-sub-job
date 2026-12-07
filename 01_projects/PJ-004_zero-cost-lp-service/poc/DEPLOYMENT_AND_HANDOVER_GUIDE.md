@@ -7,11 +7,24 @@
 
 ## 0. 全体構成と費用内訳 (2026年時点の確認値)
 
+本 PoC では、クライアントの希望に合わせて **2つのバックエンド方式** を切り替えられるようにしています (`poc/public/form.js` は設定されたURLで自動判別します)。
+
+| 比較項目 | パターンA: GAS + スプレッドシート | パターンB: Cloudflare Pages Functions + Resend |
+| :--- | :--- | :--- |
+| **月額固定費** | **0円** | **0円** |
+| **顧客側のGoogle作業** | 必要 (GAS・シート作成) | **不要** (Cloudflare 管理画面内で完結) |
+| **問い合わせの自動保存** | **スプレッドシートへ自動蓄積** | メール受信のみ (別途DBを付けない場合) |
+| **無料枠の上限** | `MailApp` **100通/日** / `UrlFetch` 2万回/日 | Resend **月3,000通・日100通** / Functions 10万req/日 |
+| **Pages デプロイ方法** | 管理画面ドラッグ&ドロップでOK | **Git連携** または **Wrangler CLI (`npx wrangler pages deploy`)** 必須 |
+| **送信先・自動返信の制約** | 送信先制約なし | 独自ドメイン未認証 (`onboarding@resend.dev`) 時は **Resend登録アドレス宛のみ送信可** (客への自動返信不可) |
+| **向いている納品形態** | データ納品・顧客自身でシート管理したい案件 | **制作者がメンバー招待で公開する「丸投げ代行パック」** |
+
+### 共通コンポーネント費用
+
 | コンポーネント | 採用サービス | 月額固定費 | 無料枠の上限・注意点 |
 | :--- | :--- | :---: | :--- |
 | **Webホスティング** | Cloudflare Pages | **0円** | 商用利用OK、静的転送量・リクエスト無制限、ビルド月500回、独自ドメイン最大100 |
 | **スパム対策** | Cloudflare Turnstile | **0円** | 認証リクエスト無制限、ウィジェット最大20個/アカウント |
-| **フォーム処理 & DB** | Google Apps Script + スプレッドシート | **0円** | `UrlFetchApp` 20,000回/日、`MailApp` 送信 **100通/日** (一般Googleアカウント) |
 | **ドメイン (任意)** | `*.pages.dev` サブドメイン | **0円** | 独自ドメイン (`example.com` 等) を使う場合のみ年1,500〜2,000円程度が実費 |
 
 ---
@@ -81,6 +94,40 @@ node --test "01_projects/PJ-004_zero-cost-lp-service/poc/tests/test_lp_form.mjs"
    - [ ] 画面上に「お問い合わせを受け付けました」と表示される
    - [ ] スプレッドシートに「受付日時・氏名・メール・会社名・内容」が1行追記される
    - [ ] `NOTIFY_EMAIL` 宛に通知メールが届く
+
+---
+
+## 5-B. [パターンB] Cloudflare Pages Functions + Resend 検証手順 (Google不要ルート)
+
+Google スプレッドシートを使わず、Cloudflare 上だけでメール通知まで完結させたい場合はこちらを検証します。
+
+### 事前におさえる2つの重要仕様 (2026年時点)
+1. **管理画面のドラッグ&ドロップは `/functions` 非対応**:
+   - ブラウザからの直接アップロード (Upload assets) では静的ファイルしか公開されず、`/functions/api/contact.js` は動きません。
+   - **GitHubリポジトリ連携** (Root directory に `01_projects/PJ-004_zero-cost-lp-service/poc`、Build command 空欄、Build output directory `public` を指定) または **Wrangler CLI** を使います。
+2. **Resend 無料枠 (`onboarding@resend.dev`) の宛先制限**:
+   - 独自ドメインのDNS認証をする前は、テスト用送信元 `onboarding@resend.dev` から **「Resendアカウント登録メールアドレス宛て」にしか送信できません** (フォーム送信者への自動返信はエラーになります)。
+   - お問い合わせ者へ自動返信メールを送りたい場合は、独自ドメインを用意して Resend の Domains で DNS (TXT/MX等) を認証する必要があります (`RESEND_FROM_EMAIL` に設定。無料枠で最大3ドメイン登録可)。
+
+### 手順
+1. [Resend](https://resend.com/) で無料アカウントを作成し、**API Keys** から API キー (`re_...`) を発行します。
+2. `poc/public/index.html` のフォーム属性を書き換えます:
+   - `data-gas-endpoint="/api/contact"` に変更 (`form.js` が自動で Pages Functions モードに切り替わります)
+   - Turnstile を使う場合は `data-sitekey` も本番 Site Key に変更
+3. **Wrangler CLI で公開する場合** (作業PCから最短で試す方法):
+   - Cloudflare Pages でプロジェクト (例: `kito-lp-fn-poc`) を用意するか、初回デプロイ時に新規作成します。
+   - 以下のコマンドを `poc/` フォルダをカレントにして実行します (`functions/` が自動検出されて一緒にデプロイされます):
+   ```powershell
+   cd "01_projects/PJ-004_zero-cost-lp-service/poc"
+   npx wrangler pages deploy public --project-name=kito-lp-fn-poc
+   ```
+   *(※ Git連携を使う場合は、プッシュするだけで自動デプロイされます)*
+4. Cloudflare ダッシュボードの該当 Pages プロジェクト → **Settings** → **Environment variables** (Production) に以下を設定し、再デプロイします:
+   - `RESEND_API_KEY` (Secret): 手順1のAPIキー
+   - `NOTIFY_EMAIL`: **Resend に登録した自分のメールアドレス** (独自ドメイン認証前はこの宛先のみ可)
+   - `TURNSTILE_SECRET_KEY` (Secret / 任意): Turnstile の Secret Key
+   - *(独自ドメイン認証済みで自動返信したい場合のみ追加)* `RESEND_FROM_EMAIL` (例: `noreply@yourdomain.com`), `ENABLE_AUTOREPLY` (`true`)
+5. 公開URL (`https://kito-lp-fn-poc.pages.dev`) からフォーム送信し、Resend 経由で通知メールが届くことを確認します。
 
 ---
 
