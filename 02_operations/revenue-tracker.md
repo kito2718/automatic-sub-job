@@ -15,6 +15,8 @@ Google AI Ultra 20x プラン相当(約30,000円/月)の回収をマイルスト
 | PJ-001 | セール・値下げ監視 × 自動配信アフィリエイトBot | Lv1 (終了) | 0円 | Archived (撤退・学び完了) |
 | PJ-002 | 完全ローカルWebツール群 × 自動化パック販売 (LocalBox Tools) | Lv4 (終了・静置) | 0円 | Archived (失敗終了・学び完了) |
 | PJ-003 | 需要起点・最速初収益プロダクト検証 (Gemini主導) | Lv1 (Lv4移行予定) | 0円 | Experimenting |
+| PJ-004 | ランニングコスト0円LPサイト制作 (ココナラ出品検証) | Lv1 (将来Lv4) | 0円 | Discovery & Build |
+| PJ-005 | 月額固定費0円 販売サイト制作 (ココナラ出品検証) | Lv1 (将来Lv4) | 0円 | Discovery & Build |
 | PJ-701 | 中期育成: 情報発信メディア (「2都物語」制作メイキング) | Lv1 | 0円 | Discovery & Build |
 
 > **自律レベルの定義**

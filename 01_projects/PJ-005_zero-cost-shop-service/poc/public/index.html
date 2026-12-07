@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>月額固定費0円 販売サイト デモ | kito2718 Lab PoC</title>
+  <meta name="description" content="Cloudflare PagesとStripe Payment Linksを組み合わせた、月額固定費0円・LP一体型販売サイトの動作検証デモ">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">kito2718 Store PoC</a>
+      <nav class="nav-links" aria-label="ショップナビゲーション">
+        <a href="#products">商品ラインナップ</a>
+        <a href="#simulator">手数料シミュレーション</a>
+        <a href="#faq">よくある質問</a>
+        <a href="./tokushoho.html">特定商取引法に基づく表記</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="badge">月額固定費 0円 (成約時のみ決済手数料3.6%〜)</span>
+        <h1>売れるまで維持費ゼロ。<br>LP一体型の軽量ネットショップ。</h1>
+        <p class="hero-lead">
+          Cloudflare Pages (静的配信・月額0円) と Stripe Payment Links (カード情報非保持・月額0円) を組み合わせた、
+          単品販売・デジタル商品・相談予約向けの販売サイトデモです。
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">デモ商品を見る</a>
+          <a href="#simulator" class="btn btn-outline">0円EC 4社の手数料を比較する</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="container">
+        <h2 class="section-title">販売商品サンプル (Stripe Payment Links 連携)</h2>
+        <p class="section-desc">
+          Payment Link URL が未設定の状態ではデモプレビューモーダルが開きます。Stripe テストリンク設定後は実決済画面へ遷移します。
+        </p>
+        <div id="product-grid" class="product-grid">
+          <noscript>JavaScript を有効にすると商品カードと手数料シミュレーターが表示されます。</noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section section-muted">
+      <div class="container">
+        <h2 class="section-title">月額固定費0円プラットフォーム 手数料シミュレーター</h2>
+        <p class="section-desc">
+          商品価格 (円) を入力すると、2026年時点の国内カード決済基準で各サービスの手数料と手取り額を比較できます。
+        </p>
+
+        <div class="sim-card">
+          <div class="sim-controls">
+            <label for="sim-price-input">商品価格 (税込・円):</label>
+            <input id="sim-price-input" type="number" min="100" max="10000000" step="100" value="5000">
+            <div class="preset-btns">
+              <button type="button" class="btn-chip" data-price="1000">1,000円</button>
+              <button type="button" class="btn-chip" data-price="3000">3,000円</button>
+              <button type="button" class="btn-chip" data-price="5000">5,000円</button>
+              <button type="button" class="btn-chip" data-price="15000">15,000円</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="fee-table">
+              <thead>
+                <tr>
+                  <th>サービス (無料プラン)</th>
+                  <th>月額固定費</th>
+                  <th>決済手数料式</th>
+                  <th>概算手数料</th>
+                  <th>手取り目安 (振込前)</th>
+                  <th>向いている用途</th>
+                </tr>
+              </thead>
+              <tbody id="fee-table-body"></tbody>
+            </table>
+          </div>
+          <p class="sim-note">
+            ※ Stripe (海外カード+1.5% / サブスク+0.7%等の条件あり)、BASE/STORES/Square の振込手数料やその他決済手段の詳細は各社最新規約をご確認ください。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container narrow">
+        <h2 class="section-title">よくある質問 (販売構成について)</h2>
+        <details class="faq-item" open>
+          <summary>本当にランニングコスト0円で運営できますか?</summary>
+          <p>はい。商品が売れない月のシステム維持費・サーバー代は0円です。商品が売れた時だけ、決済プラットフォーム所定の手数料 (例: Stripe国内カード 3.6%) が差し引かれます。独自ドメインを使う場合のみ年1,500〜2,000円程度が実費となります。</p>
+        </details>
+        <details class="faq-item">
+          <summary>カート機能 (複数商品のまとめ買い) が必要な場合はどうしますか?</summary>
+          <p>1〜5点程度の単品販売やデジタル商品なら本構成 (Stripe Payment Links) がシンプルで手数料も最安級ですが、複数商品をカゴに入れる物販には Square / STORES / BASE 無料プランの構築をおすすめしています。</p>
+        </details>
+        <details class="faq-item">
+          <summary>決済アカウントや銀行口座の名義はどうなりますか?</summary>
+          <p>売上金の受け取りおよび特定商取引法対応のため、Stripe 等の決済アカウント開設と本人確認は必ず販売者 (お客様) ご本人名義で行っていただきます。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 kito2718 Lab (PJ-005 Zero-Fixed-Cost Shop PoC)</p>
+      <div class="footer-links">
+        <a href="./tokushoho.html">特定商取引法に基づく表記</a>
+        <a href="./privacy.html">プライバシーポリシー</a>
+        <a href="./thanks.html">サンクスページ確認</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="demo-modal" class="modal" hidden aria-modal="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <h3 id="modal-title">Stripe Payment Link テストプレビュー</h3>
+      <p id="modal-body"></p>
+      <div class="modal-actions">
+        <a href="./thanks.html" class="btn btn-outline">決済完了ページ (thanks.html) をプレビュー</a>
+        <button type="button" id="modal-close-btn" class="btn btn-primary">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./shop.js"></script>
+</body>
+</html>

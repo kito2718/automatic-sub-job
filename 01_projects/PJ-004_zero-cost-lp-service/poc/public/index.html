@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ランニングコスト0円LP テンプレート | kito2718 Lab PoC</title>
+  <meta name="description" content="Cloudflare PagesとGASフォームで構成した、サーバー維持費0円・商用利用可能なLPサイトテンプレート(PoC)">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">kito2718 Lab</a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="#features">特徴</a>
+        <a href="#cost">費用透明性</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#contact" class="btn btn-sm">無料相談</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="badge">月額サーバー維持費 0円構成 (PoC)</span>
+        <h1>毎月の固定費ゼロで持つ、<br>速くて壊れないビジネスLP。</h1>
+        <p class="hero-lead">
+          WordPressの保守や毎月のレンタルサーバー代に悩まない、新しいLPの持ち方。
+          Cloudflare Pages + Google Apps Script 連携で、高速表示・SSL標準装備・問い合わせ自動記録までを月額0円枠で実現します。
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">問い合わせフォームを試す</a>
+          <a href="#cost" class="btn btn-outline">なぜ0円で動くのか見る</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <h2 class="section-title">こんなお悩みはありませんか?</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>毎月のサーバー代がもったいない</h3>
+            <p>まだ売上が立つ前のテスト事業や名刺代わりのLPなのに、毎月1,000円前後のサーバー維持費だけが出ていく。</p>
+          </article>
+          <article class="card">
+            <h3>WordPressの更新・乗っ取りが怖い</h3>
+            <p>放置するとセキュリティ警告や表示崩れが起きるが、管理画面のアップデートや保守費を払い続ける余裕はない。</p>
+          </article>
+          <article class="card">
+            <h3>問い合わせ管理が散らばる</h3>
+            <p>メールで届く問い合わせを見落としたり、Excelに転記し直したりする手作業を最初から無くしたい。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">この構成が選ばれる3つの理由</h2>
+        <div class="grid-3">
+          <article class="card card-accent">
+            <span class="step-num">01</span>
+            <h3>商用OK・転送量無制限の高速配信</h3>
+            <p>Cloudflare Pagesの無料プランは商用サイトでも利用でき、アクセスが急増しても追加課金が発生しません。</p>
+          </article>
+          <article class="card card-accent">
+            <span class="step-num">02</span>
+            <h3>スプレッドシート自動記録 + 通知</h3>
+            <p>送信内容はクライアント自身のGoogleスプレッドシートへ自動保存され、同時にメール通知も届きます。</p>
+          </article>
+          <article class="card card-accent">
+            <span class="step-num">03</span>
+            <h3>スパム対策も無料で標準装備</h3>
+            <p>Cloudflare Turnstileを組み込むことで、うざい画像選択パズルなしにボット送信をブロックします。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cost" class="section section-muted">
+      <div class="container">
+        <h2 class="section-title">本当に0円? コストの透明な内訳</h2>
+        <p class="section-desc">あとから思わぬ費用が発生しないよう、無料部分と実費が必要なケースを正直に整理しています。</p>
+        <div class="table-wrap">
+          <table class="cost-table">
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>月額・年額コスト</th>
+                <th>条件・備考</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Webホスティング (Cloudflare Pages)</td>
+                <td><strong>0円</strong></td>
+                <td>商用利用OK / 静的転送量無制限 / 無料SSLつき</td>
+              </tr>
+              <tr>
+                <td>フォーム受信・記録 (GAS + スプレッドシート)</td>
+                <td><strong>0円</strong></td>
+                <td>一般Googleアカウントでメール通知1日100通まで無料</td>
+              </tr>
+              <tr>
+                <td>スパム対策 (Cloudflare Turnstile)</td>
+                <td><strong>0円</strong></td>
+                <td>リクエスト数無制限</td>
+              </tr>
+              <tr>
+                <td>URL (サブドメイン: *.pages.dev)</td>
+                <td><strong>0円</strong></td>
+                <td>サブドメインのままで運用する場合は完全0円</td>
+              </tr>
+              <tr>
+                <td>独自ドメイン (example.com 等を使う場合のみ)</td>
+                <td>年 1,500〜2,000円程度</td>
+                <td>独自ドメインを希望される場合のみドメイン会社へ実費お支払い</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container narrow">
+        <h2 class="section-title">よくある質問</h2>
+        <details class="faq-item" open>
+          <summary>納品後の管理アカウントはどうなりますか?</summary>
+          <p>制作者側にサイトを預け続けるのではなく、原則お客様ご自身のCloudflareアカウントおよびGoogleアカウント環境へ移譲・設定して引き渡します。</p>
+        </details>
+        <details class="faq-item">
+          <summary>文章や画像の簡単な修正は自分でもできますか?</summary>
+          <p>はい。WordPressのような複雑なテーマ設定はなく、HTMLファイルの該当テキストを書き換えて再アップロードするだけで反映できます。手順書も同梱します。</p>
+        </details>
+        <details class="faq-item">
+          <summary>将来、商品販売機能やページ追加をしたくなったら?</summary>
+          <p>同じCloudflare Pagesのままページを追加したり、決済リンク(Stripe Payment Links等)を組み込んで拡張したりできます。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-muted">
+      <div class="container narrow">
+        <h2 class="section-title">お問い合わせ (動作検証フォーム)</h2>
+        <p class="section-desc">
+          GASバックエンド未設定時はローカルデモモードで動作確認できます。実環境接続時はスプレッドシートへ自動追記されます。
+        </p>
+
+        <form
+          id="lp-contact-form"
+          class="contact-form"
+          data-gas-endpoint="REPLACE_WITH_GAS_WEBAPP_URL"
+          data-source="PJ-004-LP-POC"
+          novalidate
+        >
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Website (空欄のままにしてください)</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="name">お名前 <span class="req">必須</span></label>
+            <input type="text" id="name" name="name" maxlength="80" placeholder="例: 山田 太郎" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">メールアドレス <span class="req">必須</span></label>
+            <input type="email" id="email" name="email" maxlength="120" placeholder="example@domain.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="company">屋号・会社名 (任意)</label>
+            <input type="text" id="company" name="company" maxlength="100" placeholder="例: ○○デザインスタジオ">
+          </div>
+
+          <div class="form-group">
+            <label for="message">ご相談内容 <span class="req">必須</span></label>
+            <textarea id="message" name="message" rows="5" maxlength="2000" placeholder="作りたいLPのイメージやご相談内容をご記入ください" required></textarea>
+          </div>
+
+          <div class="turnstile-box">
+            <div class="cf-turnstile" data-sitekey="REPLACE_WITH_TURNSTILE_SITE_KEY"></div>
+            <p class="hint" id="turnstile-hint">※ 実環境検証時は data-sitekey を本番 Site Key に差し替えてください。</p>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label>
+              <input type="checkbox" id="privacy-agree" name="privacyAgree" required>
+              <span><a href="#privacy">個人情報の取り扱い (プライバシーポリシー)</a> に同意する</span>
+            </label>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-block">送信する</button>
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="privacy" class="section">
+      <div class="container narrow privacy-box">
+        <h2>プライバシーポリシー (テンプレート)</h2>
+        <p>
+          当サイトのお問い合わせフォームでご入力いただいたお名前・メールアドレス・ご相談内容は、お問い合わせへの回答およびご連絡の目的にのみ利用し、法令に基づく場合を除き第三者へ提供いたしません。
+        </p>
+        <p>
+          本フォームの送信記録は Google LLC が提供する Google スプレッドシート / Google Apps Script を用いて管理され、スパム対策として Cloudflare Turnstile を利用しています。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 kito2718 Lab (PJ-004 Zero-Cost LP PoC)</p>
+      <a href="#top">ページ上部へ戻る</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./form.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ご購入ありがとうございます | kito2718 Store PoC</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">kito2718 Store PoC</a>
+      <nav class="nav-links">
+        <a href="./index.html">ショップトップへ戻る</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal-page">
+    <div class="container narrow">
+      <article class="legal-card">
+        <span class="badge">決済完了リダイレクト確認ページ</span>
+        <h1>ご購入ありがとうございました。</h1>
+        <p>
+          決済処理が完了しました。ご登録いただいたメールアドレス宛に Stripe からの領収書メールおよび商品案内をお送りしています。
+        </p>
+        <p>
+          ※ PoC 検証時: Stripe Payment Links の「確認ページ」設定でこのURLを指定しておくと、テストカード決済後に自動でこの画面へ戻ってきます。
+        </p>
+        <div class="hero-actions">
+          <a href="./index.html" class="btn btn-primary">ショップトップへ戻る</a>
+          <a href="./tokushoho.html" class="btn btn-outline">特定商取引法に基づく表記</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 kito2718 Lab (PJ-005 PoC)</p>
+      <div class="footer-links">
+        <a href="./index.html">ショップトップ</a>
+        <a href="./privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
