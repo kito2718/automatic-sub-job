@@ -1,36 +1,45 @@
 # Sprint 001: [PJ-004] ランニングコスト0円LPサイト 技術検証 (PoC)
 
 - **期間**: 2026-12-07 〜 2026-12-14 (1週間目安)
-- **ステータス**: 進行中 (PoC コード・単体テスト作成完了 → POによるクラウド実環境での通電検証待ち)
-- **Sprint Goal (このスプリントで達成する目的)**: `Cloudflare Pages` (商用利用OK・転送量無制限) + `Cloudflare Turnstile` + `GAS Webアプリ` の「月額維持費0円LP」構成を実際にクラウド上で動かしてエラーなく通電確認し、クライアントへの安全な引き渡し手順を検証する。
+- **ステータス**: 進行中 (PoC コード・単体テスト作成完了 / Cloudflare 2アカウント招待開通済 [`PO-1`] → LP公開・Resend通電検証待ち)
+- **Sprint Goal (このスプリントで達成する目的)**: **パターンB (Cloudflare完結型: Cloudflare Pages + Pages Functions + Turnstile + Resend)** に一本化し、パスワード預かりなし (メンバー招待＋`wrangler`代理公開) で「月額維持費0円LP」がエラーなく通電・納品できることをクラウド実環境で検証する。
 
 ---
 
 ## 1. 仮説 (Hypothesis)
-「ビルド不要の静的 HTML/CSS/JS テンプレートと、`text/plain` 送信で CORS プリフライトを回避する GAS Webアプリ + Turnstile 構成を用いれば、初期投資・月額維持費0円で商用利用可能な LP + 問い合わせフォームを 30分以内にデプロイでき、非エンジニアのクライアントへも再現性高く引き渡せるはずだ」
+「ビルド不要の静的 HTML/CSS/JS テンプレートと、Cloudflare完結型 (`Pages Functions + Turnstile + Resend`) 構成を用いれば、お客さんに複雑な Google/GAS 設定を一切させずに、初期投資・月額維持費0円の商用LP＋問い合わせ通知を代理構築して安全に引き渡せるはずだ」
 
 ---
 
-## 1-2. パターンA vs パターンB 整理比較表
+## 1-2. パターンA vs パターンB 整理比較表 (方針確定)
 
-問い合わせフォームを「どの仕組みで動かすか」の違いです。LP画面そのもの (見た目・文章) は共通で、**裏方(送信データの受け取り役)** だけが違います。
+問い合わせフォームを「どの仕組みで動かすか」の比較です。**2026-12-08 PO判断により、お客さんの設定負担が大きいパターンA (GAS) は見送り、パターンB (Cloudflare完結型) に一本化**しました。
 
-| 比較項目 | パターンA (GAS連携型) | パターンB (Cloudflare完結型) |
+| 比較項目 | パターンA (GAS連携型 / **見送り**) | パターンB (Cloudflare完結型 / **★本命採用**) |
 | :--- | :--- | :--- |
-| **ひとことで言うと** | **Googleスプレッドシート連携型** (自分で公開もしやすい) | **Cloudflare完結型** (丸投げ公開代行向け) |
+| **ひとことで言うと** | Googleスプレッドシート連携型 (顧客のGAS作業が重い) | **Cloudflare完結型** (丸投げ公開代行向け) |
 | **LP本体の置き場** | Cloudflare Pages (月額0円) | Cloudflare Pages (月額0円) |
 | **問い合わせを受け取る裏方** | Google Apps Script (GAS) | Cloudflare Pages Functions + Resend |
 | **月額維持費** | **0円** (独自ドメイン希望時のみ年1,500〜2,000円程度が実費) | **0円** (独自ドメイン希望時のみ年1,500〜2,000円程度が実費) |
-| **公開のやり方** | フォルダを**ドラッグ&ドロップ**するだけ | **GitHub連携** または **コマンド (`wrangler`)** 必須 (ドラッグ&ドロップ不可) |
-| **お客さんのGoogle作業** | あり (スプレッドシート＋GAS設定) | **不要** (CloudflareとResendのみ) |
-| **問い合わせが届くと?** | **スプレッドシートに自動一覧記録 ＋ メール通知** | **メール通知のみ** (シート自動記録なし) |
+| **公開のやり方** | フォルダをドラッグ&ドロップするだけ | **GitHub連携** または **コマンド (`wrangler`)** 必須 (制作者が代行) |
+| **お客さんのGoogle作業** | あり (スプレッドシート作成＋GAS権限承認が必須で複雑) | **不要** (CloudflareとResendのみ) |
+| **問い合わせが届くと?** | スプレッドシートに自動一覧記録 ＋ メール通知 | **運営者の普段のGmail等へ即時通知** (`Reply-To`付きでそのまま返信可) |
 | **送信者(客)への自動返信メール** | 独自ドメインなしでも可 | **独自ドメインのDNS認証が必須** (未認証時は自分の登録メアド宛て通知のみ可) |
-| **メール送信の無料上限** | 1日 **100通** まで | 月 **3,000通** / 1日 **100通** まで |
-| **向いているお客さん / 提案先** | 問い合わせ一覧をシート管理したい人・安くデータ納品で済ませたい人 | 設定を丸投げしたい人・独自ドメインから本格自動返信を送りたい人 |
+| **メール送信の無料上限** | 1日 100通 まで | 月 **3,000通** / 1日 **100通** まで |
+| **最終判断** | 見送り (お客さんが設定を嫌がる可能性が高いため) | **本命採用** (2択: 独自ドメインなし通知のみ / 独自ドメイン＋DNS認証で自動返信あり) |
 
 ---
 
 ## 2. Sprint Backlog (調査・実装タスク)
+
+### 選択肢
+- パターンA:
+  Google作業ゼロ ＋ 自動返信なし (パターンB: Cloudflare + Resend / 独自ドメインなし)
+- パターンB:
+  Google作業ゼロ ＋ 自動返信あり (パターンB: Cloudflare + Resend / 独自ドメイン ＋ DNS認証代行)
+- パターンC:
+  Google作業あり ＋ 自動返信あり ＋ スプレッドシート自動一覧記録 (パターンA: Cloudflare + GAS / 独自ドメインあり・なし両対応)
+- 1 ⇔ 2 ⇔ 3 の相互変更可 (LP本体のHTML/デザインは共通のまま、フォーム送信先と裏方だけ差し替え可能)
 
 ### Dev作業・PoC構築 (`PBI-001`)
 - [x] [設計・実装] Cloudflare Pages そのまま公開可能な静的LPテンプレート作成 (`poc/public/index.html`, `styles.css`, `form.js`)
@@ -39,25 +48,34 @@
 - [x] [テスト] Node 標準テスト (`node:test`) による両バックエンド・バリデーション・Resend自動返信ガードの自動検証 (`poc/tests/test_lp_form.mjs`)
 - [x] [ドキュメント] クラウド実環境デプロイ手順 & パターンA/B比較・引き渡し手順書の整備 (`poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md`)
 
-### 🔴 PO実環境検証チェックリスト (`PBI-002` / あなたのアクション)
-*(手順の詳細は `poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md` を参照してください)*
-- [ ] **PO-1**: Cloudflare 無料アカウントを作成 (または既存ログイン) し、`poc/public/` フォルダを Cloudflare Pages へ Direct Upload デプロイして `https://xxx.pages.dev` URL を確認する
-- [ ] **PO-2**: Cloudflare 管理画面で Turnstile ウィジェット (Managed) を発行し、公開URLのホスト名を登録して Site Key / Secret Key を取得する
-- [ ] **PO-3**: Google スプレッドシートと GAS プロジェクトを作成し、`poc/gas/contact_form_handler.gs` を貼り付けて `ScriptProperties` (`TURNSTILE_SECRET_KEY`, `SPREADSHEET_ID`, `NOTIFY_EMAIL`) を設定後、Webアプリとしてデプロイ (`全員` アクセス許可) する
-- [ ] **PO-4**: `poc/public/index.html` に Site Key、`poc/public/form.js` に GAS WebアプリURLを入れて再デプロイし、実ブラウザからテスト送信して「スプレッドシートへの行追加」と「通知メール受信」を確認する
-- [ ] **PO-5**: 手順全体の所要時間・クライアント引き渡し時のつまずきポイントを振り返りに記録する
+### 🔴 PO実環境検証チェックリスト (`PBI-002` / Cloudflare完結型・あなたのアクション)
+*(詳細手順は `poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md` の「5-B」を参照してください)*
 
-### 🔴 PO実環境検証チェックリスト: パターンB (`PBI-005` / Google不要・Pages Functions + Resend)
-*(手順の詳細は `poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md` の「5-B」を参照してください)*
-- [ ] **PO-6**: Resend 無料アカウントを作成し、APIキー (`re_...`) を発行する
-- [ ] **PO-7**: `poc/public/index.html` の `data-gas-endpoint` を `/api/contact` に変更し、`npx wrangler pages deploy public` (または GitHub連携) でデプロイして環境変数 (`RESEND_API_KEY`, `NOTIFY_EMAIL`, 任意で `TURNSTILE_SECRET_KEY`) を設定する
-- [ ] **PO-8**: 公開URLから実送信し、Resend経由で通知メールが届くこと、および「独自ドメイン未認証時は登録アドレス宛のみ送信可」等の顧客説明ポイントを検証する
-- [ ] **PO-9**: パターンA / パターンB の感触を比較し、ココナラ競合調査 (`PBI-003`) とオプション設計へ進む
+#### PO作業の目的・全体像 (なぜこの順番でやるのか?)
+
+| 番号 | ひとことで言うと | 何のためにやるのか? |
+| :--- | :--- | :--- |
+| **PO-1** | **代理作業できる環境を開通させる** | お客さんのパスワードを預からず、Cloudflare の「メンバー招待」だけでこちらからサイト公開できるようになるかを本番同様に試すため (**完了済**)。 |
+| **PO-2** | **LP画面をネットに公開して「住所(URL)」を決める** | スパム対策の設定には「どのURLのサイトを守るか」の登録が必要なため、まず中身を公開して `https://xxx.pages.dev` のURLを確定させる。 |
+| **PO-3** | **スパム対策の「合鍵」を発行する** | 迷惑ボットの大量送信を防ぐ無料機能 (`Turnstile`) の鍵を2本発行する (`Site Key` = 表のLP画面に貼る鍵 / `Secret Key` = 裏方に隠す鍵)。 |
+| **PO-4** | **メール送信の裏方 (Resend) を準備する** | お客さんのスマホ/Gmailへ通知メールを届ける送信エンジン (無料枠: 月3,000通) と APIキーを用意する。 |
+| **PO-5** | **「表(LP)」と「裏方(Resend)」を繋いでテスト送信する** | 表のHTMLに鍵と送信先 (`/api/contact`) を入れ、コマンド (`wrangler`) で再公開。実際に送信してスマホ/Gmailへ通知が届くことを通電確認する。 |
+| **PO-6** | **納品完了 (招待解除) と次フェーズ判断** | お客さん役の画面から開発者役の招待を削除して安全な納品完了を再現し、ココナラ競合調査 (`PBI-003`) へ進む。 |
+
+#### 作業チェックリスト
+- [x] **PO-1**: お客さん役 (`tokuoshi2011@gmail.com`) で Cloudflare 無料アカウントを作成し、開発者役 (`higash2026@gmail.com`) を `Administrator` で招待して承認・開通させる *(2026-12-08 完了)*
+- [ ] **PO-2**: 開発者役でお客さんアカウントに切り替え、`poc/public/` を Cloudflare Pages へ公開して `https://xxx.pages.dev` URL を確認する
+- [ ] **PO-3**: Cloudflare 管理画面で Turnstile ウィジェット (`Managed`) を発行し、PO-2 の公開URLホスト名を登録して `Site Key` / `Secret Key` を取得する
+- [ ] **PO-4**: Resend 無料アカウントを作成し、APIキー (`re_...`) を発行する (※通知先はお客さん役の普段のGmail宛てでスマホ通知が届く)
+- [ ] **PO-5**: `poc/public/index.html` の `data-gas-endpoint` を `/api/contact` に、`data-sitekey` を `Site Key` に変更し、`npx wrangler pages deploy public` で再デプロイ。Cloudflare 環境変数 (`RESEND_API_KEY`, `NOTIFY_EMAIL`, `TURNSTILE_SECRET_KEY`) を設定後、実送信して通知メール受信を確認する
+- [ ] **PO-6**: お客さん役の `Members` 画面から開発者役の招待を削除して納品完了を再現し、所要時間・つまずきを記録してココナラ競合調査 (`PBI-003`) へ進む
 
 ---
 
 ## 3. 作業ログ・計測結果 (Progress & Measure)
 ### 進捗・技術メモ
+- 2026-12-08: **PO判断により GAS 方式 (パターンA) は見送り** (お客さん側のGoogle設定が複雑で嫌がられる可能性が高いため)。**Cloudflare完結型 (パターンB: Pages Functions + Resend)** に一本化して検証を進める方針へ確定。
+- 2026-12-08: `PO-1` 完了。お客さん役 (`tokuoshi2011@gmail.com`) → 開発者役 (`higash2026@gmail.com`) を `Administrator` で招待・承認開通。
 - 2026-12-08: Cloudflare アカウント招待の手順: Cloudflare home(https://dash.cloudflare.com/53cfce9fdaf73f5d05171ba5329e175c/home) → Settings → Members → all members → Invite Members
 - 2026-12-07: `PJ-004` 憲章・バックログ・スプリント起票。
 - 2026-12-07: PoC 実装のポイント整理:
@@ -67,13 +85,14 @@
 
 ### 実験・計測結果
 - **自動テスト (`node --test`)**: 2026-12-07 実施 (`poc/tests/test_lp_form.mjs` **11/11 PASS** / パターンA・B両ロジック検証済み)
-- **クラウド実環境通電 (`PBI-002` / `PBI-005`)**:
+- **クラウド実環境通電 (`PBI-002`)**:
 
 | 確認項目 | 目標 | 実績 | 備考 |
 | :--- | :---: | :---: | :--- |
-| Cloudflare Pages 公開 | エラーなくHTTPS表示 | 未実施 (`PO-1`) | `*.pages.dev` でSSL自動有効化 |
-| パターンA: Turnstile + GAS 疎通 | 送信→シート記録→メール受信 | 未実施 (`PO-4`) | CORS回避・コールドスタート体感も確認 |
-| パターンB: Pages Functions + Resend 疎通 | `/api/contact` 送信→メール受信 | 未実施 (`PO-8`) | Git連携または `wrangler` デプロイ必須 |
+| Cloudflare 2アカウント招待 (`PO-1`) | パスワード共有なしで代理権限開通 | **完了 (2026-12-08)** | `Administrator` 権限で `Active` 確認 |
+| Cloudflare Pages LP公開 (`PO-2`) | エラーなくHTTPS表示 | 未実施 | `*.pages.dev` でSSL自動有効化 |
+| Pages Functions + Resend 疎通 (`PO-5`) | `/api/contact` 送信→メール受信 | 未実施 | `wrangler` デプロイ＋環境変数設定で確認 |
+| 招待解除・納品再現 (`PO-6`) | 権限削除で安全に引き渡し完了 | 未実施 | |
 | 月額ランニングコスト | 0円 | 0円 (確認中) | 独自ドメイン希望時のみ年額実費 |
 
 ---
