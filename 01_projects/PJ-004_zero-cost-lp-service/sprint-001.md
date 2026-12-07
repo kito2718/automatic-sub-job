@@ -58,6 +58,7 @@
 
 ## 3. 作業ログ・計測結果 (Progress & Measure)
 ### 進捗・技術メモ
+- 2026-12-08: Cloudflare アカウント招待の手順: Cloudflare home(https://dash.cloudflare.com/53cfce9fdaf73f5d05171ba5329e175c/home) → Settings → Members → all members → Invite Members
 - 2026-12-07: `PJ-004` 憲章・バックログ・スプリント起票。
 - 2026-12-07: PoC 実装のポイント整理:
   - `Vercel Hobby` は商用禁止、`GitHub Pages` は商用制約ありのため、2026年時点で商用利用OK・静的帯域無制限の `Cloudflare Pages` を採用。
