@@ -1,7 +1,7 @@
 # Sprint 001: [PJ-006] 仮想通貨価格差監視 & デジタル庁(jGrants)補助金速報 実装・公開 & フィードバックプロジェクト
 
-- **期間**: 2026-12-08 〜 2026-12-15 (PO承認後スタート)
-- **ステータス**: 承認待ち (`Proposed`) — 方針確定内容の PO 最終確認待ち (まだ実装未着手)
+- **期間**: 2026-12-08 〜 2026-12-15 (PO承認により開始)
+- **ステータス**: 進行中 (`Discovery & Build` / `Get the Gap` MVP実装・単体テスト6/6 PASS・4取引所実API疎通完了 → Cloudflare Pages 公開待ち)
 - **Sprint Goal (このスプリントで達成する目的)**: **案1 (仮想通貨 4大取引所リアルタイム価格差モニター)** を先行実装して Cloudflare Pages へ公開し、その実績・知見を `PJ-004` / `PJ-005` へフィードバックする (案2の補助金速報は第2弾として順次着手 / 収益モデルはリリース完了後に再検討)。
 
 ---
@@ -80,13 +80,16 @@
 
 ## 4. Sprint Backlog (調査・実装タスク)
 
-### 🔴 PO確認・承認タスク (`PBI-002` / あなたの判断)
-- [ ] **PO-1**: 修正後の `00_PROJECT_CHARTER.md` および本ファイル (`sprint-001.md`) を確認し、`PJ-006` の着手承認 (**Go**) を出す *(確認完了まで Dev は実装着手せず待機)*
+### 🔴 PO確認・承認・公開タスク (`PBI-002` / `PBI-003b` / あなたのアクション)
+- [x] **PO-1**: 修正後の `00_PROJECT_CHARTER.md` および本ファイル (`sprint-001.md`) を確認し、`PJ-006` の着手承認 (**Go**) を出す *(2026-12-08 完了)*
+- [x] **PO-2**: Webサイト設計・ビジュアル仕様書 (`DESIGN.md`) をレビューし、サイト名 (`Get the Gap`)・3銘柄同時表示・問い合わせフォーム掲載を確定する *(2026-12-08 完了)*
+- [ ] **PO-3**: `src/DEPLOY_AND_FEEDBACK_GUIDE.md` に沿って、`npx wrangler pages deploy public --project-name=get-the-gap` で Cloudflare Pages へ公開し、Turnstile + Resend を接続して実ブラウザ・スマホ通知を確認する
 
-### Devタスク (POの Go 承認後に着手 / `PBI-003`・`PBI-004`)
-- [ ] [API検証] **案1 (仮想通貨4取引所 Public API)** の実疎通テストとキャッシュ・コアロジック分離設計 (`PJ-007` 展開を見据えたモジュール分割)
-- [ ] [実装・テスト] Cloudflare Pages 用サイト (リアルタイム比較UI＋お問い合わせフォーム＋プライバシーポリシー＋免責表記) 実装 & 自動テスト作成
-- [ ] [デプロイ] `PJ-004` の検証と兼ねて Cloudflare Pages へ公開 (`npx wrangler pages deploy`)
+### Devタスク (`PBI-003`・`PBI-004`)
+- [x] [設計] Webサイト設計・ビジュアル仕様書 (`DESIGN.md`) の作成・確定
+- [x] [API検証] **案1 (仮想通貨4取引所 Public API)** の実疎通テストとキャッシュ・コアロジック分離設計 (`src/core/priceSpreadEngine.js`, `src/functions/api/prices.js`)
+- [x] [実装・テスト] Cloudflare Pages 用サイト `Get the Gap` (3銘柄同時表示・ライト基本＋OS自動ダーク・お問い合わせフォーム・プライバシーポリシー・免責表記) 実装 & 単体テスト (`6/6 PASS`)
+- [ ] [デプロイ支援] POの `wrangler` 公開サポート & Turnstile/Resend 疎通確認
 - [ ] [連携・次判断] 得られたデプロイ/運用ノウハウ・実績URLを `PJ-004` / `PJ-005` へフィードバックし、リリース後の **収益モデル再検討** と **案2 (補助金速報)** への移行判断を行う
 
 ---
@@ -98,10 +101,15 @@
   - 案1・案2両方着手 (案1を先行実施)
   - 収益モデルはリリース完了後に再検討
   - 出し先②/③ (SNS自動投稿Bot / 通知Bot) は `PJ-007` 候補として保持し、まずは `PJ-006` に集中
-  - `02_THEME_COMPARISON.md` を削除して本ファイル (`2-2`) へ統合、7案＋`PJ-007`候補を `_ideation/ideas.md` へ転記 (現在 PO 確認待ち・実装未着手)。
+  - `02_THEME_COMPARISON.md` を削除して本ファイル (`3.`) へ統合、7案＋`PJ-007`候補を `_ideation/ideas.md` へ転記。
+- 2026-12-08: **POより `DESIGN.md` 確定** (`Get the Gap` / `BTC・ETH・XRP` 3銘柄同時表示 / フォーム設置)。`src/` 配下にMVP実装・自動テスト (`6/6 PASS`)・4取引所ライブAPI疎通テストを実施し、3銘柄×4社すべて正常取得を確認 (`GMO現物BTC/ETH/XRP`・`bitbank sell=Ask/buy=Bid`・`Coincheck秒タイムスタンプ` を吸収)。
 
 ### 実験・計測結果
-- *(PO承認・実装着手後に記録)*
+- **自動テスト (`node --test`)**: 2026-12-08 実施 (`src/tests/test_price_engine.mjs` **6/6 PASS**)
+- **4取引所ライブAPI疎通 (`handlePricesGet` 実測 / 2026-12-08 22:12 JST)**:
+  - `BTC_JPY`: 4/4社取得成功 (`最安Ask: bitFlyer 7,626,514円` / `最高Bid: Coincheck 7,633,819円` / `クロス価格差: +7,305円`)
+  - `ETH_JPY`: 4/4社取得成功 (`最安Ask: bitFlyer 232,687円` / `最高Bid: bitbank 232,824円` / `クロス価格差: +137円`)
+  - `XRP_JPY`: 4/4社取得成功 (`最安Ask: GMOコイン 128.468円` / `最高Bid: bitbank 128.582円` / `クロス価格差: +0.114円`)
 
 ---
 

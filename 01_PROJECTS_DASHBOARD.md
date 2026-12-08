@@ -21,7 +21,7 @@
 
 | ID | プロジェクト名 | ステータス | 現在のスプリント / 焦点 | 自律Lv | 月間売上 | フォルダ |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| `PJ-006` | [速報サイト / 価格監視サイト の開発 (PJ-004/005実証基盤)](01_projects/PJ-006_api-price-news-site/00_PROJECT_CHARTER.md) | `Proposed (承認待ち)` | [sprint-001](01_projects/PJ-006_api-price-news-site/sprint-001.md): 憲章・7案比較統合完了 (案1: 仮想通貨価格差先行 → 案2: 補助金速報 / 収益はリリース後再検討 / Botは `PJ-007` 候補保持) → PO確認・承認待ち (`PBI-002`) | Lv4 (予定) | `0円` | [PJ-006](01_projects/PJ-006_api-price-news-site/) |
+| `PJ-006` | [速報サイト / 価格監視サイト の開発 (PJ-004/005実証基盤)](01_projects/PJ-006_api-price-news-site/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-006_api-price-news-site/sprint-001.md): `Get the Gap` MVP実装・4社実API疎通・単体テスト(6/6 PASS)完了 → Cloudflare Pages 公開待ち (`PBI-003b`) | Lv4 (予定) | `0円` | [PJ-006](01_projects/PJ-006_api-price-news-site/) |
 | `PJ-003` | [初収益プロダクト検証 (Gemini主導)](01_projects/PJ-003_demand-first-fast-revenue/00_PROJECT_CHARTER.md) | `Experimenting (公開済・仮説検証中)` | [sprint-001](01_projects/PJ-003_demand-first-fast-revenue/sprint-001.md): ココナラ2枠公開完了 ([出品①GAS](https://coconala.com/services/4561268) / [出品②MT4・5](https://coconala.com/services/4561325)) → 反応・初受注計測中 (`PBI-005`) | Lv1 (予定Lv4) | `0円` | [PJ-003](01_projects/PJ-003_demand-first-fast-revenue/) |
 | `PJ-004` | [ランニングコスト0円LPサイト作れます。 (ココナラ出品検証)](01_projects/PJ-004_zero-cost-lp-service/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-004_zero-cost-lp-service/sprint-001.md): Cloudflare Pages + Turnstile + GASフォーム PoC作成完了 → クラウド実環境での通電確認待ち (`PBI-002`) | Lv1 (将来Lv4) | `0円` | [PJ-004](01_projects/PJ-004_zero-cost-lp-service/) |
 | `PJ-005` | [月額固定費0円 販売サイト作れます。 (ココナラ出品検証)](01_projects/PJ-005_zero-cost-shop-service/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-005_zero-cost-shop-service/sprint-001.md): Stripe Payment Links PoC・特商法/手数料シミュレーター作成完了 → テスト決済通電 & 2ルート比較検証待ち (`PBI-002`) | Lv1 (将来Lv4) | `0円` | [PJ-005](01_projects/PJ-005_zero-cost-shop-service/) |
@@ -33,8 +33,8 @@
 
 ## 3. ラボ全体サマリー
 
-- **稼働中プロジェクト数 (`Discovery & Build` / `Experimenting`)**: `4`
-- **承認待ち (`Proposed`)**: `1`
+- **稼働中プロジェクト数 (`Discovery & Build` / `Experimenting`)**: `5`
+- **承認待ち (`Proposed`)**: `0`
 - **自律稼働中 (`Production`)**: `0`
 - **撤退・学び完了 (`Archived`)**: `2`
 
