@@ -74,6 +74,7 @@
 
 ## 3. 作業ログ・計測結果 (Progress & Measure)
 ### 進捗・技術メモ
+- 2026-12-08: `PJ-006` (速報・価格監視サイト) を起票。ダミーLPではなく `PJ-006` の実収益サイト公開・運用を通じて、Cloudflare Pages + Resend の実環境ノウハウと稼働実績を本PJへフィードバックする連携方針を整理。
 - 2026-12-08: まず **Cloudflare完結型 (Pages Functions + Resend)** から先行検証を進める方針へ整理 (**GAS連携型を含めるか・見送るかは PO にて継続検討中**)。
 - 2026-12-08: `PO-1` 完了。お客さん役 (`tokuoshi2011@gmail.com`) → 開発者役 (`higash2026@gmail.com`) を `Administrator` で招待・承認開通。
 - 2026-12-08: Cloudflare アカウント招待の手順: Cloudflare home(https://dash.cloudflare.com/53cfce9fdaf73f5d05171ba5329e175c/home) → Settings → Members → all members → Invite Members
