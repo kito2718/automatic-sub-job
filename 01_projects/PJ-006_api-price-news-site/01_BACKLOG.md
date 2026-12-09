@@ -3,7 +3,6 @@
 > `00_PROJECT_CHARTER.md` の実現に向けた調査・開発・公開・フィードバックタスクの一覧です (優先順位順)。
 
 ## Ready / Next (次に取り組むタスク)
-- [ ] PBI-003b: **[PO公開作業] Cloudflare Pages へ `Get the Gap` (`src/public`) を公開 & Turnstile / Resend 接続確認** (`PJ-004` 実環境検証を兼ねる)
 - [ ] PBI-004: **`PJ-004` / `PJ-005` への技術知見・実績フィードバック反映 & リリース後の収益モデル再検討** (アフィリエイト / 自社送客 / `PJ-005` 課金 等)
 - [ ] PBI-005: **[案2 第2弾] デジタル庁 jGrants 補助金速報検索サイト MVP構築 & Cloudflare Pages 公開**
 
@@ -17,3 +16,4 @@
 - [x] PBI-002: **[PO確認・承認]** 修正版 `PJ-006` 憲章・`sprint-001.md` の最終確認 (`Go` 承認完了: 2026-12-08)
 - [x] PBI-003a: **[PO確認] `DESIGN.md` のレビュー・確定** (`Get the Gap` / 3銘柄同時表示 / フォーム設置 / ライト基本+OS自動ダーク)
 - [x] PBI-003: **[案1 先行] `Get the Gap` MVP構築 & 4取引所実API疎通テスト・単体テスト完了** (`src/` 配下 / 6/6 PASS)
+- [x] PBI-003b: **[PO公開作業] Cloudflare Pages へ `Get the Gap` (`src/public`) を公開 & Turnstile / Resend 通知メール受信まで完全開通** (`2026-12-09 完了`: `https://get-the-gap.pages.dev`)

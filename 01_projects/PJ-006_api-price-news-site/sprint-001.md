@@ -1,7 +1,7 @@
 # Sprint 001: [PJ-006] 仮想通貨価格差監視 & デジタル庁(jGrants)補助金速報 実装・公開 & フィードバックプロジェクト
 
 - **期間**: 2026-12-08 〜 2026-12-15 (PO承認により開始)
-- **ステータス**: 進行中 (`Discovery & Build` / `Get the Gap` MVP実装・単体テスト6/6 PASS・4取引所実API疎通完了 → Cloudflare Pages 公開待ち)
+- **ステータス**: 進行中 (`Experimenting` / `https://get-the-gap.pages.dev` 全機能本番稼働・メール通知受信確認済 → 収益モデル検討 & 案2準備)
 - **Sprint Goal (このスプリントで達成する目的)**: **案1 (仮想通貨 4大取引所リアルタイム価格差モニター)** を先行実装して Cloudflare Pages へ公開し、その実績・知見を `PJ-004` / `PJ-005` へフィードバックする (案2の補助金速報は第2弾として順次着手 / 収益モデルはリリース完了後に再検討)。
 
 ---
@@ -83,13 +83,15 @@
 ### 🔴 PO確認・承認・公開タスク (`PBI-002` / `PBI-003b` / あなたのアクション)
 - [x] **PO-1**: 修正後の `00_PROJECT_CHARTER.md` および本ファイル (`sprint-001.md`) を確認し、`PJ-006` の着手承認 (**Go**) を出す *(2026-12-08 完了)*
 - [x] **PO-2**: Webサイト設計・ビジュアル仕様書 (`DESIGN.md`) をレビューし、サイト名 (`Get the Gap`)・3銘柄同時表示・問い合わせフォーム掲載を確定する *(2026-12-08 完了)*
-- [ ] **PO-3**: `src/DEPLOY_AND_FEEDBACK_GUIDE.md` に沿って、`npx wrangler pages deploy public --project-name=get-the-gap` で Cloudflare Pages へ公開し、Turnstile + Resend を接続して実ブラウザ・スマホ通知を確認する
+- [x] **PO-3a**: `npx wrangler pages deploy public --project-name=get-the-gap` で本番公開し、`https://get-the-gap.pages.dev` にて3銘柄×4取引所のリアルタイム動作を確認 *(2026-12-09 完了)*
+- [x] **PO-3b**: Cloudflare Turnstile (`Site Key` / `Secret Key`) + Resend (無料APIキー) + Cloudflare 環境変数を設定して再デプロイし、フォーム通知メール受信を確認する *(2026-12-09 完了 / `PJ-004` の `PO-3`〜`PO-5` 検証を兼ねて達成)*
 
 ### Devタスク (`PBI-003`・`PBI-004`)
 - [x] [設計] Webサイト設計・ビジュアル仕様書 (`DESIGN.md`) の作成・確定
 - [x] [API検証] **案1 (仮想通貨4取引所 Public API)** の実疎通テストとキャッシュ・コアロジック分離設計 (`src/core/priceSpreadEngine.js`, `src/functions/api/prices.js`)
 - [x] [実装・テスト] Cloudflare Pages 用サイト `Get the Gap` (3銘柄同時表示・ライト基本＋OS自動ダーク・お問い合わせフォーム・プライバシーポリシー・免責表記) 実装 & 単体テスト (`6/6 PASS`)
-- [ ] [デプロイ支援] POの `wrangler` 公開サポート & Turnstile/Resend 疎通確認
+- [x] [デプロイ支援] `wrangler` 初回プロジェクト作成＆Direct Upload公開完了 (`https://get-the-gap.pages.dev` / 2026-12-09 動作確認済)
+- [x] [通知接続支援] Turnstile (`Site Key`) の `index.html` 反映 & Resend 疎通確認完了 *(2026-12-09 通知メール受信確認)*
 - [ ] [連携・次判断] 得られたデプロイ/運用ノウハウ・実績URLを `PJ-004` / `PJ-005` へフィードバックし、リリース後の **収益モデル再検討** と **案2 (補助金速報)** への移行判断を行う
 
 ---
@@ -103,6 +105,8 @@
   - 出し先②/③ (SNS自動投稿Bot / 通知Bot) は `PJ-007` 候補として保持し、まずは `PJ-006` に集中
   - `02_THEME_COMPARISON.md` を削除して本ファイル (`3.`) へ統合、7案＋`PJ-007`候補を `_ideation/ideas.md` へ転記。
 - 2026-12-08: **POより `DESIGN.md` 確定** (`Get the Gap` / `BTC・ETH・XRP` 3銘柄同時表示 / フォーム設置)。`src/` 配下にMVP実装・自動テスト (`6/6 PASS`)・4取引所ライブAPI疎通テストを実施し、3銘柄×4社すべて正常取得を確認 (`GMO現物BTC/ETH/XRP`・`bitbank sell=Ask/buy=Bid`・`Coincheck秒タイムスタンプ` を吸収)。
+- 2026-12-09: **`https://get-the-gap.pages.dev` を Wrangler Direct Upload で本番公開完了** (GitHub連携なしの安全代理公開を実証)。ブラウザ上で3銘柄×4取引所のリアルタイム価格表示・動作確認済み。
+- 2026-12-09: **`PO-3b` 完了**。Turnstile (ウィジェット手動追加) + Resend + Cloudflare Pages 環境変数 (Secret) を接続し、本番フォームから実送信→通知メール受信まで完全開通を確認。次は収益モデル検討および案2 (補助金速報) へ。
 
 ### 実験・計測結果
 - **自動テスト (`node --test`)**: 2026-12-08 実施 (`src/tests/test_price_engine.mjs` **6/6 PASS**)

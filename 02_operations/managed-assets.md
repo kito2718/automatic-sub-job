@@ -10,6 +10,7 @@
 | 対象PJ | 名称 | 公開URL | リポジトリ・管理URL | 運用メモ |
 | :--- | :--- | :--- | :--- | :--- |
 | `共通` | ラボ本体 (`automatic-sub-job` / Private) | - | `https://github.com/kito2718/automatic-sub-job` | ローカル作業場所: `D:\BizOwn\000_Biw2\53_SideJob-with-AI_0xx\automatic-sub-job` |
+| `PJ-006` (兼 `PJ-004` 稼働実績) | Get the Gap (暗号資産取引所リアルタイム価格差モニター) | `https://get-the-gap.pages.dev` | Cloudflare Pages (`Direct Upload` via `wrangler` / ソース: `01_projects/PJ-006_api-price-news-site/src/`) | 月額0円・3銘柄×4取引所リアルタイム稼働確認済 (2026-12-09) |
 | `PJ-002` | LocalBox Tools (PJ-002 失敗終了・維持費0円静置) | `https://kito2718.github.io/localbox-tools/` | `https://github.com/kito2718/localbox-tools` | `main` / `/docs` で GitHub Pages 公開 (維持費0円のため静置) |
 | `PJ-001` | Today Sale Info (Archived・静置) | `https://kito2718.github.io/today-sale-info/` | `https://github.com/kito2718/today-sale-info` | `main` / `/docs` で公開。PJ-001撤退済み (維持費0円のため静置・不要時に削除可) |
 

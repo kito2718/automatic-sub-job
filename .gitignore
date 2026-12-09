@@ -225,3 +225,7 @@ __marimo__/
 # PJ-001 generated artifacts & local state
 01_projects/*/src/output/
 01_projects/*/src/state/
+
+# Wrangler local cache
+.wrangler/
+01_projects/*/src/.wrangler/

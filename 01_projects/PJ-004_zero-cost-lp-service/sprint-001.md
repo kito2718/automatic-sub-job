@@ -1,7 +1,7 @@
 # Sprint 001: [PJ-004] ランニングコスト0円LPサイト 技術検証 (PoC)
 
 - **期間**: 2026-12-07 〜 2026-12-14 (1週間目安)
-- **ステータス**: 進行中 (PoC コード・単体テスト作成完了 / Cloudflare 2アカウント招待開通済 [`PO-1`] → LP公開・Resend通電検証待ち)
+- **ステータス**: 進行中 (`PO-1`〜`PO-5` 技術検証完了: `https://get-the-gap.pages.dev` にて Cloudflare Pages + Turnstile + Resend 通知メール受信まで実証済 → 招待解除テスト & ココナラ競合調査待ち)
 - **Sprint Goal (このスプリントで達成する目的)**: まず **Cloudflare完結型 (Cloudflare Pages + Pages Functions + Turnstile + Resend)** を優先検証し、パスワード預かりなし (メンバー招待＋`wrangler`代理公開) で「月額維持費0円LP」がエラーなく通電・納品できることをクラウド実環境で確認する (GAS連携型の採否は検証後に判断)。
 
 ---
@@ -64,16 +64,21 @@
 
 #### 作業チェックリスト
 - [x] **PO-1**: お客さん役 (`tokuoshi2011@gmail.com`) で Cloudflare 無料アカウントを作成し、開発者役 (`higash2026@gmail.com`) を `Administrator` で招待して承認・開通させる *(2026-12-08 完了)*
-- [ ] **PO-2**: 開発者役でお客さんアカウントに切り替え、`poc/public/` を Cloudflare Pages へ公開して `https://xxx.pages.dev` URL を確認する
-- [ ] **PO-3**: Cloudflare 管理画面で Turnstile ウィジェット (`Managed`) を発行し、PO-2 の公開URLホスト名を登録して `Site Key` / `Secret Key` を取得する
-- [ ] **PO-4**: Resend 無料アカウントを作成し、APIキー (`re_...`) を発行する (※通知先はお客さん役の普段のGmail宛てでスマホ通知が届く)
-- [ ] **PO-5**: `poc/public/index.html` の `data-gas-endpoint` を `/api/contact` に、`data-sitekey` を `Site Key` に変更し、`npx wrangler pages deploy public` で再デプロイ。Cloudflare 環境変数 (`RESEND_API_KEY`, `NOTIFY_EMAIL`, `TURNSTILE_SECRET_KEY`) を設定後、実送信して通知メール受信を確認する
+- [x] **PO-2**: 開発者役から Cloudflare Pages へ実サイト (`PJ-006: Get the Gap`) を `wrangler` Direct Upload で公開し、`https://get-the-gap.pages.dev` の正常稼働を確認する *(2026-12-09 完了)*
+- [x] **PO-3**: Cloudflare 管理画面で Turnstile ウィジェット (`ウィジェットを手動で追加` / `Managed`) を発行し、公開URLホスト名 (`get-the-gap.pages.dev`) を登録して `Site Key` / `Secret Key` を取得する *(2026-12-09 完了)*
+- [x] **PO-4**: Resend 無料アカウントを作成し、APIキー (`re_...`) を発行して Bitwarden へ保存する *(2026-12-09 完了)*
+- [x] **PO-5**: `index.html` に `Site Key` を反映し、Cloudflare 環境変数 (`RESEND_API_KEY`, `TURNSTILE_SECRET_KEY` はシークレット / `NOTIFY_EMAIL` はテキスト) を設定後、`npx wrangler pages deploy public` で再デプロイし、実送信→通知メール受信を確認する *(2026-12-09 完了: `https://get-the-gap.pages.dev` にて実証)*
 - [ ] **PO-6**: お客さん役の `Members` 画面から開発者役の招待を削除して納品完了を再現し、所要時間・つまずきを記録してココナラ競合調査 (`PBI-003`) へ進む
 
 ---
 
 ## 3. 作業ログ・計測結果 (Progress & Measure)
 ### 進捗・技術メモ
+- 2026-12-09: **`PO-3`〜`PO-5` 完了 (`PJ-006` 実サイトにて全通電実証)**。実戦で判明した顧客/自分向けマニュアル化の重要ポイント:
+  - Turnstile 新UIは「Spin でセットアップ」ではなく右上の白いボタン **「ウィジェットを手動で追加」** を選ぶ。
+  - Cloudflare 環境変数の `RESEND_API_KEY` と `TURNSTILE_SECRET_KEY` は必ずタイプ **`シークレット`** で保存し、再デプロイもダッシュボードの「デプロイを作成する」(静的専用) ではなく **`npx wrangler pages deploy public`** を使う (`functions/` を活かすため)。
+  - 複数アカウントに所属している場合、PowerShell で `$env:CLOUDFLARE_ACCOUNT_ID` を指定すると狙ったアカウント (お客さん側 vs 自分側) へ確実に公開できる。
+- 2026-12-09: `PO-2` 完了。`PJ-006` 実サイト (`https://get-the-gap.pages.dev`) を使い、`npx wrangler pages deploy public --project-name=get-the-gap` (`Create a new project` 選択) で GitHub 連携なしの Direct Upload 本番公開およびリアルタイム動作確認を実証。
 - 2026-12-08: `PJ-006` (速報・価格監視サイト) を起票。ダミーLPではなく `PJ-006` の実収益サイト公開・運用を通じて、Cloudflare Pages + Resend の実環境ノウハウと稼働実績を本PJへフィードバックする連携方針を整理。
 - 2026-12-08: まず **Cloudflare完結型 (Pages Functions + Resend)** から先行検証を進める方針へ整理 (**GAS連携型を含めるか・見送るかは PO にて継続検討中**)。
 - 2026-12-08: `PO-1` 完了。お客さん役 (`tokuoshi2011@gmail.com`) → 開発者役 (`higash2026@gmail.com`) を `Administrator` で招待・承認開通。
@@ -91,10 +96,10 @@
 | 確認項目 | 目標 | 実績 | 備考 |
 | :--- | :---: | :---: | :--- |
 | Cloudflare 2アカウント招待 (`PO-1`) | パスワード共有なしで代理権限開通 | **完了 (2026-12-08)** | `Administrator` 権限で `Active` 確認 |
-| Cloudflare Pages LP公開 (`PO-2`) | エラーなくHTTPS表示 | 未実施 | `*.pages.dev` でSSL自動有効化 |
-| Pages Functions + Resend 疎通 (`PO-5`) | `/api/contact` 送信→メール受信 | 未実施 | `wrangler` デプロイ＋環境変数設定で確認 |
+| Cloudflare Pages LP公開 (`PO-2`) | エラーなくHTTPS表示 | **完了 (2026-12-09)** | `https://get-the-gap.pages.dev` 稼働確認 (GitHub非連携 Direct Upload) |
+| Pages Functions + Resend 疎通 (`PO-5`) | `/api/contact` 送信→メール受信 | **完了 (2026-12-09 / メール受信確認済)** | Turnstile + Resend (Secret設定) + `wrangler` 再デプロイで実証 |
 | 招待解除・納品再現 (`PO-6`) | 権限削除で安全に引き渡し完了 | 未実施 | |
-| 月額ランニングコスト | 0円 | 0円 (確認中) | 独自ドメイン希望時のみ年額実費 |
+| 月額ランニングコスト | 0円 | **0円 (実証済)** | 独自ドメイン希望時のみ年額実費 |
 
 ---
 
