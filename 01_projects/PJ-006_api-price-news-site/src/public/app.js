@@ -298,7 +298,7 @@ function initApp() {
       if (isFallback) {
         modeBanner.hidden = false;
         modeBanner.textContent =
-          "現在はローカル静的プレビュー (サンプル値) を表示しています。Cloudflare Pages へ公開すると4取引所のリアルタイムデータに切り替わります。";
+          "現在はローカル静的プレビュー (サンプル値) を表示しています。サーバーへ公開すると4取引所のリアルタイムデータに切り替わります。";
       } else {
         modeBanner.hidden = true;
       }

@@ -21,20 +21,21 @@
 
 | ID | プロジェクト名 | ステータス | 現在のスプリント / 焦点 | 自律Lv | 月間売上 | フォルダ |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| `PJ-006` | [速報サイト / 価格監視サイト の開発 (PJ-004/005実証基盤)](01_projects/PJ-006_api-price-news-site/00_PROJECT_CHARTER.md) | `Experimenting (公開済・仮説検証中)` | [sprint-001](01_projects/PJ-006_api-price-news-site/sprint-001.md): `Get the Gap` 全機能本番稼働済 ([get-the-gap.pages.dev](https://get-the-gap.pages.dev) / 4社リアルタイム＋Turnstile＋Resend通知受信確認済) → 次: 収益モデル検討 & 案2(補助金速報) (`PBI-004`/`005`) | Lv4 (本番稼働中) | `0円` | [PJ-006](01_projects/PJ-006_api-price-news-site/) |
-| `PJ-003` | [初収益プロダクト検証 (Gemini主導)](01_projects/PJ-003_demand-first-fast-revenue/00_PROJECT_CHARTER.md) | `Experimenting (公開済・仮説検証中)` | [sprint-001](01_projects/PJ-003_demand-first-fast-revenue/sprint-001.md): ココナラ2枠公開完了 ([出品①GAS](https://coconala.com/services/4561268) / [出品②MT4・5](https://coconala.com/services/4561325)) → 反応・初受注計測中 (`PBI-005`) | Lv1 (予定Lv4) | `0円` | [PJ-003](01_projects/PJ-003_demand-first-fast-revenue/) |
+| `PJ-006` | [速報サイト / 価格監視サイト の開発 (`Get the Gap`)](01_projects/PJ-006_api-price-news-site/00_PROJECT_CHARTER.md) | `Experimenting (公開済・仮説検証中)` | [sprint-001](01_projects/PJ-006_api-price-news-site/sprint-001.md) 完了 ([get-the-gap.pages.dev](https://get-the-gap.pages.dev) 公開完) → **[sprint-002](01_projects/PJ-006_api-price-news-site/sprint-002.md)**: 収益化検討→実装→改修 *(次: `sprint-003` PJ-004 FB / `sprint-004` PJ-005 FB)* | Lv4 (本番稼働中) | `0円` | [PJ-006](01_projects/PJ-006_api-price-news-site/) |
+| `PJ-007` | デジタル庁(`jGrants`) 補助金速報サイトの開発 *(未起票)* | `Proposed (承認待ち / 未起票)` | `PJ-006` から分離 ([付箋R-06](_ideation/ideas.md): デジタル庁 `jGrants` 無料公開API × Cloudflare Pages 月額0円 / 事業者向けサイト)。`PJ-006` 進行状況を見て起票判断 | 予定Lv4 | `0円` | *(未起票)* |
 | `PJ-004` | [ランニングコスト0円LPサイト作れます。 (ココナラ出品検証)](01_projects/PJ-004_zero-cost-lp-service/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-004_zero-cost-lp-service/sprint-001.md): `PO-1`〜`PO-5` 技術検証完了 (Cloudflare完結型＋Resendメール受信実証済 / 実績: [get-the-gap.pages.dev](https://get-the-gap.pages.dev)) → 次: 招待解除確認 & ココナラ競合調査 (`PBI-003`) | Lv1 (将来Lv4) | `0円` | [PJ-004](01_projects/PJ-004_zero-cost-lp-service/) |
 | `PJ-005` | [ランニングコスト0円 販売サイト作れます。 (ココナラ出品検証)](01_projects/PJ-005_zero-cost-shop-service/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-005_zero-cost-shop-service/sprint-001.md): Stripe Payment Links PoC・特商法/手数料シミュレーター作成完了 → テスト決済通電 & 2ルート比較検証待ち (`PBI-002`) | Lv1 (将来Lv4) | `0円` | [PJ-005](01_projects/PJ-005_zero-cost-shop-service/) |
 | `PJ-701` | [中期育成: 情報発信メディア (「2都物語」制作メイキング)](01_projects/PJ-701_2to-making-media/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-701_2to-making-media/sprint-001.md): ネタ3承認 → 媒体設計・第1回メイキング記事執筆準備 | Lv1 | `0円` | [PJ-701](01_projects/PJ-701_2to-making-media/) |
 | ~~`PJ-001`~~ | ~~[セール・値下げ監視 × 自動配信アフィリエイトBot](01_projects/old/PJ-001_auto-deal-affiliate/00_PROJECT_CHARTER.md)~~ | `Archived (撤退・学び完了)` | ~~[sprint-001](01_projects/old/PJ-001_auto-deal-affiliate/sprint-001.md)~~ 撤退・学び完了 ~~(2026-12-06):~~ ~~[楽天503](https://webservice.rakuten.co.jp/)~~・~~[Yahoo!アカウント制約(TEL縛り)](https://login.yahoo.co.jp/config/login?.src=www&.done=https://www.yahoo.co.jp/)~~ ~~＆収益見込み低のためクローズ (API規約知見・運用基盤を回収)~~ | ~~Lv1 (終了)~~ | ~~`0円`~~ | ~~[PJ-001](01_projects/old/PJ-001_auto-deal-affiliate/)~~ |
 | ~~`PJ-002`~~ | ~~[完全ローカルWebツール群 × 自動化パック販売 (LocalBox Tools)](01_projects/old/PJ-002_local-web-tools/00_PROJECT_CHARTER.md)~~ | `Archived (失敗終了・学び完了)` | ~~[sprint-001](01_projects/old/PJ-002_local-web-tools/sprint-001.md) 完了~~ 失敗終了 ~~(2026-12-06 棚卸終了): Web版＋BOOTH公開＆導線開通済み・維持費0円静置 (市場調査不足の学びを PJ-003 へ継承)~~ | ~~Lv4 (終了・静置)~~ | ~~`0円`~~ | ~~[PJ-002](01_projects/old/PJ-002_local-web-tools/)~~ |
+| `PJ-003` | [初収益プロダクト検証 (Gemini主導)](01_projects/PJ-003_demand-first-fast-revenue/00_PROJECT_CHARTER.md) | `Experimenting (公開済・仮説検証中)` | [sprint-001](01_projects/PJ-003_demand-first-fast-revenue/sprint-001.md): ココナラ2枠公開完了 ([出品①GAS](https://coconala.com/services/4561268) / [出品②MT4・5](https://coconala.com/services/4561325)) → 反応・初受注計測中 (`PBI-005`) | Lv1 (予定Lv4) | `0円` | [PJ-003](01_projects/PJ-003_demand-first-fast-revenue/) |
 
 ---
 
 ## 3. ラボ全体サマリー
 
 - **稼働中プロジェクト数 (`Discovery & Build` / `Experimenting`)**: `5`
-- **承認待ち (`Proposed`)**: `0`
+- **承認待ち (`Proposed`)**: `1` *(未起票: `PJ-007` 補助金速報)*
 - **自律稼働中 (`Production`)**: `0`
 - **撤退・学び完了 (`Archived`)**: `2`
 
