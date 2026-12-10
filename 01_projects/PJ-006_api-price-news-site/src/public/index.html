@@ -32,6 +32,13 @@
         <button type="button" id="refresh-btn" class="btn btn-sm btn-primary">今すぐ更新</button>
         <label class="auto-refresh-label">
           <input type="checkbox" id="auto-refresh-toggle" checked>
+          <span class="countdown-ring" id="countdown-ring" title="次の自動更新までの残り秒数">
+            <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+              <circle class="countdown-track" cx="18" cy="18" r="15"></circle>
+              <circle class="countdown-progress" id="countdown-progress" cx="18" cy="18" r="15"></circle>
+            </svg>
+            <span class="countdown-num" id="countdown-num">30</span>
+          </span>
           <span>30秒自動更新</span>
         </label>
         <label class="theme-select-wrap" aria-label="表示テーマ切替">
@@ -49,6 +56,10 @@
     <section class="intro-band">
       <div class="container">
         <div id="mode-banner" class="mode-banner" hidden></div>
+        <!-- 将来 BOOTH へのリンクを設置予定 -->
+        <div class="zero-cost-banner">
+          <span>このサイトはランニングコスト0円で運営しています。</span>
+        </div>
         <h1>国内4取引所 リアルタイム価格差を一目で比較</h1>
         <p class="intro-lead">
           <strong>実は、</strong>ビットコインやイーサリアム、リップルなどの暗号資産は、取引所ごとに価格が異なります。<br>

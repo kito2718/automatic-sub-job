@@ -153,10 +153,54 @@ a {
 .auto-refresh-label {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: 0.84rem;
   color: var(--text-muted);
   cursor: pointer;
+}
+
+.countdown-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.countdown-ring svg {
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.countdown-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 3;
+}
+
+.countdown-progress {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 94.25;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s linear;
+}
+
+.countdown-num {
+  position: absolute;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.countdown-ring.is-paused {
+  opacity: 0.45;
 }
 
 .theme-select {
@@ -221,6 +265,20 @@ a {
 
 .intro-band {
   padding: 28px 0 12px;
+}
+
+.zero-cost-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 700;
 }
 
 .intro-band h1 {
@@ -545,6 +603,42 @@ a {
   padding: 14px 16px;
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
+}
+
+.sim-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.sim-diff-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-diff-badge.is-positive {
+  background: var(--buy-bg);
+  color: var(--buy-fg);
+  border-color: var(--buy-fg);
+}
+
+.sim-diff-badge.is-negative {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  border-color: var(--danger-fg);
+}
+
+.sim-list {
+  margin: 10px 0 0;
+  padding-left: 1.25rem;
 }
 
 .sim-disclaimer {

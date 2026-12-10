@@ -251,28 +251,66 @@ function renderSimulator(snapshot) {
 
   const amountDec = data.meta?.amountDecimals ?? 5;
   const symbol = data.meta?.symbol || "";
+  const diffClass =
+    sim.crossDiff > 0
+      ? "is-positive"
+      : sim.crossDiff < 0
+      ? "is-negative"
+      : "";
 
   resultEl.innerHTML = `
-    <div>購入予算 <strong>${formatJpyValue(budgetInput.value, 0)}</strong> で最安の <strong>${data.bestBuy.exchangeName}</strong> から購入すると:</div>
-    <ul>
+    <div class="sim-headline">
+      <span>購入予算 <strong>${formatJpyValue(budgetInput.value, 0)}</strong> で最安の <strong>${data.bestBuy.exchangeName}</strong> から購入して最高の <strong>${data.bestSell.exchangeName}</strong> で売ると:</span>
+      <span class="sim-diff-badge ${diffClass}">差額 ${formatJpyValue(sim.crossDiff, 0, true)}</span>
+    </div>
+    <ul class="sim-list">
       <li>概算取得数量: <strong>${sim.qty.toFixed(amountDec)} ${symbol}</strong></li>
       <li>最も高い取引所 (${data.worstBuy.exchangeName}) で買う場合との購入差額: <strong>${formatJpyValue(sim.savingVsWorst, 0)}</strong></li>
-      <li>最高の <strong>${data.bestSell.exchangeName}</strong> で同数量を売却した場合の単純差額目安: <strong>${formatJpyValue(sim.crossDiff, 0, true)}</strong></li>
     </ul>
   `;
 }
 
 function initApp() {
+  const AUTO_REFRESH_SECONDS = 30;
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 15;
   let currentSnapshot = SAMPLE_SNAPSHOT;
   let timerId = null;
+  let remainingSec = AUTO_REFRESH_SECONDS;
+  let isFetching = false;
 
   const updatedEl = document.getElementById("last-updated");
   const modeBanner = document.getElementById("mode-banner");
   const refreshBtn = document.getElementById("refresh-btn");
   const autoToggle = document.getElementById("auto-refresh-toggle");
+  const countdownRing = document.getElementById("countdown-ring");
+  const countdownProgress = document.getElementById("countdown-progress");
+  const countdownNum = document.getElementById("countdown-num");
   const themeSelect = document.getElementById("theme-select");
   const simPair = document.getElementById("sim-pair-select");
   const simBudget = document.getElementById("sim-budget-input");
+
+  if (countdownProgress) {
+    countdownProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+  }
+
+  const updateCountdownUI = () => {
+    const enabled = Boolean(autoToggle && autoToggle.checked);
+    if (countdownRing) {
+      countdownRing.classList.toggle("is-paused", !enabled);
+    }
+    if (!enabled) {
+      if (countdownNum) countdownNum.textContent = "--";
+      if (countdownProgress) countdownProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+      return;
+    }
+    if (countdownNum) {
+      countdownNum.textContent = String(remainingSec);
+    }
+    if (countdownProgress) {
+      const ratio = Math.max(0, Math.min(1, remainingSec / AUTO_REFRESH_SECONDS));
+      countdownProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
+    }
+  };
 
   if (themeSelect) {
     const initialTheme = document.documentElement.getAttribute("data-theme") || "auto";
@@ -306,6 +344,8 @@ function initApp() {
   };
 
   const loadPrices = async () => {
+    if (isFetching) return;
+    isFetching = true;
     if (refreshBtn) {
       refreshBtn.disabled = true;
       refreshBtn.textContent = "取得中...";
@@ -323,6 +363,9 @@ function initApp() {
     } catch {
       renderAll(SAMPLE_SNAPSHOT, true);
     } finally {
+      isFetching = false;
+      remainingSec = AUTO_REFRESH_SECONDS;
+      updateCountdownUI();
       if (refreshBtn) {
         refreshBtn.disabled = false;
         refreshBtn.textContent = "今すぐ更新";
@@ -336,8 +379,19 @@ function initApp() {
       timerId = null;
     }
     if (autoToggle && autoToggle.checked) {
-      timerId = setInterval(loadPrices, 30000);
+      if (remainingSec <= 0) {
+        remainingSec = AUTO_REFRESH_SECONDS;
+      }
+      timerId = setInterval(() => {
+        if (isFetching) return;
+        remainingSec = Math.max(0, remainingSec - 1);
+        updateCountdownUI();
+        if (remainingSec <= 0) {
+          loadPrices();
+        }
+      }, 1000);
     }
+    updateCountdownUI();
   };
 
   if (refreshBtn) refreshBtn.addEventListener("click", loadPrices);
