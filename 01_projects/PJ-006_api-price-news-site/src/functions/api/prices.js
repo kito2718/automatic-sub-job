@@ -16,6 +16,31 @@ import {
 } from "../../core/priceSpreadEngine.js";
 
 const DEFAULT_TIMEOUT_MS = 5000;
+const CACHE_TTL_SECONDS = 8;
+const DEFAULT_CACHE_TTL_MS = CACHE_TTL_SECONDS * 1000;
+
+const memoryCache = {
+  bodyText: null,
+  fetchedAtMs: 0,
+};
+let inFlightPromise = null;
+
+export function resetPriceCache() {
+  memoryCache.bodyText = null;
+  memoryCache.fetchedAtMs = 0;
+  inFlightPromise = null;
+}
+
+function buildJsonResponse(bodyText, cacheStatus) {
+  return new Response(bodyText, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": `public, max-age=${CACHE_TTL_SECONDS}, s-maxage=${CACHE_TTL_SECONDS}`,
+      "X-Cache": cacheStatus,
+    },
+  });
+}
 
 async function fetchJsonWithTimeout(url, fetchImpl, timeoutMs) {
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -38,16 +63,7 @@ async function fetchJsonWithTimeout(url, fetchImpl, timeoutMs) {
   }
 }
 
-/**
- * Fetches all 3 pairs across 4 exchanges and returns structured comparison payload.
- * @param {{ request?: Request, fetchImpl?: typeof fetch, timeoutMs?: number }} [params]
- */
-export async function handlePricesGet(params = {}) {
-  const {
-    fetchImpl = globalThis.fetch,
-    timeoutMs = DEFAULT_TIMEOUT_MS,
-  } = params;
-
+async function fetchAllPricesPayload(fetchImpl, timeoutMs) {
   const bitflyerPromises = PAIRS.map((pair) =>
     fetchJsonWithTimeout(
       `https://api.bitflyer.com/v1/ticker?product_code=${PAIR_META[pair].bitflyerCode}`,
@@ -119,23 +135,88 @@ export async function handlePricesGet(params = {}) {
     pairs[pair] = analyzePairQuotes(pair, [bfQuote, bbQuote, gmoQuotes[pair], ccQuote]);
   }
 
-  const body = {
+  return JSON.stringify({
     ok: true,
     site: "Get the Gap",
     fetchedAt: new Date().toISOString(),
     pairOrder: PAIRS,
     pairs,
-  };
-
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "public, max-age=10, s-maxage=10",
-    },
   });
 }
 
+/**
+ * Fetches all 3 pairs across 4 exchanges and returns structured comparison payload.
+ * Includes an 8-second shared memory + Cloudflare Edge cache when useCache is true.
+ * @param {{ request?: Request, fetchImpl?: typeof fetch, timeoutMs?: number, useCache?: boolean, cacheTtlMs?: number, waitUntil?: ((p: Promise<unknown>) => void) | null }} [params]
+ */
+export async function handlePricesGet(params = {}) {
+  const {
+    request = null,
+    fetchImpl = globalThis.fetch,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    useCache = false,
+    cacheTtlMs = DEFAULT_CACHE_TTL_MS,
+    waitUntil = null,
+  } = params;
+
+  if (!useCache) {
+    const bodyText = await fetchAllPricesPayload(fetchImpl, timeoutMs);
+    return buildJsonResponse(bodyText, "BYPASS");
+  }
+
+  if (memoryCache.bodyText && Date.now() - memoryCache.fetchedAtMs < cacheTtlMs) {
+    return buildJsonResponse(memoryCache.bodyText, "HIT-MEMORY");
+  }
+
+  const edgeCache = globalThis.caches?.default;
+  let edgeCacheKey = null;
+  if (edgeCache && request?.url) {
+    try {
+      edgeCacheKey = new Request(new URL("/api/prices", request.url).toString(), { method: "GET" });
+      const cachedRes = await edgeCache.match(edgeCacheKey);
+      if (cachedRes) {
+        const cachedBody = await cachedRes.text();
+        memoryCache.bodyText = cachedBody;
+        memoryCache.fetchedAtMs = Date.now();
+        return buildJsonResponse(cachedBody, "HIT-EDGE");
+      }
+    } catch {}
+  }
+
+  if (inFlightPromise) {
+    const sharedBody = await inFlightPromise;
+    return buildJsonResponse(sharedBody, "HIT-COALESCED");
+  }
+
+  inFlightPromise = fetchAllPricesPayload(fetchImpl, timeoutMs);
+  let bodyText;
+  try {
+    bodyText = await inFlightPromise;
+  } finally {
+    inFlightPromise = null;
+  }
+
+  memoryCache.bodyText = bodyText;
+  memoryCache.fetchedAtMs = Date.now();
+
+  if (edgeCache && edgeCacheKey) {
+    try {
+      const putPromise = edgeCache.put(edgeCacheKey, buildJsonResponse(bodyText, "HIT-EDGE"));
+      if (typeof waitUntil === "function") {
+        waitUntil(putPromise);
+      } else {
+        await putPromise;
+      }
+    } catch {}
+  }
+
+  return buildJsonResponse(bodyText, "MISS");
+}
+
 export async function onRequestGet(context) {
-  return handlePricesGet({ request: context.request });
+  return handlePricesGet({
+    request: context.request,
+    useCache: true,
+    waitUntil: typeof context.waitUntil === "function" ? context.waitUntil.bind(context) : null,
+  });
 }

@@ -15,7 +15,7 @@ import {
   simulateBudgetSpread,
   evaluateAlertThreshold,
 } from "../core/priceSpreadEngine.js";
-import { handlePricesGet } from "../functions/api/prices.js";
+import { handlePricesGet, resetPriceCache } from "../functions/api/prices.js";
 import { handleContactPost } from "../functions/api/contact.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -143,7 +143,7 @@ test("handlePricesGet aggregates all 3 pairs and isolates failing exchange", asy
 
   const res = await handlePricesGet({ fetchImpl: mockFetch });
   assert.equal(res.status, 200);
-  assert.match(res.headers.get("Cache-Control") || "", /max-age=10/);
+  assert.match(res.headers.get("Cache-Control") || "", /max-age=8/);
 
   const json = await res.json();
   assert.equal(json.ok, true);
@@ -203,4 +203,43 @@ test("UI files meet DESIGN.md branding, light+OS dark mode, and simultaneous 3-p
 
   assert.match(css, /@media \(prefers-color-scheme: dark\)/);
   assert.match(css, /tabular-nums/);
+});
+
+test("handlePricesGet deduplicates repeated requests within 8-second shared cache", async () => {
+  resetPriceCache();
+  let fetchCalls = 0;
+  const mockFetch = async () => {
+    fetchCalls += 1;
+    return new Response(
+      JSON.stringify({
+        status: 0,
+        data: [
+          { symbol: "BTC", ask: "7602000", bid: "7599000", last: "7600000" },
+          { symbol: "ETH", ask: "230200", bid: "229900", last: "230000" },
+          { symbol: "XRP", ask: "128.1", bid: "127.95", last: "128.0" },
+        ],
+        best_ask: 7600000,
+        best_bid: 7590000,
+        ltp: 7595000,
+        ask: 7601000,
+        bid: 7598000,
+        last: 7599000,
+        success: 1,
+      }),
+      { status: 200 }
+    );
+  };
+
+  try {
+    const first = await handlePricesGet({ fetchImpl: mockFetch, useCache: true, cacheTtlMs: 8000 });
+    assert.equal(first.headers.get("X-Cache"), "MISS");
+    const callsAfterFirst = fetchCalls;
+    assert.equal(callsAfterFirst, 10);
+
+    const second = await handlePricesGet({ fetchImpl: mockFetch, useCache: true, cacheTtlMs: 8000 });
+    assert.equal(second.headers.get("X-Cache"), "HIT-MEMORY");
+    assert.equal(fetchCalls, callsAfterFirst);
+  } finally {
+    resetPriceCache();
+  }
 });

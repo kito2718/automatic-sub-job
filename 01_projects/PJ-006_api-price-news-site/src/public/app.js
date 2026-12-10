@@ -271,12 +271,13 @@ function renderSimulator(snapshot) {
 }
 
 function initApp() {
-  const AUTO_REFRESH_SECONDS = 30;
+  const AUTO_REFRESH_SECONDS = 10;
   const RING_CIRCUMFERENCE = 2 * Math.PI * 15;
   let currentSnapshot = SAMPLE_SNAPSHOT;
   let timerId = null;
   let remainingSec = AUTO_REFRESH_SECONDS;
   let isFetching = false;
+  let lastFetchedMs = 0;
 
   const updatedEl = document.getElementById("last-updated");
   const modeBanner = document.getElementById("mode-banner");
@@ -293,10 +294,13 @@ function initApp() {
     countdownProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
   }
 
+  const isPageHidden = () => typeof document !== "undefined" && document.visibilityState === "hidden";
+
   const updateCountdownUI = () => {
     const enabled = Boolean(autoToggle && autoToggle.checked);
+    const paused = !enabled || isPageHidden();
     if (countdownRing) {
-      countdownRing.classList.toggle("is-paused", !enabled);
+      countdownRing.classList.toggle("is-paused", paused);
     }
     if (!enabled) {
       if (countdownNum) countdownNum.textContent = "--";
@@ -364,6 +368,7 @@ function initApp() {
       renderAll(SAMPLE_SNAPSHOT, true);
     } finally {
       isFetching = false;
+      lastFetchedMs = Date.now();
       remainingSec = AUTO_REFRESH_SECONDS;
       updateCountdownUI();
       if (refreshBtn) {
@@ -383,7 +388,7 @@ function initApp() {
         remainingSec = AUTO_REFRESH_SECONDS;
       }
       timerId = setInterval(() => {
-        if (isFetching) return;
+        if (isFetching || isPageHidden()) return;
         remainingSec = Math.max(0, remainingSec - 1);
         updateCountdownUI();
         if (remainingSec <= 0) {
@@ -393,6 +398,21 @@ function initApp() {
     }
     updateCountdownUI();
   };
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("visibilitychange", () => {
+      if (isPageHidden()) {
+        updateCountdownUI();
+        return;
+      }
+      const elapsed = Date.now() - lastFetchedMs;
+      if (autoToggle && autoToggle.checked && elapsed >= AUTO_REFRESH_SECONDS * 1000) {
+        loadPrices();
+      } else {
+        updateCountdownUI();
+      }
+    });
+  }
 
   if (refreshBtn) refreshBtn.addEventListener("click", loadPrices);
   if (autoToggle) autoToggle.addEventListener("change", resetTimer);
