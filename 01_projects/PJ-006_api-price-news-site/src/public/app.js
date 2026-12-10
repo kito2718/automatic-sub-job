@@ -152,12 +152,12 @@ function renderSummaryCards(snapshot) {
         </div>
       </div>
       <div class="summary-extremes">
-        <div class="extreme-box">
+        <div class="extreme-box extreme-buy">
           <span class="extreme-tag buy">最安で買える (Ask)</span>
           <div class="extreme-ex">${data.bestBuy ? data.bestBuy.exchangeName : "-"}</div>
           <div class="extreme-price">${data.bestBuy ? formatJpyValue(data.bestBuy.ask, decimals) : "-"}</div>
         </div>
-        <div class="extreme-box">
+        <div class="extreme-box extreme-sell">
           <span class="extreme-tag sell">最高で売れる (Bid)</span>
           <div class="extreme-ex">${data.bestSell ? data.bestSell.exchangeName : "-"}</div>
           <div class="extreme-price">${data.bestSell ? formatJpyValue(data.bestSell.bid, decimals) : "-"}</div>
@@ -194,8 +194,8 @@ function renderPairTables(snapshot) {
         return `
           <tr>
             <td><strong>${q.exchangeName}</strong>${badges}</td>
-            <td class="num-cell">${formatJpyValue(q.ask, decimals)}</td>
-            <td class="num-cell">${formatJpyValue(q.bid, decimals)}</td>
+            <td class="num-cell${q.isBestBuy ? " cell-best-buy" : ""}">${formatJpyValue(q.ask, decimals)}</td>
+            <td class="num-cell${q.isBestSell ? " cell-best-sell" : ""}">${formatJpyValue(q.bid, decimals)}</td>
             <td class="num-cell">${
               q.status === "ok"
                 ? `${formatJpyValue(q.intraSpreadJpy, decimals)} (${formatPercent(q.intraSpreadPct)})`

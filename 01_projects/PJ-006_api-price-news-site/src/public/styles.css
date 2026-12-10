@@ -341,6 +341,16 @@ a {
   padding: 8px 10px;
 }
 
+.extreme-box.extreme-buy {
+  background: var(--buy-bg);
+  border-color: var(--buy-fg);
+}
+
+.extreme-box.extreme-sell {
+  background: var(--sell-bg);
+  border-color: var(--sell-fg);
+}
+
 .extreme-tag {
   font-size: 0.74rem;
   font-weight: 700;
@@ -364,6 +374,16 @@ a {
   font-size: 0.88rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.extreme-box.extreme-buy .extreme-price {
+  color: var(--buy-fg);
+  font-weight: 700;
+}
+
+.extreme-box.extreme-sell .extreme-price {
+  color: var(--sell-fg);
+  font-weight: 700;
 }
 
 .summary-jump {
@@ -428,6 +448,18 @@ a {
 .compare-table th.num-cell {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+.compare-table td.cell-best-buy {
+  background: var(--buy-bg);
+  color: var(--buy-fg);
+  font-weight: 800;
+}
+
+.compare-table td.cell-best-sell {
+  background: var(--sell-bg);
+  color: var(--sell-fg);
+  font-weight: 800;
 }
 
 .pill {
