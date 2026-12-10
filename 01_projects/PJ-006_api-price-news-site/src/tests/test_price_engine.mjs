@@ -243,3 +243,31 @@ test("handlePricesGet deduplicates repeated requests within 8-second shared cach
     resetPriceCache();
   }
 });
+
+test("Separate monetization/guide pages link cleanly and comply with PR/theme/halfwidth rules", () => {
+  const indexHtml = fs.readFileSync(path.join(SRC_ROOT, "public", "index.html"), "utf8");
+  const guideHtml = fs.readFileSync(path.join(SRC_ROOT, "public", "guide.html"), "utf8");
+  const booksHtml = fs.readFileSync(path.join(SRC_ROOT, "public", "books.html"), "utf8");
+  const privacyHtml = fs.readFileSync(path.join(SRC_ROOT, "public", "privacy.html"), "utf8");
+
+  assert.match(indexHtml, /href="\.\/guide\.html"/);
+  assert.match(indexHtml, /href="\.\/books\.html"/);
+  assert.match(guideHtml, /国内4取引所比較ガイド/);
+  assert.match(guideHtml, /bitFlyer/);
+  assert.match(guideHtml, /GMOコイン/);
+  assert.match(guideHtml, /PR表記/);
+  assert.match(booksHtml, /おすすめ書籍・セキュリティ対策グッズ/);
+  assert.match(booksHtml, /PR・広告表記/);
+  assert.match(booksHtml, /moshimo-slot/);
+  assert.match(privacyHtml, /アフィリエイトプログラム/);
+
+  for (const [name, content] of [
+    ["index.html", indexHtml],
+    ["guide.html", guideHtml],
+    ["books.html", booksHtml],
+    ["privacy.html", privacyHtml],
+  ]) {
+    assert.match(content, /get-the-gap-theme/, `${name} preserves shared theme logic`);
+    assert.doesNotMatch(content, /[（）]/, `${name} avoids full-width parentheses`);
+  }
+});

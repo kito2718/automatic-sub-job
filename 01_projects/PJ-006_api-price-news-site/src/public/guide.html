@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>見方・国内4取引所比較ガイド | Get the Gap</title>
+  <meta name="description" content="Get the Gap (暗号資産取引所リアルタイム価格差モニター) の見方、買値(Ask)と売値(Bid)の違い、bitFlyer・bitbank・GMOコイン・Coincheck の比較ポイントを解説します。">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("get-the-gap-theme");
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <a class="brand" href="./index.html">Get the Gap</a>
+        <span class="brand-sub">暗号資産取引所リアルタイム価格差モニター</span>
+      </div>
+      <div class="header-controls">
+        <a class="btn btn-sm btn-primary" href="./index.html">モニター画面へ戻る</a>
+      </div>
+    </div>
+    <nav class="site-subnav" aria-label="ページ案内">
+      <div class="container subnav-inner">
+        <a class="subnav-link" href="./index.html">価格モニター</a>
+        <a class="subnav-link is-active" href="./guide.html" aria-current="page">見方・4取引所比較ガイド</a>
+        <a class="subnav-link" href="./books.html">おすすめ書籍・グッズ (PR)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="container narrow">
+      <div class="pr-notice" role="note">
+        <strong>免責・PR表記:</strong> 本ページは公開情報に基づく一般的な仕組み解説・比較ガイドです。投資助言や売買推奨を行うものではありません (アフィリエイトプログラムによる広告リンクを設置する場合があります)。
+      </div>
+
+      <article class="card guide-article">
+        <h1>見方・国内4取引所比較ガイド</h1>
+        <p class="article-lead">
+          「Get the Gap」では、国内主要4取引所 (bitFlyer・bitbank・GMOコイン・Coincheck) が公開する現物ティッカーをリアルタイムで比較しています。このガイドでは、価格差が生まれる背景と、各社の確認ポイントを整理します。
+        </p>
+
+        <h2>1. なぜ取引所ごとに価格が違うのか?</h2>
+        <p>
+          暗号資産には株式市場の東証のような単一の統一取引所が存在しません。それぞれの暗号資産交換業者が独自の注文板や流動性プロバイダーを持っているため、同じ時刻・同じ銘柄 (BTC / ETH / XRP) でも買いたい人・売りたい人の需給バランスによって数千円〜数万円単位の価格差が発生します。
+        </p>
+        <ul>
+          <li><strong>取引参加者層の違い</strong>: 国内の個人トレーダー中心の板か、大口・自動売買の注文が多い板かによって反応速度が異なります。</li>
+          <li><strong>海外相場との連動タイミング</strong>: 急騰・急落時は各取引所で数秒〜数十秒のタイムラグが生じ、一時的に価格差 (乖離) が拡大しやすくなります。</li>
+          <li><strong>販売所と取引所 (板取引) の違い</strong>: 販売所は事業者が提示するスプレッドが上乗せされる一方、取引所 (板取引) はユーザー同士の需給で価格が決まるため狭いスプレッドになりやすい傾向があります。</li>
+        </ul>
+
+        <h2>2. 買値 (Ask)・売値 (Bid)・クロス価格差の見方</h2>
+        <p>
+          リアルタイムモニター画面では、取引所ごとの有利・不利が一目でわかるように色分けを行っています。
+        </p>
+        <ul>
+          <li><strong>買値 (Ask / 最安買の緑枠)</strong>: その取引所で今すぐ購入する時の最安売り注文価格です。これから日本円で買う時は Ask が最も低い取引所が有利です。</li>
+          <li><strong>売値 (Bid / 最高売のオレンジ枠)</strong>: その取引所で今すぐ売却する時の最高買い注文価格です。保有している暗号資産を売る時は Bid が最も高い取引所が有利です。</li>
+          <li><strong>クロス価格差 (最高Bid − 最安Ask)</strong>: 4取引所の中で「最も高く売れる価格」から「最も安く買える価格」を引いた理論値です。プラスが大きいほど取引所間の価格差が開いている状態を示します。</li>
+        </ul>
+
+        <h2>3. 国内4取引所の比較ポイント (対象API・特徴一覧)</h2>
+        <p>
+          どの取引所にも得意な銘柄・手数料体系・入出金ルールがあります。複数社を比較しておくことで、同じ銘柄を購入する際のコスト差を把握しやすくなります。
+        </p>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>取引所名</th>
+                <th>モニター対象銘柄</th>
+                <th>API上の特徴</th>
+                <th>比較時に見るべきポイント</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>bitFlyer</strong></td>
+                <td>BTC / ETH / XRP</td>
+                <td>現物ティッカー (`best_ask` / `best_bid`)</td>
+                <td>ビットコイン板の国内有数の流動性。住信SBI等との入金相性や取引所対象ペアを確認。</td>
+              </tr>
+              <tr>
+                <td><strong>bitbank</strong></td>
+                <td>BTC / ETH / XRP</td>
+                <td>現物板ティッカー (`sell` / `buy`)</td>
+                <td>アルトコインを含む板取引の充実度が特徴。Maker/Taker手数料体系を確認。</td>
+              </tr>
+              <tr>
+                <td><strong>GMOコイン</strong></td>
+                <td>BTC / ETH / XRP</td>
+                <td>全銘柄一括取得 API (現物シンボル抽出)</td>
+                <td>日本円出金や暗号資産送金の手数料条件、取引所 (現物) の最小注文単位を確認。</td>
+              </tr>
+              <tr>
+                <td><strong>Coincheck</strong></td>
+                <td>BTC / ETH / XRP</td>
+                <td>現物ティッカー (`ask` / `bid`)</td>
+                <td>アプリ UI の見やすさと取引所 (板取引) 対応銘柄・入出金手数料の条件を確認。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="resource-grid">
+          <section class="resource-card">
+            <span class="resource-cat">取引所①</span>
+            <h3>bitFlyer (ビットフライヤー)</h3>
+            <p>ビットコインの取引量が国内最大級で、板取引の厚みを重視する投資家から広く利用されています。</p>
+            <div class="affiliate-slot">
+              <!-- ▼ Step 2: 承認済み暗号資産アフィリエイトリンク (PR) をここに設置 (bitFlyer) ▼ -->
+            </div>
+          </section>
+
+          <section class="resource-card">
+            <span class="resource-cat">取引所②</span>
+            <h3>bitbank (ビットバンク)</h3>
+            <p>BTC 以外の銘柄 (ETH / XRP 等) も板取引で売買しやすく、スプレッドの狭さを比較したい際に有力な候補です。</p>
+            <div class="affiliate-slot">
+              <!-- ▼ Step 2: 承認済み暗号資産アフィリエイトリンク (PR) をここに設置 (bitbank) ▼ -->
+            </div>
+          </section>
+
+          <section class="resource-card">
+            <span class="resource-cat">取引所③</span>
+            <h3>GMOコイン</h3>
+            <p>東証プライム上場グループが運営し、各種手数料の条件や現物板・送金コストを比較する際によくチェックされる取引所です。</p>
+            <div class="affiliate-slot">
+              <!-- ▼ Step 2: 承認済み暗号資産アフィリエイトリンク (PR) をここに設置 (GMOコイン) ▼ -->
+            </div>
+          </section>
+
+          <section class="resource-card">
+            <span class="resource-cat">取引所④</span>
+            <h3>Coincheck (コインチェック)</h3>
+            <p>シンプルで見やすい管理画面に定評があり、積立や取扱い銘柄数の広さを含めて初心者の比較候補になりやすい取引所です。</p>
+            <div class="affiliate-slot">
+              <!-- ▼ Step 2: 承認済み暗号資産アフィリエイトリンク (PR) をここに設置 (Coincheck) ▼ -->
+            </div>
+          </section>
+        </div>
+
+        <h2>4. 価格差を参考にする際の4つの注意点</h2>
+        <p>
+          モニター上でプラスの価格差が表示されていても、そのまま利益が確定するわけではありません。実取引前には必ず以下のコスト・リスクを考慮してください。
+        </p>
+        <ul>
+          <li><strong>売買手数料 (Maker / Taker)</strong>: 板取引でも数bp〜0.15%程度の取引手数料がかかる場合があります。</li>
+          <li><strong>暗号資産の送金手数料・トラベルルール</strong>: 取引所Aで買って取引所Bへ送金する場合、ネットワーク手数料と送金制限 (トラベルルール確認) がかかります。</li>
+          <li><strong>送金待ち時間の価格変動</strong>: 送金が着金するまでの数分〜数十分の間に相場が動き、表示されていた価格差が解消・逆転することがあります。</li>
+          <li><strong>注文数量による板滑り (スリッページ)</strong>: 本モニターは最良気配値 (Ask / Bid の1本目) を比較しているため、まとまった金額を成行注文すると平均約定価格が動きます。</li>
+        </ul>
+
+        <h2>5. 複数取引所を併用する時の「資産管理」と「確定申告」</h2>
+        <p>
+          取引所を使い分けるほど、年末の損益計算やウォレットのセキュリティ対策が重要になります。確定申告や自己保管に関する参考ツール・書籍もあわせてご活用ください。
+        </p>
+        <div class="affiliate-slot">
+          <!-- ▼ Step 2: 承認済み周辺インフラ案件 (クリプタクト / Ledger 等 PR) リンクをここに設置 ▼ -->
+        </div>
+
+        <div class="article-actions">
+          <a class="btn btn-primary" href="./index.html">リアルタイム価格モニターを見る →</a>
+          <a class="btn btn-outline" href="./books.html">おすすめ書籍・セキュリティ対策 (PR)</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer">
+        <p><strong>免責事項:</strong> 本サイトは各取引所が公開する公式APIの価格情報を比較表示するツールであり、投資助言や売買推奨を行うものではありません。掲載内容の正確性・最新性・取引結果について一切の責任を負いません。</p>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 Get the Gap / kito2718 Lab</span>
+        <div class="footer-links">
+          <a href="./index.html">価格モニター</a>
+          <a href="./guide.html">比較ガイド</a>
+          <a href="./books.html">書籍・グッズ (PR)</a>
+          <a href="./privacy.html">プライバシーポリシー & 免責事項</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
