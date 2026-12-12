@@ -3,7 +3,7 @@
 > `00_PROJECT_CHARTER.md` の実現に向けた調査・設計・実装・改善タスクの一覧です(優先順位順)。
 
 ## Ready / Next(次に取り組むタスク)
-- [ ] PBI-003: 優等生締め極短版の深掘り検証([sprint-001.md](sprint-001.md) 実験1-2) ＆ `Style 02`以降(別テイスト全般)の方向性・参考記事探し([VARIATION_ROADMAP.md](core/VARIATION_ROADMAP.md))
+- [ ] PBI-003: ネット記事「読まれ筋5系統マップ」([VARIATION_ROADMAP.md](core/VARIATION_ROADMAP.md) / [sprint-001.md](sprint-001.md))からの`Style 02`候補選定＆実在記事サンプリング収集 *(※優等生締め実験1・1-2は完了し [WRITING_STYLE.md](WRITING_STYLE.md) Section 7・9Aへ反映済)*
 
 ## Backlog(アイデア・今後の改善候補)
 - [ ] PBI-005: 実験ノウハウの記事化(`[付箋S-02]` Zenn技術記事)およびテンプレート/解析支援サービスの市場・需要検証

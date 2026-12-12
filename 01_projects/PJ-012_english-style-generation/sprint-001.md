@@ -25,6 +25,7 @@
 ## 3. 作業ログ・計測結果(Progress & Measure)
 ### 進捗・調査メモ
 - 2026-12-13: POより憲章承認を受領。`01_PROJECTS_DASHBOARD.md`を`Discovery & Build (調査・実装)`へ更新し、`sprint-001`を開始。著作権遵守のため`.gitignore`へ`01_projects/*/corpus/`を追加。`PBI-001`として[02_CORPUS_AND_MEDIA_STRATEGY.md](02_CORPUS_AND_MEDIA_STRATEGY.md)(v0.1ドラフト)を作成し、PO確認待ち。
+- 2026-12-13: POとの認識合わせにより、「投稿先(出口: Medium・DEV.to・Substack)」と「参考コーパス源(全文無料記事に限定: HN高評価個人ブログ・Substack無料記事・DEV.to体験記、Mediumはペイウォール多数のためメインコーパス源から除外)」を分離する方針を確認。POの好み・トーン擦り合わせ用として全文無料6サンプル([02a_TONE_CALIBRATION_SAMPLES.md](02a_TONE_CALIBRATION_SAMPLES.md))を作成・提示。
 
 ### 実験・計測結果(MVP公開時など)
 - **現在のAI依存度**: 解析スクリプトはPythonルールベース＋記事生成・解説はAI活用・最終検閲はPO
