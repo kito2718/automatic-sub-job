@@ -229,3 +229,9 @@ __marimo__/
 # Wrangler local cache
 .wrangler/
 01_projects/*/src/.wrangler/
+
+# Local third-party reference corpora for style/structure analysis (never commit raw copyrighted articles)
+01_projects/*/corpus/
+
+# PJ-011 local reference SNS posts (copyright protection: never commit raw posts)
+01_projects/PJ-011_sns-style-generation/reference_posts/
