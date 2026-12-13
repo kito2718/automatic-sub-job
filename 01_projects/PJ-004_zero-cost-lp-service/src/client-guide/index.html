@@ -3,10 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>ランニングコスト0円サイト お客様向け 準備ガイド | kito2718 Lab</title>
   <meta name="robots" content="noindex, nofollow">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("kito2718_pj004_theme_v1");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
+      color-scheme: light dark;
       --bg: #f6f8fb;
       --surface: #ffffff;
       --surface-muted: #f1f5f9;
@@ -14,8 +26,12 @@
       --text-muted: #475569;
       --border: #cbd5e1;
       --primary: #0f4c81;
+      --primary-btn-bg: #0f4c81;
+      --primary-btn-text: #ffffff;
       --primary-light: #e0f2fe;
       --accent: #0284c7;
+      --ui-path-bg: #e2e8f0;
+      --ui-path-text: #0f172a;
       --ok-bg: #ecfdf5;
       --ok-border: #10b981;
       --ok-text: #065f46;
@@ -25,8 +41,65 @@
       --danger-bg: #fef2f2;
       --danger-border: #ef4444;
       --danger-text: #991b1b;
+      --shot-bg: #f8fafc;
       --radius: 12px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-muted: #334155;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --primary: #38bdf8;
+        --primary-btn-bg: #0284c7;
+        --primary-btn-text: #ffffff;
+        --primary-light: #0c4a6e;
+        --accent: #38bdf8;
+        --ui-path-bg: #334155;
+        --ui-path-text: #f1f5f9;
+        --ok-bg: #064e3b;
+        --ok-border: #10b981;
+        --ok-text: #6ee7b7;
+        --warn-bg: #451a03;
+        --warn-border: #f59e0b;
+        --warn-text: #fde68a;
+        --danger-bg: #450a0a;
+        --danger-border: #ef4444;
+        --danger-text: #fca5a5;
+        --shot-bg: #0f172a;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-muted: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-btn-bg: #0284c7;
+      --primary-btn-text: #ffffff;
+      --primary-light: #0c4a6e;
+      --accent: #38bdf8;
+      --ui-path-bg: #334155;
+      --ui-path-text: #f1f5f9;
+      --ok-bg: #064e3b;
+      --ok-border: #10b981;
+      --ok-text: #6ee7b7;
+      --warn-bg: #451a03;
+      --warn-border: #f59e0b;
+      --warn-text: #fde68a;
+      --danger-bg: #450a0a;
+      --danger-border: #ef4444;
+      --danger-text: #fca5a5;
+      --shot-bg: #0f172a;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -76,9 +149,13 @@
     }
 
     .hero p {
-      margin: 0 0 16px;
+      margin: 0 0 10px;
       color: #e2e8f0;
       font-size: 0.96rem;
+    }
+
+    .hero p:last-of-type {
+      margin-bottom: 16px;
     }
 
     .badges {
@@ -118,7 +195,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      flex: 1 1 260px;
+      flex: 1 1 240px;
     }
 
     .progress-bar {
@@ -142,6 +219,7 @@
       font-weight: 700;
       color: var(--primary);
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .toolbar-actions {
@@ -155,21 +233,21 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
       cursor: pointer;
     }
 
     .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
+      background: var(--primary-btn-bg);
+      border-color: var(--primary-btn-bg);
+      color: var(--primary-btn-text);
     }
 
     .btn:hover {
-      opacity: 0.92;
+      opacity: 0.9;
     }
 
     .toc {
@@ -253,6 +331,13 @@
       line-height: 1.35;
     }
 
+    .step-note {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
     .step-time {
       font-size: 0.82rem;
       font-weight: 600;
@@ -261,6 +346,7 @@
       padding: 4px 10px;
       border-radius: 8px;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .steps-list {
@@ -272,12 +358,19 @@
       margin-bottom: 10px;
     }
 
+    .sub-note {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+
     .ui-path {
       display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.88em;
-      background: #e2e8f0;
-      color: #0f172a;
+      background: var(--ui-path-bg);
+      color: var(--ui-path-text);
       padding: 1px 6px;
       border-radius: 5px;
       font-weight: 600;
@@ -315,6 +408,65 @@
       color: var(--danger-text);
     }
 
+    .shot-figure {
+      margin: 14px 0 18px;
+      background: var(--shot-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      break-inside: avoid;
+    }
+
+    .shot-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .shot-placeholder {
+      display: none;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .shot-figure.is-missing img {
+      display: none;
+    }
+
+    .shot-figure.is-missing .shot-placeholder {
+      display: block;
+    }
+
+    .shot-placeholder strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .shot-file {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--surface-muted);
+      color: var(--text);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+
+    .shot-caption {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 8px 0 0;
+      text-align: center;
+    }
+
     .svg-box {
       margin: 16px 0;
       background: #f8fafc;
@@ -322,11 +474,12 @@
       border-radius: 10px;
       padding: 12px;
       overflow-x: auto;
+      break-inside: avoid;
     }
 
     .svg-caption {
       font-size: 0.84rem;
-      color: var(--text-muted);
+      color: #475569;
       margin: 8px 0 0;
       text-align: center;
     }
@@ -358,16 +511,30 @@
       color: var(--ok-text);
     }
 
+    .template-wrap {
+      margin: 12px 0;
+    }
+
+    .template-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
     .share-template {
       background: #0f172a;
       color: #f8fafc;
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px 16px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.88rem;
       line-height: 1.6;
       white-space: pre-wrap;
-      margin: 12px 0;
+      margin: 0;
     }
 
     details.faq-item {
@@ -375,7 +542,8 @@
       border-radius: 8px;
       padding: 12px 14px;
       margin-bottom: 10px;
-      background: #ffffff;
+      background: var(--surface);
+      break-inside: avoid;
     }
 
     details.faq-item summary {
@@ -418,8 +586,28 @@
     }
 
     @media print {
+      :root,
+      html[data-theme="dark"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-muted: #f1f5f9;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --border: #94a3b8;
+        --primary: #0f4c81;
+        --primary-light: #e0f2fe;
+        --accent: #0284c7;
+        --ok-bg: #ecfdf5;
+        --ok-text: #065f46;
+        --warn-bg: #fffbeb;
+        --warn-text: #92400e;
+        --danger-bg: #fef2f2;
+        --danger-text: #991b1b;
+        --shot-bg: #ffffff;
+      }
       body {
-        background: #ffffff;
+        background: #ffffff !important;
+        color: #0f172a !important;
         font-size: 11pt;
       }
       .container {
@@ -427,8 +615,9 @@
         padding: 0;
       }
       .toolbar,
-      .toc {
-        display: none;
+      .toc,
+      .copy-btn {
+        display: none !important;
       }
       .hero {
         background: #0f4c81 !important;
@@ -440,9 +629,6 @@
         border: 1px solid #94a3b8;
         page-break-inside: avoid;
       }
-      details.faq-item {
-        page-break-inside: avoid;
-      }
     }
   </style>
 </head>
@@ -451,7 +637,7 @@
     <header class="hero">
       <span class="brand">kito2718 Lab / ご案内ガイド</span>
       <h1>ランニングコスト0円サイト お客様向け 準備ガイド</h1>
-      <p>お客さまご自身の名義でcloudflare.comへ、無料アカウントを作成いただき、安全にLPを公開・引き渡しするためのガイドです。</p>
+      <p>お客さまご自身の名義で cloudflare.com へ無料アカウントを作成いただき、安全にLPを公開・引き渡しするためのガイドです。</p>
       <p>当方がログインパスワードを一切お預かりしないため安全です。</p>
       <div class="badges">
         <span class="badge">所要時間: 約10〜15分</span>
@@ -469,6 +655,7 @@
         <span class="progress-text" id="progressText">進捗: 0 / 4 完了</span>
       </div>
       <div class="toolbar-actions">
+        <button type="button" class="btn" id="themeBtn" aria-label="表示テーマ切り替え">表示: 自動</button>
         <button type="button" class="btn" id="resetBtn">チェックをリセット</button>
         <button type="button" class="btn btn-primary" id="printBtn">印刷 / PDF保存</button>
       </div>
@@ -489,7 +676,7 @@
         <div>
           <span class="step-label">公開前準備 / Step 1</span>
           <h2>Cloudflare 無料アカウントを作成する</h2>
-          <span>※すでに作成済の時はこの手順は不要です。<a href="#step2">Step 2</a>へ進んでください</span>
+          <span class="step-note">※すでに作成済の時はこの手順は不要です。<a href="#step2">Step 2</a>へ進んでください。</span>
         </div>
         <span class="step-time">目安: 3分</span>
       </div>
@@ -497,11 +684,35 @@
         <li>Webサイトの公開先となる <strong>Cloudflare</strong> の登録ページを開きます:<br>
           <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">https://dash.cloudflare.com/sign-up</a>
         </li>
-        <li>受信確認ができるメールアドレス (Googleアカウント推奨) と任意のパスワードを入力して無料登録します。<br>
-          *(「Continue with Google」で Google ログインを使うこともできます)*
+        <li>受信確認ができるメールアドレス (Googleアカウント推奨) と任意のパスワードを入力して無料登録します。
+          <span class="sub-note">「Continue with Google」で Google ログインを使うこともできます。</span>
         </li>
+      </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/01_cloudflare_signup.png" loading="lazy" alt="Cloudflare 無料アカウント作成画面 (メールアドレス入力と Continue with Google)">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット 01: Cloudflare Sign up 画面 (未配置)</strong>
+          メールアドレス/パスワード入力欄と「Continue with Google」ボタンのスクリーンショットを配置予定
+          <div><span class="shot-file">src/client-guide/images/01_cloudflare_signup.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面例 01: Cloudflare 新規登録画面 (Google ログインも選択可)</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="3">
         <li>登録メールアドレス宛に届いた確認メール内のリンクをクリックし、メールアドレス認証を完了します。</li>
       </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/02_cloudflare_verify_email.png" loading="lazy" alt="Cloudflare メール認証画面 (Verify email ボタン)">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット 02: Cloudflare メール認証画面 (未配置)</strong>
+          確認メール内の「Verify email」ボタン、または認証完了後のダッシュボード表示を配置予定
+          <div><span class="shot-file">src/client-guide/images/02_cloudflare_verify_email.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面例 02: 受信メール内の認証リンクをクリックして登録完了</figcaption>
+      </figure>
+
       <div class="callout callout-ok">
         <span class="callout-title">安心ポイント</span>
         Cloudflare Pages の無料枠 (Freeプラン) のみを使用するため、クレジットカード登録や月額料金は一切かかりません。
@@ -524,17 +735,53 @@
       <ol class="steps-list">
         <li>Cloudflare 管理画面へログインし、左メニューの <span class="ui-path">Settings (管理)</span> → <span class="ui-path">Members (メンバー)</span> → <span class="ui-path">All members</span> を開きます。</li>
         <li>右上の青いボタン <span class="ui-path">Invite members</span> をクリックします。</li>
+      </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/03_cloudflare_members_menu.png" loading="lazy" alt="Cloudflare Members 画面と Invite members ボタン">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット 03: Cloudflare Settings &gt; Members 画面 (未配置)</strong>
+          左メニュー経路と右上「Invite members」ボタンのスクリーンショットを配置予定
+          <div><span class="shot-file">src/client-guide/images/03_cloudflare_members_menu.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面例 03: Settings → Members → All members → Invite members</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="3">
         <li><strong>Add email addresses</strong> 欄に、ココナラのトークルームでご案内した <strong>制作者のメールアドレス</strong> を入力します。</li>
+      </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/04_cloudflare_invite_email.png" loading="lazy" alt="Cloudflare Add email addresses 入力欄">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット 04: 招待メールアドレス入力画面 (未配置)</strong>
+          Add email addresses 欄へ制作者アドレスを入力する画面を配置予定
+          <div><span class="shot-file">src/client-guide/images/04_cloudflare_invite_email.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面例 04: トークルームでお知らせした制作者メールアドレスを入力</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="4">
         <li><strong>Add permission policies</strong> の検索欄に <span class="ui-path">Administrator</span> と入力し、<strong><span class="ui-path">Administrator</span> のスイッチだけを ON</strong> にします。</li>
         <li>画面下部の <span class="ui-path">Create policy</span> → <span class="ui-path">Invite members</span> をクリックして招待を送信します。</li>
       </ol>
 
+      <figure class="shot-figure">
+        <img src="./images/05_cloudflare_admin_only.png" loading="lazy" alt="Cloudflare Administrator のみ ON にする権限設定画面">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット 05: Add permission policies 権限設定画面 (未配置)</strong>
+          Administrator 検索＋該当スイッチのみ ON (Overall roles 33/33 等は OFF) の画面を配置予定
+          <div><span class="shot-file">src/client-guide/images/05_cloudflare_admin_only.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面例 05: Administrator のみ ON にし、一括スイッチは触らない</figcaption>
+      </figure>
+
       <div class="svg-box">
-        <svg viewBox="0 0 760 280" width="100%" role="img" aria-label="Cloudflare メンバー招待時の権限設定図解">
+        <svg viewBox="0 0 760 280" width="100%" role="img" aria-label="Cloudflare メンバー招待時の権限設定補助図解">
           <rect x="0" y="0" width="760" height="280" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
           <rect x="0" y="0" width="760" height="40" rx="10" fill="#0f172a"/>
           <rect x="0" y="28" width="760" height="12" fill="#0f172a"/>
-          <text x="20" y="25" fill="#ffffff" font-size="14" font-weight="700" font-family="sans-serif">Cloudflare 招待画面イメージ: Settings &gt; Members &gt; Invite members</text>
+          <text x="20" y="25" fill="#ffffff" font-size="14" font-weight="700" font-family="sans-serif">権限設定の要点図解: Settings &gt; Members &gt; Invite members</text>
 
           <text x="24" y="68" fill="#0f172a" font-size="13" font-weight="700" font-family="sans-serif">1. Add email addresses</text>
           <rect x="24" y="76" width="330" height="32" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
@@ -563,7 +810,7 @@
           <rect x="24" y="242" width="210" height="26" rx="6" fill="#0f4c81"/>
           <text x="129" y="259" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">Create policy -&gt; Invite members</text>
         </svg>
-        <p class="svg-caption">図解: 検索欄で「Administrator」だけを検索し、該当スイッチ1つのみを ON にして招待を送信します。</p>
+        <p class="svg-caption">補助図解: 検索欄で「Administrator」だけを検索し、該当スイッチ1つのみを ON にして招待を送信します。</p>
       </div>
 
       <div class="callout callout-danger">
@@ -590,6 +837,19 @@
         <li><strong>Resend</strong> の公式サイトを開き、無料アカウントを作成します:<br>
           <a href="https://resend.com/" target="_blank" rel="noopener noreferrer">https://resend.com/</a>
         </li>
+      </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/06_resend_signup.png" loading="lazy" alt="Resend サインアップ画面">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット 06: Resend サインアップ画面 (未配置)</strong>
+          Resend 公式サイトのアカウント登録ボタン・サインアップ画面を配置予定
+          <div><span class="shot-file">src/client-guide/images/06_resend_signup.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面例 06: Resend 公式サイトから無料アカウントを作成</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="2">
         <li>左メニューの <span class="ui-path">API Keys</span> → <span class="ui-path">Create API Key</span> をクリックします。</li>
         <li>以下の内容を入力して発行します:
           <ul>
@@ -597,8 +857,31 @@
             <li><strong>Permission</strong>: 必ず <strong><span class="ui-path">Sending access</span></strong> (最小権限) を選択</li>
           </ul>
         </li>
+      </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/07_resend_create_api_key.png" loading="lazy" alt="Resend Create API Key モーダル (Sending access 選択)">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット 07: Resend API Key 作成モーダル (未配置)</strong>
+          Name 欄と Permission「Sending access」選択状態のスクリーンショットを配置予定
+          <div><span class="shot-file">src/client-guide/images/07_resend_create_api_key.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面例 07: Permission は必ず「Sending access」を選択して作成</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="4">
         <li>画面に表示された <span class="ui-path">re_</span> から始まる英数字 (APIキー) をコピーし、お客さま自身のメモ帳等へ控えたうえで、ココナラのトークルームへ貼り付けてお知らせください。</li>
       </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/08_resend_api_key_copy.png" loading="lazy" alt="Resend API Key コピー画面 (1回のみ表示)">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット 08: Resend API Key コピー画面 (未配置)</strong>
+          作成直後1回のみ表示される APIキー確認・Copy ボタン画面 (実キーはモザイク) を配置予定
+          <div><span class="shot-file">src/client-guide/images/08_resend_api_key_copy.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面例 08: 発行直後に Copy を押して控えてください (1回のみ表示)</figcaption>
+      </figure>
 
       <div class="callout callout-warn">
         <span class="callout-title">ご注意: APIキーは「作成直後の1回」しか表示されません</span>
@@ -610,11 +893,16 @@
         独自ドメインを使わない標準プランでは、<strong>Resend に登録したお客さまのメールアドレス宛て</strong> に問い合わせ通知が届きます (メール内の「返信」ボタンでそのまま問い合わせ者へ返信できます)。通知先としたいメールアドレスで Resend をご登録ください。
       </div>
 
-      <p><strong>トークルーム返信テンプレート (コピペ用):</strong></p>
-      <div class="share-template">Cloudflare のメンバー招待を送信しました。
+      <div class="template-wrap">
+        <div class="template-head">
+          <strong>トークルーム返信テンプレート (コピペ用):</strong>
+          <button type="button" class="btn copy-btn" id="copyTemplateBtn">テンプレートをコピー</button>
+        </div>
+        <pre class="share-template" id="shareTemplate">Cloudflare のメンバー招待を送信しました。
 Resend の APIキー (Sending access) と通知先メールアドレスは以下です。
 ・Resend APIキー: re_xxxxxxxxxxxxxxxxxxxx
-・通知先メールアドレス: example@gmail.com</div>
+・通知先メールアドレス: example@gmail.com</pre>
+      </div>
 
       <label class="check-box">
         <input type="checkbox" class="step-check" data-step="step3">
@@ -635,6 +923,17 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
         <li>Cloudflare 管理画面の左メニュー <span class="ui-path">Settings (管理)</span> → <span class="ui-path">Members (メンバー)</span> → <span class="ui-path">All members</span> を開きます。</li>
         <li>一覧から制作者のメールアドレスの行を探し、削除 (<span class="ui-path">Remove</span> / 削除) を実行します。</li>
       </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/09_cloudflare_remove_member.png" loading="lazy" alt="Cloudflare All members 削除操作画面">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット 09: Cloudflare メンバー削除画面 (未配置)</strong>
+          All members 一覧から制作者行の「Remove / 削除」を実行する画面を配置予定
+          <div><span class="shot-file">src/client-guide/images/09_cloudflare_remove_member.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面例 09: All members から制作者アカウントを削除して納品完了</figcaption>
+      </figure>
+
       <div class="callout callout-ok">
         <span class="callout-title">納品後の安全性と将来の保守について</span>
         削除が完了した瞬間から、制作者はお客さまの Cloudflare 管理画面や公開サイトへ一切アクセスできなくなります。将来「文言を差し替えたい」「別ページを追加したい」など保守をご依頼いただく場合も、Step 2 と同じ手順で再度ご招待いただければ安全に作業を再開できます。
@@ -675,35 +974,94 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
     </section>
 
     <footer>
-      <p>kito2718 Lab / ランニングコスト0円サイト お客様向け 準備ガイド (v1.0)</p>
+      <p>kito2718 Lab / ランニングコスト0円サイト お客様向け 準備ガイド (v1.1)</p>
     </footer>
   </main>
 
   <script>
     (function () {
-      var STORAGE_KEY = "kito2718_pj004_client_guide_checks_v1";
+      var CHECK_STORAGE_KEY = "kito2718_pj004_client_guide_checks_v1";
+      var THEME_STORAGE_KEY = "kito2718_pj004_theme_v1";
+      var THEME_ORDER = ["auto", "light", "dark"];
+      var THEME_LABELS = {
+        auto: "表示: 自動",
+        light: "表示: ライト",
+        dark: "表示: ダーク"
+      };
+
       var checkboxes = Array.prototype.slice.call(document.querySelectorAll(".step-check"));
       var progressFill = document.getElementById("progressFill");
       var progressText = document.getElementById("progressText");
+      var themeBtn = document.getElementById("themeBtn");
       var resetBtn = document.getElementById("resetBtn");
       var printBtn = document.getElementById("printBtn");
+      var copyTemplateBtn = document.getElementById("copyTemplateBtn");
+      var shareTemplate = document.getElementById("shareTemplate");
+      var shotFigures = Array.prototype.slice.call(document.querySelectorAll(".shot-figure"));
 
-      function loadState() {
+      function safeGet(key) {
         try {
-          var raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : {};
+          return localStorage.getItem(key);
         } catch (err) {
-          return {};
+          return null;
         }
       }
 
-      function saveState(state) {
+      function safeSet(key, val) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          localStorage.setItem(key, val);
         } catch (err) {
           // Ignore storage restrictions in private mode or embedded viewers.
         }
       }
+
+      function safeRemove(key) {
+        try {
+          localStorage.removeItem(key);
+        } catch (err) {
+          // Ignore storage restrictions.
+        }
+      }
+
+      function getCurrentTheme() {
+        var attr = document.documentElement.getAttribute("data-theme");
+        return attr === "light" || attr === "dark" ? attr : "auto";
+      }
+
+      function applyTheme(mode) {
+        if (mode === "light" || mode === "dark") {
+          document.documentElement.setAttribute("data-theme", mode);
+          safeSet(THEME_STORAGE_KEY, mode);
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          safeRemove(THEME_STORAGE_KEY);
+          mode = "auto";
+        }
+        themeBtn.textContent = THEME_LABELS[mode];
+      }
+
+      themeBtn.addEventListener("click", function () {
+        var current = getCurrentTheme();
+        var next = THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length];
+        applyTheme(next);
+      });
+
+      var initialTheme = safeGet(THEME_STORAGE_KEY);
+      applyTheme(initialTheme === "light" || initialTheme === "dark" ? initialTheme : "auto");
+
+      shotFigures.forEach(function (fig) {
+        var img = fig.querySelector("img");
+        if (!img) return;
+        img.addEventListener("error", function () {
+          fig.classList.add("is-missing");
+        });
+        img.addEventListener("load", function () {
+          fig.classList.remove("is-missing");
+        });
+        if (img.complete && img.naturalWidth === 0) {
+          fig.classList.add("is-missing");
+        }
+      });
 
       function renderProgress() {
         var total = checkboxes.length;
@@ -725,13 +1083,20 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
         var pct = total > 0 ? Math.round((done / total) * 100) : 0;
         progressFill.style.width = pct + "%";
         progressText.textContent = "進捗: " + done + " / " + total + " 完了";
-        saveState(state);
+        safeSet(CHECK_STORAGE_KEY, JSON.stringify(state));
       }
 
-      var saved = loadState();
+      var savedChecks = {};
+      try {
+        var raw = safeGet(CHECK_STORAGE_KEY);
+        if (raw) savedChecks = JSON.parse(raw) || {};
+      } catch (err) {
+        savedChecks = {};
+      }
+
       checkboxes.forEach(function (cb) {
         var key = cb.getAttribute("data-step");
-        if (saved[key]) cb.checked = true;
+        if (savedChecks[key]) cb.checked = true;
         cb.addEventListener("change", renderProgress);
       });
 
@@ -745,6 +1110,34 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
       printBtn.addEventListener("click", function () {
         window.print();
       });
+
+      if (copyTemplateBtn && shareTemplate) {
+        copyTemplateBtn.addEventListener("click", function () {
+          var text = shareTemplate.textContent || "";
+          var original = "テンプレートをコピー";
+          function markCopied() {
+            copyTemplateBtn.textContent = "コピーしました";
+            setTimeout(function () {
+              copyTemplateBtn.textContent = original;
+            }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand("copy");
+              markCopied();
+            } catch (err) {}
+            document.body.removeChild(ta);
+          }
+        });
+      }
 
       renderProgress();
     })();

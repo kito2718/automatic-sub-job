@@ -130,7 +130,7 @@
 ### 3-5. 出品前・未検証項目＆手順確立リスト (`V-01`〜`V-10` / `PBI-003b`)
 商品化 (`PBI-004`) 前の未検証項目一覧と、各検証の実現性・工数・再現手順まとめは PoC 検証まとめドキュメントへ一元管理しています。
 
-- **検証一覧・記録先**: **[`poc/POC_SUMMARY_REPORT.md` (1. PoC 検証一覧表 / 2. 詳細ログ)](./poc/POC_SUMMARY_REPORT.md)**
+- **検証一覧・記録先**: **[`POC_SUMMARY_REPORT.md` (1. PoC 検証一覧表 / 2. 詳細ログ)](./POC_SUMMARY_REPORT.md)**
 - **確立済みの本番公開・納品手順書**: [`SERVICE_OPERATIONS_RUNBOOK.md`](./SERVICE_OPERATIONS_RUNBOOK.md)
 
 ---
@@ -151,7 +151,7 @@
 ---
 
 ## 5. 作業ログ・参考ソース
-- 2026-12-13 (追記⑦): POによる `poc/POC_SUMMARY_REPORT.md` (旧 `poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md`) のリネーム・新方針定義を受け、検証一覧表 (`V-00`・`V-01`〜`V-10`) と詳細検証ログを [`poc/POC_SUMMARY_REPORT.md`](./poc/POC_SUMMARY_REPORT.md) へ一元化。[`SERVICE_OPERATIONS_RUNBOOK.md`](./SERVICE_OPERATIONS_RUNBOOK.md) は確立済みの本番制作・納品手順書として役割分離。
+- 2026-12-13 (追記⑦): POによる [`POC_SUMMARY_REPORT.md`](./POC_SUMMARY_REPORT.md) (旧 `poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md`) のリネーム・移動・新方針定義を受け、検証一覧表 (`V-00`・`V-01`〜`V-10`) と詳細検証ログを [`POC_SUMMARY_REPORT.md`](./POC_SUMMARY_REPORT.md) へ一元化。[`SERVICE_OPERATIONS_RUNBOOK.md`](./SERVICE_OPERATIONS_RUNBOOK.md) は確立済みの本番制作・納品手順書として役割分離。
 - 2026-12-13 (追記⑥): `PRODUCTION_DEPLOY_RUNBOOK.md` を [`SERVICE_OPERATIONS_RUNBOOK.md`](./SERVICE_OPERATIONS_RUNBOOK.md) へ名称変更し、`3-5. 出品前・未検証項目＆手順確立リスト` (`V-01`〜`V-10`) および検証・再現手順ログを同手順書へ移動・リンク化。あわせて `V-01` (顧客向け説明ページ作成) に着手。
 - 2026-12-13 (追記⑤): POレビューを受け、Googleマップ/YouTube・Vimeo動画埋め込み (顧客情報展開前提) を本体へ追加。スマホ固定CTA/`tel:`/FAQ/カスタム404を「要相談 (事前検証対象: `V-04`)」、独自ドメインメール設定を「別途相談 (事前検証対象: `V-10` Cloudflare Email Routing 境界線検証)」、動的SNSタイムライン埋め込みを「対象外」、本格ロゴ/写真撮影/有料素材を「支給前提」として確定。
 - 2026-12-13 (追記④): PO要望により、ソーシャルボタン設置 (SNSリンク・シェアボタン、動的タイムライン埋め込みは対象外) を枠①本体内容および `V-04` 検証対象へ追加。
