@@ -41,11 +41,11 @@
 - [x] ~~[設計・実装] Cloudflare Turnstile 検証・スプレッドシート記録・`MailApp` 通知対応 GAS バックエンド作成 (`poc/gas/contact_form_handler.gs`)~~
 - [x] ~~[設計・実装] パターンB: Google不要の Cloudflare Pages Functions + Resend バックエンド作成 & `form.js` 両対応化 (`poc/functions/api/contact.js`, `poc/public/form.js`)~~
 - [x] ~~[テスト] Node 標準テスト (`node:test`) による両バックエンド・バリデーション・Resend自動返信ガードの自動検証 (`poc/tests/test_lp_form.mjs`)~~
-- [x] ~~[ドキュメント] クラウド実環境デプロイ手順 & パターンA/B比較・引き渡し手順書の整備 (`poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md`)~~
-- [x] ~~[ドキュメント] 2026年最新UI対応の商用公開・引き渡し実戦手順書作成 ([`PRODUCTION_DEPLOY_RUNBOOK.md`](./PRODUCTION_DEPLOY_RUNBOOK.md))~~
+- [x] ~~[ドキュメント] クラウド実環境デプロイ手順 & パターンA/B比較・引き渡し手順書の整備 ([`poc/POC_SUMMARY_REPORT.md`](./poc/POC_SUMMARY_REPORT.md) ※2026-12-13 `DEPLOYMENT_AND_HANDOVER_GUIDE.md` から改称)~~
+- [x] ~~[ドキュメント] 2026年最新UI対応の商用公開・引き渡し実戦手順書作成 ([`SERVICE_OPERATIONS_RUNBOOK.md`](./SERVICE_OPERATIONS_RUNBOOK.md))~~
 
 ### ~~🔴 PO実環境検証チェックリスト (`PBI-002` / Cloudflare完結型・あなたのアクション)~~ 完了
-*~~(詳細手順は最新の実戦版 [`PRODUCTION_DEPLOY_RUNBOOK.md`](./PRODUCTION_DEPLOY_RUNBOOK.md) または `poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md` の「5-B」を参照してください)~~*
+*~~(詳細手順は最新の実戦版 [`SERVICE_OPERATIONS_RUNBOOK.md`](./SERVICE_OPERATIONS_RUNBOOK.md) または [`poc/POC_SUMMARY_REPORT.md`](./poc/POC_SUMMARY_REPORT.md) を参照してください)~~*
 
 #### ~~PO作業の目的・全体像 (なぜこの順番でやるのか?)~~
 
@@ -70,7 +70,7 @@
 
 ## 3. 作業ログ・計測結果 (Progress & Measure)
 ### 進捗・技術メモ
-- 2026-12-09: 実戦公開手順書 [`PRODUCTION_DEPLOY_RUNBOOK.md`](./PRODUCTION_DEPLOY_RUNBOOK.md) を新規作成。また「パターンA/B」表記の重複混乱を解消するため **`プラン① (Cloudflare完結・基本 / 実証済)` / `プラン② (独自ドメイン＋自動返信OP)` / `プラン③ (GAS連携・検討中)`** へ名称統一。
+- 2026-12-09: 実戦公開手順書 [`SERVICE_OPERATIONS_RUNBOOK.md`](./SERVICE_OPERATIONS_RUNBOOK.md) を新規作成 *(※2026-12-13 に `PRODUCTION_DEPLOY_RUNBOOK.md` から改称)*。また「パターンA/B」表記の重複混乱を解消するため **`プラン① (Cloudflare完結・基本 / 実証済)` / `プラン② (独自ドメイン＋自動返信OP)` / `プラン③ (GAS連携・検討中)`** へ名称統一。
 - 2026-12-09: **`PO-3`〜`PO-5` 完了 (`PJ-006` 実サイトにて全通電実証)**。実戦で判明した顧客/自分向けマニュアル化の重要ポイント:
   - Turnstile 新UIは「Spin でセットアップ」ではなく右上の白いボタン **「ウィジェットを手動で追加」** を選ぶ。
   - Cloudflare 環境変数の `RESEND_API_KEY` と `TURNSTILE_SECRET_KEY` は必ずタイプ **`シークレット`** で保存し、再デプロイもダッシュボードの「デプロイを作成する」(静的専用) ではなく **`npx wrangler pages deploy public`** を使う (`functions/` を活かすため)。

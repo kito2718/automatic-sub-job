@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ランニングコスト0円サイト お客様向け 準備ガイド | kito2718 Lab</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #0f4c81;
+      --primary-light: #e0f2fe;
+      --accent: #0284c7;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c81 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.55rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      color: #e2e8f0;
+      font-size: 0.96rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 260px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .toc-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0 0 10px;
+      color: var(--primary);
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .toc-item {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-muted);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .toc-item:hover {
+      border-color: var(--accent);
+      background: var(--primary-light);
+    }
+
+    .toc-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.82rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 22px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--surface-muted);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .step-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    .step-time {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .steps-list {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    .steps-list li {
+      margin-bottom: 10px;
+    }
+
+    .ui-path {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .callout {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 5px solid;
+      font-size: 0.94rem;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin: 0 0 6px;
+      display: block;
+    }
+
+    .callout-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .callout-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .svg-box {
+      margin: 16px 0;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 8px 0 0;
+      text-align: center;
+    }
+
+    .check-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .check-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+
+    .check-box.checked {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .share-template {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      margin: 12px 0;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style-position: outside;
+    }
+
+    details.faq-item p {
+      margin: 10px 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 28px;
+    }
+
+    a {
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 22px 16px;
+      }
+      .hero h1 {
+        font-size: 1.3rem;
+      }
+      .card {
+        padding: 18px 14px;
+      }
+      .step-header {
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 11pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .toolbar,
+      .toc {
+        display: none;
+      }
+      .hero {
+        background: #0f4c81 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        page-break-inside: avoid;
+      }
+      details.faq-item {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="brand">kito2718 Lab / ご案内ガイド</span>
+      <h1>ランニングコスト0円サイト お客様向け 準備ガイド</h1>
+      <p>お客さまご自身の名義でcloudflare.comへ、無料アカウントを作成いただき、安全にLPを公開・引き渡しするためのガイドです。</p>
+      <p>当方がログインパスワードを一切お預かりしないため安全です。</p>
+      <div class="badges">
+        <span class="badge">所要時間: 約10〜15分</span>
+        <span class="badge">パスワード共有不要</span>
+        <span class="badge">クレジットカード・SMS不要</span>
+        <span class="badge">月額サーバー代 0円</span>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="進捗と操作ツール">
+      <div class="progress-wrap">
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">進捗: 0 / 4 完了</span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn" id="resetBtn">チェックをリセット</button>
+        <button type="button" class="btn btn-primary" id="printBtn">印刷 / PDF保存</button>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="全体の流れ">
+      <p class="toc-title">全体の流れ (公開前は Step 1〜3、納品完了時に Step 4 を実施します)</p>
+      <div class="toc-grid">
+        <a class="toc-item" href="#step1"><strong>Step 1 (約3分)</strong>Cloudflare 無料登録</a>
+        <a class="toc-item" href="#step2"><strong>Step 2 (約3分)</strong>制作者をメンバー招待</a>
+        <a class="toc-item" href="#step3"><strong>Step 3 (約5分)</strong>Resend 登録 &amp; キー共有</a>
+        <a class="toc-item" href="#step4"><strong>Step 4 (約1分 / 納品時)</strong>招待解除で引き渡し完了</a>
+      </div>
+    </nav>
+
+    <section class="card" id="step1">
+      <div class="step-header">
+        <div>
+          <span class="step-label">公開前準備 / Step 1</span>
+          <h2>Cloudflare 無料アカウントを作成する</h2>
+          <span>※すでに作成済の時はこの手順は不要です。<a href="#step2">Step 2</a>へ進んでください</span>
+        </div>
+        <span class="step-time">目安: 3分</span>
+      </div>
+      <ol class="steps-list">
+        <li>Webサイトの公開先となる <strong>Cloudflare</strong> の登録ページを開きます:<br>
+          <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">https://dash.cloudflare.com/sign-up</a>
+        </li>
+        <li>受信確認ができるメールアドレス (Googleアカウント推奨) と任意のパスワードを入力して無料登録します。<br>
+          *(「Continue with Google」で Google ログインを使うこともできます)*
+        </li>
+        <li>登録メールアドレス宛に届いた確認メール内のリンクをクリックし、メールアドレス認証を完了します。</li>
+      </ol>
+      <div class="callout callout-ok">
+        <span class="callout-title">安心ポイント</span>
+        Cloudflare Pages の無料枠 (Freeプラン) のみを使用するため、クレジットカード登録や月額料金は一切かかりません。
+      </div>
+      <label class="check-box">
+        <input type="checkbox" class="step-check" data-step="step1">
+        Step 1 完了: Cloudflare 無料アカウントを作成し、メール認証まで済んだ
+      </label>
+    </section>
+
+    <section class="card" id="step2">
+      <div class="step-header">
+        <div>
+          <span class="step-label">公開前準備 / Step 2</span>
+          <h2>制作者を「メンバー招待」して代理公開を許可する</h2>
+        </div>
+        <span class="step-time">目安: 3分</span>
+      </div>
+      <p>パスワードを教えていただく代わりに、制作者へ「サイト公開作業だけを行える権限」を一時的に付与します。</p>
+      <ol class="steps-list">
+        <li>Cloudflare 管理画面へログインし、左メニューの <span class="ui-path">Settings (管理)</span> → <span class="ui-path">Members (メンバー)</span> → <span class="ui-path">All members</span> を開きます。</li>
+        <li>右上の青いボタン <span class="ui-path">Invite members</span> をクリックします。</li>
+        <li><strong>Add email addresses</strong> 欄に、ココナラのトークルームでご案内した <strong>制作者のメールアドレス</strong> を入力します。</li>
+        <li><strong>Add permission policies</strong> の検索欄に <span class="ui-path">Administrator</span> と入力し、<strong><span class="ui-path">Administrator</span> のスイッチだけを ON</strong> にします。</li>
+        <li>画面下部の <span class="ui-path">Create policy</span> → <span class="ui-path">Invite members</span> をクリックして招待を送信します。</li>
+      </ol>
+
+      <div class="svg-box">
+        <svg viewBox="0 0 760 280" width="100%" role="img" aria-label="Cloudflare メンバー招待時の権限設定図解">
+          <rect x="0" y="0" width="760" height="280" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <rect x="0" y="0" width="760" height="40" rx="10" fill="#0f172a"/>
+          <rect x="0" y="28" width="760" height="12" fill="#0f172a"/>
+          <text x="20" y="25" fill="#ffffff" font-size="14" font-weight="700" font-family="sans-serif">Cloudflare 招待画面イメージ: Settings &gt; Members &gt; Invite members</text>
+
+          <text x="24" y="68" fill="#0f172a" font-size="13" font-weight="700" font-family="sans-serif">1. Add email addresses</text>
+          <rect x="24" y="76" width="330" height="32" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+          <text x="34" y="96" fill="#475569" font-size="12" font-family="monospace">トークルームでご案内した制作者アドレスを入力</text>
+
+          <text x="24" y="134" fill="#0f172a" font-size="13" font-weight="700" font-family="sans-serif">2. Add permission policies (検索欄に Administrator と入力)</text>
+          <rect x="24" y="142" width="330" height="30" rx="6" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="34" y="161" fill="#0f172a" font-size="12" font-family="monospace">Administrator</text>
+
+          <rect x="24" y="182" width="330" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+          <text x="36" y="203" fill="#065f46" font-size="13" font-weight="700" font-family="sans-serif">Administrator</text>
+          <text x="36" y="220" fill="#047857" font-size="11" font-family="sans-serif">この1つだけスイッチを ON にする (推奨)</text>
+          <rect x="296" y="194" width="44" height="22" rx="11" fill="#10b981"/>
+          <circle cx="328" cy="205" r="8" fill="#ffffff"/>
+
+          <rect x="385" y="64" width="350" height="166" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+          <text x="402" y="88" fill="#991b1b" font-size="14" font-weight="700" font-family="sans-serif">絶対 NG: 以下は ON にしないでください</text>
+          <rect x="402" y="102" width="316" height="44" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+          <text x="414" y="121" fill="#991b1b" font-size="12" font-weight="700" font-family="sans-serif">Overall roles 33/33 (一括全権限スイッチ)</text>
+          <text x="414" y="137" fill="#7f1d1d" font-size="11" font-family="sans-serif">請求情報やメンバー削除権限まで渡ってしまいます</text>
+
+          <rect x="402" y="156" width="316" height="44" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+          <text x="414" y="175" fill="#991b1b" font-size="12" font-weight="700" font-family="sans-serif">Super Administrator - All Privileges</text>
+          <text x="414" y="191" fill="#7f1d1d" font-size="11" font-family="sans-serif">アカウント最高権限のため選択しないでください</text>
+
+          <rect x="24" y="242" width="210" height="26" rx="6" fill="#0f4c81"/>
+          <text x="129" y="259" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">Create policy -&gt; Invite members</text>
+        </svg>
+        <p class="svg-caption">図解: 検索欄で「Administrator」だけを検索し、該当スイッチ1つのみを ON にして招待を送信します。</p>
+      </div>
+
+      <div class="callout callout-danger">
+        <span class="callout-title">絶対 NG のご注意</span>
+        一覧上部の <strong>Overall roles 33/33</strong> 一括スイッチや <strong>Super Administrator - All Privileges</strong> は絶対に ON にしないでください (お客さまの請求情報やアカウント管理権限まで制作者に渡ってしまうのを防ぐためです)。
+      </div>
+
+      <label class="check-box">
+        <input type="checkbox" class="step-check" data-step="step2">
+        Step 2 完了: Administrator のみ ON にして制作者へ招待を送信した
+      </label>
+    </section>
+
+    <section class="card" id="step3">
+      <div class="step-header">
+        <div>
+          <span class="step-label">公開前準備 / Step 3</span>
+          <h2>Resend 無料アカウントを作成し、送信APIキーを共有する</h2>
+        </div>
+        <span class="step-time">目安: 5分</span>
+      </div>
+      <p>お問い合わせフォームに入力された内容を、お客さまのメール受信トレイへ届けるための送信サービス (月3,000通・1日100通まで無料、クレカ不要) を準備します。</p>
+      <ol class="steps-list">
+        <li><strong>Resend</strong> の公式サイトを開き、無料アカウントを作成します:<br>
+          <a href="https://resend.com/" target="_blank" rel="noopener noreferrer">https://resend.com/</a>
+        </li>
+        <li>左メニューの <span class="ui-path">API Keys</span> → <span class="ui-path">Create API Key</span> をクリックします。</li>
+        <li>以下の内容を入力して発行します:
+          <ul>
+            <li><strong>Name</strong>: 分かりやすい名前 (例: <span class="ui-path">lp-contact-form</span>)</li>
+            <li><strong>Permission</strong>: 必ず <strong><span class="ui-path">Sending access</span></strong> (最小権限) を選択</li>
+          </ul>
+        </li>
+        <li>画面に表示された <span class="ui-path">re_</span> から始まる英数字 (APIキー) をコピーし、お客さま自身のメモ帳等へ控えたうえで、ココナラのトークルームへ貼り付けてお知らせください。</li>
+      </ol>
+
+      <div class="callout callout-warn">
+        <span class="callout-title">ご注意: APIキーは「作成直後の1回」しか表示されません</span>
+        画面を閉じると二度と同じキーを確認できなくなります。コピーし忘れた場合は、Resend 画面で古いキーを削除 (Revoke) し、新しく作り直せば問題ありません。
+      </div>
+
+      <div class="callout callout-ok">
+        <span class="callout-title">独自ドメインなし (標準プラン①) のメール仕様について</span>
+        独自ドメインを使わない標準プランでは、<strong>Resend に登録したお客さまのメールアドレス宛て</strong> に問い合わせ通知が届きます (メール内の「返信」ボタンでそのまま問い合わせ者へ返信できます)。通知先としたいメールアドレスで Resend をご登録ください。
+      </div>
+
+      <p><strong>トークルーム返信テンプレート (コピペ用):</strong></p>
+      <div class="share-template">Cloudflare のメンバー招待を送信しました。
+Resend の APIキー (Sending access) と通知先メールアドレスは以下です。
+・Resend APIキー: re_xxxxxxxxxxxxxxxxxxxx
+・通知先メールアドレス: example@gmail.com</div>
+
+      <label class="check-box">
+        <input type="checkbox" class="step-check" data-step="step3">
+        Step 3 完了: Resend APIキー (Sending access) を発行し、トークルームへ共有した
+      </label>
+    </section>
+
+    <section class="card" id="step4">
+      <div class="step-header">
+        <div>
+          <span class="step-label">納品完了時 / Step 4</span>
+          <h2>制作者のメンバー招待を解除して安全に引き渡しを完了する</h2>
+        </div>
+        <span class="step-time">目安: 1分</span>
+      </div>
+      <p>LPの公開とテストメール受信をご確認いただいたあと、最後に制作者のアクセス権限を削除して納品完了となります。</p>
+      <ol class="steps-list">
+        <li>Cloudflare 管理画面の左メニュー <span class="ui-path">Settings (管理)</span> → <span class="ui-path">Members (メンバー)</span> → <span class="ui-path">All members</span> を開きます。</li>
+        <li>一覧から制作者のメールアドレスの行を探し、削除 (<span class="ui-path">Remove</span> / 削除) を実行します。</li>
+      </ol>
+      <div class="callout callout-ok">
+        <span class="callout-title">納品後の安全性と将来の保守について</span>
+        削除が完了した瞬間から、制作者はお客さまの Cloudflare 管理画面や公開サイトへ一切アクセスできなくなります。将来「文言を差し替えたい」「別ページを追加したい」など保守をご依頼いただく場合も、Step 2 と同じ手順で再度ご招待いただければ安全に作業を再開できます。
+      </div>
+      <label class="check-box">
+        <input type="checkbox" class="step-check" data-step="step4">
+        Step 4 完了: 納品確認後に制作者のメンバー権限を削除した
+      </label>
+    </section>
+
+    <section class="card" id="faq">
+      <div class="step-header">
+        <div>
+          <span class="step-label">FAQ</span>
+          <h2>よくあるご質問</h2>
+        </div>
+      </div>
+
+      <details class="faq-item">
+        <summary>Q. なぜパスワードを教えずに作業してもらえるのですか?</summary>
+        <p>Cloudflare には「複数人で1つのアカウントを共同管理するメンバー招待機能」が標準で備わっているためです。必要な権限 (Administrator) だけを一時的にお渡しいただき、納品時に削除することで、パスワード流出や不正アクセスのリスクをゼロにできます。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q. 独自ドメインを使う場合、この手順はどう変わりますか?</summary>
+        <p>Cloudflare と Resend のアカウント準備・メンバー招待の流れは同じです。独自ドメインオプションをご希望の場合は、Resend 側の「Domains」へドメインのDNS認証レコードを設定する必要があるため、ドメイン管理画面の設定方法について別途ご案内します (独自ドメインの取得・更新実費のみお客さまご負担となります)。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q. Resend の無料枠を超えると勝手に課金されますか?</summary>
+        <p>クレジットカードを登録しない限り勝手に課金されることはありません。無料枠は「月 3,000通 / 1日 100通まで」のため、通常のLPお問い合わせ窓口であれば十分無料で運用いただけます。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q. Resend の APIキー画面をうっかり閉じてしまい、控え忘れました。</summary>
+        <p>セキュリティ上、同じキーの再表示はできません。左メニュー「API Keys」から該当キーを削除 (Revoke) したうえで、もう一度「Create API Key」から作り直していただければ大丈夫です。</p>
+      </details>
+    </section>
+
+    <footer>
+      <p>kito2718 Lab / ランニングコスト0円サイト お客様向け 準備ガイド (v1.0)</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "kito2718_pj004_client_guide_checks_v1";
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll(".step-check"));
+      var progressFill = document.getElementById("progressFill");
+      var progressText = document.getElementById("progressText");
+      var resetBtn = document.getElementById("resetBtn");
+      var printBtn = document.getElementById("printBtn");
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage restrictions in private mode or embedded viewers.
+        }
+      }
+
+      function renderProgress() {
+        var total = checkboxes.length;
+        var done = 0;
+        var state = {};
+
+        checkboxes.forEach(function (cb) {
+          var key = cb.getAttribute("data-step");
+          var label = cb.closest(".check-box");
+          state[key] = cb.checked;
+          if (cb.checked) {
+            done += 1;
+            if (label) label.classList.add("checked");
+          } else {
+            if (label) label.classList.remove("checked");
+          }
+        });
+
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        progressFill.style.width = pct + "%";
+        progressText.textContent = "進捗: " + done + " / " + total + " 完了";
+        saveState(state);
+      }
+
+      var saved = loadState();
+      checkboxes.forEach(function (cb) {
+        var key = cb.getAttribute("data-step");
+        if (saved[key]) cb.checked = true;
+        cb.addEventListener("change", renderProgress);
+      });
+
+      resetBtn.addEventListener("click", function () {
+        checkboxes.forEach(function (cb) {
+          cb.checked = false;
+        });
+        renderProgress();
+      });
+
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+
+      renderProgress();
+    })();
+  </script>
+</body>
+</html>

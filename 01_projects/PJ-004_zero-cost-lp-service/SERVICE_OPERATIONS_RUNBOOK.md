@@ -1,7 +1,8 @@
-# [PJ-004] 商用ゼロコストLP 実戦公開・納品手順書 (`PRODUCTION_DEPLOY_RUNBOOK`)
+# [PJ-004] 商用ゼロコストLP 制作・納品 手順書 (`SERVICE_OPERATIONS_RUNBOOK`)
 
 - **最終検証日**: 2026-12-09 (実サイト `https://get-the-gap.pages.dev` にて全工程通電・メール受信確認済) / 2026-12-13 (Phase 7 招待解除・アクセス不可・再招待復帰まで実証済)
-- **目的**: 2026年時点の最新 Cloudflare 日本語UI・`wrangler` CLI・Turnstile・Resend を用い、**お客さんのパスワードを一切預からず**、月額維持費0円のお問い合わせフォーム付きLP/Webサイトを代理構築し、安全に引き渡すための再現マニュアルです。
+- **目的**: 検証を完了して確立された本番の制作・公開・納品手順書です。2026年時点の最新 Cloudflare 日本語UI・`wrangler` CLI・Turnstile・Resend を用い、**お客さんのパスワードを一切預からず**、月額維持費0円のLP/Webサイトを代理構築し、安全に引き渡すための再現マニュアルとして運用します。
+  *(※商品化前の未検証項目 `V-01`〜`V-10` の実現性・工数まとめは [`poc/POC_SUMMARY_REPORT.md`](./poc/POC_SUMMARY_REPORT.md) で管理し、検証が完了して手順が確立した項目から順次この手順書へ昇格させます)*
 
 ---
 
@@ -164,3 +165,11 @@ npx wrangler pages deploy public --project-name=<案件プロジェクト名>
 1. **Resend**: `API Keys` で新キーを作成 → 古いキーを `Revoke / Delete`
 2. **Turnstile**: 対象ウィジェット設定画面で **シークレットキーをローテーション (`Rotate Secret Key`)**
 3. **Cloudflare Pages**: `設定 → 変数とシークレット` で新しいキーを必ずタイプ **`シークレット`** として上書き保存し、`npx wrangler pages deploy public` で再デプロイする
+
+---
+
+## 9. 商品化前 PoC 検証まとめ (`V-01`〜`V-10`)
+
+商品化 ([`sprint-002.md`](./sprint-002.md) / `PBI-003b`) における各項目の実現性・実測工数・本体/OP採否および検証ログは、PoC まとめドキュメントへ一元化しています。検証が完了して本番手順が確立した項目から、本手順書へ順次組み込みます。
+
+- **検証一覧表・ログ管理先**: **[`poc/POC_SUMMARY_REPORT.md`](./poc/POC_SUMMARY_REPORT.md)**

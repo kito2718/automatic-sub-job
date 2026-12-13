@@ -107,7 +107,7 @@
 - 2026-12-08: **POより `DESIGN.md` 確定** (`Get the Gap` / `BTC・ETH・XRP` 3銘柄同時表示 / フォーム設置)。`src/` 配下にMVP実装・自動テスト (`6/6 PASS`)・4取引所ライブAPI疎通テストを実施し、3銘柄×4社すべて正常取得を確認 (`GMO現物BTC/ETH/XRP`・`bitbank sell=Ask/buy=Bid`・`Coincheck秒タイムスタンプ` を吸収)。
 - 2026-12-09: **`https://get-the-gap.pages.dev` を Wrangler Direct Upload で本番公開完了** (GitHub連携なしの安全代理公開を実証)。ブラウザ上で3銘柄×4取引所のリアルタイム価格表示・動作確認済み。
 - 2026-12-09: **`PO-3b` 完了**。Turnstile (ウィジェット手動追加) + Resend + Cloudflare Pages 環境変数 (Secret) を接続し、本番フォームから実送信→通知メール受信まで完全開通を確認。次は収益モデル検討および案2 (補助金速報) へ。
-- 2026-12-09: 完了タスクへの取り消し線反映、[`02_MONETIZATION_PLAN.md`](./02_MONETIZATION_PLAN.md) (収益モデル7案・ASP比較・3段階ロードマップ) 作成、および `PJ-004` 実戦公開手順書 (`PRODUCTION_DEPLOY_RUNBOOK.md`) へのフィードバック完了。
+- 2026-12-09: 完了タスクへの取り消し線反映、[`02_MONETIZATION_PLAN.md`](./02_MONETIZATION_PLAN.md) (収益モデル7案・ASP比較・3段階ロードマップ) 作成、および `PJ-004` 総合手順書 (`SERVICE_OPERATIONS_RUNBOOK.md`) へのフィードバック完了。
 - 2026-12-10: 物販リンク代行ツール5種 (`Pochipp` / `もしもかんたんリンク` / `Rinker` / `カエレバ` / `WPアソシエイトポストR2`) の収益構造・2026年最新動向調査、および周辺インフラ (`クリプタクト`・`Ledger`)・応援投げ銭等を追加し、[`02_MONETIZATION_PLAN.md`](./02_MONETIZATION_PLAN.md) を計10案へ拡充。
 - 2026-12-10: スプリント再編を決定 (`Cloudflare Pages` 公開完了で本スプリントをクローズ)。収益化検討→実装→改修を [`sprint-002`](./sprint-002.md)、`PJ-004` FBを `sprint-003`、`PJ-005` FBを `sprint-004` へ分割し、補助金速報は `PJ-007` (未起票) へ分離した。
 
@@ -124,5 +124,5 @@
 - **判定**: **`Continue (継続 → Sprint 002 へ移行)`**
 - **できたこと / 得られた学び**:
   - 認証不要の国内4取引所 Public API × Cloudflare Pages で、月額0円 (`Lv4`) のリアルタイムサイト `Get the Gap` を2日で本番公開できた。
-  - Turnstile 手動追加・Resend `シークレット` 設定・`wrangler` Direct Upload の実戦ノウハウを確立し、`PJ-004` 手順書 (`PRODUCTION_DEPLOY_RUNBOOK.md`) へ還元できた。
+  - Turnstile 手動追加・Resend `シークレット` 設定・`wrangler` Direct Upload の実戦ノウハウを確立し、`PJ-004` 手順書 (`SERVICE_OPERATIONS_RUNBOOK.md`) へ還元できた。
   - 1スプリントに「公開・収益化・別PJ展開・第2テーマ」まで詰め込み過ぎたため、以降は「1スプリント1テーマ (`002`: 収益化 / `003`: `PJ-004` FB / `004`: `PJ-005` FB)」および「別テーマは別PJ (`PJ-007`)」へスリム化して進める。
