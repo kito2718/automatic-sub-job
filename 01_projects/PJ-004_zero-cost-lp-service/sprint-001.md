@@ -36,35 +36,35 @@
 
 ## 2. Sprint Backlog (調査・実装タスク)
 
-### Dev作業・PoC構築 (`PBI-001`)
-- [x] [設計・実装] Cloudflare Pages そのまま公開可能な静的LPテンプレート作成 (`poc/public/index.html`, `styles.css`, `form.js`)
-- [x] [設計・実装] Cloudflare Turnstile 検証・スプレッドシート記録・`MailApp` 通知対応 GAS バックエンド作成 (`poc/gas/contact_form_handler.gs`)
-- [x] [設計・実装] パターンB: Google不要の Cloudflare Pages Functions + Resend バックエンド作成 & `form.js` 両対応化 (`poc/functions/api/contact.js`, `poc/public/form.js`)
-- [x] [テスト] Node 標準テスト (`node:test`) による両バックエンド・バリデーション・Resend自動返信ガードの自動検証 (`poc/tests/test_lp_form.mjs`)
-- [x] [ドキュメント] クラウド実環境デプロイ手順 & パターンA/B比較・引き渡し手順書の整備 (`poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md`)
-- [x] [ドキュメント] 2026年最新UI対応の商用公開・引き渡し実戦手順書作成 ([`PRODUCTION_DEPLOY_RUNBOOK.md`](./PRODUCTION_DEPLOY_RUNBOOK.md))
+### ~~Dev作業・PoC構築 (`PBI-001`)~~ 完了
+- [x] ~~[設計・実装] Cloudflare Pages そのまま公開可能な静的LPテンプレート作成 (`poc/public/index.html`, `styles.css`, `form.js`)~~
+- [x] ~~[設計・実装] Cloudflare Turnstile 検証・スプレッドシート記録・`MailApp` 通知対応 GAS バックエンド作成 (`poc/gas/contact_form_handler.gs`)~~
+- [x] ~~[設計・実装] パターンB: Google不要の Cloudflare Pages Functions + Resend バックエンド作成 & `form.js` 両対応化 (`poc/functions/api/contact.js`, `poc/public/form.js`)~~
+- [x] ~~[テスト] Node 標準テスト (`node:test`) による両バックエンド・バリデーション・Resend自動返信ガードの自動検証 (`poc/tests/test_lp_form.mjs`)~~
+- [x] ~~[ドキュメント] クラウド実環境デプロイ手順 & パターンA/B比較・引き渡し手順書の整備 (`poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md`)~~
+- [x] ~~[ドキュメント] 2026年最新UI対応の商用公開・引き渡し実戦手順書作成 ([`PRODUCTION_DEPLOY_RUNBOOK.md`](./PRODUCTION_DEPLOY_RUNBOOK.md))~~
 
-### 🔴 PO実環境検証チェックリスト (`PBI-002` / Cloudflare完結型・あなたのアクション)
-*(詳細手順は最新の実戦版 [`PRODUCTION_DEPLOY_RUNBOOK.md`](./PRODUCTION_DEPLOY_RUNBOOK.md) または `poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md` の「5-B」を参照してください)*
+### ~~🔴 PO実環境検証チェックリスト (`PBI-002` / Cloudflare完結型・あなたのアクション)~~ 完了
+*~~(詳細手順は最新の実戦版 [`PRODUCTION_DEPLOY_RUNBOOK.md`](./PRODUCTION_DEPLOY_RUNBOOK.md) または `poc/DEPLOYMENT_AND_HANDOVER_GUIDE.md` の「5-B」を参照してください)~~*
 
-#### PO作業の目的・全体像 (なぜこの順番でやるのか?)
+#### ~~PO作業の目的・全体像 (なぜこの順番でやるのか?)~~
 
 | 番号 | ひとことで言うと | 何のためにやるのか? |
 | :--- | :--- | :--- |
-| **PO-1** | **代理作業できる環境を開通させる** | お客さんのパスワードを預からず、Cloudflare の「メンバー招待」だけでこちらからサイト公開できるようになるかを本番同様に試すため (**完了済**)。 |
-| **PO-2** | **LP画面をネットに公開して「住所(URL)」を決める** | スパム対策の設定には「どのURLのサイトを守るか」の登録が必要なため、まず中身を公開して `https://xxx.pages.dev` のURLを確定させる。 |
-| **PO-3** | **スパム対策の「合鍵」を発行する** | 迷惑ボットの大量送信を防ぐ無料機能 (`Turnstile`) の鍵を2本発行する (`Site Key` = 表のLP画面に貼る鍵 / `Secret Key` = 裏方に隠す鍵)。 |
-| **PO-4** | **メール送信の裏方 (Resend) を準備する** | お客さんのスマホ/Gmailへ通知メールを届ける送信エンジン (無料枠: 月3,000通) と APIキーを用意する。 |
-| **PO-5** | **「表(LP)」と「裏方(Resend)」を繋いでテスト送信する** | 表のHTMLに鍵と送信先 (`/api/contact`) を入れ、コマンド (`wrangler`) で再公開。実際に送信してスマホ/Gmailへ通知が届くことを通電確認する。 |
-| **PO-6** | **納品完了 (招待解除) と次フェーズ判断** | お客さん役の画面から開発者役の招待を削除して安全な納品完了を再現し、ココナラ競合調査 (`PBI-003`) へ進む。 |
+| ~~**PO-1**~~ | ~~**代理作業できる環境を開通させる**~~ | ~~お客さんのパスワードを預からず、Cloudflare の「メンバー招待」だけでこちらからサイト公開できるようになるかを本番同様に試すため (**完了済**)。~~ |
+| ~~**PO-2**~~ | ~~**LP画面をネットに公開して「住所(URL)」を決める**~~ | ~~スパム対策の設定には「どのURLのサイトを守るか」の登録が必要なため、まず中身を公開して `https://xxx.pages.dev` のURLを確定させる~~。 |
+| ~~**PO-3**~~ | ~~**スパム対策の「合鍵」を発行する**~~ | ~~迷惑ボットの大量送信を防ぐ無料機能 (`Turnstile`) の鍵を2本発行する (`Site Key` = 表のLP画面に貼る鍵 / `Secret Key` = 裏方に隠す鍵)。~~ |
+| ~~**PO-4**~~ | ~~**メール送信の裏方 (Resend) を準備する**~~ | ~~お客さんのスマホ/Gmailへ通知メールを届ける送信エンジン (無料枠: 月3,000通) と APIキーを用意する。~~ |
+| ~~**PO-5**~~ | ~~**「表(LP)」と「裏方(Resend)」を繋いでテスト送信する**~~ | ~~表のHTMLに鍵と送信先 (`/api/contact`) を入れ、コマンド (`wrangler`) で再公開。実際に送信してスマホ/Gmailへ通知が届くことを通電確認する。~~ |
+| ~~**PO-6**~~ | ~~**納品完了 (招待解除) と次フェーズ判断**~~ | ~~お客さん役の画面から開発者役の招待を削除して安全な納品完了を再現し、ココナラ競合調査 (`PBI-003`) へ進む。~~ |
 
-#### 作業チェックリスト
-- [x] **PO-1**: お客さん役 (`tokuoshi2011@gmail.com`) で Cloudflare 無料アカウントを作成し、開発者役 (`higash2026@gmail.com`) を `Administrator` で招待して承認・開通させる *(2026-12-08 完了)*
-- [x] **PO-2**: 開発者役から Cloudflare Pages へ実サイト (`PJ-006: Get the Gap`) を `wrangler` Direct Upload で公開し、`https://get-the-gap.pages.dev` の正常稼働を確認する *(2026-12-09 完了)*
-- [x] **PO-3**: Cloudflare 管理画面で Turnstile ウィジェット (`ウィジェットを手動で追加` / `Managed`) を発行し、公開URLホスト名 (`get-the-gap.pages.dev`) を登録して `Site Key` / `Secret Key` を取得する *(2026-12-09 完了)*
-- [x] **PO-4**: Resend 無料アカウントを作成し、APIキー (`re_...`) を発行して Bitwarden へ保存する *(2026-12-09 完了)*
-- [x] **PO-5**: `index.html` に `Site Key` を反映し、Cloudflare 環境変数 (`RESEND_API_KEY`, `TURNSTILE_SECRET_KEY` はシークレット / `NOTIFY_EMAIL` はテキスト) を設定後、`npx wrangler pages deploy public` で再デプロイし、実送信→通知メール受信を確認する *(2026-12-09 完了: `https://get-the-gap.pages.dev` にて実証)*
-- [ ] **PO-6**: お客さん役の `Members` 画面から開発者役の招待を削除して納品完了を再現し、所要時間・つまずきを記録してココナラ競合調査 (`PBI-003`) へ進む
+#### ~~作業チェックリスト~~ 完了
+- [x] ~~**PO-1**: お客さん役 (`tokuoshi2011@gmail.com`) で Cloudflare 無料アカウントを作成し、開発者役 (`higash2026@gmail.com`) を `Administrator` で招待して承認・開通させる *(2026-12-08 完了)*~~
+- [x] ~~**PO-2**: 開発者役から Cloudflare Pages へ実サイト (`PJ-006: Get the Gap`) を `wrangler` Direct Upload で公開し、`https://get-the-gap.pages.dev` の正常稼働を確認する *(2026-12-09 完了)*~~
+- [x] ~~**PO-3**: Cloudflare 管理画面で Turnstile ウィジェット (`ウィジェットを手動で追加` / `Managed`) を発行し、公開URLホスト名 (`get-the-gap.pages.dev`) を登録して `Site Key` / `Secret Key` を取得する *(2026-12-09 完了)*~~
+- [x] ~~**PO-4**: Resend 無料アカウントを作成し、APIキー (`re_...`) を発行して Bitwarden へ保存する *(2026-12-09 完了)*~~
+- [x] ~~**PO-5**: `index.html` に `Site Key` を反映し、Cloudflare 環境変数 (`RESEND_API_KEY`, `TURNSTILE_SECRET_KEY` はシークレット / `NOTIFY_EMAIL` はテキスト) を設定後、`npx wrangler pages deploy public` で再デプロイし、実送信→通知メール受信を確認する *(2026-12-09 完了: `https://get-the-gap.pages.dev` にて実証)*~~
+- [x] ~~**PO-6**: お客さん役の `Members` 画面から開発者役の招待を削除して納品完了を再現し、所要時間・つまずきを記録してココナラ競合調査 (`PBI-003`) へ進む~~
 
 ---
 
