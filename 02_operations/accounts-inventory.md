@@ -35,6 +35,7 @@
 | **Bluesky** | `PJ-001` | 自動SNS配信用アカウント・アプリパスワード | 終了 (PJ-001 Archived / 未着手) | `[PJ-001] Bluesky (Today Sale Info)` | `BSKY_HANDLE`, `BSKY_APP_PASSWORD` |
 | **GitHub Pages** (`localbox-tools`) | `PJ-002` | 公開Webツール (`https://kito2718.github.io/localbox-tools/`) / Repo: `https://github.com/kito2718/localbox-tools` | 公開済み | `[共通] GitHub (kito2718)` | - |
 | **BOOTH** (`kito2718 Lab`) | `PJ-002` (汎用) | ショップ (`https://kito2718.booth.pm/`) / 商品: LocalBox Batch Pack (`https://kito2718.booth.pm/items/9305439`, 500円) / 銀行振込・インボイス媒介者交付特例適用 | 公開済み | `[共通] BOOTH / pixiv (kito2718 Lab)` | - |
+| **もしもアフィリエイト** | `PJ-006` (汎用) | 物販「かんたんリンク」用 (`https://get-the-gap.pages.dev`) / 個人アカウント | アカウント審査中 (2026-12-13登録) | `[PJ-006] もしもアフィリエイト` | - |
 
 確認終了 (PJ-001 Archived により確認打ち切り)
 - 楽天WebService
