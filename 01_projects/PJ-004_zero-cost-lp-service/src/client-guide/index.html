@@ -680,37 +680,59 @@
         </div>
         <span class="step-time">目安: 3分</span>
       </div>
+      <div>
+        Cloudflareのページで実施
+      </div>
       <ol class="steps-list">
         <li>Webサイトの公開先となる <strong>Cloudflare</strong> の登録ページを開きます:<br>
           <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">https://dash.cloudflare.com/sign-up</a>
-        </li>
-        <li>受信確認ができるメールアドレス (Googleアカウント推奨) と任意のパスワードを入力して無料登録します。
-          <span class="sub-note">「Continue with Google」で Google ログインを使うこともできます。</span>
+          <span class="sub-note">英語で表示された場合は、右上の言語選択から <span class="ui-path">日本語</span> に切り替え、「私はロボットではありません」チェックが出た場合はチェック、"Sign up"を押下して進みます。</span>
         </li>
       </ol>
 
       <figure class="shot-figure">
-        <img src="./images/01_cloudflare_signup.png" loading="lazy" alt="Cloudflare 無料アカウント作成画面 (メールアドレス入力と Continue with Google)">
+        <img src="./images/01_change_jp.png" loading="lazy" alt="Cloudflare 言語設定の日本語化と人間確認画面">
+        <figcaption class="shot-caption">画面例 00: 英語表示時は右上の言語選択を「日本語」に切り替えます</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="2">
+        <li>受信確認ができるメールアドレス と任意のパスワードを <span class="ui-path">メール</span>・<span class="ui-path">パスワード</span> 欄に入力し、<span class="ui-path">サインアップ</span> をクリックします。
+          <span class="sub-note"><span class="ui-path">Googleで続行</span> ボタンから Google ログインで作成することもできます。(こっちが楽です)</span>
+        </li>
+      </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/01_cloudflare_signup.png" loading="lazy" alt="Cloudflare 無料アカウント作成画面 (Googleで続行・メール・パスワード・サインアップ)">
         <div class="shot-placeholder">
-          <strong>実画面画像スロット 01: Cloudflare Sign up 画面 (未配置)</strong>
-          メールアドレス/パスワード入力欄と「Continue with Google」ボタンのスクリーンショットを配置予定
+          <strong>実画面画像スロット 01: Cloudflare サインアップ画面 (未配置)</strong>
           <div><span class="shot-file">src/client-guide/images/01_cloudflare_signup.png</span></div>
         </div>
-        <figcaption class="shot-caption">画面例 01: Cloudflare 新規登録画面 (Google ログインも選択可)</figcaption>
+        <figcaption class="shot-caption">画面例 01: Googleで続行、またはメールアドレス・パスワードを入力してサインアップ</figcaption>
       </figure>
 
       <ol class="steps-list" start="3">
-        <li>登録メールアドレス宛に届いた確認メール内のリンクをクリックし、メールアドレス認証を完了します。</li>
+        <li>ログイン後のホーム画面上部に <span class="ui-path">利用可能なすべての Cloudflare 機能を有効化</span> の案内が表示され、登録メールアドレス宛に確認メールが届きます。メール内の認証リンクをクリックしてメールアドレス認証を完了してください。
+          <span class="sub-note">メールが届かない場合は、バナー右側の <span class="ui-path">確認メールを再送信</span> をクリックしてください。</span>
+        </li>
       </ol>
 
       <figure class="shot-figure">
-        <img src="./images/02_cloudflare_verify_email.png" loading="lazy" alt="Cloudflare メール認証画面 (Verify email ボタン)">
+        <img src="./images/02_cloudflare_verify_email.png" loading="lazy" alt="Cloudflare ホーム画面とメール認証案内バナー">
         <div class="shot-placeholder">
-          <strong>実画面画像スロット 02: Cloudflare メール認証画面 (未配置)</strong>
-          確認メール内の「Verify email」ボタン、または認証完了後のダッシュボード表示を配置予定
+          <strong>実画面画像スロット 02: Cloudflare メール認証案内画面 (未配置)</strong>
           <div><span class="shot-file">src/client-guide/images/02_cloudflare_verify_email.png</span></div>
         </div>
-        <figcaption class="shot-caption">画面例 02: 受信メール内の認証リンクをクリックして登録完了</figcaption>
+        <figcaption class="shot-caption">画面例 02: 確認メールの認証リンクをクリックして登録完了 (左下「アカウントを管理 → 設定」から次の手順へ進みます)</figcaption>
+      </figure>
+
+      <figure class="shot-figure">
+        <img src="./images/03_receive_ email.png" loading="lazy" alt="Cloudflare ホーム画面とメール認証案内バナー">
+        <figcaption class="shot-caption">画面例 02: 確認メールの認証リンクをクリックして登録完了 (左下「アカウントを管理 → 設定」から次の手順へ進みます)</figcaption>
+      </figure>
+
+      <figure class="shot-figure">
+        <img src="./images/04_receied_email_and_check_it.png" loading="lazy" alt="Cloudflare ホーム画面とメール認証案内バナー">
+        <figcaption class="shot-caption">画面例 02: 確認メールの認証リンクをクリックして登録完了 (左下「アカウントを管理 → 設定」から次の手順へ進みます)</figcaption>
       </figure>
 
       <div class="callout callout-ok">
@@ -719,7 +741,7 @@
       </div>
       <label class="check-box">
         <input type="checkbox" class="step-check" data-step="step1">
-        Step 1 完了: Cloudflare 無料アカウントを作成し、メール認証まで済んだ
+        Step 1 完了: Cloudflare 無料アカウントを作成し、メール認証まで完了
       </label>
     </section>
 
@@ -727,102 +749,70 @@
       <div class="step-header">
         <div>
           <span class="step-label">公開前準備 / Step 2</span>
-          <h2>制作者を「メンバー招待」して代理公開を許可する</h2>
+          <h2>制作者(弊社のメールアドレス)を「メンバー招待」して代理公開を許可する</h2>
         </div>
         <span class="step-time">目安: 3分</span>
       </div>
-      <p>パスワードを教えていただく代わりに、制作者へ「サイト公開作業だけを行える権限」を一時的に付与します。</p>
+      <p>制作者(弊社のメールアドレス)へ「サイト公開作業だけを行える権限」を一時的に付与します。<br/><em>※パスワードを教えていただく代わりの作業となります。</em></p>
       <ol class="steps-list">
-        <li>Cloudflare 管理画面へログインし、左メニューの <span class="ui-path">Settings (管理)</span> → <span class="ui-path">Members (メンバー)</span> → <span class="ui-path">All members</span> を開きます。</li>
-        <li>右上の青いボタン <span class="ui-path">Invite members</span> をクリックします。</li>
+        <li>Cloudflare 管理画面の左メニュー下部 <span class="ui-path">アカウントを管理</span> → <span class="ui-path">設定</span> を開き、左サイドバーの <span class="ui-path">アカウント設定</span> 内にある <span class="ui-path">Access management</span> → <span class="ui-path">Account members</span> をクリックします。</li>
+        <li>画面右上の青いボタン <span class="ui-path">+ メンバーを招待</span> をクリックします。</li>
       </ol>
 
       <figure class="shot-figure">
-        <img src="./images/03_cloudflare_members_menu.png" loading="lazy" alt="Cloudflare Members 画面と Invite members ボタン">
+        <img src="./images/02_cloudflare_members_menu.png" loading="lazy" alt="Cloudflare Account members 画面と + メンバーを招待ボタン">
         <div class="shot-placeholder">
-          <strong>実画面画像スロット 03: Cloudflare Settings &gt; Members 画面 (未配置)</strong>
-          左メニュー経路と右上「Invite members」ボタンのスクリーンショットを配置予定
+          <strong>実画面画像スロット 03: Cloudflare Account members 画面 (未配置)</strong>
           <div><span class="shot-file">src/client-guide/images/03_cloudflare_members_menu.png</span></div>
         </div>
-        <figcaption class="shot-caption">画面例 03: Settings → Members → All members → Invite members</figcaption>
+        <figcaption class="shot-caption">画面例 03: 左ペイン → 設定を押下</figcaption>
+      </figure>
+
+      <figure class="shot-figure">
+        <img src="./images/03_cloudflare_members_menu.png" loading="lazy" alt="Cloudflare Account members 画面と + メンバーを招待ボタン">
+        <figcaption class="shot-caption">画面例 03: Access management → Account members → + メンバーを招待</figcaption>
       </figure>
 
       <ol class="steps-list" start="3">
-        <li><strong>Add email addresses</strong> 欄に、ココナラのトークルームでご案内した <strong>制作者のメールアドレス</strong> を入力します。</li>
+        <li><span class="ui-path">メールアドレスを追加する</span> 欄に、弊社担当からご案内した <strong>制作者(弊社のメールアドレス)</strong> を入力し、下の <span class="ui-path">権限ポリシーを追加する</span> にある検索欄 (<span class="ui-path">ロール名で検索...</span>) に <span class="ui-path">Administrator</span> と入力します。</li>
       </ol>
 
       <figure class="shot-figure">
-        <img src="./images/04_cloudflare_invite_email.png" loading="lazy" alt="Cloudflare Add email addresses 入力欄">
+        <img src="./images/04_cloudflare_invite_email.png" loading="lazy" alt="Cloudflare メンバーを招待画面 (メールアドレスを追加する・ロール名で検索)">
         <div class="shot-placeholder">
           <strong>実画面画像スロット 04: 招待メールアドレス入力画面 (未配置)</strong>
-          Add email addresses 欄へ制作者アドレスを入力する画面を配置予定
           <div><span class="shot-file">src/client-guide/images/04_cloudflare_invite_email.png</span></div>
         </div>
-        <figcaption class="shot-caption">画面例 04: トークルームでお知らせした制作者メールアドレスを入力</figcaption>
+        <figcaption class="shot-caption">画面例 04: 「メールアドレスを追加する」欄に入力後、「ロール名で検索...」で絞り込みます</figcaption>
       </figure>
 
       <ol class="steps-list" start="4">
-        <li><strong>Add permission policies</strong> の検索欄に <span class="ui-path">Administrator</span> と入力し、<strong><span class="ui-path">Administrator</span> のスイッチだけを ON</strong> にします。</li>
-        <li>画面下部の <span class="ui-path">Create policy</span> → <span class="ui-path">Invite members</span> をクリックして招待を送信します。</li>
+        <li>絞り込まれた一覧から、<strong><span class="ui-path">Administrator</span> のスイッチだけを ON</strong> にします。</li>
+        <li><span class="ui-path">ポリシーを作成</span> → 画面右下の <span class="ui-path">メンバーを招待</span> をクリックして招待を送信します。</li>
+        <div class="callout callout-danger">
+          <span class="callout-title">絶対 NG のご注意</span>
+          一覧上部の <strong>全体的なロール (0/33)</strong> 一括スイッチや <strong>Super Administrator - All Privileges</strong> (Super Admin...) は絶対に ON にしないでください (お客さまの請求情報やアカウント管理権限まで制作者(弊社)に渡ってしまうのを防ぐためです)。
+        </div>
       </ol>
 
       <figure class="shot-figure">
         <img src="./images/05_cloudflare_admin_only.png" loading="lazy" alt="Cloudflare Administrator のみ ON にする権限設定画面">
         <div class="shot-placeholder">
-          <strong>実画面画像スロット 05: Add permission policies 権限設定画面 (未配置)</strong>
-          Administrator 検索＋該当スイッチのみ ON (Overall roles 33/33 等は OFF) の画面を配置予定
+          <strong>実画面画像スロット 05: 権限ポリシーを追加する 画面 (未配置)</strong>
           <div><span class="shot-file">src/client-guide/images/05_cloudflare_admin_only.png</span></div>
         </div>
-        <figcaption class="shot-caption">画面例 05: Administrator のみ ON にし、一括スイッチは触らない</figcaption>
+        <figcaption class="shot-caption">画面例 05: Administrator のみ ON にし、「ポリシーを作成 → メンバーを招待」をクリックします</figcaption>
       </figure>
-
-      <div class="svg-box">
-        <svg viewBox="0 0 760 280" width="100%" role="img" aria-label="Cloudflare メンバー招待時の権限設定補助図解">
-          <rect x="0" y="0" width="760" height="280" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <rect x="0" y="0" width="760" height="40" rx="10" fill="#0f172a"/>
-          <rect x="0" y="28" width="760" height="12" fill="#0f172a"/>
-          <text x="20" y="25" fill="#ffffff" font-size="14" font-weight="700" font-family="sans-serif">権限設定の要点図解: Settings &gt; Members &gt; Invite members</text>
-
-          <text x="24" y="68" fill="#0f172a" font-size="13" font-weight="700" font-family="sans-serif">1. Add email addresses</text>
-          <rect x="24" y="76" width="330" height="32" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
-          <text x="34" y="96" fill="#475569" font-size="12" font-family="monospace">トークルームでご案内した制作者アドレスを入力</text>
-
-          <text x="24" y="134" fill="#0f172a" font-size="13" font-weight="700" font-family="sans-serif">2. Add permission policies (検索欄に Administrator と入力)</text>
-          <rect x="24" y="142" width="330" height="30" rx="6" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5"/>
-          <text x="34" y="161" fill="#0f172a" font-size="12" font-family="monospace">Administrator</text>
-
-          <rect x="24" y="182" width="330" height="48" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-          <text x="36" y="203" fill="#065f46" font-size="13" font-weight="700" font-family="sans-serif">Administrator</text>
-          <text x="36" y="220" fill="#047857" font-size="11" font-family="sans-serif">この1つだけスイッチを ON にする (推奨)</text>
-          <rect x="296" y="194" width="44" height="22" rx="11" fill="#10b981"/>
-          <circle cx="328" cy="205" r="8" fill="#ffffff"/>
-
-          <rect x="385" y="64" width="350" height="166" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
-          <text x="402" y="88" fill="#991b1b" font-size="14" font-weight="700" font-family="sans-serif">絶対 NG: 以下は ON にしないでください</text>
-          <rect x="402" y="102" width="316" height="44" rx="6" fill="#ffffff" stroke="#fca5a5"/>
-          <text x="414" y="121" fill="#991b1b" font-size="12" font-weight="700" font-family="sans-serif">Overall roles 33/33 (一括全権限スイッチ)</text>
-          <text x="414" y="137" fill="#7f1d1d" font-size="11" font-family="sans-serif">請求情報やメンバー削除権限まで渡ってしまいます</text>
-
-          <rect x="402" y="156" width="316" height="44" rx="6" fill="#ffffff" stroke="#fca5a5"/>
-          <text x="414" y="175" fill="#991b1b" font-size="12" font-weight="700" font-family="sans-serif">Super Administrator - All Privileges</text>
-          <text x="414" y="191" fill="#7f1d1d" font-size="11" font-family="sans-serif">アカウント最高権限のため選択しないでください</text>
-
-          <rect x="24" y="242" width="210" height="26" rx="6" fill="#0f4c81"/>
-          <text x="129" y="259" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">Create policy -&gt; Invite members</text>
-        </svg>
-        <p class="svg-caption">補助図解: 検索欄で「Administrator」だけを検索し、該当スイッチ1つのみを ON にして招待を送信します。</p>
-      </div>
-
-      <div class="callout callout-danger">
-        <span class="callout-title">絶対 NG のご注意</span>
-        一覧上部の <strong>Overall roles 33/33</strong> 一括スイッチや <strong>Super Administrator - All Privileges</strong> は絶対に ON にしないでください (お客さまの請求情報やアカウント管理権限まで制作者に渡ってしまうのを防ぐためです)。
-      </div>
 
       <label class="check-box">
         <input type="checkbox" class="step-check" data-step="step2">
-        Step 2 完了: Administrator のみ ON にして制作者へ招待を送信した
+        Step 2 完了: Administrator のみ ON にして制作者(弊社)へ招待を送信完了
       </label>
     </section>
+
+    <div>
+    Resendのページで実施
+    </div>
 
     <section class="card" id="step3">
       <div class="step-header">
@@ -834,8 +824,9 @@
       </div>
       <p>お問い合わせフォームに入力された内容を、お客さまのメール受信トレイへ届けるための送信サービス (月3,000通・1日100通まで無料、クレカ不要) を準備します。</p>
       <ol class="steps-list">
-        <li><strong>Resend</strong> の公式サイトを開き、無料アカウントを作成します:<br>
-          <a href="https://resend.com/" target="_blank" rel="noopener noreferrer">https://resend.com/</a>
+        <li><strong>Resend</strong> の公式サイトを開き、<span class="ui-path">Create a Resend account</span> 画面から無料アカウントを作成します:<br>
+          <a href="https://resend.com/signup" target="_blank" rel="noopener noreferrer">https://resend.com/signup</a>
+          <span class="sub-note"><span class="ui-path">Log in with Google</span>、または <span class="ui-path">Email</span>・<span class="ui-path">Password</span> を入力して <span class="ui-path">Create account</span> をクリックします。</span>
         </li>
       </ol>
 
@@ -843,49 +834,56 @@
         <img src="./images/06_resend_signup.png" loading="lazy" alt="Resend サインアップ画面">
         <div class="shot-placeholder">
           <strong>実画面画像スロット 06: Resend サインアップ画面 (未配置)</strong>
-          Resend 公式サイトのアカウント登録ボタン・サインアップ画面を配置予定
           <div><span class="shot-file">src/client-guide/images/06_resend_signup.png</span></div>
         </div>
-        <figcaption class="shot-caption">画面例 06: Resend 公式サイトから無料アカウントを作成</figcaption>
+        <figcaption class="shot-caption">画面例 06: Resend 登録画面で Google またはメールアドレスから無料アカウントを作成</figcaption>
       </figure>
 
       <ol class="steps-list" start="2">
-        <li>左メニューの <span class="ui-path">API Keys</span> → <span class="ui-path">Create API Key</span> をクリックします。</li>
-        <li>以下の内容を入力して発行します:
+        <li>ログイン後、左メニューの <span class="ui-path">API keys</span> → 右上の <span class="ui-path">+ Create API key</span> をクリックします。</li>
+        <li><span class="ui-path">Add API Key</span> モーダルで以下を設定し、左下の <span class="ui-path">Add</span> をクリックします:
           <ul>
-            <li><strong>Name</strong>: 分かりやすい名前 (例: <span class="ui-path">lp-contact-form</span>)</li>
+            <li><strong>Name</strong>: 分かりやすい名前にしてください (例: <span class="ui-path">ランニングコスト0円</span>)</li>
             <li><strong>Permission</strong>: 必ず <strong><span class="ui-path">Sending access</span></strong> (最小権限) を選択</li>
+            <li><strong>Domain</strong>: デフォルトの <span class="ui-path">All domains</span> のままでOK</li>
           </ul>
         </li>
       </ol>
 
       <figure class="shot-figure">
-        <img src="./images/07_resend_create_api_key.png" loading="lazy" alt="Resend Create API Key モーダル (Sending access 選択)">
+        <img src="./images/07_resend_create_api_key.png" loading="lazy" alt="Resend Add API Key モーダル (Sending access 選択)">
         <div class="shot-placeholder">
-          <strong>実画面画像スロット 07: Resend API Key 作成モーダル (未配置)</strong>
-          Name 欄と Permission「Sending access」選択状態のスクリーンショットを配置予定
+          <strong>実画面画像スロット 07: Resend Add API Key モーダル (未配置)</strong>
           <div><span class="shot-file">src/client-guide/images/07_resend_create_api_key.png</span></div>
         </div>
-        <figcaption class="shot-caption">画面例 07: Permission は必ず「Sending access」を選択して作成</figcaption>
+        <figcaption class="shot-caption">画面例 07: Permission は必ず「Sending access」を選択して Add をクリック</figcaption>
       </figure>
 
       <ol class="steps-list" start="4">
-        <li>画面に表示された <span class="ui-path">re_</span> から始まる英数字 (APIキー) をコピーし、お客さま自身のメモ帳等へ控えたうえで、ココナラのトークルームへ貼り付けてお知らせください。</li>
+        <li><span class="ui-path">View API Key</span> 画面が開いたら、<span class="ui-path">API Key</span> 欄右端の <strong>コピーアイコン</strong> を押して <span class="ui-path">re_</span> から始まる英数字 (APIキー) をコピーし、メモ帳等へ控えたうえで <span class="ui-path">Done</span> を押し、制作者(弊社)へお知らせください。</li>
       </ol>
 
       <figure class="shot-figure">
-        <img src="./images/08_resend_api_key_copy.png" loading="lazy" alt="Resend API Key コピー画面 (1回のみ表示)">
+        <img src="./images/08_resend_api_key_copy.png" loading="lazy" alt="Resend View API Key コピー画面 (1回のみ表示)">
         <div class="shot-placeholder">
-          <strong>実画面画像スロット 08: Resend API Key コピー画面 (未配置)</strong>
-          作成直後1回のみ表示される APIキー確認・Copy ボタン画面 (実キーはモザイク) を配置予定
+          <strong>実画面画像スロット 08: Resend View API Key 画面 (未配置)</strong>
           <div><span class="shot-file">src/client-guide/images/08_resend_api_key_copy.png</span></div>
         </div>
-        <figcaption class="shot-caption">画面例 08: 発行直後に Copy を押して控えてください (1回のみ表示)</figcaption>
+        <figcaption class="shot-caption">画面例 08: 発行直後にコピーアイコンを押して控えてください (1回のみ表示)</figcaption>
+      </figure>
+
+      <figure class="shot-figure">
+        <img src="./images/08-2_resend_api_key_copy_raw.png" loading="lazy" alt="Resend View API Key コピー画面 (1回のみ表示)">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット 08: Resend View API Key 画面 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/08_resend_api_key_copy.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面例 08: 発行直後にコピーアイコンを押して控えてください (1回のみ表示)</figcaption>
       </figure>
 
       <div class="callout callout-warn">
         <span class="callout-title">ご注意: APIキーは「作成直後の1回」しか表示されません</span>
-        画面を閉じると二度と同じキーを確認できなくなります。コピーし忘れた場合は、Resend 画面で古いキーを削除 (Revoke) し、新しく作り直せば問題ありません。
+        <span class="ui-path">Done</span> を押して画面を閉じると二度と同じキーを確認できなくなります (You can only see this key once. Store it safely.)。コピーし忘れた場合は、API keys 一覧の該当キー右端「...」→ <span class="ui-path">Delete API key</span> で削除し、新しく作り直せば問題ありません。
       </div>
 
       <div class="callout callout-ok">
@@ -895,7 +893,7 @@
 
       <div class="template-wrap">
         <div class="template-head">
-          <strong>トークルーム返信テンプレート (コピペ用):</strong>
+          <strong>弊社への返信テンプレート (コピペ用):</strong>
           <button type="button" class="btn copy-btn" id="copyTemplateBtn">テンプレートをコピー</button>
         </div>
         <pre class="share-template" id="shareTemplate">Cloudflare のメンバー招待を送信しました。
@@ -914,33 +912,34 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
       <div class="step-header">
         <div>
           <span class="step-label">納品完了時 / Step 4</span>
-          <h2>制作者のメンバー招待を解除して安全に引き渡しを完了する</h2>
+          <h2>制作者(弊社のメールアドレス)のメンバー招待を解除して安全に引き渡しを完了する</h2>
         </div>
         <span class="step-time">目安: 1分</span>
       </div>
-      <p>LPの公開とテストメール受信をご確認いただいたあと、最後に制作者のアクセス権限を削除して納品完了となります。</p>
+      <p>LPの公開とテストメール受信をご確認いただいたあと、最後に制作者(弊社)のアクセス権限を削除して納品完了となります。</p>
       <ol class="steps-list">
-        <li>Cloudflare 管理画面の左メニュー <span class="ui-path">Settings (管理)</span> → <span class="ui-path">Members (メンバー)</span> → <span class="ui-path">All members</span> を開きます。</li>
-        <li>一覧から制作者のメールアドレスの行を探し、削除 (<span class="ui-path">Remove</span> / 削除) を実行します。</li>
+        <li>Cloudflare 管理画面の左メニュー <span class="ui-path">アカウントを管理</span> → <span class="ui-path">設定</span> → <span class="ui-path">Access management</span> → <span class="ui-path">Account members</span> を開きます。</li>
+        <li>一覧から制作者(弊社のメールアドレス)の行を探し、右端の <span class="ui-path">...</span> ボタンからメンバー削除/権限解除を実行します。
+          <span class="sub-note">※見本画像はご自身のアカウント行を開いた状態のため赤字項目が「アカウントを離れる」となっていますが、招待した制作者(弊社のメールアドレス)行の同位置メニューから削除を実行できます。</span>
+        </li>
       </ol>
 
       <figure class="shot-figure">
-        <img src="./images/09_cloudflare_remove_member.png" loading="lazy" alt="Cloudflare All members 削除操作画面">
+        <img src="./images/09_cloudflare_remove_member.png" loading="lazy" alt="Cloudflare Account members 削除メニュー画面">
         <div class="shot-placeholder">
           <strong>実画面画像スロット 09: Cloudflare メンバー削除画面 (未配置)</strong>
-          All members 一覧から制作者行の「Remove / 削除」を実行する画面を配置予定
           <div><span class="shot-file">src/client-guide/images/09_cloudflare_remove_member.png</span></div>
         </div>
-        <figcaption class="shot-caption">画面例 09: All members から制作者アカウントを削除して納品完了</figcaption>
+        <figcaption class="shot-caption">画面例 09: Account members から制作者(弊社のメールアドレス)行の「...」メニューを開いて削除し納品完了</figcaption>
       </figure>
 
       <div class="callout callout-ok">
         <span class="callout-title">納品後の安全性と将来の保守について</span>
-        削除が完了した瞬間から、制作者はお客さまの Cloudflare 管理画面や公開サイトへ一切アクセスできなくなります。将来「文言を差し替えたい」「別ページを追加したい」など保守をご依頼いただく場合も、Step 2 と同じ手順で再度ご招待いただければ安全に作業を再開できます。
+        削除が完了した瞬間から、制作者(弊社)はお客さまの Cloudflare 管理画面や公開サイトへ一切アクセスできなくなります。将来「文言を差し替えたい」「別ページを追加したい」など保守をご依頼いただく場合も、Step 2 と同じ手順で再度ご招待いただければ安全に作業を再開できます。
       </div>
       <label class="check-box">
         <input type="checkbox" class="step-check" data-step="step4">
-        Step 4 完了: 納品確認後に制作者のメンバー権限を削除した
+        Step 4 完了: 納品確認後に制作者(弊社)のメンバー権限を削除した
       </label>
     </section>
 
@@ -969,7 +968,7 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
 
       <details class="faq-item">
         <summary>Q. Resend の APIキー画面をうっかり閉じてしまい、控え忘れました。</summary>
-        <p>セキュリティ上、同じキーの再表示はできません。左メニュー「API Keys」から該当キーを削除 (Revoke) したうえで、もう一度「Create API Key」から作り直していただければ大丈夫です。</p>
+        <p>セキュリティ上、同じキーの再表示はできません。左メニュー「API keys」から該当キー右端の「...」→「Delete API key」で削除したうえで、もう一度「+ Create API key」から作り直していただければ大丈夫です。</p>
       </details>
     </section>
 

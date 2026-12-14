@@ -14,7 +14,7 @@
 | ID | 検証項目 | 本番ネット無料枠でのテスト対象 | 実現性 | 実測工数 | 本体 / OP 採否 | ステータス |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: |
 | **`V-00`** | **Cloudflare Pages LP一式**<br/>*(Pages + Functions + Turnstile + Resend + 代理公開/解除)* | 実サイト [`get-the-gap.pages.dev`](https://get-the-gap.pages.dev) にて本番通電・通知メール受信・招待解除/再招待復帰を実証 | **◎** | 基盤構築済 *(案件あたり設定約20〜30分)* | **枠①・枠② 標準基盤** | **完了 (2026-12-13)** |
-| **`V-01`** | **アカウント作成・メンバー招待の顧客向け説明ページ** | ガイド (`src/client-guide/index.html`) を Cloudflare Pages 無料枠へ公開し、スマホ/PC実機・PDF保存を確認 | **○** *(見込)* | 顧客案内 **約1分/件** *(DESIGN.md＋MD正本＋HTML改修済・スクショ9枚待ち)* | **本体標準** | **HTML `DESIGN.md` 準拠改修済 (POスクショ9枚配置待ち → Pages公開確認)** |
+| **`V-01`** | **アカウント作成・メンバー招待の顧客向け説明ページ** | ガイド (`src/client-guide/index.html`) を Cloudflare Pages 無料枠へ公開し、スマホ/PC実機・PDF保存を確認 | **○** *(見込)* | 顧客案内 **約1分/件** *(実画面スクショ9枚＋日本語化補足1枚を撮影/モザイク/赤枠加工済・MD/HTML同期完了 → Pages公開確認待ち)* | **本体標準** | **実画面スクショ10枚配置＆UI表記同期済 (Cloudflare Pages 公開・実機表示確認待ち)** |
 | **`V-02`** | **GAS＋スプレッドシート連携 (サンクス自動返信)** *(プラン③)* | 実 Google アカウントへ GAS 配備＋Cloudflare Pages から CORS 回避送信・シート記録・未確認アプリ警告突破を検証 | - | *(未計測)* | **本体標準 (条件付)** *(顧客自力Google設定時のみ)* | 未着手 |
 | **`V-03`** | **内部SEO・高速化＋OGP画像/ファビコンのAI半自動生成** | Cloudflare Pages 上で `JSON-LD`/`sitemap.xml`/`robots.txt`/WebP/OGP/`favicon` 反映＆ PageSpeed・OGP確認 | - | *(未計測)* | **本体標準** | 未着手 |
 | **`V-04`** | **LP制作一式＋埋め込み＋要相談UIのAI生成タイムトライアル** | 枠②一式＋マップ/動画埋め込み＋要相談UI (固定CTA/`tel:`/FAQ/404) を AI 生成→ Cloudflare Pages 本番公開して時間計測 | - | *(未計測)* | **枠②本体 / 一部要相談** *(75,000円採算確認)* | 未着手 |
@@ -31,13 +31,13 @@
 
 ### V-01: アカウント作成・メンバー招待の顧客向け説明ページ作成
 - **検証内容 (本番ネット無料枠でのテスト方法)**: 非エンジニアの顧客がパスワードを預けずに、Cloudflare 無料アカウント作成・メンバー招待 (`Administrator` のみON)・Resend 無料アカウント作成と APIキー (`Sending access`) 発行・納品後のメンバー削除まで自力で迷わず完了できる説明ページを作成する。先に [`./DESIGN.md`](./DESIGN.md) で見た目・ライト/ダーク・法務ルールを確定したうえで、Markdown 正本 ([`./src/client-guide/client-setup-guide.md`](./src/client-guide/client-setup-guide.md)) と [`./src/client-guide/index.html`](./src/client-guide/index.html) に9枚の画像スロット (`images/01_〜09_.png`) を整備し、実画面スクリーンショット配置後に **Cloudflare Pages 無料枠へ実公開したうえで、PC/スマホ実機表示・画像視認性・印刷/PDF保存・案内工数を検証する**。
-- **検証結果 (実現性 / 実測工数 / 本体・OP判定)**: **`DESIGN.md` 作成＆HTML改修・自動チェック完了 (`2026-12-13`) / POスクショ9枚配置・Pages公開確認待ち**
+- **検証結果 (実現性 / 実測工数 / 本体・OP判定)**: **`DESIGN.md`・MD/HTML・実画面スクリーンショット10枚 (`001_change_jp.png`＋`01_〜09_.png`) 撮影・モザイク・赤枠加工・UI表記同期完了 (`2026-12-14`) / Cloudflare Pages 実機公開確認待ち**
   - 整備成果物:
     - [`./DESIGN.md`](./DESIGN.md): `src/client-guide/index.html` の見た目ベース＋`PJ-006/DESIGN.md` 準拠ルール (ライト基本＋OS自動ダーク＆手動切替、FOUC防止、9枚画像スロット仕様、法務・誠実表記チェック) を明文化。
-    - [`./src/client-guide/client-setup-guide.md`](./src/client-guide/client-setup-guide.md) & [`./src/client-guide/images/README.md`](./src/client-guide/images/README.md): POが文言調整・9枚のスクショを配置できる正本と画像置き場。
-    - [`./src/client-guide/index.html`](./src/client-guide/index.html): `DESIGN.md` 準拠へ改修 (テーマ切替・9枚画像スロット＋未配置時フォールバック・コピーボタン追加・PO修正文言反映)。Node.js 自動検証は全項目 PASS。
+    - [`./src/client-guide/client-setup-guide.md`](./src/client-guide/client-setup-guide.md) & [`./src/client-guide/images/README.md`](./src/client-guide/images/README.md): 実機確認で取得した Cloudflare / Resend の正確な UI ラベルへ更新し、実画面スクショ `01_〜09_.png` (個人情報・APIキーモザイク＋赤枠強調済み)＋[`./src/client-guide/001_change_jp.png`](./src/client-guide/001_change_jp.png) を配置完了。
+    - [`./src/client-guide/index.html`](./src/client-guide/index.html): `DESIGN.md` 準拠＆実画面日本語 UI ラベル・補助SVG・10枚のスクショ参照を同期完了 (テスト用 Resend APIキーは撮影直後に `Delete API key` で即時失効済み)。
   - 工数見通し: 案件ごとの案内はガイドURL共有またはPDF送付の **約1分/件** のみ (本体標準採用で問題なし)。
-  - 残作業 (本番ネット無料枠テストまで): ①POにて実画面スクショ9枚 (`01_〜09_.png`) を `src/client-guide/images/` へ配置 → ②Cloudflare Pages テストプロジェクトへデプロイし、実URL (`https://*.pages.dev`) をスマホ・PCブラウザで確認する。
+  - 残作業 (本番ネット無料枠テストまで): Cloudflare Pages テストプロジェクトへデプロイし、実URL (`https://*.pages.dev`) をスマホ・PCブラウザ・PDF保存で確認する。
 - **再現手順 (確立状況 / 仮手順)**:
   1. 受注後、本番公開済みのガイドURL (`noindex`) またはブラウザから「印刷 / PDF保存」したPDFファイルを、制作者の招待用メールアドレスとあわせてココナラのトークルームへ送付する。
   2. お客さまにガイドの **Step 1〜3** (Cloudflare登録 → `Administrator` のみONでメンバー招待 → Resend登録と `Sending access` APIキー発行) を実施してもらい、ガイド内のコピペ枠でAPIキーと通知先メールを共有してもらう。

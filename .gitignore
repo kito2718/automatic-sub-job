@@ -235,3 +235,6 @@ __marimo__/
 
 # PJ-011 local reference SNS posts (copyright protection: never commit raw posts)
 01_projects/PJ-011_sns-style-generation/reference_posts/
+
+# PJ-004 raw screenshots (unredacted PII - never commit)
+01_projects/PJ-004_zero-cost-lp-service/src/client-guide/raw_shots/
