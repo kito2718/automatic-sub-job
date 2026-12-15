@@ -1,10 +1,13 @@
 /**
  * PJ-004 Zero-Cost LP Contact Form Handler (Google Apps Script)
  *
- * Script Properties required:
- * - SPREADSHEET_ID: Target Google Spreadsheet ID
+ * Script Properties:
+ * - SPREADSHEET_ID: Target Google Spreadsheet ID (optional if bound to a Spreadsheet)
  * - NOTIFY_EMAIL: Recipient email address for admin notification (optional if logging only)
  * - TURNSTILE_SECRET_KEY: Cloudflare Turnstile secret key (optional; verifies token when set)
+ * - AUTO_REPLY_ENABLED: Set 'false' to disable sender thank-you auto-reply (default: enabled)
+ * - BRAND_NAME: Sender display name / subject label for thank-you auto-reply
+ * - REPLY_TO_EMAIL: Reply-To address for auto-reply (falls back to NOTIFY_EMAIL)
  */
 
 const SHEET_NAME = 'Inquiries';
@@ -54,12 +57,13 @@ function doPost(e) {
     }
 
     const spreadsheetId = props.getProperty('SPREADSHEET_ID');
-    if (!spreadsheetId) {
+    const ss = resolveSpreadsheet(spreadsheetId);
+    if (!ss) {
       return jsonResponse({ ok: false, error: 'SPREADSHEET_ID is not configured.' });
     }
 
     const timestamp = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm:ss');
-    appendInquiryRow(spreadsheetId, [timestamp, name, email, company, message, source]);
+    appendInquiryRow(ss, [timestamp, name, email, company, message, source]);
 
     const notifyEmail = props.getProperty('NOTIFY_EMAIL');
     const mailResult = sendNotificationSafely(notifyEmail, {
@@ -71,11 +75,29 @@ function doPost(e) {
       source,
     });
 
+    const autoReplyResult = sendAutoReplySafely(
+      {
+        timestamp,
+        name,
+        email,
+        company,
+        message,
+        source,
+      },
+      {
+        enabled: String(props.getProperty('AUTO_REPLY_ENABLED') || 'true').toLowerCase() !== 'false',
+        brandName: String(props.getProperty('BRAND_NAME') || 'お問い合わせ窓口').trim(),
+        replyTo: String(props.getProperty('REPLY_TO_EMAIL') || notifyEmail || '').trim(),
+      }
+    );
+
     return jsonResponse({
       ok: true,
       recorded: true,
       mailSent: mailResult.sent,
       mailNote: mailResult.note,
+      autoReplySent: autoReplyResult.sent,
+      autoReplyNote: autoReplyResult.note,
     });
   } catch (err) {
     return jsonResponse({
@@ -107,8 +129,14 @@ function verifyTurnstile(secret, token) {
   return Boolean(body && body.success === true);
 }
 
-function appendInquiryRow(spreadsheetId, rowValues) {
-  const ss = SpreadsheetApp.openById(spreadsheetId);
+function resolveSpreadsheet(spreadsheetId) {
+  if (spreadsheetId) {
+    return SpreadsheetApp.openById(spreadsheetId);
+  }
+  return SpreadsheetApp.getActiveSpreadsheet();
+}
+
+function appendInquiryRow(ss, rowValues) {
   let sheet = ss.getSheetByName(SHEET_NAME);
 
   if (!sheet) {
@@ -157,6 +185,57 @@ function sendNotificationSafely(notifyEmail, data) {
     return {
       sent: false,
       note: mailErr && mailErr.message ? mailErr.message : 'Mail send failed',
+    };
+  }
+}
+
+function sendAutoReplySafely(data, config) {
+  if (!config || config.enabled === false) {
+    return { sent: false, note: 'AUTO_REPLY_ENABLED is false' };
+  }
+
+  try {
+    const remainingQuota = MailApp.getRemainingDailyQuota();
+    if (remainingQuota <= 0) {
+      return { sent: false, note: 'Daily MailApp quota exhausted (auto-reply skipped)' };
+    }
+
+    const brandName = config.brandName || 'お問い合わせ窓口';
+    const subject = '【自動返信】お問い合わせありがとうございます (' + brandName + ')';
+    const body = [
+      data.name + ' 様',
+      '',
+      'このたびはお問い合わせいただきありがとうございます。',
+      '以下の内容で受け付けいたしました。担当者より改めてご連絡いたします。',
+      '',
+      '----------------------------------------',
+      '受付日時: ' + data.timestamp,
+      'お名前: ' + data.name,
+      '屋号・会社名: ' + (data.company || '(未入力)'),
+      'ご相談内容:',
+      data.message,
+      '----------------------------------------',
+      '',
+      '※本メールは送信専用システムからの自動返信です。',
+      brandName,
+    ].join('\n');
+
+    const mailOptions = {
+      to: data.email,
+      name: brandName,
+      subject: subject,
+      body: body,
+    };
+    if (config.replyTo) {
+      mailOptions.replyTo = config.replyTo;
+    }
+
+    MailApp.sendEmail(mailOptions);
+    return { sent: true, note: 'sent' };
+  } catch (replyErr) {
+    return {
+      sent: false,
+      note: replyErr && replyErr.message ? replyErr.message : 'Auto-reply send failed',
     };
   }
 }

@@ -150,6 +150,9 @@ test("index.html and contact_form_handler.gs contain essential integration marke
   assert.match(gs, /function doPost\(e\)/);
   assert.match(gs, /verifyTurnstile/);
   assert.match(gs, /MailApp\.getRemainingDailyQuota/);
+  assert.match(gs, /sendAutoReplySafely/);
+  assert.match(gs, /AUTO_REPLY_ENABLED/);
+  assert.match(gs, /getActiveSpreadsheet/);
 });
 
 test("submitInquiry posts application/json to Pages Function endpoint", async () => {

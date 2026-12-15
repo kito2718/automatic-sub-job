@@ -1,59 +1,51 @@
-# [PJ-004] 商用ゼロコストLP 制作・納品 手順書 (`SERVICE_OPERATIONS_RUNBOOK`)
+# [PJ-004/PJ-005共用] ランニングコスト0円サイト 作業手順書(`SERVICE_OPERATIONS_RUNBOOK`)
 
-- **最終検証日**: 2026-12-09 (実サイト `https://get-the-gap.pages.dev` にて全工程通電・メール受信確認済) / 2026-12-13 (Phase 7 招待解除・アクセス不可・再招待復帰まで実証済) / 2026-12-14 (`V-01` 顧客向け準備ガイド [`https://kito2718-lp-guide.pages.dev/`](https://kito2718-lp-guide.pages.dev/) 本番公開・実機表示確認済)
-- **目的**: 検証を完了して確立された本番の制作・公開・納品手順書です。2026年時点の最新 Cloudflare 日本語UI・`wrangler` CLI・Turnstile・Resend を用い、**お客さんのパスワードを一切預からず**、月額維持費0円のLP/Webサイトを代理構築し、安全に引き渡すための再現マニュアルとして運用します。
+- **目的**: 本番への設置手順書です。
   *(※商品化前の未検証項目 `V-01`〜`V-10` の実現性・工数まとめは [`POC_SUMMARY_REPORT.md`](./POC_SUMMARY_REPORT.md) で管理し、検証が完了して手順が確立した項目から順次この手順書へ昇格させます)*
 
 ---
 
 ## 0. 提供プランの結論と本手順書の対象範囲
 
-顧客向けメニューは **プラン① / プラン② / プラン③** の3段階で整理します。本手順書は **今回実機検証を完了した「プラン①」を標準手順** とし、プラン②への拡張ポイントも併記します。
+顧客向けメニューは **Basicプラン / 500円プラン / OPプラン** の3段階で整理。
+OPプラン(Optionの略)はいろいろ検討中。
 
 | プラン名 | 構成 | 月額維持費 | お客さんのGoogle作業 | 運営者メール通知 | 送信者(客)への自動返信 | 位置づけ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **プラン① (基本)** | **Cloudflare完結 / 独自ドメインなし** (`Pages + Functions + Turnstile + Resend`) | **0円** | **不要** | **あり** (`Reply-To`付で返信可) | なし (`Resend`無料仕様) | **★今回実証済み・標準主力** |
-| **プラン② (有料OP)** | **Cloudflare完結 / 独自ドメイン＋DNS認証代行** | 0円 (ドメイン年1,500〜2,000円実費) | **不要** | **あり** | **あり** (`noreply@独自ドメイン`) | プラン①から後から切替可 |
-| **プラン③ (特注候補)** | **GAS連携型** (`Cloudflare Pages + Google Apps Script`) | **0円** | あり (シート+GAS承認必須) | **あり** (+シート自動記録) | あり (独自ドメイン不要) | PoCコード実装済 / 採否検討中 |
+| **Basicプラン** | ・Cloudflare完結<br/>・独自ドメインなし<br/> (`Pages + Functions + Turnstile + Resend`) | **0円** | **不要** | **あり** (`Reply-To`付で返信可) | なし (`Resend`無料仕様) | 標準<br/>V-00<br/>V-01 |
+| **+500円プラン** | **GAS連携型** (`Cloudflare Pages + Google Apps Script`) | **0円** | あり (シート+GAS承認必須) | **あり** (+`Inquiries`シート自動記録) | あり (独自ドメイン不要) | V-02<br/>V-03<br/>V-04 |
+| **OPプラン** | ・Cloudflare完結<br/>・独自ドメイン<br/>・DNS認証代行 | 0円 (ドメイン年1,500〜2,000円実費) | **不要** | **あり** | **あり** (`noreply@独自ドメイン`) | プラン①から後から切替可<br/>V-04<br/>V-05<br/>V-06<br/>V-07<br/>V-08<br/>V-09<br/>V-10 |
 
-> **⚠️ 超重要ポイント**: プラン①②はブラウザのドラッグ&ドロップでは公開できません (`/functions` が動かないため)。必ず開発者PCからコマンド (`npx wrangler pages deploy`) で代理公開します。
+> **⚠️ 超重要ポイント**
+> Basicプランと+500円プランはブラウザのドラッグ&ドロップでは公開できません (`/functions` が動かないため)。
+> 必ず開発者PCからコマンド (`npx wrangler pages deploy`) で代理公開します。
 
 ---
 
 ## 1. 事前準備 (必要なもの)
 
 ### お客さん側に用意してもらうもの
-- メールアドレス 1つ (Googleアカウント推奨、SMS/クレジットカード不要)
-- *(プラン②の場合のみ)* 独自ドメイン名とドメイン管理画面への招待/設定許可
+- メールアドレス 1つ(Googleアカウント推奨) ※SMS/クレジットカード不要
+- RESEND_API_KEY ... 問い合わせメールを送受信するためのキー。準備ガイドの途中で準備してもらう。
+- +500円プランの時 ... 独自ドメイン名とドメイン管理画面への招待/設定許可
 
-### 開発者 (自分) 側に用意するもの
-- Windows PowerShell + Node.js (`npx wrangler` が動く環境)
-- Bitwarden (認証情報・APIキー管理用)
-- 開発用メールアドレス (お客さんからメンバー招待を受け取るアドレス)
+### 開発者(自分)側に用意するもの
+- Windows PowerShell + Node.js (`npx wrangler` が動く環境)「どのPCでも作業可」
+- Bitwarden(認証情報・APIキー管理用)「別PCでもログインで同期可能」
+- 開発用メールアドレス: higash2026@gmail.com (お客さんからメンバー招待を受け取るアドレス)
 
 ---
 
 ## 2. Phase 1: お客さん側 Cloudflare 登録 & メンバー招待
-
-**目標**: お客さんのログインパスワードを聞かずに、開発者が代理デプロイできる権限を開く。
-
-> **★ お客様案内用 準備ガイド (`V-01` 実証済み / 案内工数 約1分/件)**:
-> - **本番ガイドURL (`noindex`)**: [`https://kito2718-lp-guide.pages.dev/`](https://kito2718-lp-guide.pages.dev/)
+- 準備ガイドURL: https://kito2718-lp-guide.pages.dev/
 > - 受注後、上記のガイドURL (またはブラウザの「印刷 / PDF保存」で出力したPDF) と、制作者(弊社)の招待用メールアドレスをあわせてお客様へ送付します。これだけで **Step 1〜3** (Cloudflare 登録・メンバー招待・Resend APIキー発行共有) を迷わず自力で進めていただけます。
 
-1. お客さん側で Cloudflare 無料アカウントを作成する。
-2. 左メニュー下部の **`アカウントを管理`** → **`設定`** → **`Access management`** → **`Account members`** → **`+ メンバーを招待`** を開く。
-   - *(参考ショートカットURL: `https://dash.cloudflare.com/<AccountID>/home` から設定可能)*
-3. **`メールアドレスを追加する`** 欄に開発者のメールアドレスを入力する。
-4. **`権限ポリシーを追加する`** の検索欄 (`ロール名で検索...`) に `Administrator` と入力し、**`Administrator`** のスイッチだけを ON にする。
-   - **❌ 絶対NG**: 一覧上部の `全体的なロール (0/33)` 一括スイッチや `Super Administrator - All Privileges` は絶対にONにしない (請求情報やメンバー削除権限まで開発者に渡ってしまうため)。
-5. **`ポリシーを作成`** → **`メンバーを招待`** をクリックして招待を送信する。
-6. 開発者側の受信トレイに届いた招待メールのリンクを開き、承認 (`Active` ステータス確認) する。
-
-### 顧客向け準備ガイドの更新・再デプロイ手順 (自社運用)
-- **ソース配置先**: [`./src/client-guide/index.html`](./src/client-guide/index.html) ＋ `src/client-guide/images/*.png`
-- **公開URL / プロジェクト名**: `https://kito2718-lp-guide.pages.dev/` (プロジェクト: `kito2718-lp-guide` / 自社 Cloudflare アカウント)
-- **更新時のデプロイ注意**: 未マスクの元画像 (`src/client-guide/raw_shots/`) や `images/README.md` は絶対に含めず、公開対象ファイル (`index.html` と `images/*.png`) だけを一時フォルダへコピーしてデプロイします:
+### 準備ガイドの更新・再デプロイ手順 (自社運用)
+- **ソース元(github)**: [`./src/client-guide/index.html`](./src/client-guide/index.html) ＋ `src/client-guide/images/*.png`
+- **公開URL**: `https://kito2718-lp-guide.pages.dev/`
+- **プロジェクト名**: `kito2718-lp-guide` ※引数 `--project-name=kito2718-lp-guide` で必要になる。
+- **自社 Cloudflare アカウント**: higash2026@gmail.com
+- **更新時のデプロイ注意**: 未マスクの元画像 (`src/client-guide/raw_shots/`) や `images/README.md` は絶対に含めず、公開対象ファイル (`index.html` と `images/*.png`) だけをデプロイすること:
   ```powershell
   $stage = "$env:TEMP\kito2718-lp-guide-deploy"
   if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
@@ -66,16 +58,39 @@
 
 ---
 
-## 3. Phase 2: Bitwarden 認証情報の保存ルール
+## 3. Phase 2: Bitwardenへ認証情報の保存
 
-実戦で迷いやすかった **Google SSO ログイン時** と **APIキー** の保存形式を統一します。
+### なぜこれをやるのか (目的)
+お客様から受け取った `RESEND_API_KEY` や、このあと取得する `CLOUDFLARE_ACCOUNT_ID`・`TURNSTILE_SECRET_KEY` をメモ帳・デスクトップ・ソースコード等に平文で残さず、**伏せ字 (`非表示`) で安全に一時保管・コピペするため**の手順です。
+*(※お客様のログインパスワード自体は預からないため、Bitwarden にも保存しません。各 Phase の作業中にキーが増えたタイミングでこのアイテムへ追記していきます)*
+
+### Bitwarden の操作手順
+1. Bitwarden (ブラウザ拡張機能 または `https://vault.bitwarden.com/`) を開き、マスターパスワードでロック解除する。
+2. 右上または下部の **`+ 新規` (アイテムを追加)** をクリックする。
+3. 基本項目を入力する:
+   - **種類**: `ログイン` (または `セキュアノート`)
+   - **名前**: 顧客案件なら `[PJ-顧客名] Cloudflare・Resend キー`、自社共通資産なら `[共通] Cloudflare` / `[共通] Resend`
+   - **ユーザー名**: 該当メールアドレス *(Google ログインや顧客案件で不要なら空欄可)*
+   - **パスワード**: **空欄のままでOK** *(Google ログイン運用や、パスワードを預からない顧客案件では不要なため)*
+4. 下部の **「カスタムフィールド」 → `+ 新しいカスタムフィールド`** をクリックし、種類を必ず **`非表示` (Hidden)** に変更して、各 Phase で入手したキーを追加する:
+   - `RESEND_API_KEY`: Phase 1 でお客様から共有された `re_...` を登録
+   - `CLOUDFLARE_ACCOUNT_ID`: Phase 3 で確認後に追記
+   - `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY`: Phase 4 で発行後に追記
+   - *(※`非表示` にしておくと普段は `••••` で隠れ、右側の「目アイコン」で確認、「コピーアイコン」で安全に貼り付けできます)*
+5. 必要に応じてメモ欄(例: `GoogleアカウントでSSOログイン` / `公開URL`)を記入し、**「保存」** をクリックする。
+6. **納品完了後 (Phase 7)**: 案件が完了してお客様へ引き渡したら、開発者側 Bitwarden に一時保管していた顧客案件アイテムをゴミ箱へ削除し、手元の控えを整理する。
+
+### 登録項目の目安一覧
 
 | 対象 | Bitwardenの種類 | ユーザー名 | パスワード | カスタムフィールド (種類: **`非表示`**) | メモ欄の例 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[共通] Cloudflare` | ログイン | メールアドレス | **空欄でOK** (Googleログイン時) | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` / `CLOUDFLARE_ACCOUNT_ID` | GoogleアカウントでSSOログイン |
-| `[共通] Resend` | ログイン | メールアドレス | **空欄でOK** (Googleログイン時) | `RESEND_API_KEY` (`re_...`) | GoogleアカウントでSSOログイン。用途: フォーム通知送信 |
+| `[共通] Cloudflare` | ログイン | 自社メールアドレス | **空欄でOK** (Googleログイン時) | `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` / `CLOUDFLARE_ACCOUNT_ID` | GoogleアカウントでSSOログイン |
+| `[共通] Resend` | ログイン | 自社メールアドレス | **空欄でOK** (Googleログイン時) | `RESEND_API_KEY` (`re_...`) | GoogleアカウントでSSOログイン。用途: フォーム通知送信 |
+| `[PJ-顧客名] 案件一時保管` | セキュアノート / ログイン | *(任意)* | **空欄** (預からない) | `RESEND_API_KEY` / `CLOUDFLARE_ACCOUNT_ID` / `TURNSTILE_SECRET_KEY` | 公開URL・納品日(納品後に削除) |
 
-> **⚠️ 顧客案件時の分離ルール**: 自社資産 (`[共通]`) とお客さん案件のキーは混ぜず、顧客案件時は Bitwarden に案件フォルダまたは `[PJ-顧客名] Resend / Turnstile` として分けて一時保管し、納品後はお客さんへ引き継いで自分のローカル控えを整理します。
+> **⚠️ 顧客案件時の分離ルール**
+> 自社資産 (`[共通]`) とお客さん案件のキーは混ぜず、顧客案件時は必ず `[PJ-顧客名]` として分けて一時保管。
+> 納品後はお客さんへ引き継いで自分のローカル控え・Bitwarden 控えを整理します。
 
 ---
 
@@ -186,7 +201,54 @@ npx wrangler pages deploy public --project-name=<案件プロジェクト名>
 
 ---
 
-## 9. 商品化前 PoC 検証まとめ (`V-01`〜`V-10`)
+## 9. プラン③ (オプション / 条件付): GAS＋スプレッドシート連携＆サンクス自動返信 手動導入手順
+
+AI を使わず手動でプラン③(独自ドメインなし・月額維持費0円のまま、スプレッドシート自動記録＋送信者向けサンクス自動返信を実現する方式)を構築・導入する手順です。
+
+### 仕様・制約サマリー (事前案内必須)
+- **Resend 不要・Google アカウント必須**: メール送信は GAS (`MailApp.sendEmail`) が担うため Resend は不要ですが、Cloudflare 登録アドレスに関わらず **Google アカウント (Gmail / Google Workspace)** が必須です。
+- **スプレッドシートのシート名**: 初回のフォーム送信時に、対象スプレッドシート内に **`Inquiries`** という名前のシートが自動生成され、`受付日時` / `お名前` / `メールアドレス` / `屋号・会社名` / `ご相談内容` / `送信元` の6列で自動追記されます(2回目以降は同シート末尾へ追記)。
+- **自動返信の送信元 (`From`) と無料上限**: サンクス自動返信の送信元アドレスは、GAS をデプロイした Google アカウントのメールアドレスになります(表示名 `BRAND_NAME` のみ任意指定可)。無料 Gmail 枠の上限は **1日 100通** で、1件あたり「管理者通知＋サンクス自動返信」の2通を消費するため **実質1日50件まで** 無料です(上限超過時はメール送信のみスキップし、スプレッドシート記録は継続します)。
+
+### 手順 A: 制作者側 Cloudflare 事前準備 (Turnstile 発行)
+1. 顧客の Cloudflare ダッシュボード(招待済み環境)で **`Turnstile → ウィジェットを手動で追加`** を開く(または `npx.cmd wrangler turnstile widget create <案件名> --domain <案件プロジェクト名>.pages.dev --mode managed`)。
+2. **`Site Key`** と **`Secret Key`** を取得し、`Secret Key` のみを安全なチャット経路でお客様へ連携する。
+
+### 手順 B: お客様側 Google 手動作業 (実測目安: 約3分 / パスワード預かり不要)
+1. Google スプレッドシートを新規作成し、分かりやすいタイトル(例: `お問い合わせ管理`)を付ける。ブラウザの URL (`/spreadsheets/d/<ここがID>/edit`) から **`SPREADSHEET_ID`** を控える。
+   - *(※コード上はコンテナバインド時の `getActiveSpreadsheet()` フォールバックもありますが、確実性のため `SPREADSHEET_ID` の明示設定を推奨します)*
+2. スプレッドシート上部メニュー **`拡張機能 → Apps Script`** を開く。
+3. 左上の「無題のプロジェクト」を任意のプロジェクト名へ変更し、エディタ(`コード.gs`)内の `function myFunction() { }` をすべて削除して [`./poc/gas/contact_form_handler.gs`](./poc/gas/contact_form_handler.gs) の全コードを貼り付け、**保存 (`Ctrl + S`)** する。
+4. 左メニュー歯車アイコン (**プロジェクトの設定**) → 最下部 **スクリプト プロパティ** → 「スクリプト プロパティを追加」から以下5項目を登録して保存する:
+   - `SPREADSHEET_ID`: 手順1で控えたスプレッドシートID
+   - `NOTIFY_EMAIL`: 管理者通知を受け取るメールアドレス
+   - `AUTO_REPLY_ENABLED`: `true`
+   - `BRAND_NAME`: 自動返信メールの件名・署名に表示する屋号/サイト名
+   - `TURNSTILE_SECRET_KEY`: 制作者から共有された Turnstile Secret Key
+5. 右上の **`デプロイ → 新しいデプロイ`** をクリックし、左の歯車「種類の選択」から **ウェブアプリ** を選択して以下を設定する:
+   - `新しい説明文`: 任意のメモ (例: `問い合わせフォーム初回公開`、空欄でも可)
+   - `次のユーザーとして実行`: **`自分`**
+   - `アクセスできるユーザー`: **`全員`** *(※「Googleアカウントを持つ全員」ではなく一番下の「全員」)*
+6. **`デプロイ → アクセスを承認`** をクリックし、対象 Google アカウントを選択する:
+   - 「このアプリは Google で確認されていません」画面はリンク文言が英語になることがあるため、左下の **詳細 (`Advanced`)** → **`Go to <プロジェクト名> (unsafe)`** (安全ではないページに移動) をクリックする。
+   - **`Select what <プロジェクト名> can access`** のチェック画面では **以下3項目すべてにチェック** を入れて `Continue` (`許可`) をクリックする:
+     - `See, edit, create, and delete all your Google Sheets spreadsheets` (シート記録に必須)
+     - `Connect to an external service` (Turnstile API との外部通信に必須)
+     - `Send email as you` (管理者通知・サンクス自動返信メール送信に必須)
+7. 画面に表示された **ウェブアプリ URL (`https://script.google.com/macros/s/.../exec`)** をコピーして制作者へ共有する。
+
+### 手順 C: 制作者側 Cloudflare Pages 公開・通電確認 (4点チェック)
+1. 納品用 LP の `index.html` で `data-gas-endpoint` に共有された GAS ウェブアプリ URL、`data-sitekey` に手順 A の Turnstile `Site Key` を設定する(`functions/` や Resend は不要。`form.js` が `Content-Type: text/plain;charset=utf-8` で送信し、GAS リダイレクト時の CORS プリフライトを回避します)。
+2. PowerShell で `$env:CLOUDFLARE_ACCOUNT_ID = "<対象Account ID>"` を設定し、`npx.cmd wrangler pages deploy public --project-name=<案件プロジェクト名> --branch=main` で公開する。
+3. 本番URLを開き、送信者役として別メールアドレスを入力して1件テスト送信し、以下4点を確認する:
+   1. ブラウザ上で CORS エラーが出ず、「お問い合わせを受け付けました。」等の完了表示になること
+   2. お客様のスプレッドシート内にシート名 **`Inquiries`** が自動作成され、1行追記されること
+   3. `NOTIFY_EMAIL` 宛てに管理者通知メール (`Reply-To` に送信者アドレス) が届くこと
+   4. 送信者側の別メールアドレス宛てに **`【自動返信】お問い合わせありがとうございます (<BRAND_NAME>)`** が届くこと
+
+---
+
+## 10. 商品化前 PoC 検証まとめ (`V-01`〜`V-10`)
 
 商品化 ([`sprint-002.md`](./sprint-002.md) / `PBI-003b`) における各項目の実現性・実測工数・本体/OP採否および検証ログは、PoC まとめドキュメントへ一元化しています。検証が完了して本番手順が確立した項目から、本手順書へ順次組み込みます。
 
