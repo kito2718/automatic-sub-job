@@ -1,6 +1,6 @@
 # [PJ-004] 商用ゼロコストLP 制作・納品 手順書 (`SERVICE_OPERATIONS_RUNBOOK`)
 
-- **最終検証日**: 2026-12-09 (実サイト `https://get-the-gap.pages.dev` にて全工程通電・メール受信確認済) / 2026-12-13 (Phase 7 招待解除・アクセス不可・再招待復帰まで実証済)
+- **最終検証日**: 2026-12-09 (実サイト `https://get-the-gap.pages.dev` にて全工程通電・メール受信確認済) / 2026-12-13 (Phase 7 招待解除・アクセス不可・再招待復帰まで実証済) / 2026-12-14 (`V-01` 顧客向け準備ガイド [`https://kito2718-lp-guide.pages.dev/`](https://kito2718-lp-guide.pages.dev/) 本番公開・実機表示確認済)
 - **目的**: 検証を完了して確立された本番の制作・公開・納品手順書です。2026年時点の最新 Cloudflare 日本語UI・`wrangler` CLI・Turnstile・Resend を用い、**お客さんのパスワードを一切預からず**、月額維持費0円のLP/Webサイトを代理構築し、安全に引き渡すための再現マニュアルとして運用します。
   *(※商品化前の未検証項目 `V-01`〜`V-10` の実現性・工数まとめは [`POC_SUMMARY_REPORT.md`](./POC_SUMMARY_REPORT.md) で管理し、検証が完了して手順が確立した項目から順次この手順書へ昇格させます)*
 
@@ -37,14 +37,32 @@
 
 **目標**: お客さんのログインパスワードを聞かずに、開発者が代理デプロイできる権限を開く。
 
+> **★ お客様案内用 準備ガイド (`V-01` 実証済み / 案内工数 約1分/件)**:
+> - **本番ガイドURL (`noindex`)**: [`https://kito2718-lp-guide.pages.dev/`](https://kito2718-lp-guide.pages.dev/)
+> - 受注後、上記のガイドURL (またはブラウザの「印刷 / PDF保存」で出力したPDF) と、制作者(弊社)の招待用メールアドレスをあわせてお客様へ送付します。これだけで **Step 1〜3** (Cloudflare 登録・メンバー招待・Resend APIキー発行共有) を迷わず自力で進めていただけます。
+
 1. お客さん側で Cloudflare 無料アカウントを作成する。
-2. 左メニュー **`Settings` (管理)** → **`Members` (メンバー)** → **`All members`** → **`Invite members`** を開く。
+2. 左メニュー下部の **`アカウントを管理`** → **`設定`** → **`Access management`** → **`Account members`** → **`+ メンバーを招待`** を開く。
    - *(参考ショートカットURL: `https://dash.cloudflare.com/<AccountID>/home` から設定可能)*
-3. `Add email addresses` に開発者のメールアドレスを入力する。
-4. `Add permission policies` の検索欄に `Administrator` と入力し、**`Administrator`** のスイッチだけを ON にする。
-   - **❌ 絶対NG**: 一覧上部の `Overall roles 33/33` 一括スイッチや `Super Administrator - All Privileges` は絶対にONにしない (請求情報やメンバー削除権限まで開発者に渡ってしまうため)。
-5. **`Create policy`** → **`Invite members`** をクリックして招待を送信する。
+3. **`メールアドレスを追加する`** 欄に開発者のメールアドレスを入力する。
+4. **`権限ポリシーを追加する`** の検索欄 (`ロール名で検索...`) に `Administrator` と入力し、**`Administrator`** のスイッチだけを ON にする。
+   - **❌ 絶対NG**: 一覧上部の `全体的なロール (0/33)` 一括スイッチや `Super Administrator - All Privileges` は絶対にONにしない (請求情報やメンバー削除権限まで開発者に渡ってしまうため)。
+5. **`ポリシーを作成`** → **`メンバーを招待`** をクリックして招待を送信する。
 6. 開発者側の受信トレイに届いた招待メールのリンクを開き、承認 (`Active` ステータス確認) する。
+
+### 顧客向け準備ガイドの更新・再デプロイ手順 (自社運用)
+- **ソース配置先**: [`./src/client-guide/index.html`](./src/client-guide/index.html) ＋ `src/client-guide/images/*.png`
+- **公開URL / プロジェクト名**: `https://kito2718-lp-guide.pages.dev/` (プロジェクト: `kito2718-lp-guide` / 自社 Cloudflare アカウント)
+- **更新時のデプロイ注意**: 未マスクの元画像 (`src/client-guide/raw_shots/`) や `images/README.md` は絶対に含めず、公開対象ファイル (`index.html` と `images/*.png`) だけを一時フォルダへコピーしてデプロイします:
+  ```powershell
+  $stage = "$env:TEMP\kito2718-lp-guide-deploy"
+  if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+  New-Item -ItemType Directory -Path "$stage\images" -Force | Out-Null
+  Copy-Item ".\src\client-guide\index.html" "$stage\index.html" -Force
+  Copy-Item ".\src\client-guide\images\*.png" "$stage\images\" -Force
+  $env:CLOUDFLARE_ACCOUNT_ID = "<自社Account ID>"
+  npx.cmd wrangler pages deploy $stage --project-name=kito2718-lp-guide --branch=main
+  ```
 
 ---
 
@@ -155,7 +173,7 @@ npx wrangler pages deploy public --project-name=<案件プロジェクト名>
 
 ### 納品クロージング手順
 1. 完成サイトURLおよび機密情報を含まない納品用ソースコード一式 (ZIP) をココナラのトークルームでお客さんへ納品する。
-2. お客さん側で Cloudflare ダッシュボード **`Settings → Members → All members`** を開き、開発者アカウントを削除 (権限解除) してもらう。
+2. お客さん側で Cloudflare ダッシュボード **`アカウントを管理 → 設定 → Access management → Account members`** を開き、ガイドの **Step 4** に沿って開発者アカウントを削除 (権限解除) してもらう。
 3. 開発者側のローカル環境変数 (`$env:CLOUDFLARE_ACCOUNT_ID`) をクリアし、納品完了。
    - *(補足: 2026-12-13 実機検証にて、削除後は開発者側から対象アカウントへアクセス不可になること、および納品後の保守依頼時にもお客さんから再度メンバー招待してもらえば安全に作業再開できることを実証済み。)*
 

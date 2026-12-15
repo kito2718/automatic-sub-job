@@ -13,8 +13,8 @@
 
 | ID | 検証項目 | 本番ネット無料枠でのテスト対象 | 実現性 | 実測工数 | 本体 / OP 採否 | ステータス |
 | :---: | :--- | :--- | :---: | :---: | :--- | :---: |
-| **`V-00`** | **Cloudflare Pages LP一式**<br/>*(Pages + Functions + Turnstile + Resend + 代理公開/解除)* | 実サイト [`get-the-gap.pages.dev`](https://get-the-gap.pages.dev) にて本番通電・通知メール受信・招待解除/再招待復帰を実証 | **◎** | 基盤構築済 *(案件あたり設定約20〜30分)* | **枠①・枠② 標準基盤** | **完了 (2026-12-13)** |
-| **`V-01`** | **アカウント作成・メンバー招待の顧客向け説明ページ** | ガイド (`src/client-guide/index.html`) を Cloudflare Pages 無料枠へ公開し、スマホ/PC実機・PDF保存を確認 | **◎** | 案内 **約1分/件** *(16ファイルデプロイ約20秒・本番URL [`kito2718-lp-guide.pages.dev`](https://kito2718-lp-guide.pages.dev/) で画像15枚/UI/PC・スマホ確認済)* | **本体標準** | **完了 (2026-12-14)** |
+| ~~**`V-00`**~~ | ~~**Cloudflare Pages LP一式**~~<br/>~~*(Pages + Functions + Turnstile + Resend + 代理公開/解除)*~~ | ~~実サイト [`get-the-gap.pages.dev`](https://get-the-gap.pages.dev) にて本番通電・通知メール受信・招待解除/再招待復帰を実証~~ | ~~**◎**~~ | ~~基盤構築済 *(案件あたり設定約20〜30分)*~~ | ~~**枠①・枠② 標準基盤**~~ | ~~**完了 (2026-12-13)**~~ |
+| ~~**`V-01`**~~ | ~~**アカウント作成・メンバー招待の顧客向け説明ページ**~~ | ~~ガイド (`src/client-guide/index.html`) を Cloudflare Pages 無料枠へ公開し、スマホ/PC実機・PDF保存を確認~~ | ~~**◎**~~ | ~~案内 **約1分/件** *(16ファイルデプロイ約20秒・本番URL [`kito2718-lp-guide.pages.dev`](https://kito2718-lp-guide.pages.dev/) で画像15枚/UI/PC・スマホ確認済)*~~ | ~~**本体標準**~~ | ~~**完了 (2026-12-14)**~~ |
 | **`V-02`** | **GAS＋スプレッドシート連携 (サンクス自動返信)** *(プラン③)* | 実 Google アカウントへ GAS 配備＋Cloudflare Pages から CORS 回避送信・シート記録・未確認アプリ警告突破を検証 | - | *(未計測)* | **本体標準 (条件付)** *(顧客自力Google設定時のみ)* | 未着手 |
 | **`V-03`** | **内部SEO・高速化＋OGP画像/ファビコンのAI半自動生成** | Cloudflare Pages 上で `JSON-LD`/`sitemap.xml`/`robots.txt`/WebP/OGP/`favicon` 反映＆ PageSpeed・OGP確認 | - | *(未計測)* | **本体標準** | 未着手 |
 | **`V-04`** | **LP制作一式＋埋め込み＋要相談UIのAI生成タイムトライアル** | 枠②一式＋マップ/動画埋め込み＋要相談UI (固定CTA/`tel:`/FAQ/404) を AI 生成→ Cloudflare Pages 本番公開して時間計測 | - | *(未計測)* | **枠②本体 / 一部要相談** *(75,000円採算確認)* | 未着手 |
@@ -29,7 +29,7 @@
 
 ## 2. 各検証項目の詳細ログ (`V-01`〜`V-10`)
 
-### V-01: アカウント作成・メンバー招待の顧客向け説明ページ作成
+### ~~V-01: アカウント作成・メンバー招待の顧客向け説明ページ作成~~ *(完了)*
 - **検証内容 (本番ネット無料枠でのテスト方法)**: 非エンジニアの顧客がパスワードを預けずに、Cloudflare 無料アカウント作成・メンバー招待 (`Administrator` のみON)・Resend 無料アカウント作成と APIキー (`Sending access`) 発行・納品後のメンバー削除まで自力で迷わず完了できる説明ページを作成する。先に [`./DESIGN.md`](./DESIGN.md) で見た目・ライト/ダーク・法務ルールを確定したうえで、Markdown 正本 ([`./src/client-guide/client-setup-guide.md`](./src/client-guide/client-setup-guide.md)) と [`./src/client-guide/index.html`](./src/client-guide/index.html) に9枚の画像スロット (`images/01_〜09_.png`) を整備し、実画面スクリーンショット配置後に **Cloudflare Pages 無料枠へ実公開したうえで、PC/スマホ実機表示・画像視認性・印刷/PDF保存・案内工数を検証する**。
 - **検証結果 (実現性 / 実測工数 / 本体・OP判定)**: **完了 (`2026-12-14` / 本番URL [`https://kito2718-lp-guide.pages.dev/`](https://kito2718-lp-guide.pages.dev/) で全項目確認済・本体標準採用)**
   - 公開・検証結果:
