@@ -45,7 +45,34 @@
 ---
 
 ## Basicプランの手順
+お客様へは下記URLの準備ガイドを案内し、準備の実施を促す。
 - 準備ガイドURL: https://kito2718-lp-guide.pages.dev/
+
+   完了したら下記が届くはず。届かなければ催促する。
+  - Cloudflare のメンバー招待(Step 2 の結果、Cloudflare から招待メールが届く)
+  - Resend APIキー(re_... / Step 3 の返信テンプレートで届く)
+  - 通知先メールアドレス(Step 3 の返信テンプレートで届く / Resend に登録したお客様のアドレス)
+
+- Bitwardenへの登録
+  1. [Bitwarden](https://vault.bitwarden.com/#/login)へログイン
+      id: higash2026@gmail.com
+      pass: 16桁のpassword
+  2. 右上"+追加" → フォルダ
+  3. フォルダ追加
+     - フォルダー名: Cyyyymmdd_お客様名
+     - Nest folder under: None
+     → 保存
+  4. APIキーを追加
+     - アイテム名: Cyyyymmdd_お客様名
+     - フォルダー: "フォルダ追加"の手順で作成したフォルダ
+     - ユーザー名: お客様のメールアドレス(例: example@gmail.com)
+     - パスワード: 空欄でOK
+     - 下へスクロールして 「+ フィールドを追加」
+     - フィールドタイプ: テキスト
+     - フィールドラベル: RESEND_API_KEY
+     - 値入力の空欄: re_xxxxx(お客様からもらったキー)
+###
+
 
 ### (メンテ情報)準備ガイドを更新する必要が発生した時の再デプロイ手順(自社運用)
 - **対象ソース(github)**: https://github.com/kito2718/automatic-sub-job.git
@@ -73,8 +100,7 @@
 
 ---
 
-## 3. Phase 2: Bitwardenへ認証情報の保存
-
+## +500円プラン
 ### Bitwarden の操作手順
 1. Bitwarden (ブラウザ拡張機能 または `https://vault.bitwarden.com/`) を開き、マスターパスワードでロック解除する。
 2. 右上または下部の **`+ 新規` (アイテムを追加)** をクリックする。
