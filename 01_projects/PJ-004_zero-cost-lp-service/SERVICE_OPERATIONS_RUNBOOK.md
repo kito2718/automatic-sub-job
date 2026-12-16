@@ -4,7 +4,7 @@
 
 ---
 
-## 0. 提供プランと手順書の対象範囲
+## 0. 提供プラン一覧
 
 顧客向けメニューは **Basicプラン** がベース。
 オプションについては下記表を参照。
@@ -14,7 +14,7 @@
 | **Basicプラン** | ・Cloudflare完結<br/>・独自ドメインなし<br/> (`Pages + Functions + Turnstile + Resend`) | **0円** | **不要** | **あり** (`Reply-To`付で返信可) | なし (`Resend`無料仕様) | 標準<br/>V-00<br/>V-01 |
 | **+500円プラン** | **GAS連携型** (`Cloudflare Pages + Google Apps Script`) | **0円** | あり (シート+GAS承認必須) | **あり** (+`Inquiries`シート自動記録) | あり (独自ドメイン不要) | V-02<br/>V-03<br/>V-04 |
 | **+独自ドメインプラン** | ・Cloudflare完結<br/>・独自ドメイン<br/>・DNS認証代行 | 0円 (ドメイン年1,500〜2,000円実費) | **不要** | **あり** | **あり** (`noreply@独自ドメイン`) | V-04<br/>V-05<br/>V-06<br/>V-07<br/>V-08<br/>V-09<br/>V-10 |
-| **OPプラン** | ・Cloudflare完結<br/>・独自ドメイン<br/>・DNS認証代行 | 0円 (ドメイン年1,500〜2,000円実費) | **不要** | **あり** | **あり** (`noreply@独自ドメイン`) | V-04<br/>V-05<br/>V-06<br/>V-07<br/>V-08<br/>V-09<br/>V-10 |
+| ここから↓は検討中<br/>**OPプラン** | ・Cloudflare完結<br/>・独自ドメイン<br/>・DNS認証代行 | 0円 (ドメイン年1,500〜2,000円実費) | **不要** | **あり** | **あり** (`noreply@独自ドメイン`) | V-04<br/>V-05<br/>V-06<br/>V-07<br/>V-08<br/>V-09<br/>V-10 |
 
 > **⚠️ 超重要ポイント**
 > Basicプランと+500円プランはブラウザのドラッグ&ドロップでは公開できません (`/functions` が動かないため)。
@@ -27,43 +27,53 @@
 ### お客様[管理者]側に用意してもらうもの
 - メールアドレス(Googleアカウント推奨) ... ※SMS/クレジットカード不要
 - RESEND_API_KEY ... 問い合わせメールを送受信するためのキー。準備ガイドの途中で準備してもらう。
-- +500円プランの時 ... シート作成+GAS承認
-- +500円プランの時 ... 独自ドメイン名とドメイン管理画面への招待/設定許可
+- +500円プラン ... シート作成+GAS承認
+- +独自ドメインプラン ... 独自ドメイン名とドメイン管理画面への招待/設定許可
 
-### 開発者(自分)側に用意するもの
+### 開発者(自社)側に用意するもの
 - Windows PowerShell + Node.js (`npx wrangler` が動く環境)「どのPCでも作業可」
 - Bitwarden(認証情報・APIキー管理用)「別PCでもログインで同期可能」
 - 開発用メールアドレス: higash2026@gmail.com (お客様[管理者]からメンバー招待を受け取るアドレス)
 
 ---
 
-## 2. Phase 1: お客様[管理者]側 Cloudflare 登録 & メンバー招待
-- 準備ガイドURL: https://kito2718-lp-guide.pages.dev/
-> - 受注後、上記のガイドURL (またはブラウザの「印刷 / PDF保存」で出力したPDF) と、制作者(弊社)の招待用メールアドレスをあわせてお客様へ送付します。これだけで **Step 1〜3** (Cloudflare 登録・メンバー招待・Resend APIキー発行共有) を迷わず自力で進めていただけます。
+## 2. Bitwarden管理ルール
+お客様データを安全に保持/廃棄するためにBitwardenを使用します。
+- 開発者(弊社)系情報は直下で。
+- お客様(管理者)系情報はフォルダで。(命名規則: C日付_顧客名)
 
-### 準備ガイドの更新・再デプロイ手順 (自社運用)
-- **ソース元(github)**: [`./src/client-guide/index.html`](./src/client-guide/index.html) ＋ `src/client-guide/images/*.png`
-- **公開URL**: `https://kito2718-lp-guide.pages.dev/`
+---
+
+## Basicプランの手順
+- 準備ガイドURL: https://kito2718-lp-guide.pages.dev/
+
+### (メンテ情報)準備ガイドを更新する必要が発生した時の再デプロイ手順(自社運用)
+- **対象ソース(github)**: https://github.com/kito2718/automatic-sub-job.git
+  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/index.html`
+  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/images/*.png`
+- **公開URL**: [https://kito2718-lp-guide.pages.dev/](https://kito2718-lp-guide.pages.dev/)
 - **プロジェクト名**: `kito2718-lp-guide` ※引数 `--project-name=kito2718-lp-guide` で必要になる。
 - **自社 Cloudflare アカウント**: higash2026@gmail.com
-- **更新時のデプロイ注意**: 未マスクの元画像 (`src/client-guide/raw_shots/`) や `images/README.md` は絶対に含めず、公開対象ファイル (`index.html` と `images/*.png`) だけをデプロイすること:
+- htmlソースコードの更新手順
   ```powershell
-  $stage = "$env:TEMP\kito2718-lp-guide-deploy"
-  if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-  New-Item -ItemType Directory -Path "$stage\images" -Force | Out-Null
-  Copy-Item ".\src\client-guide\index.html" "$stage\index.html" -Force
-  Copy-Item ".\src\client-guide\images\*.png" "$stage\images\" -Force
-  $env:CLOUDFLARE_ACCOUNT_ID = "<自社Account ID>"
-  npx.cmd wrangler pages deploy $stage --project-name=kito2718-lp-guide --branch=main
+   cd "自分のパス\automatic-sub-job\01_projects\PJ-004_zero-cost-lp-service"
+
+   npx wrangler whoami
+   # d7bfaccd48922c8c46ec33f91c4dfaf6 ← この値が"自社Account ID"になる
+   # $env:CLOUDFLARE_ACCOUNT_ID = "<自社Account ID>"
+
+   $stage = "$env:TEMP\kito2718-lp-guide-deploy"
+   if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+   New-Item -ItemType Directory -Path "$stage\images" -Force | Out-Null
+   Copy-Item ".\src\client-guide\index.html" "$stage\index.html" -Force
+   Copy-Item ".\src\client-guide\images\*.png" "$stage\images\" -Force
+   $env:CLOUDFLARE_ACCOUNT_ID = d7bfaccd48922c8c46ec33f91c4dfaf6
+   npx.cmd wrangler pages deploy $stage --project-name=kito2718-lp-guide --branch=main
   ```
 
 ---
 
 ## 3. Phase 2: Bitwardenへ認証情報の保存
-
-### なぜこれをやるのか (目的)
-お客様から受け取った `RESEND_API_KEY` や、このあと取得する `CLOUDFLARE_ACCOUNT_ID`・`TURNSTILE_SECRET_KEY` をメモ帳・デスクトップ・ソースコード等に平文で残さず、**伏せ字 (`非表示`) で安全に一時保管・コピペするため**の手順です。
-*(※お客様のログインパスワード自体は預からないため、Bitwarden にも保存しません。各 Phase の作業中にキーが増えたタイミングでこのアイテムへ追記していきます)*
 
 ### Bitwarden の操作手順
 1. Bitwarden (ブラウザ拡張機能 または `https://vault.bitwarden.com/`) を開き、マスターパスワードでロック解除する。
