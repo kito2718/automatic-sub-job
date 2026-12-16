@@ -26,7 +26,7 @@
 
 ### お客様[管理者]側に用意してもらうもの
 - メールアドレス(Googleアカウント推奨) ... ※SMS/クレジットカード不要
-- `RESEND_API_KEY` ... 問い合わせメールを送信するための専用キー (`Sending access`)。`Basic` / `+独自ドメインプラン` のみ準備ガイドの途中で発行してもらう(`+500円プラン` では不要)。
+- `RESEND_API_KEY` ... 問い合わせメールを送信するための専用キー (`Sending access`)。準備ガイドを1本化して運用をシンプルにするため、**全プラン共通**で準備ガイドの途中で発行してもらい受け取る(`+500円プラン` では技術上 GAS の `MailApp` で送信するため Cloudflare Pages 側への設定は行わず、納品時に Bitwarden の顧客フォルダごと削除する)。
 - `+500円プラン` ... Google アカウント (スプレッドシート作成＋GAS承認)
 - `+独自ドメインプラン` ... 独自ドメイン名とドメイン管理画面への招待/設定許可
 
@@ -191,7 +191,7 @@ npx.cmd wrangler pages deploy public --project-name=<案件プロジェクト名
 `+500円プラン` (独自ドメインなし・月額維持費0円、スプレッドシート自動記録＋送信者向けサンクス自動返信を実現する方式)を構築・導入する手順。
 
 #### 仕様・制約サマリー (お客様へ事前案内)
-- **Resend 不要・Google アカウント必須**: メール送信は GAS (`MailApp.sendEmail`) が担うため **`RESEND_API_KEY` は不要** ですが、Cloudflare 登録アドレスに関わらず **Google アカウント (Gmail / Google Workspace)** が必須です。
+- **準備ガイドは全プラン共通・Google アカウント必須**: 準備ガイドの分岐を防ぐため、手順 3-1 と同じく準備ガイド (https://kito2718-lp-guide.pages.dev/) を最後まで実施してもらい `RESEND_API_KEY` もそのまま受け取ります(技術上のメール送信は GAS の `MailApp.sendEmail` が担うため、`+500円プラン` では受け取った `RESEND_API_KEY` を Cloudflare Pages へ設定せず、納品時に Bitwarden から削除します。将来 `+独自ドメインプラン` 等へ切替える際にも流用可能です)。また、Cloudflare 登録アドレスに関わらず **Google アカウント (Gmail / Google Workspace)** が必須です。
 - **スプレッドシートのシート名**: 初回のフォーム送信時に、対象スプレッドシート内に **`Inquiries`** という名前のシートが自動生成され、`受付日時` / `お名前` / `メールアドレス` / `屋号・会社名` / `ご相談内容` / `送信元` の6列で自動追記されます(2回目以降は同シート末尾へ追記)。
 - **自動返信の送信元 (`From`) と無料上限**: サンクス自動返信の送信元アドレスは、GAS をデプロイした Google アカウントのメールアドレスになります(表示名 `BRAND_NAME` のみ任意指定可)。無料 Gmail 枠の上限は **1日 100通** で、1件あたり「管理者通知＋サンクス自動返信」の2通を消費するため **実質1日50件まで** 無料です(上限超過時はメール送信のみスキップし、スプレッドシート記録は継続します)。
 
@@ -224,7 +224,7 @@ npx.cmd wrangler pages deploy public --project-name=<案件プロジェクト名
 
 #### 手順 C: 制作者側 Cloudflare Pages 公開・通電確認 (4点チェック)
 1. *(任意メモ)* 必要に応じて Bitwarden の顧客フォルダ (`Cyyyymmdd_お客様名`) へ共有された GAS ウェブアプリ URL 等をメモする。
-2. 納品用 LP の `index.html` で `data-gas-endpoint` に共有された GAS ウェブアプリ URL、`data-sitekey` に手順 A の Turnstile `Site Key` を設定する(`functions/` や Resend は不要。`form.js` が `Content-Type: text/plain;charset=utf-8` で送信し、GAS リダイレクト時の CORS プリフライトを回避します)。
+2. 納品用 LP の `index.html` で `data-gas-endpoint` に共有された GAS ウェブアプリ URL、`data-sitekey` に手順 A の Turnstile `Site Key` を設定する(`functions/` の配置や Cloudflare Pages 側への `RESEND_API_KEY` 設定は不要。`form.js` が `Content-Type: text/plain;charset=utf-8` で送信し、GAS リダイレクト時の CORS プリフライトを回避します)。
 3. PowerShell で `$env:CLOUDFLARE_ACCOUNT_ID = "<対象Account ID>"` を設定し、`npx.cmd wrangler pages deploy public --project-name=<案件プロジェクト名> --branch=main` で公開する。
 4. 本番URLを開き、送信者役として別メールアドレスを入力して1件テスト送信し、以下4点を確認する:
    1. ブラウザ上で CORS エラーが出ず、「お問い合わせを受け付けました。」等の完了表示になること
