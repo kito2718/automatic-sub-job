@@ -255,7 +255,7 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
 - **自動返信の送信元 (`From`) と無料上限**: サンクス自動返信は、無料 Gmail 枠上限であり、**1日 100通** なので、1件あたり「依頼様[管理者]への通知＋お客様[消費者]へのサンクス自動返信」の2通を消費するため **実質1日50件まで** が無料です(上限超過時はメール送信のみスキップし、スプレッドシート記録は継続します)。
 
 #### 原本スプレッドシート準備 (作業者[弊社]が初回1回だけ作成・全案件共通で使い回し)
-- **配布用 `/copy` URL**: `<初回作成後にここへ記載>`
+- **配布用 `/copy` URL**: `https://docs.google.com/spreadsheets/d/1nD35wI1nevpaDdFbuA9_aBJCPqxIGZ3XvwN-nQ6kez8/copy`
   - 元の編集 URL 例: `https://docs.google.com/spreadsheets/d/1aBcDeFgHiJkLmNoPqRsTuVwXyZ/edit#gid=0`
   - 末尾を書き換えた配布用 URL 例: `https://docs.google.com/spreadsheets/d/1aBcDeFgHiJkLmNoPqRsTuVwXyZ/copy`
 - **作成手順 (初回のみ)**:
