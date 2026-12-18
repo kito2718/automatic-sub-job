@@ -43,6 +43,47 @@
 - 作業者[弊社]系情報は直下で。
 - 依頼様[管理者]系情報はフォルダで。(命名規則: C日付_管理者名)
 
+### 2-1. (メンテ情報)
+**準備ガイドHTML**を更新した時の再デプロイの手順(作業者[弊社])
+準備ガイドHTMLを更新して再デプロイする手順。
+
+```powershell
+# 1. 対象プロジェクトの作業フォルダへ移動
+cd "<作業プロジェクトのローカルフォルダパス>"
+
+# 2. デプロイ先アカウント名(メール)と既存プロジェクト名を確認
+npx.cmd wrangler whoami
+npx.cmd wrangler pages project list
+
+# 3. 対象アカウントIDをセット
+$env:CLOUDFLARE_ACCOUNT_ID = "<whoamiで確認した32桁のAccount ID>"
+
+# 4. 公開フォルダをそのまま再デプロイ (dev用ファイルを含めない場合は一時フォルダへコピーして指定)
+npx.cmd wrangler pages deploy "<公開対象フォルダパス>" --project-name="<プロジェクト名>" --branch=main
+```
+
+#### 具体例: 準備ガイドHTML(`kito2718-lp-guide`) 更新
+- **対象ソース(GitHub)**: https://github.com/kito2718/automatic-sub-job.git
+  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/index.html`
+  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/images/*.png`
+- **公開URL**: [https://kito2718-lp-guide.pages.dev/](https://kito2718-lp-guide.pages.dev/)
+- **プロジェクト名**: `kito2718-lp-guide` (`npx.cmd wrangler pages project list` でも確認可)
+- **作業者[弊社]の Cloudflare アカウント**: `higash2026@gmail.com` (`Account ID`: `d7bfaccd48922c8c46ec33f91c4dfaf6`)
+- **更新コマンド
+  ```powershell
+  cd "<自分のパス>\automatic-sub-job\01_projects\PJ-004_zero-cost-lp-service"
+  npx.cmd wrangler whoami
+  # Account Name に Higash2026@gmail.com's Account が出ていることと Account ID を確認
+
+  $stage = "$env:TEMP\kito2718-lp-guide-deploy"
+  if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+  New-Item -ItemType Directory -Path "$stage\images" -Force | Out-Null
+  Copy-Item ".\src\client-guide\index.html" "$stage\index.html" -Force
+  Copy-Item ".\src\client-guide\images\*.png" "$stage\images\" -Force
+  $env:CLOUDFLARE_ACCOUNT_ID = "d7bfaccd48922c8c46ec33f91c4dfaf6"
+  npx.cmd wrangler pages deploy $stage --project-name="kito2718-lp-guide" --branch=main
+  ```
+
 ---
 
 ## 3. Basicプランの手順
@@ -119,15 +160,16 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
 
 ### 3-3. Turnstile (無料スパム対策) の設定
 
-- **Turnstile とは**: Cloudflare 社のシステムがアクセス元を自動解析し、ボット(自動スパム送信)だけを自動ブロックしてくれる無料ツールです(人間による手動判定は不要で、Google reCAPTCHA のような画像パズルなし版のイメージです)。
-- **`Site Key`** (HTMLに貼る公開鍵) と **`Secret Key`** (フォーム送信先が Cloudflare へ本物確認するための秘密鍵) の2つを発行して連携します。
+- **Turnstile とは**: スパムを自動でブロックしてくれる無料ツール。
+- **`Site Key`** (HTMLに貼る公開鍵) と **`Secret Key`** (問い合わせを受け取る裏側プログラム `functions/` や GAS が、Cloudflare へ「スパムでない本物の送信か」を裏側で照合するための秘密鍵) の2つを発行して連携します。
 
 1. [Cloudflare ダッシュボード](https://dash.cloudflare.com/) 左上が対象アカウントになっていることを確認し、左メニュー **`Turnstile`** を開く。
 2. 画面右上の白いボタン **「ウィジェットを手動で追加」** をクリックする。
-   - **⚠️ 2026年UI注意点**: 大きく目立つ青いボタン **「Spin でセットアップ」** は AI コーディングエージェント自動連携用の別機能なので押しません。必ず白い **「ウィジェットを手動で追加」** を選びます。
-   - **リカバリ手段**: 万が一「Spin でセットアップ」を押してしまっても、AIツール連携用の案内画面が開くだけで設定が壊れたり課金されたりしません。ブラウザの「戻る」または左メニュー **`Turnstile`** を押し直し、白い **「ウィジェットを手動で追加」** を選び直せば復旧できます。
+   > **⚠️ 2026年UI注意点**: 大きく目立つ青いボタン **「Spin でセットアップ」** は AI コーディングエージェント自動連携用の別機能なので押しません。必ず白い **「ウィジェットを手動で追加」** を選びます。
+
+   > **リカバリ手段**: 万が一「Spin でセットアップ」を押してしまっても、AIツール連携用の案内画面が開くだけで設定が壊れたり課金されたりしません。ブラウザの「戻る」または左メニュー **`Turnstile`** を押し直し、白い **「ウィジェットを手動で追加」** を選び直せば復旧できます。
 3. 以下を入力して「作成」をクリックする:
-   - **ウィジェット名**: 分かりやすい識別名 (例: `client-lp-prod`)
+   - **ウィジェット名**: 分かりやすい識別名(管理画面からの入力なら全角でも可。CLIコマンド実行時は英数字推奨。例: `client-lp-prod`)
    - **ホスト名**: `<案件プロジェクト名>.pages.dev` *(独自ドメイン使用時はそれも追加)*
    - **ウィジェットモード**: `Managed` (管理対象 / 推奨)
 4. 発行された2つのキーを控える:
@@ -138,6 +180,7 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
 
 ### 3-4. Cloudflare 環境変数の設定 & 再デプロイ & 通電確認
 
+#### (1) 環境変数の登録
 1. [Cloudflare ダッシュボード](https://dash.cloudflare.com/) (`Workers & Pages` → 対象プロジェクト → **`設定`** タブ → **`変数とシークレット`**) を開く *(対象が `プロダクション` になっていることを確認)*。
 2. 右側の **`+ 追加`** から以下の環境変数を登録する:
 
@@ -150,16 +193,20 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
 
 > **⚠️ 必須チェック**: ドロップダウンの初期値は「テキスト」になっています。`RESEND_API_KEY` と `TURNSTILE_SECRET_KEY` は**必ず「シークレット」へ変更**して保存してください(「テキスト」のままだと管理画面上で値が見えてしまいます)。
 
-#### Resend 送信仕様の補足 (`Basicプラン` vs `+独自ドメインプラン`)
-- **Basicプラン (独自ドメインなし)**: 送信元は `onboarding@resend.dev` 固定、送信先は **Resend に登録した依頼様[管理者]のメールアドレス宛てのみ** 送信可能です。`Reply-To` ヘッダにお客様[消費者]のメールアドレスが自動設定されるため、Gmail 等で「返信」を押せばそのままお客様[消費者]へ返信できます。
-- **`+独自ドメインプラン`**: Resend 左メニュー `Domains` で独自ドメインを追加して DNS レコード (TXT / MX / CNAME) を登録・`Verify` し、上の表の `FROM_EMAIL` を設定するとお客様[消費者]へのサンクス自動返信メールも有効になります。
+##### Resend (問い合わせ通知メール送信サービス) の送信仕様補足 (`Basicプラン` vs `+独自ドメインプラン`)
+- **Basicプラン (独自ドメインなし)**:
+  - 送信元: `onboarding@resend.dev` 固定。
+  - 送信先: **依頼様[管理者]の(Resendに登録した)メールアドレス**。`Reply-To` ヘッダにお客様[消費者]のメールアドレスが自動設定されるため、Gmail 等で「返信」を押せばそのままお客様[消費者]へ返信できます。
+- **`+独自ドメインプラン`**: サンクス自動返信メールも可能になります。
+  **手順:** Resend 左メニュー `Domains` で独自ドメインを追加 → DNS レコード(TXT / MX / CNAME)を登録 → `Verify` → 上の表の `FROM_EMAIL` を設定。
 
-3. `public/index.html` の `data-sitekey` を手順 3-3 の本番 `Site Key` に更新済みであることを確認し、PowerShell から再デプロイする *(※PowerShell を一度閉じていた場合は、手順 3-2 (1) の `$env:CLOUDFLARE_ACCOUNT_ID = "..."` を再実行してからデプロイする)*:
+#### (2) Site Key 反映後の再デプロイ & 通電確認
+1. `public/index.html` の `data-sitekey` を手順 3-3 の本番 `Site Key` に更新済みであることを確認し、PowerShell から再デプロイする *(※PowerShell を一度閉じていた場合は、手順 3-2 (1) の `$env:CLOUDFLARE_ACCOUNT_ID = "..."` を再実行してからデプロイする)*:
    ```powershell
    cd "<案件のローカルプロジェクトフォルダパス>"
    npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト名>" --branch=main
    ```
-4. 本番URL (`https://<案件プロジェクト名>.pages.dev`) をブラウザで開き、以下を確認する:
+2. 本番URL (`https://<案件プロジェクト名>.pages.dev`) をブラウザで開き、以下を確認する:
    - Turnstile ウィジェットが正常表示・認証されること
    - テスト問い合わせ送信後、完了メッセージが出ること
    - **依頼様[管理者]のメール受信トレイに通知メールが届き**、`Reply-To` にお客様[消費者]のアドレスが入っていること
@@ -167,60 +214,26 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
 ### 3-5. 納品完了 (招待解除・Bitwarden整理) & 緊急キーローテーション
 
 #### 納品クロージング手順
-1. 完成サイトURLおよび機密情報を含まない納品用ソースコード一式 (ZIP) を、購入プラットフォームの非公開連絡経路(ココナラのトークルーム / BOOTH の注文詳細メッセージ機能など)で依頼様[管理者]へ納品する。
-2. 依頼様[管理者]側で [Cloudflare ダッシュボード](https://dash.cloudflare.com/) **`アカウントを管理 → 設定 → Access management → Account members`** を開き、準備ガイドの **Step 4** に沿って作業者[弊社]アカウントを削除 (権限解除) してもらう。
-3. 作業者[弊社]側のローカル環境変数 (`$env:CLOUDFLARE_ACCOUNT_ID`) をクリアし、Bitwarden に作成した依頼様[管理者]の案件アイテム・フォルダ (`Cyyyymmdd_管理者名`) をゴミ箱へ削除して手元の控えを整理・納品完了。
-   - **環境変数 (`$env:CLOUDFLARE_ACCOUNT_ID`) のクリア方法**:
-     - 方法A (一番確実): 開いている PowerShell ウィンドウをそのまま閉じる
-     - 方法B (ウィンドウを閉じずに消す): `Remove-Item Env:CLOUDFLARE_ACCOUNT_ID -ErrorAction SilentlyContinue` を実行する
-   - *(補足: 2026-12-13 実機検証にて、削除後は作業者[弊社]側から対象アカウントへアクセス不可になること、および納品後の保守依頼時にも依頼様[管理者]から再度メンバー招待してもらえば安全に作業再開できることを実証済み。)*
+1. 依頼様[管理者]へ納品
+   購入プラットフォームの非公開連絡経路(ココナラのトークルーム / BOOTH の注文詳細メッセージ機能など)で下記情報を送る。
+   - 完成サイトURL
+   - 納品用ソースコード一式(ZIP)
+2. 依頼様[管理者]へ準備ガイド Step 4 の URL ([https://kito2718-lp-guide.pages.dev/#step4](https://kito2718-lp-guide.pages.dev/#step4)) を案内し、ガイドに沿って作業者[弊社]アカウント (`higash2026@gmail.com`) のメンバー権限を削除 (招待解除) してもらう。
+3. Bitwarden に作成した依頼様[管理者]の案件アイテム・フォルダ (`Cyyyymmdd_管理者名`) を削除。
 
-#### 緊急セキュリティ対応 (画面共有やスクショでキーが露出してしまった場合)
+#### ❌緊急セキュリティ対応 (画面共有やスクショでキーが露出してしまった場合)
 万が一、作業中のスクリーンショットや画面共有等で `RESEND_API_KEY` または `TURNSTILE_SECRET_KEY` が平文で見えてしまった場合は、以下2分でローテーションできます:
 
 1. **Resend**: [Resend API keys](https://resend.com/api-keys) で新キーを作成 → 古いキーを `Delete API key` (依頼様[管理者]側操作)
 2. **Turnstile**: [Cloudflare ダッシュボード](https://dash.cloudflare.com/) の左メニュー `Turnstile` → 対象ウィジェット設定画面で **シークレットキーをローテーション (`Rotate Secret Key`)**
-3. **Cloudflare Pages**: [Cloudflare ダッシュボード](https://dash.cloudflare.com/) の `Workers & Pages` → 対象プロジェクト → `設定 → 変数とシークレット` で新しいキーを必ずタイプ **`シークレット`** として上書き保存し、`cd "<案件フォルダ>"` のうえ `npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト名>" --branch=main` で再デプロイする
-
-### 3-6. (メンテ情報) 静的サイト・準備ガイドを更新した時の再デプロイ手順(作業者[弊社]運用・汎用)
-作業者[弊社]が管理している Cloudflare Pages 上の静的サイトや準備ガイドを更新して再デプロイする際の汎用手順です。
-
-```powershell
-# 1. 対象プロジェクトの作業フォルダへ移動
-cd "<作業プロジェクトのローカルフォルダパス>"
-
-# 2. デプロイ先アカウント名(メール)と既存プロジェクト名を確認
-npx.cmd wrangler whoami
-npx.cmd wrangler pages project list
-
-# 3. 対象アカウントIDをセット
-$env:CLOUDFLARE_ACCOUNT_ID = "<whoamiで確認した32桁のAccount ID>"
-
-# 4. 公開フォルダをそのまま再デプロイ (dev用ファイルを含めない場合は一時フォルダへコピーして指定)
-npx.cmd wrangler pages deploy "<公開対象フォルダパス>" --project-name="<プロジェクト名>" --branch=main
-```
-
-#### 具体例: 準備ガイド (`kito2718-lp-guide`) 更新時のパラメータ
-- **対象ソース(GitHub)**: https://github.com/kito2718/automatic-sub-job.git
-  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/index.html`
-  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/images/*.png`
-- **公開URL**: [https://kito2718-lp-guide.pages.dev/](https://kito2718-lp-guide.pages.dev/)
-- **プロジェクト名**: `kito2718-lp-guide` (`npx.cmd wrangler pages project list` でも確認可)
-- **作業者[弊社]の Cloudflare アカウント**: `higash2026@gmail.com` (`Account ID`: `d7bfaccd48922c8c46ec33f91c4dfaf6`)
-- **更新コマンド (`raw_shots/` 等の不要ファイルを除外するため一時フォルダへコピーして公開)**:
-  ```powershell
-  cd "<自分のパス>\automatic-sub-job\01_projects\PJ-004_zero-cost-lp-service"
-  npx.cmd wrangler whoami
-  # Account Name に Higash2026@gmail.com's Account が出ていることと Account ID を確認
-
-  $stage = "$env:TEMP\kito2718-lp-guide-deploy"
-  if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-  New-Item -ItemType Directory -Path "$stage\images" -Force | Out-Null
-  Copy-Item ".\src\client-guide\index.html" "$stage\index.html" -Force
-  Copy-Item ".\src\client-guide\images\*.png" "$stage\images\" -Force
-  $env:CLOUDFLARE_ACCOUNT_ID = "d7bfaccd48922c8c46ec33f91c4dfaf6"
-  npx.cmd wrangler pages deploy $stage --project-name="kito2718-lp-guide" --branch=main
-  ```
+3. **Cloudflare Pages**:
+   - [Cloudflare ダッシュボード](https://dash.cloudflare.com/) の `Workers & Pages` → 対象プロジェクト → `設定` タブ → `変数とシークレット` を開く。
+   - 新しいキーを必ずタイプ **`シークレット`** として上書き保存する。
+   - PowerShell から以下を実行して再デプロイする *(※PowerShell を閉じていた場合は手順 3-2 (1) の `$env:CLOUDFLARE_ACCOUNT_ID` を再設定)*:
+     ```powershell
+     cd "<案件のローカルプロジェクトフォルダパス>"
+     npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト名>" --branch=main
+     ```
 
 ---
 
