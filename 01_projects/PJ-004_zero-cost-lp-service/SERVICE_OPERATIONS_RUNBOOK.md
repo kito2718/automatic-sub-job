@@ -64,12 +64,15 @@ npx.cmd wrangler pages deploy "<公開対象フォルダパス>" --project-name=
 
 #### 具体例: 準備ガイドHTML(`kito2718-lp-guide`) 更新
 - **対象ソース(GitHub)**: https://github.com/kito2718/automatic-sub-job.git
-  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/index.html`
+  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/index.html` (基本準備ガイド)
+  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/gas-setup.html` (+500円プラン用 GAS 設定ガイド)
   - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/images/*.png`
-- **公開URL**: [https://kito2718-lp-guide.pages.dev/](https://kito2718-lp-guide.pages.dev/)
+- **公開URL**:
+  - 基本準備ガイド: [https://kito2718-lp-guide.pages.dev/](https://kito2718-lp-guide.pages.dev/)
+  - GAS 設定ガイド (+500円プラン用): [https://kito2718-lp-guide.pages.dev/gas-setup.html](https://kito2718-lp-guide.pages.dev/gas-setup.html)
 - **プロジェクト名**: `kito2718-lp-guide` (`npx.cmd wrangler pages project list` でも確認可)
 - **作業者[弊社]の Cloudflare アカウント**: `higash2026@gmail.com` (`Account ID`: `d7bfaccd48922c8c46ec33f91c4dfaf6`)
-- **更新コマンド
+- **更新コマンド**:
   ```powershell
   cd "<自分のパス>\automatic-sub-job\01_projects\PJ-004_zero-cost-lp-service"
   npx.cmd wrangler whoami
@@ -78,7 +81,7 @@ npx.cmd wrangler pages deploy "<公開対象フォルダパス>" --project-name=
   $stage = "$env:TEMP\kito2718-lp-guide-deploy"
   if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
   New-Item -ItemType Directory -Path "$stage\images" -Force | Out-Null
-  Copy-Item ".\src\client-guide\index.html" "$stage\index.html" -Force
+  Copy-Item ".\src\client-guide\*.html" "$stage\" -Force
   Copy-Item ".\src\client-guide\images\*.png" "$stage\images\" -Force
   $env:CLOUDFLARE_ACCOUNT_ID = "d7bfaccd48922c8c46ec33f91c4dfaf6"
   npx.cmd wrangler pages deploy $stage --project-name="kito2718-lp-guide" --branch=main
@@ -280,12 +283,12 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
    - **キーの受け渡し方向の違いに注意**: `RESEND_API_KEY` は「依頼様[管理者] → 作業者[弊社]」ですが、`Turnstile Secret Key` は作業者[弊社]が Cloudflare 上で発行して依頼様[管理者]の Google (GAS) 側へ入力してもらう鍵のため、**「作業者[弊社] → 依頼様[管理者]」** へ渡します。
    - **`Site Key`**: 手順 C で作業者[弊社]が `public/index.html` の `data-sitekey` に貼り付ける公開鍵のため、**作業者[弊社]の手元に控えるだけでOK(依頼様[管理者]へ送る必要はありません)**。
    - **依頼様[管理者]へ送る 3 点**: 購入プラットフォームの非公開チャット経路(ココナラ: トークルーム / BOOTH: 注文詳細のメッセージ機能)で以下を送る:
-     1. 依頼様[管理者]向け画像付き GAS 設定ガイド URL (`https://kito2718-lp-guide.pages.dev/gas-setup.html` ※作成後に確定)
+     1. 依頼様[管理者]向け画像付き GAS 設定ガイド URL ([https://kito2718-lp-guide.pages.dev/gas-setup.html](https://kito2718-lp-guide.pages.dev/gas-setup.html))
      2. 本手順書の「配布用 `/copy` URL」欄に控えておいた原本スプレッドシートの `/copy` URL
      3. 手順 A-1 で発行した Turnstile **`Secret Key`**
 
 #### 手順 B: 依頼様[管理者]側 Google 作業 (所要目安: 約 10〜15 分 / 画像付き公開ガイド参照 / パスワード預かり不要)
-*(※Google のセキュリティ仕様上、Apps Script の初回「アクセス承認」はアカウント所有者本人しか許可できないため、パスワードを預からず依頼様[管理者]のブラウザで実施していただきます。依頼様[管理者]には画像付き公開ガイド `https://kito2718-lp-guide.pages.dev/gas-setup.html` (作成予定) を見て進めてもらい、下記5ステップは作業者[弊社]が質問対応する際の確認用まとめです)*
+*(※Google のセキュリティ仕様上、Apps Script の初回「アクセス承認」はアカウント所有者本人しか許可できないため、パスワードを預からず依頼様[管理者]のブラウザで実施していただきます。依頼様[管理者]には画像付き公開ガイド ([https://kito2718-lp-guide.pages.dev/gas-setup.html](https://kito2718-lp-guide.pages.dev/gas-setup.html)) を見て進めてもらい、下記5ステップは作業者[弊社]が質問対応する際の確認用まとめです)*
 1. 手順 A-2 で作業者[弊社]から案内された「配布用 `/copy` URL」を開き、**「コピーを作成」** をクリックする(GAS コードが最初から入った状態のスプレッドシートが依頼様[管理者]の Google ドライブへ複製されます)。
 2. 複製されたスプレッドシートの上部メニュー **`拡張機能 → Apps Script`** を開く。
 3. 左メニュー歯車アイコン (**プロジェクトの設定**) → 最下部 **スクリプト プロパティ** → 「スクリプト プロパティを追加」から以下 **3項目のみ** を登録して保存する:

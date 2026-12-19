@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Google スプレッドシート連携・自動返信 設定ガイド (+500円プラン) | kito2718 Lab</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("kito2718_pj004_theme_v1");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #0f4c81;
+      --primary-btn-bg: #0f4c81;
+      --primary-btn-text: #ffffff;
+      --primary-light: #e0f2fe;
+      --accent: #0284c7;
+      --ui-path-bg: #e2e8f0;
+      --ui-path-text: #0f172a;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --shot-bg: #f8fafc;
+      --gs-bg: #ecfdf5;
+      --gs-border: #16a34a;
+      --gs-text: #14532d;
+      --gs-badge-bg: #16a34a;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-muted: #334155;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --primary: #38bdf8;
+        --primary-btn-bg: #0284c7;
+        --primary-btn-text: #ffffff;
+        --primary-light: #0c4a6e;
+        --accent: #38bdf8;
+        --ui-path-bg: #334155;
+        --ui-path-text: #f1f5f9;
+        --ok-bg: #064e3b;
+        --ok-border: #10b981;
+        --ok-text: #6ee7b7;
+        --warn-bg: #451a03;
+        --warn-border: #f59e0b;
+        --warn-text: #fde68a;
+        --danger-bg: #450a0a;
+        --danger-border: #ef4444;
+        --danger-text: #fca5a5;
+        --shot-bg: #0f172a;
+        --gs-bg: #052e16;
+        --gs-border: #22c55e;
+        --gs-text: #dcfce7;
+        --gs-badge-bg: #16a34a;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-muted: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-btn-bg: #0284c7;
+      --primary-btn-text: #ffffff;
+      --primary-light: #0c4a6e;
+      --accent: #38bdf8;
+      --ui-path-bg: #334155;
+      --ui-path-text: #f1f5f9;
+      --ok-bg: #064e3b;
+      --ok-border: #10b981;
+      --ok-text: #6ee7b7;
+      --warn-bg: #451a03;
+      --warn-border: #f59e0b;
+      --warn-text: #fde68a;
+      --danger-bg: #450a0a;
+      --danger-border: #ef4444;
+      --danger-text: #fca5a5;
+      --shot-bg: #0f172a;
+      --gs-bg: #052e16;
+      --gs-border: #22c55e;
+      --gs-text: #dcfce7;
+      --gs-badge-bg: #16a34a;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c81 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-back {
+      color: #e0f2fe;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      word-break: keep-all;
+    }
+
+    .hero-back:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0 0 10px;
+      color: #e2e8f0;
+      font-size: 0.96rem;
+    }
+
+    .hero p:last-of-type {
+      margin-bottom: 16px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 240px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary-btn-bg);
+      border-color: var(--primary-btn-bg);
+      color: var(--primary-btn-text);
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .toc-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0 0 10px;
+      color: var(--primary);
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .toc-item {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-muted);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .toc-item:hover {
+      border-color: var(--accent);
+      background: var(--primary-light);
+    }
+
+    .toc-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.82rem;
+    }
+
+    .service-divider {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--gs-bg);
+      border: 2px solid var(--gs-border);
+      border-left-width: 8px;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 30px 0 16px;
+      color: var(--gs-text);
+      box-shadow: var(--shadow);
+      break-after: avoid;
+    }
+
+    .service-divider-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .service-divider-badge {
+      display: inline-block;
+      background: var(--gs-badge-bg);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .service-divider-title {
+      font-weight: 700;
+      font-size: 1.06rem;
+      line-height: 1.35;
+    }
+
+    .service-divider-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .service-intro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+
+    .service-intro-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .service-intro-card strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .service-intro-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .prep-list {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    .prep-list li {
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 22px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--surface-muted);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .step-header h2 {
+      margin: 0;
+      font-size: 1.24rem;
+      line-height: 1.35;
+    }
+
+    .step-time {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .steps-list {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    .steps-list li {
+      margin-bottom: 10px;
+    }
+
+    .sub-note {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+
+    .ui-path {
+      display: inline-block;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--ui-path-bg);
+      color: var(--ui-path-text);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .props-table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 16px;
+    }
+
+    .props-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--surface);
+    }
+
+    .props-table th,
+    .props-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .props-table th {
+      background: var(--surface-muted);
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .callout {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-left: 5px solid;
+      font-size: 0.94rem;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin: 0 0 6px;
+      display: block;
+    }
+
+    .callout-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .callout-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .shot-figure {
+      margin: 14px 0 18px;
+      background: var(--shot-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      break-inside: avoid;
+    }
+
+    .shot-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .shot-figure--portrait img {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .shot-placeholder {
+      display: none;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .shot-figure.is-missing img {
+      display: none;
+    }
+
+    .shot-figure.is-missing .shot-placeholder {
+      display: block;
+    }
+
+    .shot-placeholder strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .shot-file {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--surface-muted);
+      color: var(--text);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+
+    .shot-caption {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 8px 0 0;
+      text-align: center;
+    }
+
+    .check-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .check-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+
+    .check-box.checked {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .template-wrap {
+      margin: 12px 0;
+    }
+
+    .template-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .share-template {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      break-inside: avoid;
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style-position: outside;
+    }
+
+    details.faq-item p {
+      margin: 10px 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin-top: 28px;
+    }
+
+    a {
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 22px 16px;
+      }
+      .hero h1 {
+        font-size: 1.28rem;
+      }
+      .service-intro-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-divider {
+        padding: 14px 14px;
+      }
+      .card {
+        padding: 18px 14px;
+      }
+      .step-header {
+        flex-direction: column;
+      }
+      .props-table,
+      .props-table tbody {
+        display: block;
+        width: 100%;
+      }
+      .props-table thead {
+        display: none;
+      }
+      .props-table tr {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 10px;
+        overflow: hidden;
+      }
+      .props-table td {
+        display: block;
+        width: 100%;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 12px;
+      }
+      .props-table tr td:last-child {
+        border-bottom: none;
+      }
+      .props-table td::before {
+        content: attr(data-label) ": ";
+        display: block;
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 0.82rem;
+        margin-bottom: 2px;
+      }
+    }
+
+    @media print {
+      :root,
+      html[data-theme="dark"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-muted: #f1f5f9;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --border: #94a3b8;
+        --primary: #0f4c81;
+        --primary-light: #e0f2fe;
+        --accent: #0284c7;
+        --ok-bg: #ecfdf5;
+        --ok-text: #065f46;
+        --warn-bg: #fffbeb;
+        --warn-text: #92400e;
+        --danger-bg: #fef2f2;
+        --danger-text: #991b1b;
+        --shot-bg: #ffffff;
+        --gs-bg: #ecfdf5;
+        --gs-border: #16a34a;
+        --gs-text: #14532d;
+        --gs-badge-bg: #16a34a;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .toolbar,
+      .toc,
+      .copy-btn,
+      .hero-back {
+        display: none !important;
+      }
+      .hero {
+        background: #0f4c81 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .service-divider {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="brand">kito2718 Lab / +500円プラン設定ガイド</span>
+        <a class="hero-back" href="./index.html">← 基本準備ガイドへ戻る</a>
+      </div>
+      <h1>Google スプレッドシート連携・自動返信 設定ガイド</h1>
+      <p>問い合わせ内容を「ご自身の Google スプレッドシートへ自動記録」し、送信者へ「サンクス自動返信メール」を届けるための設定手順です。</p>
+      <p>コードのコピー&amp;ペーストや、Google アカウントのパスワード共有は一切不要です。</p>
+      <div class="badges">
+        <span class="badge">所要目安: 約10〜15分</span>
+        <span class="badge">Googleパスワード共有不要</span>
+        <span class="badge">月額維持費 0円</span>
+        <span class="badge">コードのコピペ不要</span>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="進捗と操作ツール">
+      <div class="progress-wrap">
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">進捗: 0 / 5 完了</span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn" id="themeBtn" aria-label="表示テーマ切り替え">表示: 自動</button>
+        <button type="button" class="btn" id="resetBtn">チェックをリセット</button>
+        <button type="button" class="btn btn-primary" id="printBtn">印刷 / PDF保存</button>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="全体の流れ">
+      <p class="toc-title">全体の流れ (順番どおりに進めれば完了します)</p>
+      <div class="toc-grid">
+        <a class="toc-item" href="#prep"><strong>事前確認</strong>準備するもの・注意点</a>
+        <a class="toc-item" href="#step1"><strong>Step 1 (約2分)</strong>シートをコピーして開く</a>
+        <a class="toc-item" href="#step2"><strong>Step 2 (約3分)</strong>3項目を入力して保存</a>
+        <a class="toc-item" href="#step3"><strong>Step 3 (約2分)</strong>ウェブアプリ設定</a>
+        <a class="toc-item" href="#step4"><strong>Step 4 (約3分)</strong>Google アクセス承認</a>
+        <a class="toc-item" href="#step5"><strong>Step 5 (約1分)</strong>URLコピー &amp; 弊社へ共有</a>
+      </div>
+    </nav>
+
+    <section class="card" id="prep">
+      <div class="step-header">
+        <div>
+          <span class="step-label">作業の前に</span>
+          <h2>使用する Google サービスと、手元に準備するもの</h2>
+        </div>
+        <span class="step-time">事前確認</span>
+      </div>
+
+      <p>問い合わせの記録と自動返信を 0 円で動かすため、お持ちの Google アカウント内の下記 2 つの機能を利用します。</p>
+      <div class="service-intro-grid">
+        <div class="service-intro-card">
+          <strong>1. Google スプレッドシート</strong>
+          <p>Google が提供する無料の表計算サービスです。届いたお問い合わせ一覧 (<span class="ui-path">Inquiries</span> シート) がここに自動保存されます。</p>
+        </div>
+        <div class="service-intro-card">
+          <strong>2. Google Apps Script (GAS)</strong>
+          <p>スプレッドシートの裏側でメール送信を自動実行する Google 標準機能です。プログラムは最初から組み込み済みですので編集不要です。</p>
+        </div>
+      </div>
+
+      <h3>手元に準備するもの</h3>
+      <ol class="prep-list">
+        <li><strong>ご自身の Google アカウント (Gmail / Google Workspace)</strong>
+          <span class="sub-note">スプレッドシートの保管と自動返信メールの送信元になります(パスワードを弊社へ教える必要はありません)。</span>
+        </li>
+        <li><strong>弊社からメッセージで届いた 2 点の情報</strong>
+          <span class="sub-note">① 原本スプレッドシートのコピー用 URL (<span class="ui-path">.../copy</span>) と、② <span class="ui-path">TURNSTILE_SECRET_KEY</span> (スパム対策キー) を手元に開いておいてください。</span>
+        </li>
+        <li><strong>通知先メールアドレス &amp; 屋号・サイト名</strong>
+          <span class="sub-note">Step 2 の設定欄に入力します(自動返信メールの件名や署名に表示される名前です)。</span>
+        </li>
+      </ol>
+
+      <div class="callout callout-danger">
+        <span class="callout-title">【重要】複数 Google アカウントにログイン中だと「404 エラー」になることがあります</span>
+        同じブラウザで複数の Google アカウントに同時ログインしていると、Step 1 の「Apps Script」を開いたときに Google の仕様で <strong>404 (ページが見つかりません)</strong> になる場合があります。<br/>
+        迷わず進めるため、<strong>Chrome / Edge の「シークレットウィンドウ」(プライベートブラウザ) を開き、今回使う 1 つの Google アカウントだけにログインした状態</strong>で進めることを強くおすすめします。
+      </div>
+    </section>
+
+    <section class="card" id="deliverables">
+      <div class="step-header">
+        <div>
+          <span class="step-label">ゴール確認</span>
+          <h2>この作業のあとに弊社へ送っていただくもの</h2>
+        </div>
+        <span class="step-time">1点のみ</span>
+      </div>
+      <p>Step 1〜5 を最後まで進めると、最後に <strong>ウェブアプリ URL</strong> が発行されます。弊社へ共有していただくのはこの URL <strong>1点だけ</strong> です。</p>
+      <ul class="prep-list">
+        <li><strong>ウェブアプリ URL</strong> (<span class="ui-path">https://script.google.com/macros/s/...../exec</span>)</li>
+      </ul>
+      <p class="sub-note">→ コピーした URL は、Step 5 の <a href="#share-template-box">弊社への返信テンプレート</a> に貼り付けてお送りください。</p>
+    </section>
+
+    <div class="service-divider">
+      <div class="service-divider-top">
+        <span class="service-divider-badge">Google スプレッドシート / Apps Script</span>
+        <span class="service-divider-title">ここからはご自身の Google アカウント (PCブラウザ推奨) で作業します</span>
+      </div>
+      <p class="service-divider-sub">シークレットウィンドウで対象の Google アカウント 1 つだけにログインした状態で進めるとスムーズです。</p>
+    </div>
+
+    <section class="card" id="step1">
+      <div class="step-header">
+        <div>
+          <span class="step-label">Step 1</span>
+          <h2>原本スプレッドシートをコピーして Apps Script を開く</h2>
+        </div>
+        <span class="step-time">目安: 2分</span>
+      </div>
+
+      <ol class="steps-list">
+        <li>弊社からお送りした <strong>コピー用 URL</strong> (<span class="ui-path">https://docs.google.com/spreadsheets/d/.../copy</span>) をブラウザで開きます。</li>
+        <li>「ドキュメントのコピー」画面が表示されたら、青いボタン <span class="ui-path">コピーを作成</span> をクリックします。
+          <span class="sub-note">※黄色の帯で「添付の Apps Script ファイルと機能もコピーされます」と表示されますが、プログラム入りで安全に複製するための正常な表示です。</span>
+        </li>
+      </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/gas_01_copy_prompt.png" loading="lazy" alt="Google スプレッドシートのコピー作成確認画面">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-01 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_01_copy_prompt.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 1-1: 「コピーを作成」をクリックすると、ご自身の Google ドライブに安全に複製されます</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="3">
+        <li>「コピー 〜 お問い合わせ管理」というスプレッドシートが開きます(ファイル名はお好みで変更しても問題ありません)。</li>
+        <li>画面上部メニューの <span class="ui-path">拡張機能</span> → <span class="ui-path">Apps Script</span> をクリックします。</li>
+      </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/gas_02_open_apps_script.png" loading="lazy" alt="スプレッドシートの拡張機能メニューから Apps Script を開く画面">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-02 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_02_open_apps_script.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 1-2: 上部メニュー「拡張機能」→「Apps Script」を開きます</figcaption>
+      </figure>
+
+      <div class="callout callout-ok">
+        <span class="callout-title">コード編集は一切不要です</span>
+        新しく開いた「お問い合わせ自動受付GAS」の画面では、プログラムの中身を書き換える必要はありません。そのまま Step 2 の歯車マークへ進んでください。
+      </div>
+
+      <label class="check-box">
+        <input type="checkbox" class="step-check" data-step="step1">
+        Step 1 完了: スプレッドシートをコピーし、Apps Script 画面を開いた
+      </label>
+    </section>
+
+    <section class="card" id="step2">
+      <div class="step-header">
+        <div>
+          <span class="step-label">Step 2</span>
+          <h2>プロジェクトの設定を開いて 3 項目を登録する</h2>
+        </div>
+        <span class="step-time">目安: 3分</span>
+      </div>
+
+      <ol class="steps-list">
+        <li>Apps Script 画面の左メニューにある歯車アイコン(<span class="ui-path">プロジェクトの設定</span>)をクリックします。</li>
+        <li>ページの一番下までスクロールし、<span class="ui-path">スクリプト プロパティを追加</span> ボタンをクリックします。</li>
+      </ol>
+
+      <figure class="shot-figure">
+        <img src="./images/gas_03_project_settings.png" loading="lazy" alt="Apps Script プロジェクトの設定画面とスクリプト プロパティ追加ボタン">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-03 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_03_project_settings.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 2-1: 左メニューの歯車アイコンをクリックし、一番下の「スクリプト プロパティを追加」を押します</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="3">
+        <li>「スクリプト プロパティを追加」を押して行を増やし、以下の <strong>3 項目</strong> を正確に入力します(大文字・アンダースコア <span class="ui-path">_</span> もそのままコピーしてご使用ください)。</li>
+      </ol>
+
+      <div class="props-table-wrap">
+        <table class="props-table">
+          <thead>
+            <tr>
+              <th>プロパティ (左側)</th>
+              <th>値 (右側)</th>
+              <th>用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="プロパティ (左側)"><span class="ui-path">NOTIFY_EMAIL</span></td>
+              <td data-label="値 (右側)">ご自身の通知先メールアドレス<br/><span class="sub-note">例: example@gmail.com</span></td>
+              <td data-label="用途">新しい問い合わせが届いたときに通知メールを受け取る宛先</td>
+            </tr>
+            <tr>
+              <td data-label="プロパティ (左側)"><span class="ui-path">BRAND_NAME</span></td>
+              <td data-label="値 (右側)">サイト名・屋号・店舗名<br/><span class="sub-note">例: サンプル工房</span></td>
+              <td data-label="用途">お客様への自動返信メールの件名・署名に表示するお名前</td>
+            </tr>
+            <tr>
+              <td data-label="プロパティ (左側)"><span class="ui-path">TURNSTILE_SECRET_KEY</span></td>
+              <td data-label="値 (右側)">弊社からお送りしたキー<br/><span class="sub-note">例: 0x4AAAAAAA...</span></td>
+              <td data-label="用途">スパム送信を自動ブロックするための照合用キー</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ol class="steps-list" start="4">
+        <li>3 行すべての入力が終わったら、青いボタン <span class="ui-path">スクリプト プロパティを保存</span> をクリックします。</li>
+      </ol>
+
+      <figure class="shot-figure shot-figure--portrait">
+        <img src="./images/gas_04_script_properties.png" loading="lazy" alt="スクリプト プロパティ 3項目入力と保存ボタン画面">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-04 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_04_script_properties.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 2-2: 3 項目すべてを入力し、青い「スクリプト プロパティを保存」をクリックします</figcaption>
+      </figure>
+
+      <label class="check-box">
+        <input type="checkbox" class="step-check" data-step="step2">
+        Step 2 完了: 3 つのスクリプト プロパティを入力して保存した
+      </label>
+    </section>
+
+    <section class="card" id="step3">
+      <div class="step-header">
+        <div>
+          <span class="step-label">Step 3</span>
+          <h2>ウェブアプリとしてデプロイ (公開) 設定を行う</h2>
+        </div>
+        <span class="step-time">目安: 2分</span>
+      </div>
+
+      <ol class="steps-list">
+        <li>画面右上の青いボタン <span class="ui-path">デプロイ</span> → <span class="ui-path">新しいデプロイ</span> をクリックします。</li>
+      </ol>
+
+      <figure class="shot-figure shot-figure--portrait">
+        <img src="./images/gas_05_deploy_menu.png" loading="lazy" alt="Apps Script 右上のデプロイメニューから新しいデプロイを開く画面">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-05 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_05_deploy_menu.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 3-1: 画面右上の青いボタン「デプロイ」→「新しいデプロイ」を開きます</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="2">
+        <li>ポップアップが開いたら、左上の「種類の選択」の横にある <strong>歯車アイコン</strong> をクリックし、<span class="ui-path">ウェブアプリ</span> を選択します。</li>
+      </ol>
+
+      <figure class="shot-figure shot-figure--portrait">
+        <img src="./images/gas_06_deploy_type_gear.png" loading="lazy" alt="種類の選択の歯車アイコン位置">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-06 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_06_deploy_type_gear.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 3-2: 「種類の選択」右側の小さな歯車アイコンをクリックします</figcaption>
+      </figure>
+
+      <figure class="shot-figure shot-figure--portrait">
+        <img src="./images/gas_07_deploy_select_webapp.png" loading="lazy" alt="デプロイタイプからウェブアプリを選択する画面">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-07 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_07_deploy_select_webapp.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 3-3: 一覧の一番上にある「ウェブアプリ」を選びます</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="3">
+        <li>右側の設定項目を以下のように入力・選択し、右下の青い <span class="ui-path">デプロイ</span> ボタンをクリックします。
+          <span class="sub-note">・<strong>新しい説明文</strong>: 分かりやすいメモ (例: <span class="ui-path">問い合わせフォーム初回公開</span>、空欄のままでも可)<br/>・<strong>次のユーザーとして実行</strong>: <span class="ui-path">自分</span> (そのまま)<br/>・<strong>アクセスできるユーザー</strong>: <span class="ui-path">全員</span></span>
+        </li>
+      </ol>
+
+      <div class="callout callout-danger">
+        <span class="callout-title">【超重要】「アクセスできるユーザー」は必ず一番下の「全員」を選んでください</span>
+        初期設定の「自分のみ」や、似ている「Google アカウントを持つ全員」のままにすると、ホームページを訪れたお客様が問い合わせを送信したときにエラーになってしまいます。必ず一番下の <strong>「全員」</strong> を選択してください。
+      </div>
+
+      <figure class="shot-figure shot-figure--portrait">
+        <img src="./images/gas_08_deploy_webapp_config.png" loading="lazy" alt="アクセスできるユーザーを全員に設定してデプロイを押す画面">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-08 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_08_deploy_webapp_config.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 3-4: 「アクセスできるユーザー: 全員」になっていることを確認し、「デプロイ」を押します</figcaption>
+      </figure>
+
+      <label class="check-box">
+        <input type="checkbox" class="step-check" data-step="step3">
+        Step 3 完了: ウェブアプリの設定でアクセスできるユーザーを「全員」にしてデプロイを押した
+      </label>
+    </section>
+
+    <section class="card" id="step4">
+      <div class="step-header">
+        <div>
+          <span class="step-label">Step 4</span>
+          <h2>Google のアクセス承認を行う (英語の警告画面の進め方)</h2>
+        </div>
+        <span class="step-time">目安: 3分</span>
+      </div>
+
+      <div class="callout callout-ok">
+        <span class="callout-title">途中の英語警告画面について (ご安心ください)</span>
+        次の承認画面では「Google hasn't verified this app (このアプリは Google で確認されていません)」「unsafe (安全ではないページ)」という少し驚かせる警告が出ますが、これは <strong>ストア公開用の外部アプリではなく、お客様ご自身のドライブに複製した専用プログラム</strong> に対して Google が必ず表示する標準仕様です。第三者に公開されるものではありませんのでご安心ください。
+      </div>
+
+      <ol class="steps-list">
+        <li>「データへのアクセスを許可する必要があります」と表示されたら、青いボタン <span class="ui-path">アクセスを承認</span> をクリックします。</li>
+      </ol>
+
+      <figure class="shot-figure shot-figure--portrait">
+        <img src="./images/gas_09_authorize_prompt.png" loading="lazy" alt="アクセスを承認ボタンの画面">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-09 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_09_authorize_prompt.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 4-1: 「アクセスを承認」をクリックすると Google アカウントの認証ウィンドウが開きます</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="2">
+        <li>ご自身の Google アカウントを選択すると、英語の警告画面「Google hasn't verified this app」が表示されます。</li>
+        <li>左下の <span class="ui-path">詳細</span> (<span class="ui-path">Advanced</span>) をクリックして開き、下に表示された赤枠のリンク <span class="ui-path">Go to お問い合わせ自動受付GAS (unsafe)</span> をクリックします。
+          <span class="sub-note">※青いボタン「Back to safety (安全なページに戻る)」は押さないでください。</span>
+        </li>
+      </ol>
+
+      <figure class="shot-figure shot-figure--portrait">
+        <img src="./images/gas_10_google_unsafe_warning.png" loading="lazy" alt="Google hasn't verified this app の英語警告画面と Go to ... unsafe リンク">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-10 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_10_google_unsafe_warning.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 4-2: 「詳細 (Advanced)」を開いたあと、下の「Go to お問い合わせ自動受付GAS (unsafe)」をクリックします</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="4">
+        <li>権限の確認画面が開いたら、<span class="ui-path">Select all</span> (すべて選択) にチェックを入れ、画面を一番下までスクロールします。</li>
+      </ol>
+
+      <figure class="shot-figure shot-figure--portrait">
+        <img src="./images/gas_11_oauth_select_all_top.png" loading="lazy" alt="Google OAuth 権限確認画面の Select all チェック">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-11 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_11_oauth_select_all_top.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 4-3: 「Select all」にチェックを入れて、下にある「Continue」ボタンまでスクロールします</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="5">
+        <li>以下の <strong>3 項目すべてにチェック</strong> が入っていることを確認し、右下の <span class="ui-path">Continue</span> (許可) をクリックします。
+          <span class="sub-note">① <strong>Google Sheets spreadsheets</strong>: ご自身のスプレッドシートにお問い合わせを書き込む権限<br/>② <strong>Connect to an external service</strong>: スパム対策(Cloudflare Turnstile)と通信してボットを弾く権限<br/>③ <strong>Send email as you</strong>: ご自身宛ての通知メールとお客様への自動返信メールを送る権限</span>
+        </li>
+      </ol>
+
+      <figure class="shot-figure shot-figure--portrait">
+        <img src="./images/gas_12_oauth_permissions_continue.png" loading="lazy" alt="3つの権限すべてにチェックを入れて Continue を押す画面">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-12 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_12_oauth_permissions_continue.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 4-4: 3 つすべてにチェックが入った状態で「Continue」をクリックします</figcaption>
+      </figure>
+
+      <label class="check-box">
+        <input type="checkbox" class="step-check" data-step="step4">
+        Step 4 完了: 3 つの権限すべてを許可して「Continue」をクリックした
+      </label>
+    </section>
+
+    <section class="card" id="step5">
+      <div class="step-header">
+        <div>
+          <span class="step-label">Step 5</span>
+          <h2>発行されたウェブアプリ URL をコピーして弊社へ送る</h2>
+        </div>
+        <span class="step-time">目安: 1分</span>
+      </div>
+
+      <ol class="steps-list">
+        <li>デプロイ完了画面が開いたら、下側の <strong>「ウェブアプリ」の枠にある <span class="ui-path">URL</span> の下の <span class="ui-path">コピー</span> ボタン</strong> をクリックし、右下の青い <span class="ui-path">完了</span> ボタンを押します。</li>
+      </ol>
+
+      <div class="callout callout-warn">
+        <span class="callout-title">上側の「デプロイ ID」とお間違えのないようご注意ください</span>
+        完了画面には「デプロイ ID」と「ウェブアプリ (URL)」の 2 か所にコピーボタンがあります。弊社へお送りいただくのは <strong>下側 (<span class="ui-path">https://script.google.com/macros/s/.../exec</span> から始まる方)</strong> の「コピー」ボタンです。
+      </div>
+
+      <figure class="shot-figure shot-figure--portrait">
+        <img src="./images/gas_13_deploy_webapp_url.png" loading="lazy" alt="デプロイ完了画面のウェブアプリ URL コピーボタン">
+        <div class="shot-placeholder">
+          <strong>実画面画像スロット GAS-13 (未配置)</strong>
+          <div><span class="shot-file">src/client-guide/images/gas_13_deploy_webapp_url.png</span></div>
+        </div>
+        <figcaption class="shot-caption">画面 5-1: 上の「デプロイ ID」ではなく、赤枠内の「ウェブアプリ → URL」の下にある「コピー」を押します</figcaption>
+      </figure>
+
+      <ol class="steps-list" start="2">
+        <li>コピーした URL を下の返信テンプレートへ貼り付け、ココナラのトークルームまたは BOOTH のメッセージ欄から弊社へお送りください。</li>
+      </ol>
+
+      <div class="template-wrap" id="share-template-box">
+        <div class="template-head">
+          <strong>弊社への返信テンプレート (コピペ用):</strong>
+          <button type="button" class="btn copy-btn" id="copyTemplateBtn">テンプレートをコピー</button>
+        </div>
+        <pre class="share-template" id="shareTemplate">Google スプレッドシート (GAS) の設定が完了しました。
+発行されたウェブアプリ URL は以下です。
+・ウェブアプリ URL: https://script.google.com/macros/s/ここにコピーしたURLを貼り付け/exec</pre>
+      </div>
+
+      <label class="check-box">
+        <input type="checkbox" class="step-check" data-step="step5">
+        Step 5 完了: ウェブアプリ URL をコピーして弊社へ共有した
+      </label>
+    </section>
+
+    <section class="card" id="faq">
+      <div class="step-header">
+        <div>
+          <span class="step-label">FAQ</span>
+          <h2>よくあるご質問</h2>
+        </div>
+      </div>
+
+      <details class="faq-item">
+        <summary>Q. Step 1 で「Apps Script」を押したら「404 ページが見つかりません」と出ました。</summary>
+        <p>同じブラウザ内で複数の Google アカウントに同時ログインしていると発生する Google 側の制限です。ブラウザのシークレットウィンドウ(プライベートブラウザ)を開き、今回使う Google アカウント 1 つだけにログインし直してから、コピー用 URL を開き直すと正常に進めます。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q. Step 4 の「Google hasn't verified this app (unsafe)」を押しても本当に大丈夫ですか?</summary>
+        <p>はい、大丈夫です。Step 1 でお客様ご自身の Google ドライブにコピーしたプログラムであるため、開発者欄もお客様ご自身のアドレスになっています。Google 公式審査を申請する一般公開アプリではなく「自分専用の自動化スクリプト」を動かすときに出る標準の確認画面です。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q. スプレッドシート内のどこに問い合わせデータが保存されますか?</summary>
+        <p>サイト公開後に最初の 1 件目のお問い合わせが届くと、コピーしたスプレッドシート内に自動で <span class="ui-path">Inquiries</span> という名前のシート(タブ)が作られ、「受付日時 / お名前 / メールアドレス / 屋号・会社名 / ご相談内容 / 送信元」の 6 列で自動記録されます。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q. 自動返信メールの送信元アドレスと無料枠の上限はどうなりますか?</summary>
+        <p>送信元アドレス (<span class="ui-path">From</span>) は今回設定したご自身の Google アカウントのメールアドレスになり、表示名に <span class="ui-path">BRAND_NAME</span> が使われます。無料 Gmail の 1 日あたり送信上限は 100 通(「管理者への通知」＋「お客様への自動返信」で 1 件あたり 2 通消費するため実質 1 日 50 件まで無料)です。仮に上限を超えてもスプレッドシートへの記録は途切れず保存されます。</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Q. 入力した 3 つのスクリプト プロパティをあとから修正したくなったらどうすればいいですか?</summary>
+        <p>同じスプレッドシートから「拡張機能 → Apps Script → 左メニューの歯車(プロジェクトの設定)」を開き、「スクリプト プロパティを編集」からいつでも値を書き換えて保存できます(プロパティの書き換えだけなら再デプロイも不要です)。</p>
+      </details>
+    </section>
+
+    <footer>
+      <p>kito2718 Lab / Google スプレッドシート連携・自動返信 設定ガイド (v1.0)</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var CHECK_STORAGE_KEY = "kito2718_pj004_gas_guide_checks_v1";
+      var THEME_STORAGE_KEY = "kito2718_pj004_theme_v1";
+      var THEME_ORDER = ["auto", "light", "dark"];
+      var THEME_LABELS = {
+        auto: "表示: 自動",
+        light: "表示: ライト",
+        dark: "表示: ダーク"
+      };
+
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll(".step-check"));
+      var progressFill = document.getElementById("progressFill");
+      var progressText = document.getElementById("progressText");
+      var themeBtn = document.getElementById("themeBtn");
+      var resetBtn = document.getElementById("resetBtn");
+      var printBtn = document.getElementById("printBtn");
+      var copyTemplateBtn = document.getElementById("copyTemplateBtn");
+      var shareTemplate = document.getElementById("shareTemplate");
+      var shotFigures = Array.prototype.slice.call(document.querySelectorAll(".shot-figure"));
+
+      function safeGet(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (err) {
+          // Ignore storage restrictions in private mode or embedded viewers.
+        }
+      }
+
+      function safeRemove(key) {
+        try {
+          localStorage.removeItem(key);
+        } catch (err) {
+          // Ignore storage restrictions.
+        }
+      }
+
+      function getCurrentTheme() {
+        var attr = document.documentElement.getAttribute("data-theme");
+        return attr === "light" || attr === "dark" ? attr : "auto";
+      }
+
+      function applyTheme(mode) {
+        if (mode === "light" || mode === "dark") {
+          document.documentElement.setAttribute("data-theme", mode);
+          safeSet(THEME_STORAGE_KEY, mode);
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          safeRemove(THEME_STORAGE_KEY);
+          mode = "auto";
+        }
+        themeBtn.textContent = THEME_LABELS[mode];
+      }
+
+      themeBtn.addEventListener("click", function () {
+        var current = getCurrentTheme();
+        var next = THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length];
+        applyTheme(next);
+      });
+
+      var initialTheme = safeGet(THEME_STORAGE_KEY);
+      applyTheme(initialTheme === "light" || initialTheme === "dark" ? initialTheme : "auto");
+
+      shotFigures.forEach(function (fig) {
+        var img = fig.querySelector("img");
+        if (!img) return;
+        img.addEventListener("error", function () {
+          fig.classList.add("is-missing");
+        });
+        img.addEventListener("load", function () {
+          fig.classList.remove("is-missing");
+        });
+        if (img.complete && img.naturalWidth === 0) {
+          fig.classList.add("is-missing");
+        }
+      });
+
+      function renderProgress() {
+        var total = checkboxes.length;
+        var done = 0;
+        var state = {};
+
+        checkboxes.forEach(function (cb) {
+          var key = cb.getAttribute("data-step");
+          var label = cb.closest(".check-box");
+          state[key] = cb.checked;
+          if (cb.checked) {
+            done += 1;
+            if (label) label.classList.add("checked");
+          } else {
+            if (label) label.classList.remove("checked");
+          }
+        });
+
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        progressFill.style.width = pct + "%";
+        progressText.textContent = "進捗: " + done + " / " + total + " 完了";
+        safeSet(CHECK_STORAGE_KEY, JSON.stringify(state));
+      }
+
+      var savedChecks = {};
+      try {
+        var raw = safeGet(CHECK_STORAGE_KEY);
+        if (raw) savedChecks = JSON.parse(raw) || {};
+      } catch (err) {
+        savedChecks = {};
+      }
+
+      checkboxes.forEach(function (cb) {
+        var key = cb.getAttribute("data-step");
+        if (savedChecks[key]) cb.checked = true;
+        cb.addEventListener("change", renderProgress);
+      });
+
+      resetBtn.addEventListener("click", function () {
+        checkboxes.forEach(function (cb) {
+          cb.checked = false;
+        });
+        renderProgress();
+      });
+
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+
+      if (copyTemplateBtn && shareTemplate) {
+        copyTemplateBtn.addEventListener("click", function () {
+          var text = shareTemplate.textContent || "";
+          var original = "テンプレートをコピー";
+          function markCopied() {
+            copyTemplateBtn.textContent = "コピーしました";
+            setTimeout(function () {
+              copyTemplateBtn.textContent = original;
+            }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand("copy");
+              markCopied();
+            } catch (err) {}
+            document.body.removeChild(ta);
+          }
+        });
+      }
+
+      renderProgress();
+    })();
+  </script>
+</body>
+</html>
