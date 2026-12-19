@@ -845,24 +845,25 @@
       <h3>準備するもの</h3>
       <ol class="prep-list">
         <li><strong>お客様ご自身のメールアドレス</strong>
-          <span class="sub-note">Cloudflare・Resend のアカウント登録、確認メールの受信、およびお問い合わせ通知メールの受信に使用します。</span>
+          <span class="sub-note">上記サービスのアカウント登録、お問合せメールの受信に使用します。</span>
         </li>
         <li><strong>任意のパスワード</strong>
-          <span class="sub-note">Cloudflare・Resend それぞれの登録時に設定していただくお客様専用のパスワードです(<strong>弊社へ共有する必要はありません</strong>)。</span>
+          <span class="sub-note">上記サービスの登録時に設定していただくお客様専用のパスワードです(<strong>弊社への通知は不要です</strong>)。</span>
           <span class="sub-note">※Resend のパスワード条件が厳しいため、<strong>英字(アルファベット)・数字・記号(特殊文字)の3種類すべてを含み、12文字以上</strong>のものをご用意ください。</span>
         </li>
         <li><strong>インターネット接続環境</strong>
           <span class="sub-note">PC・スマホどちらでも操作できますが、PCブラウザでの作業をおすすめします。</span>
         </li>
-        <li><strong>制作者(弊社)のメールアドレス</strong>
+        <li><strong>作業者[弊社]のメールアドレス</strong>
           <span class="sub-note">弊社担当からお伝えしたメールアドレスを手元にご用意ください(Step 2 のメンバー招待で使用します)。</span>
         </li>
       </ol>
 
       <div class="callout callout-ok">
-        <span class="callout-title">ご用意いただく必要がないもの / オプション時のみ必要なもの</span>
-        <strong>不要:</strong> クレジットカード情報・携帯電話番号(SMS認証)・レンタルサーバー契約は一切不要です。<br>
-        <strong>該当オプション時のみ:</strong> 独自ドメイン接続をご希望の場合はドメイン管理画面のログイン情報、独自ドメインなしで自動返信をご希望の場合は Googleアカウントが必要です。
+        <strong>ご用意いただく必要がないもの:</strong> クレジットカード情報・携帯電話番号(SMS認証)・レンタルサーバー契約は一切不要です。<br>
+        <strong>該当オプション時のみ:</strong><br/>
+        &emsp;・ +独自ドメインプランの場合はドメイン管理画面のログイン情報が必要です。<br/>
+        &emsp;・ +500円プランの場合はGoogleアカウントが必要です。
       </div>
     </section>
 
@@ -875,16 +876,15 @@
         <span class="step-time">事前確認</span>
       </div>
 
-      <p>Step 1〜3 の作業が完了しましたら、Webサイトとお問い合わせフォームを構築するために、以下の <strong>2つの情報</strong> を制作者(弊社)へお送りください。</p>
+      <p>作業が完了しましたら(Step 1〜3まで)、Webサイトとお問い合わせフォームを構築するために、以下の <strong>2つの情報</strong> を作業者[弊社]へお送りください。</p>
       <ol class="prep-list">
         <li><strong>Resend APIキー (<span class="ui-path">re_xxxxxxxxxxxxxxxxxxxx</span> のような <span class="ui-path">re_</span> から始まる英数字)</strong>
           <span class="sub-note"><a href="#step3">Step 3</a> の中で新しく発行していただく送信専用キーです。</span>
         </li>
         <li><strong>通知先メールアドレス</strong>
-          <span class="sub-note">お問い合わせが届いたときに受信したいお客様のメールアドレス(Resend に登録するアドレス)です。</span>
+          <span class="sub-note">お客様からのお問合せが届いたときに転送するお客様のメールアドレスです。</span>
         </li>
       </ol>
-      <p class="sub-note">※<a href="#step2">Step 2</a> で送信いただく Cloudflare のメンバー招待は、送信完了と同時に自動で弊社へ届きますので別途ご連絡は不要です。</p>
 
       <div class="callout callout-danger">
         <span class="callout-title">【超重要】APIキーは「作成した直後の1回」しか画面に表示されません</span>
@@ -912,7 +912,7 @@
       <ol class="steps-list">
         <li>Webサイトの公開先となる <strong>Cloudflare</strong> の登録ページを開きます:<br>
           <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">https://dash.cloudflare.com/sign-up</a>
-          <span class="sub-note">英語で表示された場合は、右上の言語選択から <span class="ui-path">日本語</span> に切り替えます(英語画面のまま進める場合は「私はロボットではありません」にチェックを入れて先へ進みます)。</span>
+          <span class="sub-note">英語で表示された場合は、右上の言語選択から <span class="ui-path">日本語</span> に切り替え →「私はロボットではありません」にチェック → Sign up押下。</span>
         </li>
       </ol>
 
@@ -927,7 +927,7 @@
 
       <ol class="steps-list" start="2">
         <li>受信確認ができるメールアドレスと任意のパスワードを <span class="ui-path">メール</span>・<span class="ui-path">パスワード</span> 欄に入力し、人間確認が表示された場合はチェックを入れて <span class="ui-path">サインアップ</span> をクリックします(登録完了と同時に管理画面へログインし、確認メールが自動送信されます)。
-          <span class="sub-note"><span class="ui-path">Googleで続行</span> ボタンから Google ログインで作成することもできます(入力の手間が少なくおすすめです)。</span>
+          <span class="sub-note"><span class="ui-path">Googleで続行</span> ボタンからの Google ログインだと、より簡単です。</span>
         </li>
       </ol>
 
@@ -941,8 +941,8 @@
       </figure>
 
       <ol class="steps-list" start="3">
-        <li>サインアップ直後に自動ログインした Cloudflare ホーム画面の上部に、<span class="ui-path">利用可能なすべての Cloudflare 機能を有効化</span> という確認メール送信の案内バナーが表示されます。
-          <span class="sub-note">登録メールアドレス宛てに確認メールが送信されています。届いていない場合は、バナー右側の <span class="ui-path">確認メールを再送信</span> をクリックしてください。</span>
+        <li>サインアップ直後に自動ログインした Cloudflare ホーム画面の上部に、<span class="ui-path">利用可能なすべての Cloudflare 機能を有効化</span> という確認メール送信の案内バナーが表示されます。この画面はこのままにして、メールソフトを起動します。
+          <span class="sub-note"><strong>※メールを見てください。</strong>登録メールアドレス宛てに確認メールが送信されています。届いていない場合は、バナー右側の<span class="ui-path">確認メールを再送信</span> をクリックしてください。</span>
         </li>
       </ol>
 
@@ -956,7 +956,7 @@
       </figure>
 
       <ol class="steps-list" start="4">
-        <li>続いて、ご利用中のメールソフト(またはWebメール)を開き、Cloudflare から届いた確認メール (件名: <span class="ui-path">[要対応] メールアドレスを確認してください</span>) を開きます。</li>
+        <li>いつもお使いのメールソフトを開き、Cloudflare から届いた確認メール (件名: <span class="ui-path">[要対応] メールアドレスを確認してください</span>) をダブルクリックで開きます。</li>
       </ol>
 
       <figure class="shot-figure">
@@ -969,7 +969,7 @@
       </figure>
 
       <ol class="steps-list" start="5">
-        <li>メール本文内のオレンジ色の <span class="ui-path">メールを確認する</span> ボタンをクリックすると、メールアドレス認証が完了します(認証後、Cloudflare ホーム画面上部の青い案内バナーは消えます)。</li>
+        <li>メール本文内のオレンジ色の <span class="ui-path">メールを確認する</span> ボタンをクリックすると、メールアドレス認証が完了します。<br/>(認証後、Cloudflare ホーム画面上部の青い案内バナーが消えます)。</li>
       </ol>
 
       <figure class="shot-figure shot-figure--compact">
@@ -987,7 +987,7 @@
       </div>
       <label class="check-box">
         <input type="checkbox" class="step-check" data-step="step1">
-        Step 1 完了: Cloudflare 無料アカウントを作成し、メール認証まで完了した
+        Step 1が完了した。
       </label>
     </section>
 
@@ -995,11 +995,11 @@
       <div class="step-header">
         <div>
           <span class="step-label">公開前準備 / Step 2</span>
-          <h2>制作者(弊社)を「メンバー招待」して、設置作業を許可する</h2>
+          <h2>作業者[弊社]を「メンバー招待」する。</h2>
         </div>
         <span class="step-time">目安: 3分</span>
       </div>
-      <p>制作者(弊社担当)へ「サイト公開作業だけを行える権限」を一時的に付与します。<br>※ログインパスワードをお預かりする代わりの安全な手続きです。</p>
+      <p>作業者[弊社]へ「サイト公開作業だけを行える権限」を一時的に付与する作業になります。<br>(※パスワードを渡さずに作業するための安全な手続きです。)</p>
       <ol class="steps-list">
         <li>Cloudflare 管理画面の左メニュー下部にある <span class="ui-path">設定</span> をクリックします。</li>
       </ol>
@@ -1027,7 +1027,7 @@
       </figure>
 
       <ol class="steps-list" start="3">
-        <li><span class="ui-path">メールアドレスを追加する</span> 欄に、弊社担当からご案内した <strong>制作者(弊社)のメールアドレス</strong> を入力し、下の <span class="ui-path">権限ポリシーを追加する</span> にある検索欄 (<span class="ui-path">ロール名で検索...</span>) に <span class="ui-path">Administrator</span> と入力します。</li>
+        <li><span class="ui-path">メールアドレスを追加する</span> 欄に、弊社担当からご案内した <strong>作業者[弊社]のメールアドレス</strong> を入力し、下の <span class="ui-path">権限ポリシーを追加する</span> にある検索欄 (<span class="ui-path">ロール名で検索...</span>) に <span class="ui-path">Administrator</span> と入力します。</li>
       </ol>
 
       <figure class="shot-figure">
@@ -1040,8 +1040,7 @@
       </figure>
 
       <ol class="steps-list" start="4">
-        <li>絞り込まれた一覧から、<strong><span class="ui-path">Administrator</span> のスイッチだけを ON</strong> にします。</li>
-        <li><span class="ui-path">ポリシーを作成</span> → 画面右下の <span class="ui-path">メンバーを招待</span> をクリックして招待を送信します。</li>
+        <li>絞り込まれた一覧から、<strong><span class="ui-path">Administrator</span> のスイッチだけを ON</strong> → <span class="ui-path">ポリシーを作成</span> → 画面右下の <span class="ui-path">メンバーを招待</span> をクリックして招待を送信します。</li>
       </ol>
 
       <div class="callout callout-danger">
@@ -1060,7 +1059,7 @@
 
       <label class="check-box">
         <input type="checkbox" class="step-check" data-step="step2">
-        Step 2 完了: Administrator のみ ON にして制作者(弊社)へ招待を送信した
+        Step 2 完了: Administrator のみ ON にして作業者[弊社]へ招待を送信した
       </label>
     </section>
 
@@ -1081,16 +1080,18 @@
       </div>
 
       <div class="callout callout-danger">
-        <span class="callout-title">【作業前の重要注意】このステップで作る「2つの情報」を必ず弊社へお送りください</span>
-        この Step 3 で発行する <strong>1. <span class="ui-path">Resend APIキー</span> (<span class="ui-path">re_xxxxxxxxxxxxxxxxxxxx</span> のような文字列)</strong> と、Resend 登録に使った <strong>2. 通知先メールアドレス</strong> は、作業完了後に制作者(弊社)へ送っていただく必要があります (<a href="#share-template-box">→ 弊社への返信テンプレートへ</a>)。<br>
-        <strong>特に重要なご注意:</strong> APIキーは<strong>発行直後の1回しか画面に表示されません</strong>。作業を始める前に必ずメモ帳などを開いておき、<span class="ui-path">Done</span> ボタンで閉じる前にコピーしてください。もし控え忘れたり設定を間違えた場合でも、約1分で作り直せます (<a href="#resend-reissue">→ 失敗したときの再取得手順へ</a>)。
+        <span class="callout-title">【重要】このステップで作る「2つの情報」を必ず弊社へお送りください</span>
+        この Step 3 で発行する <strong>1. <span class="ui-path">Resend APIキー</span> (<span class="ui-path">re_xxxxxxxxxxxxxxxxxxxx</span> のような文字列)</strong> と、Resend 登録に使った <strong>2. 通知先メールアドレス</strong> は、作業完了後に作業者[弊社]へ送っていただく必要があります (<a href="#share-template-box">→ 弊社への返信テンプレートへ</a>)。<br>
+        <strong>【注意】:</strong> APIキーは<strong>発行直後の1回しか画面に表示されません</strong>。作業を始める前に必ずメモ帳などを開いておき、<span class="ui-path">Done</span> ボタンで閉じる前にコピーしてください。もし控え忘れたり設定を間違えた場合でも、約1分で作り直せます (<a href="#resend-reissue">→ 失敗したときの再取得手順へ</a>)。
       </div>
 
-      <p>お問い合わせフォームに入力された内容を、お客様のメール受信トレイへ届けるための送信サービス (月3,000通・1日100通まで無料、クレカ不要) を準備します。</p>
+      <p>ここから、お客様[消費者]からのお問合せを依頼者[管理者]へメール送信するための設定を行います。<br/>(月3,000通・1日100通まで無料、クレカ不要)</p>
       <ol class="steps-list">
         <li><strong>Resend</strong> の登録ページを開き、<span class="ui-path">Create a Resend account</span> 画面から無料アカウントを作成します:<br>
           <a href="https://resend.com/signup" target="_blank" rel="noopener noreferrer">https://resend.com/signup</a>
-          <span class="sub-note"><span class="ui-path">Email</span>・<span class="ui-path">Password</span> を入力して <span class="ui-path">Create account</span> をクリックします(<span class="ui-path">Log in with Google</span> から Google ログインで登録することも可能です)。<br>※パスワードは英字・数字・記号の3種類すべてを含めて12文字以上で設定してください。</span>
+          <span class="sub-note"><span class="ui-path">Email</span>・<span class="ui-path">Password</span> を入力して <span class="ui-path">Create account</span> をクリックします。(※<span class="ui-path">Log in with Google</span>でのアカウント登録だと簡単です)。</span>
+          <span class="sub-note">&emsp;<span class="ui-path">Email</span>: "準備するもの"で準備したお客様ご自身のメールアドレス。<br/>&emsp;<span class="ui-path">Password</span>: "準備するもの"で準備した任意のパスワード。</span>
+          <span class="sub-note">※パスワードは英字・数字・記号の3種類すべてを含めて12文字以上。</span>
         </li>
       </ol>
 
@@ -1120,7 +1121,7 @@
         <li><span class="ui-path">Add API Key</span> モーダルが開いたら、以下を設定して左下の <span class="ui-path">Add</span> をクリックします:
           <ul>
             <li><strong>Name</strong>: 分かりやすい名前にしてください (例: <span class="ui-path">lp-contact-form</span> や <span class="ui-path">ランニングコスト0円</span>)</li>
-            <li><strong>Permission</strong>: 必ず <strong><span class="ui-path">Sending access</span></strong> (最小権限) を選択</li>
+            <li><strong>Permission</strong>: 必ず <strong><span class="ui-path">Sending access</span></strong> を選択</li>
             <li><strong>Domain</strong>: デフォルトの <span class="ui-path">All domains</span> のままで問題ありません</li>
           </ul>
         </li>
@@ -1137,7 +1138,7 @@
 
       <ol class="steps-list" start="4">
         <li><span class="ui-path">View API Key</span> 画面が開いたら、<span class="ui-path">API Key</span> 欄右端の <strong>コピーアイコン</strong> を押して <span class="ui-path">re_</span> から始まる英数字 (APIキー) をコピーし、メモ帳等へ控えたうえで <span class="ui-path">Done</span> をクリックします。
-          <span class="sub-note">※この <span class="ui-path">re_...</span> キーと通知先メールアドレスの2点を、手順5のあと制作者(弊社)へお送りいただきます(<span class="ui-path">Done</span> で閉じると再表示できないため必ず先に控えてください / 控え忘れた場合は <a href="#resend-reissue">再取得手順</a> へ)。</span>
+          <span class="sub-note">※この <span class="ui-path">re_...</span> キーと依頼様[管理者]メールアドレスの2点を、作業者[弊社]へお送り頂くことになります(<span class="ui-path">Done</span> で閉じる前に、必ず先に控えてください / 控え忘れた場合でも簡単に再取得できます。 <a href="#resend-reissue">再取得手順</a> へ)。</span>
           <span class="sub-note">※実際の文字列を目視で確認したい場合は、コピーアイコン左隣の目のアイコンを押すと表示されます。</span>
         </li>
       </ol>
@@ -1152,7 +1153,7 @@
       </figure>
 
       <ol class="steps-list" start="5">
-        <li>元の <span class="ui-path">API keys</span> 一覧画面に戻り、作成した API キーが追加されていることを確認します。確認できたら、下の返信テンプレートを使ってコピーした API キーを制作者(弊社)へお知らせください。</li>
+        <li>勝手に、元の <span class="ui-path">API keys</span> 一覧画面に戻ります。作成した API キーが追加されていることが確認できます。下の返信テンプレートを使ってさきほどコピーした API キーを作業者[弊社]へお知らせください。</li>
       </ol>
 
       <figure class="shot-figure">
@@ -1209,15 +1210,15 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
       <div class="step-header">
         <div>
           <span class="step-label">納品完了時 / Step 4</span>
-          <h2>制作者(弊社)のメンバー招待を解除して安全に引き渡しを完了する</h2>
+          <h2>作業者[弊社]のメンバー招待を解除して安全に引き渡しを完了する</h2>
         </div>
         <span class="step-time">目安: 1分</span>
       </div>
-      <p>LPの公開とテストメール受信をご確認いただいたあと、最後に制作者(弊社)のアクセス権限を削除して納品完了となります。</p>
+      <p>LPの公開とテストメール受信をご確認いただいたあと、最後に作業者[弊社]のアクセス権限を削除して納品完了となります。</p>
       <ol class="steps-list">
         <li>Cloudflare 管理画面の左メニュー <span class="ui-path">アカウントを管理</span> → <span class="ui-path">設定</span> → <span class="ui-path">Access management</span> → <span class="ui-path">Account members</span> を開きます。</li>
-        <li>一覧から制作者(弊社)のメールアドレスの行を探し、右端の <span class="ui-path">...</span> ボタンからメンバー削除/権限解除を実行します。
-          <span class="sub-note">※見本画像はご自身のアカウント行を開いた状態のため赤字項目が「アカウントを離れる」となっていますが、招待した制作者(弊社)の行では同位置のメニューから削除を実行できます。</span>
+        <li>一覧から作業者[弊社]のメールアドレスの行を探し、右端の <span class="ui-path">...</span> ボタンからメンバー削除/権限解除を実行します。
+          <span class="sub-note">※見本画像はご自身のアカウント行を開いた状態のため赤字項目が「アカウントを離れる」となっていますが、招待した作業者[弊社]の行では同位置のメニューから削除を実行できます。</span>
         </li>
       </ol>
 
@@ -1227,16 +1228,16 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
           <strong>実画面画像スロット 4-1: Cloudflare メンバー削除画面 (未配置)</strong>
           <div><span class="shot-file">src/client-guide/images/09_cloudflare_remove_member.png</span></div>
         </div>
-        <figcaption class="shot-caption">画面 4-1: Account members から制作者(弊社)の行の「...」メニューを開いて削除し納品完了</figcaption>
+        <figcaption class="shot-caption">画面 4-1: Account members から作業者[弊社]の行の「...」メニューを開いて削除し納品完了</figcaption>
       </figure>
 
       <div class="callout callout-ok">
         <span class="callout-title">納品後の安全性と将来の保守について</span>
-        削除が完了した瞬間から、制作者(弊社)はお客様の Cloudflare 管理画面や公開サイトへ一切アクセスできなくなります。将来「文言を差し替えたい」「別ページを追加したい」など保守をご依頼いただく場合も、Step 2 と同じ手順で再度ご招待いただければ安全に作業を再開できます。
+        削除が完了した瞬間から、作業者[弊社]はお客様の Cloudflare 管理画面や公開サイトへ一切アクセスできなくなります。将来「文言を差し替えたい」「別ページを追加したい」など保守をご依頼いただく場合も、Step 2 と同じ手順で再度ご招待いただければ安全に作業を再開できます。
       </div>
       <label class="check-box">
         <input type="checkbox" class="step-check" data-step="step4">
-        Step 4 完了: 納品確認後に制作者(弊社)のメンバー権限を削除した
+        Step 4 完了: 納品確認後に作業者[弊社]のメンバー権限を削除した
       </label>
     </section>
 
