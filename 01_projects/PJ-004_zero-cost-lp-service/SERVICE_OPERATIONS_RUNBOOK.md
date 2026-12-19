@@ -21,7 +21,7 @@
   - 画像: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/images/*.png`
 <br/>
 
-- **準備ガイドHTMLの更新** : 作業者[弊社]
+- **Basicプラン準備ガイド/+500円プラン準備ガイド の更新** : 作業者[弊社]
    - 再デプロイ手順
    ※Wrangler は自動で差分アップロードをやってくれます。
    ```bat
@@ -63,7 +63,7 @@
 
 ---
 
-## 0. 提供プラン一覧
+## 1. 提供プラン一覧
 
 依頼様[管理者]向けメニューは **Basicプラン** がベース。
 オプションについては下記表を参照。
@@ -73,16 +73,16 @@
 | **Basicプラン** | ・Cloudflare完結<br/>・独自ドメインなし<br/> (`Pages + Functions + Turnstile + Resend`) | **0円** | **不要** | **あり** (`Reply-To`付で返信可) | なし (`Resend`無料仕様) | 標準<br/>V-00<br/>V-01<br/>V-03 |
 | **+500円プラン** | **GAS連携型** (`Cloudflare Pages + Google Apps Script`) | **0円** | あり (シート+GAS承認必須) | **あり** (+`Inquiries`シート自動記録) | あり (独自ドメイン不要) | V-02 |
 | **+独自ドメインプラン** | ・Cloudflare完結<br/>・独自ドメイン<br/>・DNS認証代行 | 0円 (ドメイン年1,500〜2,000円実費) | **不要** | **あり** | **あり** (`noreply@独自ドメイン`) | V-05<br/>V-10 |
-| ここから↓は検討中<br/>**OPプラン** | アクセス解析 / お引っ越し / 英語ページ / 特急 等 | 0円〜 (内容により要見積) | 内容による | **あり** | プランに準拠 | V-04<br/>V-06<br/>V-07<br/>V-08<br/>V-09 |
+| ここから↓は検討中<br/>**OPプラン** | アクセス解析 / お引っ越し / 英語ページ / 特急 等 | 0円〜 (内容により要見積) | 内容による | **あり** | - | V-04<br/>V-06<br/>V-07<br/>V-08<br/>V-09 |
 
 ---
 
-## 1. 事前準備 (必要なもの)
+## 2. 事前準備 (必要なもの)
 
 ### 依頼様[管理者]側に用意してもらうもの
-- サイト英語名(例: "tanaka-salon-lp")。
+- サイト英語名(例: "tanaka-salon-lp" / "https://xxxxx.pages.dev/"のxxxxxの部分になる)。
 - メールアドレス
-- `RESEND_API_KEY` ... 問合せメールを送信するための専用キー。準備ガイド完了で受け取る。※実は`+500円プラン`では不要なんだけど受け取る。
+- `RESEND_API_KEY` ... 問合せメールを送信するための専用キー。Basicプラン準備ガイド完了で受け取る。※実は`+500円プラン`では不要。
   [送受信情報]
   - Basicプラン(独自ドメインなし)
     - From: onboarding@resend.dev, To: 依頼様[管理者], Reply-To(返信先): お客様[消費者]
@@ -99,7 +99,7 @@
 
 ---
 
-## 2. Bitwarden管理ルール
+## 3. Bitwarden管理ルール
 依頼様[管理者]のデータを安全に保持/廃棄するためにBitwardenを使用します。
 - 作業者[弊社]系情報は直下で。
 - 依頼様[管理者]系情報はフォルダで。(命名規則: C日付_管理者名)
@@ -108,25 +108,27 @@
 
 ## 3. Basicプランの手順
 
-### 3-1. 依頼様[管理者]への準備ガイド案内 & Bitwarden 登録
-依頼様[管理者]へは下記URLの準備ガイドを案内し、準備の実施を促す。
-- 準備ガイドURL: https://kito2718-lp-guide.pages.dev/
+### 3-1. 依頼様[管理者]への準備ガイド案内
+依頼様[管理者]へは下記URLのBasicプラン準備ガイドを案内し、実施を促す。
+- Basicプラン準備ガイドURL: https://kito2718-lp-guide.pages.dev/
 
 完了したら下記が届くはず。届かなければ催促する。
 - Cloudflare のメンバー招待(Step 2 の結果、Cloudflare から招待メールが届く)
-- `RESEND_API_KEY` (`re_...` / Step 3 の返信テンプレートで届く)
+- `RESEND_API_KEY` (`re_...` / Step 3 の返信テンプレートで届く) ※+500円プランならなくてもOK
 - 通知先メールアドレス(Step 3 の返信テンプレートで届く / Resend に登録した依頼様[管理者]のアドレス)
 
+### 3-2. Bitwarden 登録
 #### Bitwardenへ`RESEND_API_KEY`を登録しとく
 依頼様[管理者]から受け取った `RESEND_API_KEY` を紛失しないようにBitwardenへ登録する。
+**<手順>**
 1. [Bitwarden](https://vault.bitwarden.com/#/login) へログイン
    - ID: `higash2026@gmail.com` / Password: 16桁のパスワード
 2. フォルダ作成: Web版の右上の **`+ 新規` → `フォルダ`** (ブラウザ拡張機能では右下 `+` → `フォルダ`) を開く
-   - フォルダー名: `Cyyyymmdd_管理者名`
+   - フォルダー名: `Cyyyymmdd_依頼様[管理者]名`
    - Nest folder under: `None`
    - → **保存**
 3. APIキーを追加: Web版の右上の **`+ 新規` → `ログイン`** を開く
-   - アイテム名: `Cyyyymmdd_管理者名`
+   - アイテム名: `Cyyyymmdd_依頼様[管理者]名`
    - フォルダー: 手順2で作成したフォルダ
    - ユーザー名: 依頼様[管理者]のメールアドレス(例: `example@gmail.com`)
    - パスワード: 空欄でOK
@@ -136,27 +138,37 @@
      - 値入力の空欄: `re_xxxxx` (依頼様[管理者]からもらったキー)
    - → **保存**
 
-###  3-2. Cloudflare Pages 初回公開
-> **※+500円プラン契約時は**この手順をとばし、代わりに[+500円プラン手順A](#plus500-step-a) を実施する。
+###  3-3. Cloudflare Pages 初回公開
+> **※+500円プラン契約時は** この手順をとばし、代わりに[+500円プラン手順A](#plus500-step-a) を実施する。
 
-作業者[弊社]のローカルフォルダから、依頼様[管理者]の Cloudflare Pages へ公開する手順。
+**作業者[弊社]のローカルフォルダから、依頼様[管理者]の Cloudflare Pages へ公開する手順。**
 
-#### (1) PowerShell 起動 & 対象アカウントの設定 (`CLOUDFLARE_ACCOUNT_ID`)
-ここで Windows PowerShell 起動、**デプロイ・環境変数設定の作業が一通り終わるまで閉じずに開いたままにする**
-(PowerShell を閉じると、後述の `$env:CLOUDFLARE_ACCOUNT_ID` が消えるため)。
+#### (1) アカウント設定(`CLOUDFLARE_ACCOUNT_ID`)
+   - Windows PowerShell 起動
+   (作業が一通り終わるまでPowerShellは閉じない。閉じると `$env:CLOUDFLARE_ACCOUNT_ID` が消えてしまう)。
 
-- `Account ID` と、`Account Name` (メールアドレス)を確認する(誤デプロイを防ぐ)
-  1. 開いた PowerShell で以下を実行:
-     ```powershell
-     npx.cmd wrangler whoami
-     ```
-  2. 一覧の左列 **`Account Name`** に `依頼様[管理者]のメールアドレス Account` が表示されていることを目視で確認し、**同じ行の右列にある `Account ID`** をコピーする。
-  3. 同じ PowerShell で以下を実行してデプロイ先アカウントを固定する:
+- `Account ID` と、メールアドレスを確認(誤デプロイを防ぐ)
+  1. 下記コマンド実行:
+      ```powershell
+      npx.cmd wrangler whoami
+      > ┌────────────────────────────────┬──────────────────────────────────┐
+      > │ Account Name                   │ Account ID                       │
+      > ├────────────────────────────────┼──────────────────────────────────┤
+      > │ Higash2026@gmail.com's Account │ d7bfaccd48922c8c46ec33f91c4dfaf6 │
+      > └────────────────────────────────┴──────────────────────────────────┘
+      npx wrangler pages project list
+      > ┌───────────────────┬─────────────────────────────┬──────────────┬───────────────┐
+      > │ Project Name      │ Project Domains             │ Git Provider │ Last Modified │
+      > ├───────────────────┼─────────────────────────────┼──────────────┼───────────────┤
+      > │ kito2718-lp-guide │ kito2718-lp-guide.pages.dev │ No           │ 9 hours ago   │
+      > ├───────────────────┼─────────────────────────────┼──────────────┼───────────────┤
+      > │ get-the-gap       │ get-the-gap.pages.dev       │ No           │ 1 week ago    │
+      > └───────────────────┴─────────────────────────────┴──────────────┴───────────────┘
+      ```
+  2. 下記コマンド実行。デプロイ先アカウントを設定:
      ```powershell
      $env:CLOUDFLARE_ACCOUNT_ID = "<コピーしたAccount ID>"
      ```
-  - *(補足: [Cloudflare ダッシュボード](https://dash.cloudflare.com/) 上でも確認可能です。画面左上の `デフォルトアカウント ↕` で対象アカウントを選び、`Workers & Pages` 右側の「アカウントの詳細」にある `Account ID` からコピーできます)*
-
 #### (2) 初回デプロイ実行
 プロジェクトのルート (`public/` と `functions/` が並んでいるフォルダ) へ移動して実行します。
 
@@ -179,7 +191,8 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
 > - **どうなるか**: ブラウザアップロードは静的ファイル専用となり、`functions/` (バックエンドAPI) が無効化されます。HTML 自体は表示されますが、フォーム送信時だけ `404 / 405` エラーになって動かなくなります。
 > - **リカバリ手段**: 万が一ブラウザからアップロードしてしまっても壊れるわけではありません。上記の **`npx.cmd wrangler pages deploy ...` コマンドを PowerShell から再実行** すれば数秒で上書き復旧できます(またはダッシュボードの `デプロイ` 履歴から直前の成功デプロイをロールバックします)。
 
-### 3-3. Turnstile (無料スパム対策) の設定
+### 3-4. Turnstile (無料スパム対策) の設定
+> **※+500円プラン契約時は**この手順をとばし、代わりに[+500円プラン手順b](#plus500-step-b) を実施する。
 
 - **Turnstile とは**: スパムを自動でブロックしてくれる無料ツール。
 - **`Site Key`** (HTMLに貼る公開鍵) と **`Secret Key`** (問い合わせを受け取る裏側プログラム `functions/` や GAS が、Cloudflare へ「スパムでない本物の送信か」を裏側で照合するための秘密鍵) の2つを発行して連携します。
@@ -286,8 +299,9 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
   4. スプレッドシート URL の末尾 `/edit...` を **`/copy`** に書き換えた URL を、本手順書の「配布用 `/copy` URL」欄へ書き写して保存しておく *(※`contact_form_handler.gs` は紐付け先のシートを自動取得する `SpreadsheetApp.getActiveSpreadsheet()` と、既定値 `AUTO_REPLY_ENABLED = true` に対応済みのため、依頼様[管理者]側のコードコピペ・`SPREADSHEET_ID` 入力を丸ごと省略できます)*。
 
 <a id="plus500-step-a"></a>
-#### 手順 A: 作業者[弊社]側 Cloudflare 事前準備 (Turnstile 発行)
-*(※すでに手順 3-3 等で Turnstile を作成済みの場合は、新規作成せず既存の `Site Key` / `Secret Key` をそのまま使用する)*
+
+#### 手順 A: 作業者[弊社]にて、Turnstile 発行
+
 1. PowerShell を開き、以下のコマンドを実行して Turnstile ウィジェットを作成する(PowerShell での誤解釈を防ぐため引数は必ず `""` で括る):
    ```powershell
    npx.cmd wrangler whoami
@@ -306,6 +320,7 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
      2. 本手順書の「配布用 `/copy` URL」欄に控えておいた原本スプレッドシートの `/copy` URL
      3. 手順 A-1 で発行した Turnstile **`Secret Key`**
 
+<a id="plus500-step-b"></a>
 #### 手順 B: 依頼様[管理者]側 Google 作業 (所要目安: 約 10〜15 分 / 画像付き公開ガイド参照 / パスワード預かり不要)
 *(※Google のセキュリティ仕様上、Apps Script の初回「アクセス承認」はアカウント所有者本人しか許可できないため、パスワードを預からず依頼様[管理者]のブラウザで実施していただきます。依頼様[管理者]には画像付き公開ガイド ([https://kito2718-lp-guide.pages.dev/gas-setup.html](https://kito2718-lp-guide.pages.dev/gas-setup.html)) を見て進めてもらい、下記5ステップは作業者[弊社]が質問対応する際の確認用まとめです)*
 1. 手順 A-2 で作業者[弊社]から案内された「配布用 `/copy` URL」を開き、**「コピーを作成」** をクリックする(GAS コードが最初から入った状態のスプレッドシートが依頼様[管理者]の Google ドライブへ複製されます)。
@@ -326,6 +341,7 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
      - `Send email as you` (依頼様[管理者]への通知・お客様[消費者]へのサンクス自動返信メール送信に必須)
 5. 画面に表示された **ウェブアプリ URL (`https://script.google.com/macros/s/.../exec`)** をコピーして作業者[弊社]へ共有する。
 
+<a id="plus500-step-c"></a>
 #### 手順 C: 作業者[弊社]側 Cloudflare Pages 公開・通電確認 (4点チェック)
 1. **Bitwarden への一時メモ (作業を日を跨ぐ場合・納品前に複数回修正する場合のみ)**:
    - 手順 A〜C を即日そのまま続けて完了する場合はメモ不要です。
