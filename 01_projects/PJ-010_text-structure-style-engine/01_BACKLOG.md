@@ -3,7 +3,7 @@
 > `00_PROJECT_CHARTER.md` の実現に向けた調査・設計・実装・改善タスクの一覧です(優先順位順)。
 
 ## Ready / Next(次に取り組むタスク)
-- [ ] PBI-003: ネット記事「読まれ筋5系統マップ」([VARIATION_ROADMAP.md](core/VARIATION_ROADMAP.md) / [sprint-001.md](sprint-001.md))からの`Style 02`候補選定＆実在記事サンプリング収集 *(※優等生締め実験1・1-2は完了し [WRITING_STYLE.md](WRITING_STYLE.md) Section 7・9Aへ反映済)*
+- [ ] PBI-003: `Style 02`(PO式Zenn 267本)の低Like原因診断結果を踏まえた `WRITING_STYLE.md` 採否判断 ＆ `Style 03`([STYLE_03_INSIGHT_PRACTICE.md](STYLE_03_INSIGHT_PRACTICE.md))の実戦検証 / `Style 04` 着手判断([VARIATION_ROADMAP.md](core/VARIATION_ROADMAP.md) / [sprint-001.md](sprint-001.md))
 
 ## Backlog(アイデア・今後の改善候補)
 - [ ] PBI-005: 実験ノウハウの記事化(`[付箋S-02]` Zenn技術記事)およびテンプレート/解析支援サービスの市場・需要検証
