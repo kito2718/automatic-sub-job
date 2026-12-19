@@ -8,6 +8,61 @@
 
 ---
 
+## 1. メンテ手順
+弊社では、[Basicプラン準備ガイド](https://kito2718-lp-guide.pages.dev/)、[+500円プラン準備ガイド](https://kito2718-lp-guide.pages.dev/gas-setup)をメンテする必要があります。
+※修正に関しては適宜実施してください。ここでは述べません。
+- **基本情報(公開URL)**:
+  - 基本準備ガイド: https://kito2718-lp-guide.pages.dev/
+  - GAS 設定ガイド (+500円プラン用): https://kito2718-lp-guide.pages.dev/gas-setup.html
+- **基本情報(ソースコード)**:
+  - **GitHub**: https://github.com/kito2718/automatic-sub-job.git
+  - Basicプラン準備ガイド: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/index.html`
+  - +500円プラン準備ガイド: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/gas-setup.html`
+  - 画像: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/images/*.png`
+<br/>
+
+- **準備ガイドHTMLの更新** : 作業者[弊社]
+   - 再デプロイ手順
+   ※Wrangler は自動で差分アップロードをやってくれます。
+   ```bat
+   rem 1. 対象プロジェクトの作業フォルダへ移動 (/d を付けると別ドライブでも移動可能)
+   cd /d "<自分のパス>\automatic-sub-job\01_projects\PJ-004_zero-cost-lp-service"
+
+   rem 2. デプロイ先アカウント名(メール)と既存プロジェクト名を確認
+   npx wrangler whoami
+   > ┌────────────────────────────────┬──────────────────────────────────┐
+   > │ Account Name                   │ Account ID                       │
+   > ├────────────────────────────────┼──────────────────────────────────┤
+   > │ Higash2026@gmail.com's Account │ d7bfaccd48922c8c46ec33f91c4dfaf6 │
+   > └────────────────────────────────┴──────────────────────────────────┘
+   npx wrangler pages project list
+   > ┌───────────────────┬─────────────────────────────┬──────────────┬───────────────┐
+   > │ Project Name      │ Project Domains             │ Git Provider │ Last Modified │
+   > ├───────────────────┼─────────────────────────────┼──────────────┼───────────────┤
+   > │ kito2718-lp-guide │ kito2718-lp-guide.pages.dev │ No           │ 9 hours ago   │
+   > ├───────────────────┼─────────────────────────────┼──────────────┼───────────────┤
+   > │ get-the-gap       │ get-the-gap.pages.dev       │ No           │ 1 week ago    │
+   > └───────────────────┴─────────────────────────────┴──────────────┴───────────────┘
+
+   rem 3. 対象アカウントIDをセット (cmd.exe では = の前後に空白・引用符を入れない)
+   set CLOUDFLARE_ACCOUNT_ID=d7bfaccd48922c8c46ec33f91c4dfaf6
+
+   rem 4. 公開対象だけを一時フォルダへコピー(raw_shots/ や *.md 等の非公開ファイルを公開しないようにするため)
+   set STAGE=%TEMP%\kito2718-lp-guide-deploy
+   if exist "%STAGE%" rmdir /s /q "%STAGE%"
+   mkdir "%STAGE%\images"
+   copy /y ".\src\client-guide\*.html" "%STAGE%\"
+   copy /y ".\src\client-guide\images\*.png" "%STAGE%\images\"
+
+   rem 5. デプロイ
+   npx wrangler pages deploy "%STAGE%" --project-name="kito2718-lp-guide" --branch=main
+
+   rem 6. 一時フォルダを削除
+   rmdir /s /q "%STAGE%"
+   ```
+
+---
+
 ## 0. 提供プラン一覧
 
 依頼様[管理者]向けメニューは **Basicプラン** がベース。
@@ -26,15 +81,21 @@
 
 ### 依頼様[管理者]側に用意してもらうもの
 - サイト英語名(例: "tanaka-salon-lp")。
-- メールアドレス(Googleアカウント推奨) ... ※SMS/クレジットカード不要
-- `RESEND_API_KEY` ... 問い合わせメールを送信するための専用キー (`Sending access`)。準備ガイド完了で受け取る。※実は`+500円プラン`では不要。
-- `+500円プラン` ... 依頼様[管理者]の Google アカウント (原本スプレッドシートのコピー＋GAS承認 約10〜15分 / 画像付き公開ガイド参照 / パスワード預かり不要 ※問い合わせ履歴の保管先と自動返信の送信元を依頼様[管理者]側で完結させるため、作業者[弊社]アカウントではなく依頼様[管理者]のアカウントを使用)
-- `+独自ドメインプラン` ... 独自ドメイン名と、ドメイン取得元(お名前.com / ムームードメイン等)の管理画面でのDNSまたはネームサーバー(NS)設定対応(NSをCloudflareへ切り替えられれば、以降のDNS設定はCloudflare上で作業者[弊社]が代理実施可)
+- メールアドレス
+- `RESEND_API_KEY` ... 問合せメールを送信するための専用キー。準備ガイド完了で受け取る。※実は`+500円プラン`では不要なんだけど受け取る。
+  [送受信情報]
+  - Basicプラン(独自ドメインなし)
+    - From: onboarding@resend.dev, To: 依頼様[管理者], Reply-To(返信先): お客様[消費者]
+  - +独自ドメインプラン
+    - ① 問い合わせ通知　 → From: 依頼様[管理者], To: 依頼様[管理者], Reply-To(返信先): お客様[消費者]
+    - ② サンクス自動返信 → From: 依頼様[管理者], To: お客様[消費者], Reply-To(返信先): 依頼様[管理者]
+- `+500円プラン`かどうか ... 依頼様[管理者]での作業が増える。※GAS系作業
+- `+独自ドメインプラン`かどうか ... `+500円プラン`は不要になる。
 
 ### 作業者[弊社]側に用意するもの
-- Windows PowerShell + Node.js (`npx.cmd wrangler` が動く環境)「どのPCでも作業可」
-- Bitwarden(認証情報・APIキー管理用)「別PCでもログインで同期可能」
-- 作業用メールアドレス: higash2026@gmail.com (依頼様[管理者]からメンバー招待を受け取るアドレス)
+- Node.js(`npx.cmd wrangler`)が動く環境ならどのPCでも作業可。
+- Bitwarden(認証情報・APIキー管理用) ... 別PCでもログインで同期可能。
+- 作業者[弊社]メールアドレス: higash2026@gmail.com (依頼様[管理者]からメンバー招待してもらう必要がある)
 
 ---
 
@@ -42,50 +103,6 @@
 依頼様[管理者]のデータを安全に保持/廃棄するためにBitwardenを使用します。
 - 作業者[弊社]系情報は直下で。
 - 依頼様[管理者]系情報はフォルダで。(命名規則: C日付_管理者名)
-
-### 2-1. (メンテ情報)
-**準備ガイドHTML**を更新した時の再デプロイの手順(作業者[弊社])
-準備ガイドHTMLを更新して再デプロイする手順。
-
-```powershell
-# 1. 対象プロジェクトの作業フォルダへ移動
-cd "<作業プロジェクトのローカルフォルダパス>"
-
-# 2. デプロイ先アカウント名(メール)と既存プロジェクト名を確認
-npx.cmd wrangler whoami
-npx.cmd wrangler pages project list
-
-# 3. 対象アカウントIDをセット
-$env:CLOUDFLARE_ACCOUNT_ID = "<whoamiで確認した32桁のAccount ID>"
-
-# 4. 公開フォルダをそのまま再デプロイ (dev用ファイルを含めない場合は一時フォルダへコピーして指定)
-npx.cmd wrangler pages deploy "<公開対象フォルダパス>" --project-name="<プロジェクト名>" --branch=main
-```
-
-#### 具体例: 準備ガイドHTML(`kito2718-lp-guide`) 更新
-- **対象ソース(GitHub)**: https://github.com/kito2718/automatic-sub-job.git
-  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/index.html` (基本準備ガイド)
-  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/gas-setup.html` (+500円プラン用 GAS 設定ガイド)
-  - `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/images/*.png`
-- **公開URL**:
-  - 基本準備ガイド: [https://kito2718-lp-guide.pages.dev/](https://kito2718-lp-guide.pages.dev/)
-  - GAS 設定ガイド (+500円プラン用): [https://kito2718-lp-guide.pages.dev/gas-setup.html](https://kito2718-lp-guide.pages.dev/gas-setup.html)
-- **プロジェクト名**: `kito2718-lp-guide` (`npx.cmd wrangler pages project list` でも確認可)
-- **作業者[弊社]の Cloudflare アカウント**: `higash2026@gmail.com` (`Account ID`: `d7bfaccd48922c8c46ec33f91c4dfaf6`)
-- **更新コマンド**:
-  ```powershell
-  cd "<自分のパス>\automatic-sub-job\01_projects\PJ-004_zero-cost-lp-service"
-  npx.cmd wrangler whoami
-  # Account Name に Higash2026@gmail.com's Account が出ていることと Account ID を確認
-
-  $stage = "$env:TEMP\kito2718-lp-guide-deploy"
-  if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
-  New-Item -ItemType Directory -Path "$stage\images" -Force | Out-Null
-  Copy-Item ".\src\client-guide\*.html" "$stage\" -Force
-  Copy-Item ".\src\client-guide\images\*.png" "$stage\images\" -Force
-  $env:CLOUDFLARE_ACCOUNT_ID = "d7bfaccd48922c8c46ec33f91c4dfaf6"
-  npx.cmd wrangler pages deploy $stage --project-name="kito2718-lp-guide" --branch=main
-  ```
 
 ---
 
@@ -119,7 +136,8 @@ npx.cmd wrangler pages deploy "<公開対象フォルダパス>" --project-name=
      - 値入力の空欄: `re_xxxxx` (依頼様[管理者]からもらったキー)
    - → **保存**
 
-### 3-2. Cloudflare Pages 初回公開
+###  3-2. Cloudflare Pages 初回公開
+> **※+500円プラン契約時は**この手順をとばし、代わりに[+500円プラン手順A](#plus500-step-a) を実施する。
 
 作業者[弊社]のローカルフォルダから、依頼様[管理者]の Cloudflare Pages へ公開する手順。
 
@@ -242,13 +260,13 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
 
 ## 4. +500円プランの手順
 
-### V-02: GAS＋スプレッドシート連携＆サンクス自動返信 手動導入手順 (実証済 / 2026-12-15・`/copy` 簡略化版)
+### V-02: GAS＋スプレッドシート連携＆サンクス自動返信 手動導入手順 (実証済 / 2026-12-15)
 
-`+500円プラン` (独自ドメインなし・月額維持費0円、スプレッドシート自動記録＋お客様[消費者]向けサンクス自動返信を実現する方式)を構築・導入する手順です。
+`+500円プラン` (独自ドメインなし、スプレッドシート自動追記＋お客様[消費者]へのサンクス自動返信)を構築・導入する手順です。
 
 #### 第3章 (Basicプラン) との進め方の関係
-- **手順 3-1 (準備ガイド案内 & Bitwarden 登録)**: Basic プランと共通で実施します。
-- **手順 3-2〜3-4 の代わりに**、本章の **手順 A〜C** を実施します。
+- 「準備ガイド案内 & Bitwarden 登録」の手順は、Basicプランの「手順3-1(準備ガイド案内 & Bitwarden 登録)」で実施済。
+- **手順 3-2〜3-4 の代わりに**、本章の **手順 A〜C** を実施する。
 - 納品時は **手順 3-5 (招待解除・Bitwarden 整理)** で完了します。
 - *(※すでに手順 3-3 で Turnstile を作成済みの場合は、手順 A で作り直さず既存のキーをそのまま利用します)*
 
@@ -267,6 +285,7 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
   3. スプレッドシート画面に戻り、右上の **`共有`** → 一般的なアクセスを **「リンクを知っている全員」/ 権限「閲覧者」** に設定する。
   4. スプレッドシート URL の末尾 `/edit...` を **`/copy`** に書き換えた URL を、本手順書の「配布用 `/copy` URL」欄へ書き写して保存しておく *(※`contact_form_handler.gs` は紐付け先のシートを自動取得する `SpreadsheetApp.getActiveSpreadsheet()` と、既定値 `AUTO_REPLY_ENABLED = true` に対応済みのため、依頼様[管理者]側のコードコピペ・`SPREADSHEET_ID` 入力を丸ごと省略できます)*。
 
+<a id="plus500-step-a"></a>
 #### 手順 A: 作業者[弊社]側 Cloudflare 事前準備 (Turnstile 発行)
 *(※すでに手順 3-3 等で Turnstile を作成済みの場合は、新規作成せず既存の `Site Key` / `Secret Key` をそのまま使用する)*
 1. PowerShell を開き、以下のコマンドを実行して Turnstile ウィジェットを作成する(PowerShell での誤解釈を防ぐため引数は必ず `""` で括る):
