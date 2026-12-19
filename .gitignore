@@ -238,3 +238,6 @@ __marimo__/
 
 # PJ-004 raw screenshots (unredacted PII - never commit)
 01_projects/PJ-004_zero-cost-lp-service/src/client-guide/raw_shots/
+
+# PJ-004 private decryption keys (never commit)
+01_projects/PJ-004_zero-cost-lp-service/secrets/
