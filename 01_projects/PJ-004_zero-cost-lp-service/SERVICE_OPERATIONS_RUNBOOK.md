@@ -12,8 +12,8 @@
 弊社では、[Basicプラン準備ガイド](https://kito2718-lp-guide.pages.dev/)、[+500円プラン準備ガイド](https://kito2718-lp-guide.pages.dev/gas-setup)をメンテする必要があります。
 ※修正に関しては適宜実施してください。ここでは述べません。
 - **基本情報(公開URL)**:
-  - 基本準備ガイド: https://kito2718-lp-guide.pages.dev/
-  - GAS 設定ガイド (+500円プラン用): https://kito2718-lp-guide.pages.dev/gas-setup.html
+  - Basicプラン準備ガイド : https://kito2718-lp-guide.pages.dev/
+  - +500円プラン準備ガイド: https://kito2718-lp-guide.pages.dev/gas-setup.html
 - **基本情報(ソースコード)**:
   - **GitHub**: https://github.com/kito2718/automatic-sub-job.git
   - Basicプラン準備ガイド: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/index.html`
@@ -154,16 +154,8 @@
       > ┌────────────────────────────────┬──────────────────────────────────┐
       > │ Account Name                   │ Account ID                       │
       > ├────────────────────────────────┼──────────────────────────────────┤
-      > │ Higash2026@gmail.com's Account │ d7bfaccd48922c8c46ec33f91c4dfaf6 │
+      > │ xxxxx@yyyyy.com's Account      │ 00001111222233334444555566667777 │
       > └────────────────────────────────┴──────────────────────────────────┘
-      npx wrangler pages project list
-      > ┌───────────────────┬─────────────────────────────┬──────────────┬───────────────┐
-      > │ Project Name      │ Project Domains             │ Git Provider │ Last Modified │
-      > ├───────────────────┼─────────────────────────────┼──────────────┼───────────────┤
-      > │ kito2718-lp-guide │ kito2718-lp-guide.pages.dev │ No           │ 9 hours ago   │
-      > ├───────────────────┼─────────────────────────────┼──────────────┼───────────────┤
-      > │ get-the-gap       │ get-the-gap.pages.dev       │ No           │ 1 week ago    │
-      > └───────────────────┴─────────────────────────────┴──────────────┴───────────────┘
       ```
   2. 下記コマンド実行。デプロイ先アカウントを設定:
      ```powershell
