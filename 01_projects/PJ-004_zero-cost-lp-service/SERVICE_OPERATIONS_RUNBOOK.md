@@ -2,6 +2,7 @@
 
 本番への設置手順書です。
 
+## 定義
 - **依頼様[管理者]**: サイトの依頼主・運営者 (Cloudflare / Resend / Google アカウントの所有者)
 - **作業者[弊社]**: 制作・設置代行の担当者 (本手順書の実行者)
 - **お客様[消費者]**: 公開サイトを閲覧し、フォームから問い合わせを行うエンドユーザー
@@ -19,47 +20,82 @@
   - Basicプラン準備ガイド: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/index.html`
   - +500円プラン準備ガイド: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/gas-setup.html`
   - 画像: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/images/*.png`
+  - 共通レスポンスヘッダミドルウェア (noindex付与): `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/functions/_middleware.js`
+  - 暗号化キー通知API: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/functions/api/notify-key.js`
+  - 専用URL発行ツール: `01_projects/PJ-004_zero-cost-lp-service/tools/make_guide_url.mjs`
+  - URLのsig引数(署名鍵)はBitwardenに保管: Basicプラン準備ガイドURLのsig引数の署名鍵
+  - メール復号用の秘密鍵はBitwardenに保管: Basicプラン準備ガイドURLからのメール復号用秘密鍵option
 <br/>
 
-- **Basicプラン準備ガイド/+500円プラン準備ガイド の更新** : 作業者[弊社]
+- **Basicプラン準備ガイドと +500円プラン準備ガイド の同時更新(同時更新のみ対応)** : 作業者[弊社]
    - 再デプロイ手順
    ※Wrangler は自動で差分アップロードをやってくれます。
-   ```bat
-   rem 1. 対象プロジェクトの作業フォルダへ移動 (/d を付けると別ドライブでも移動可能)
-   cd /d "<自分のパス>\automatic-sub-job\01_projects\PJ-004_zero-cost-lp-service"
+      ```bat
+      rem 1. 対象プロジェクトの作業フォルダへ移動 (/d を付けると別ドライブでも移動可能)
+      cd /d "<自分のパス>\automatic-sub-job\01_projects\PJ-004_zero-cost-lp-service"
 
-   rem 2. デプロイ先アカウント名(メール)と既存プロジェクト名を確認
-   npx wrangler whoami
-   > ┌────────────────────────────────┬──────────────────────────────────┐
-   > │ Account Name                   │ Account ID                       │
-   > ├────────────────────────────────┼──────────────────────────────────┤
-   > │ Higash2026@gmail.com's Account │ d7bfaccd48922c8c46ec33f91c4dfaf6 │
-   > └────────────────────────────────┴──────────────────────────────────┘
-   npx wrangler pages project list
-   > ┌───────────────────┬─────────────────────────────┬──────────────┬───────────────┐
-   > │ Project Name      │ Project Domains             │ Git Provider │ Last Modified │
-   > ├───────────────────┼─────────────────────────────┼──────────────┼───────────────┤
-   > │ kito2718-lp-guide │ kito2718-lp-guide.pages.dev │ No           │ 9 hours ago   │
-   > ├───────────────────┼─────────────────────────────┼──────────────┼───────────────┤
-   > │ get-the-gap       │ get-the-gap.pages.dev       │ No           │ 1 week ago    │
-   > └───────────────────┴─────────────────────────────┴──────────────┴───────────────┘
+      rem 2. デプロイ先アカウント名(メール)と既存プロジェクト名を確認
+      npx wrangler whoami
+      > ┌────────────────────────────────┬──────────────────────────────────┐
+      > │ Account Name                   │ Account ID                       │
+      > ├────────────────────────────────┼──────────────────────────────────┤
+      > │ Higash2026@gmail.com's Account │ d7bfaccd48922c8c46ec33f91c4dfaf6 │
+      > └────────────────────────────────┴──────────────────────────────────┘
+      npx wrangler pages project list
+      > ┌───────────────────┬─────────────────────────────┬──────────────┬───────────────┐
+      > │ Project Name      │ Project Domains             │ Git Provider │ Last Modified │
+      > ├───────────────────┼─────────────────────────────┼──────────────┼───────────────┤
+      > │ kito2718-lp-guide │ kito2718-lp-guide.pages.dev │ No           │ 9 hours ago   │
+      > ├───────────────────┼─────────────────────────────┼──────────────┼───────────────┤
+      > │ get-the-gap       │ get-the-gap.pages.dev       │ No           │ 1 week ago    │
+      > └───────────────────┴─────────────────────────────┴──────────────┴───────────────┘
 
-   rem 3. 対象アカウントIDをセット (cmd.exe では = の前後に空白・引用符を入れない)
-   set CLOUDFLARE_ACCOUNT_ID=d7bfaccd48922c8c46ec33f91c4dfaf6
+      rem 3. 対象アカウントIDをセット (cmd.exe では = の前後に空白・引用符を入れない)
+      set CLOUDFLARE_ACCOUNT_ID=d7bfaccd48922c8c46ec33f91c4dfaf6
 
-   rem 4. 公開対象だけを一時フォルダへコピー(raw_shots/ や *.md 等の非公開ファイルを公開しないようにするため)
-   set STAGE=%TEMP%\kito2718-lp-guide-deploy
-   if exist "%STAGE%" rmdir /s /q "%STAGE%"
-   mkdir "%STAGE%\images"
-   copy /y ".\src\client-guide\*.html" "%STAGE%\"
-   copy /y ".\src\client-guide\images\*.png" "%STAGE%\images\"
+      rem 4. 公開対象と functions/ を一時フォルダへコピー(raw_shots/ や *.md 等の非公開ファイルを除外)
+      set PROJ=%CD%
+      set STAGE=%TEMP%\kito2718-lp-guide-deploy
+      if exist "%STAGE%" rmdir /s /q "%STAGE%"
+      mkdir "%STAGE%\public\images"
+      mkdir "%STAGE%\functions\api"
+      copy /y ".\src\client-guide\*.html" "%STAGE%\public\"
+      copy /y ".\src\client-guide\images\*.png" "%STAGE%\public\images\"
+      copy /y ".\src\client-guide\functions\_middleware.js" "%STAGE%\functions\"
+      copy /y ".\src\client-guide\functions\api\notify-key.js" "%STAGE%\functions\api\"
 
-   rem 5. デプロイ
-   npx wrangler pages deploy "%STAGE%" --project-name="kito2718-lp-guide" --branch=main
+      rem 5. デプロイ (functions/ を同時にバンドルするため %STAGE% で実行)
+      cd /d "%STAGE%"
+      npx wrangler pages deploy "public" --project-name="kito2718-lp-guide" --branch=main
 
-   rem 6. 一時フォルダを削除
-   rmdir /s /q "%STAGE%"
-   ```
+      rem 6. 元のフォルダへ戻り、一時フォルダを削除
+      cd /d "%PROJ%"
+      rmdir /s /q "%STAGE%"
+      ```
+
+- **動作確認** : 作業者[弊社]
+  - Basicプラン準備ガイド[URL](https://kito2718-lp-guide.pages.dev/)は、引数なし通常アクセスを推奨していません。
+   (導線としては残しています。その場合、「注文番号 / ご購入者識別ID」欄は空 `""` になり手入力する運用になります。)
+  - アクセス確認をする時は、下記手順で URL を生成してアクセスします。
+    ```bat
+    # 1. プロジェクトルート(`01_projects\PJ-004_zero-cost-lp-service`)に移動
+    cd 01_projects\PJ-004_zero-cost-lp-service
+    # 2. 注文番号を設定して実行
+    node tools/make_guide_url.mjs TEST-111
+    > === 署名付き専用ガイド URL ===
+    > 注文番号                  : TEST-111
+    > Basic準備ガイド           : https://kito2718-lp-guide.pages.dev/?order=TEST-111&sig=_uIOXFyXni6XX8KuFzNM-BKu
+    > 納品時 招待解除 (Step 4)  : https://kito2718-lp-guide.pages.dev/?order=TEST-111&sig=_uIOXFyXni6XX8KuFzNM-BKu#step4
+    > +500円プラン GAS設定ガイド: https://kito2718-lp-guide.pages.dev/gas-setup.html?order=TEST-111&sig=_uIOXFyXni6XX8KuFzNM-BKu
+    > ==============================
+    > ※ Basic準備ガイド URL をクリップボードへコピーしました。
+    ```
+
+- **Basicプラン準備ガイドからの通知メールの復号手順** : 作業者[弊社]
+  
+  1. 届いたメール本文の `-----BEGIN KITO2718 ENCRYPTED KEY-----` 〜 `-----END KITO2718 ENCRYPTED KEY-----` を丸ごとコピーする。
+  2. プロジェクトルート (`01_projects\PJ-004_zero-cost-lp-service`) で `node tools/decrypt_client_key.mjs` を実行すると、`ご購入者名 / 注文番号`・`通知先メールアドレス`・`RESEND_API_KEY` が表示される。
+  ※ 復号用秘密鍵 `secrets/notify_key_private.pem` は Bitwarden 直下にも保管している。
 
 ---
 
@@ -109,8 +145,9 @@
 ## 3. Basicプランの手順
 
 ### 3-1. 依頼様[管理者]への準備ガイド案内
-依頼様[管理者]へは下記URLのBasicプラン準備ガイドを案内し、実施を促す。
-- Basicプラン準備ガイドURL: https://kito2718-lp-guide.pages.dev/
+引数なしの通常 URL (`https://kito2718-lp-guide.pages.dev/`) でも閲覧・送信できます(注文番号は空 `""` で依頼様[管理者]が手動入力)。入力ミスを防ぎたい場合は `?order=<注文番号>` 付き URL(または `make_guide_url.mjs` で発行した URL)を案内すると自動入力されます。
+1. *(自動入力させたい場合)* プロジェクトルート (`01_projects\PJ-004_zero-cost-lp-service`) で `node tools/make_guide_url.mjs <注文番号>` を実行する(Basic用 / Step 4解除用 / `+500円プラン` GAS用 の 3 URL が出力される)。
+2. 準備ガイドの URL (通常 URL または注文番号付き URL) を、購入プラットフォームの非公開連絡経路(ココナラのトークルーム / BOOTH の注文詳細メッセージ欄)で依頼様[管理者]へ送付する。
 
 完了したら下記が届くはず。届かなければ催促する。
 - Cloudflare のメンバー招待(Step 2 の結果、Cloudflare から招待メールが届く)
@@ -308,7 +345,7 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
    - **キーの受け渡し方向の違いに注意**: `RESEND_API_KEY` は「依頼様[管理者] → 作業者[弊社]」ですが、`Turnstile Secret Key` は作業者[弊社]が Cloudflare 上で発行して依頼様[管理者]の Google (GAS) 側へ入力してもらう鍵のため、**「作業者[弊社] → 依頼様[管理者]」** へ渡します。
    - **`Site Key`**: 手順 C で作業者[弊社]が `public/index.html` の `data-sitekey` に貼り付ける公開鍵のため、**作業者[弊社]の手元に控えるだけでOK(依頼様[管理者]へ送る必要はありません)**。
    - **依頼様[管理者]へ送る 3 点**: 購入プラットフォームの非公開チャット経路(ココナラ: トークルーム / BOOTH: 注文詳細のメッセージ機能)で以下を送る:
-     1. 依頼様[管理者]向け画像付き GAS 設定ガイド URL ([https://kito2718-lp-guide.pages.dev/gas-setup.html](https://kito2718-lp-guide.pages.dev/gas-setup.html))
+     1. `+500円プラン` GAS設定ガイドの URL (`https://kito2718-lp-guide.pages.dev/gas-setup.html`、または `?order=<注文番号>` 付き URL)
      2. 本手順書の「配布用 `/copy` URL」欄に控えておいた原本スプレッドシートの `/copy` URL
      3. 手順 A-1 で発行した Turnstile **`Secret Key`**
 

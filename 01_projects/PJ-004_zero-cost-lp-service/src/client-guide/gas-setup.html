@@ -1441,6 +1441,34 @@
       }
 
       renderProgress();
+
+      // URL order parameter handling (auto-fill reply template when ?order= is present; clear stale session otherwise)
+      try {
+        var qsParams = new URLSearchParams(window.location.search || "");
+        var qOrder = (qsParams.get("order") || "").trim();
+        var qSig = (qsParams.get("sig") || "").trim();
+        if (qOrder) {
+          if (shareTemplate) {
+            shareTemplate.textContent = [
+              "Google スプレッドシート (GAS) の設定が完了しました。",
+              "発行されたウェブアプリ URL は以下です。",
+              "・注文番号: " + qOrder,
+              "・ウェブアプリ URL: https://script.google.com/macros/s/ここにコピーしたURLを貼り付け/exec"
+            ].join("\n");
+          }
+          var heroBack = document.querySelector(".hero-back");
+          if (heroBack) {
+            var backHref = "./index.html?order=" + encodeURIComponent(qOrder);
+            if (qSig) {
+              backHref += "&sig=" + encodeURIComponent(qSig);
+            }
+            heroBack.setAttribute("href", backHref);
+          }
+        } else {
+          sessionStorage.removeItem("kito2718_pj004_order_v1");
+          sessionStorage.removeItem("kito2718_pj004_sig_v1");
+        }
+      } catch (err) {}
     })();
   </script>
 </body>

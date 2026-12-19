@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>ランニングコスト0円サイト お客様向け 準備ガイド | kito2718 Lab</title>
   <meta name="robots" content="noindex, nofollow">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <script>
     (function () {
       try {
@@ -701,6 +702,227 @@
       word-break: break-all;
     }
 
+    .notify-action-card {
+      margin: 16px 0;
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--accent);
+      background: var(--primary-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .notify-action-text {
+      flex: 1 1 260px;
+    }
+
+    .notify-action-text strong {
+      display: block;
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .notify-action-text p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .notify-security-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .notify-sec-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .notify-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .notify-modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .notify-modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.35);
+      padding: 22px;
+      position: relative;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+    }
+
+    .notify-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .notify-modal-head h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--primary);
+    }
+
+    .notify-modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .notify-field {
+      margin-bottom: 14px;
+    }
+
+    .notify-field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .notify-req {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #dc2626;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .notify-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .notify-field input[type="text"],
+    .notify-field input[type="email"],
+    .notify-field input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .notify-field input.is-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+    }
+
+    .notify-field input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .notify-hint {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .notify-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .notify-turnstile-wrap {
+      margin: 12px 0 14px;
+      min-height: 65px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .notify-status {
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      border-left: 4px solid;
+    }
+
+    .notify-status[hidden] {
+      display: none !important;
+    }
+
+    .notify-status--ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .notify-status--error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .notify-modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .notify-modal-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 10px 0 0;
+      line-height: 1.5;
+    }
+
     @media (max-width: 600px) {
       .hero {
         padding: 22px 16px;
@@ -719,6 +941,18 @@
       }
       .step-header {
         flex-direction: column;
+      }
+      .notify-action-card {
+        padding: 14px;
+      }
+      .notify-action-card .btn {
+        width: 100%;
+      }
+      .notify-modal {
+        padding: 16px;
+      }
+      .notify-modal-actions .btn {
+        width: 100%;
       }
     }
 
@@ -761,7 +995,9 @@
       }
       .toolbar,
       .toc,
-      .copy-btn {
+      .copy-btn,
+      .notify-action-card,
+      .notify-modal-backdrop {
         display: none !important;
       }
       .hero {
@@ -1153,7 +1389,7 @@
       </figure>
 
       <ol class="steps-list" start="5">
-        <li>勝手に、元の <span class="ui-path">API keys</span> 一覧画面に戻ります。作成した API キーが追加されていることが確認できます。下の返信テンプレートを使ってさきほどコピーした API キーを作業者[弊社]へお知らせください。</li>
+        <li>勝手に、元の <span class="ui-path">API keys</span> 一覧画面に戻ります。作成した API キーが追加されていることが確認できます。下の <strong>「APIキーを暗号化して通知する」ボタン</strong>、または返信テンプレートを使って、さきほどコピーした API キーを作業者[弊社]へお知らせください。</li>
       </ol>
 
       <figure class="shot-figure">
@@ -1182,9 +1418,22 @@
         独自ドメインを使わない標準プランでは、<strong>Resend に登録したお客様のメールアドレス宛て</strong> に問い合わせ通知が届きます (メール内の「返信」ボタンでそのまま問い合わせ者へ返信できます)。通知先としたいメールアドレスで Resend をご登録ください。
       </div>
 
+      <div class="notify-action-card" id="encrypted-notify-box">
+        <div class="notify-action-text">
+          <strong>暗号化して作業者[弊社]へ直接通知する (ブラウザ内暗号化)</strong>
+          <p>ポップアップに「ご購入者名 / 注文番号」「通知先メールアドレス」「Resend APIキー」を入力すると、送信前にお使いのブラウザ内で公開鍵暗号化し、平文のキーをサーバーへ渡さずに通知できます。</p>
+          <div class="notify-security-badges">
+            <span class="notify-sec-badge">RSA-2048 + AES-256-GCM 暗号化</span>
+            <span class="notify-sec-badge">購入者突合ID対応</span>
+            <span class="notify-sec-badge">Turnstile スパム対策済</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="openKeyNotifyBtn">APIキーを暗号化して通知する</button>
+      </div>
+
       <div class="template-wrap" id="share-template-box">
         <div class="template-head">
-          <strong>弊社への返信テンプレート (コピペ用):</strong>
+          <strong>弊社への返信テンプレート (コピペ用 / トークルーム等で送る場合):</strong>
           <button type="button" class="btn copy-btn" id="copyTemplateBtn">テンプレートをコピー</button>
         </div>
         <pre class="share-template" id="shareTemplate">Cloudflare のメンバー招待を送信しました。
@@ -1271,9 +1520,62 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
     </section>
 
     <footer>
-      <p>kito2718 Lab / ランニングコスト0円サイト お客様向け 準備ガイド (v1.4)</p>
+      <p>kito2718 Lab / ランニングコスト0円サイト お客様向け 準備ガイド (v1.5)</p>
     </footer>
   </main>
+
+  <div class="notify-modal-backdrop" id="keyNotifyModal" role="dialog" aria-modal="true" aria-labelledby="keyNotifyModalTitle" hidden>
+    <div class="notify-modal">
+      <div class="notify-modal-head">
+        <h3 id="keyNotifyModalTitle">APIキーを作業者[弊社]へ暗号化通知</h3>
+        <button type="button" class="notify-modal-close" id="closeKeyNotifyBtn" aria-label="閉じる">×</button>
+      </div>
+
+      <form id="keyNotifyForm" novalidate>
+        <div class="notify-field">
+          <label for="notifyBuyerId">注文番号 / ご購入者識別ID<span class="notify-req">必須</span></label>
+          <input type="text" id="notifyBuyerId" maxlength="100" placeholder="例: ココナラ太郎 / 注文番号 20261219-01" required>
+          <span class="notify-hint" id="notifyBuyerIdHint">ご購入時のアカウント名または注文番号をご入力ください(URLに ?order=... がある場合は自動入力されます)。</span>
+        </div>
+
+        <div class="notify-field">
+          <label for="notifyEmail">通知先メールアドレス<span class="notify-req">必須</span></label>
+          <input type="email" id="notifyEmail" maxlength="120" placeholder="例: example@gmail.com" autocomplete="email" required>
+          <span class="notify-hint">Resend に登録したお客様のメールアドレスを入力してください。</span>
+        </div>
+
+        <div class="notify-field">
+          <label for="notifyApiKey">Resend APIキー (Sending access)<span class="notify-req">必須</span></label>
+          <div class="notify-input-row">
+            <input type="password" id="notifyApiKey" class="is-mono" maxlength="120" placeholder="re_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" spellcheck="false" required>
+            <button type="button" class="btn" id="toggleApiKeyVisBtn">表示</button>
+          </div>
+          <span class="notify-hint">「re_」から始まる API キーを貼り付けてください。</span>
+        </div>
+
+        <div class="notify-hp" aria-hidden="true">
+          <label for="notifyWebsite">Website</label>
+          <input type="text" id="notifyWebsite" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="notify-turnstile-wrap">
+          <div id="notifyTurnstileBox"></div>
+        </div>
+
+        <div class="notify-status" id="notifyStatus" hidden></div>
+
+        <div class="notify-modal-actions">
+          <button type="button" class="btn" id="cancelKeyNotifyBtn">キャンセル</button>
+          <button type="submit" class="btn btn-primary" id="submitKeyNotifyBtn">暗号化して送信</button>
+        </div>
+
+        <p class="notify-modal-note">
+          ※送信ボタンを押した瞬間に、お客様のブラウザ内で公開鍵暗号化 (RSA-2048 OAEP + AES-256-GCM) を実行してから送信します。平文の API キーやメールアドレスがサーバーやメール本文に残ることはありません。<br/>
+          ※ココナラ等のプラットフォーム規約上、外部送信を控えたい場合はキャンセルし、下の「返信テンプレート」をトークルームへ貼り付けてお送りください。
+        </p>
+      </form>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1437,6 +1739,312 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
       }
 
       renderProgress();
+
+      // URL order parameter handling (auto-fill when ?order= is present; clear to "" otherwise)
+      var ORDER_SESSION_KEY = "kito2718_pj004_order_v1";
+      var SIG_SESSION_KEY = "kito2718_pj004_sig_v1";
+      var activeOrder = "";
+      try {
+        var qsParams = new URLSearchParams(window.location.search || "");
+        var qOrder = (qsParams.get("order") || "").trim();
+        if (qOrder) {
+          activeOrder = qOrder;
+        } else {
+          sessionStorage.removeItem(ORDER_SESSION_KEY);
+          sessionStorage.removeItem(SIG_SESSION_KEY);
+        }
+      } catch (err) {}
+
+      // Encrypted API key notification modal (RSA-2048 OAEP SHA-256 + AES-256-GCM)
+      var NOTIFY_ENDPOINT = "/api/notify-key";
+      var TURNSTILE_SITE_KEY = "0x4AAAAAAG3Ra-0Ycp7ThjJ2";
+      var RSA_PUBLIC_KEY_SPKI_B64 = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoGcMsjDWL9wN84UbtrW8FErrhd1L3Yq89rsKuH74MZdx0vP4BwXT5IQfMODbl2v+OmjHWWRIynXBRITpqdifsaVwoCCqLM1+q5d/MotHqeSyE8Kd0w1xRwi/vAhKt5laXx1hcYS5muqYKDA9gcHhjxkvy0sC/xaLblY66dM787zdQAc8krPG05F9j93ee4il7U5Hmel2ZTNqnZCGmvQSkeWOSfHGTEmgmGps+i3XhVpfaSvzA1YJUbHhUFIH5c8Du7kewK1b1wM8CIUBBiZlZ8P/vrCCICSwoOnAeum0PEiPHKvv/C0LKg3oYt/epmOliQ6hZZ8Drvu/fY5qaLIiZwIDAQAB";
+      var BEGIN_MARKER = "-----BEGIN KITO2718 ENCRYPTED KEY-----";
+      var END_MARKER = "-----END KITO2718 ENCRYPTED KEY-----";
+
+      var openKeyNotifyBtn = document.getElementById("openKeyNotifyBtn");
+      var keyNotifyModal = document.getElementById("keyNotifyModal");
+      var closeKeyNotifyBtn = document.getElementById("closeKeyNotifyBtn");
+      var cancelKeyNotifyBtn = document.getElementById("cancelKeyNotifyBtn");
+      var keyNotifyForm = document.getElementById("keyNotifyForm");
+      var notifyBuyerId = document.getElementById("notifyBuyerId");
+      var notifyBuyerIdHint = document.getElementById("notifyBuyerIdHint");
+
+      if (activeOrder) {
+        if (notifyBuyerId) {
+          notifyBuyerId.value = activeOrder;
+          notifyBuyerId.readOnly = true;
+        }
+        if (notifyBuyerIdHint) {
+          notifyBuyerIdHint.textContent = "URLの注文番号が自動入力されています(変更不要)。";
+        }
+        if (shareTemplate) {
+          shareTemplate.textContent = [
+            "Cloudflare のメンバー招待を送信しました。",
+            "Resend の APIキー (Sending access) と通知先メールアドレスは以下です。",
+            "・注文番号: " + activeOrder,
+            "・Resend APIキー: re_xxxxxxxxxxxxxxxxxxxx",
+            "・通知先メールアドレス: example@gmail.com"
+          ].join("\n");
+        }
+      } else {
+        if (notifyBuyerId) {
+          notifyBuyerId.value = "";
+          notifyBuyerId.readOnly = false;
+        }
+        if (notifyBuyerIdHint) {
+          notifyBuyerIdHint.textContent = "ご購入時のアカウント名または注文番号をご入力ください(URLに ?order=... がある場合は自動入力されます)。";
+        }
+      }
+      var notifyEmail = document.getElementById("notifyEmail");
+      var notifyApiKey = document.getElementById("notifyApiKey");
+      var notifyWebsite = document.getElementById("notifyWebsite");
+      var toggleApiKeyVisBtn = document.getElementById("toggleApiKeyVisBtn");
+      var notifyStatus = document.getElementById("notifyStatus");
+      var submitKeyNotifyBtn = document.getElementById("submitKeyNotifyBtn");
+      var notifyTurnstileBox = document.getElementById("notifyTurnstileBox");
+
+      var turnstileWidgetId = null;
+      var turnstileToken = "";
+
+      function setNotifyStatus(kind, msg) {
+        if (!notifyStatus) return;
+        notifyStatus.className = "notify-status " + (kind === "ok" ? "notify-status--ok" : "notify-status--error");
+        notifyStatus.textContent = msg;
+        notifyStatus.hidden = false;
+      }
+
+      function clearNotifyStatus() {
+        if (!notifyStatus) return;
+        notifyStatus.hidden = true;
+        notifyStatus.textContent = "";
+      }
+
+      function bytesToBase64(bytes) {
+        var bin = "";
+        for (var i = 0; i < bytes.length; i += 1) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+      }
+
+      function base64ToBytes(b64) {
+        var bin = atob(b64);
+        var out = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i += 1) {
+          out[i] = bin.charCodeAt(i);
+        }
+        return out;
+      }
+
+      async function encryptPayload(payloadObj) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error("お使いのブラウザは暗号化機能 (Web Crypto API) に対応していません。下の返信テンプレートをご利用ください。");
+        }
+        var subtle = window.crypto.subtle;
+        var spkiBytes = base64ToBytes(RSA_PUBLIC_KEY_SPKI_B64);
+        var rsaKey = await subtle.importKey(
+          "spki",
+          spkiBytes,
+          { name: "RSA-OAEP", hash: "SHA-256" },
+          false,
+          ["encrypt"]
+        );
+        var aesKey = await subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
+        var iv = window.crypto.getRandomValues(new Uint8Array(12));
+        var plainBytes = new TextEncoder().encode(JSON.stringify(payloadObj));
+        var ctBuf = await subtle.encrypt({ name: "AES-GCM", iv: iv }, aesKey, plainBytes);
+        var rawAesKey = await subtle.exportKey("raw", aesKey);
+        var ekBuf = await subtle.encrypt({ name: "RSA-OAEP" }, rsaKey, rawAesKey);
+
+        var envelope = {
+          v: 1,
+          ek: bytesToBase64(new Uint8Array(ekBuf)),
+          iv: bytesToBase64(iv),
+          ct: bytesToBase64(new Uint8Array(ctBuf))
+        };
+        var envBytes = new TextEncoder().encode(JSON.stringify(envelope));
+        var envB64 = bytesToBase64(envBytes);
+        var wrapped = (envB64.match(/.{1,64}/g) || [envB64]).join("\n");
+        return BEGIN_MARKER + "\n" + wrapped + "\n" + END_MARKER;
+      }
+
+      function ensureTurnstileRendered() {
+        if (!notifyTurnstileBox || !window.turnstile) {
+          return false;
+        }
+        if (turnstileWidgetId !== null) {
+          try {
+            window.turnstile.reset(turnstileWidgetId);
+            turnstileToken = "";
+            return true;
+          } catch (err) {}
+        }
+        try {
+          turnstileWidgetId = window.turnstile.render(notifyTurnstileBox, {
+            sitekey: TURNSTILE_SITE_KEY,
+            theme: "auto",
+            callback: function (token) {
+              turnstileToken = token || "";
+            },
+            "expired-callback": function () {
+              turnstileToken = "";
+            },
+            "error-callback": function () {
+              turnstileToken = "";
+            }
+          });
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function openNotifyModal() {
+        if (!keyNotifyModal) return;
+        clearNotifyStatus();
+        keyNotifyModal.hidden = false;
+        document.body.style.overflow = "hidden";
+        turnstileToken = "";
+        if (!ensureTurnstileRendered()) {
+          var retryCount = 0;
+          var timer = setInterval(function () {
+            retryCount += 1;
+            if (ensureTurnstileRendered() || retryCount >= 15) {
+              clearInterval(timer);
+            }
+          }, 300);
+        }
+        if (notifyBuyerId && !notifyBuyerId.readOnly) {
+          notifyBuyerId.focus();
+        } else if (notifyEmail) {
+          notifyEmail.focus();
+        }
+      }
+
+      function closeNotifyModal() {
+        if (!keyNotifyModal) return;
+        keyNotifyModal.hidden = true;
+        document.body.style.overflow = "";
+        if (window.turnstile && turnstileWidgetId !== null) {
+          try {
+            window.turnstile.reset(turnstileWidgetId);
+          } catch (err) {}
+        }
+        turnstileToken = "";
+      }
+
+      if (openKeyNotifyBtn) {
+        openKeyNotifyBtn.addEventListener("click", openNotifyModal);
+      }
+      if (closeKeyNotifyBtn) {
+        closeKeyNotifyBtn.addEventListener("click", closeNotifyModal);
+      }
+      if (cancelKeyNotifyBtn) {
+        cancelKeyNotifyBtn.addEventListener("click", closeNotifyModal);
+      }
+      if (keyNotifyModal) {
+        keyNotifyModal.addEventListener("click", function (ev) {
+          if (ev.target === keyNotifyModal) closeNotifyModal();
+        });
+      }
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && keyNotifyModal && !keyNotifyModal.hidden) {
+          closeNotifyModal();
+        }
+      });
+
+      if (toggleApiKeyVisBtn && notifyApiKey) {
+        toggleApiKeyVisBtn.addEventListener("click", function () {
+          var isPwd = notifyApiKey.type === "password";
+          notifyApiKey.type = isPwd ? "text" : "password";
+          toggleApiKeyVisBtn.textContent = isPwd ? "隠す" : "表示";
+        });
+      }
+
+      if (keyNotifyForm) {
+        keyNotifyForm.addEventListener("submit", async function (ev) {
+          ev.preventDefault();
+          clearNotifyStatus();
+
+          var buyerId = (notifyBuyerId.value || "").trim();
+          var email = (notifyEmail.value || "").trim();
+          var apiKey = (notifyApiKey.value || "").trim();
+          var hp = (notifyWebsite.value || "").trim();
+
+          if (!buyerId || buyerId.length > 100) {
+            setNotifyStatus("error", "ご購入者名または注文番号を入力してください(100文字以内)。");
+            notifyBuyerId.focus();
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setNotifyStatus("error", "有効な通知先メールアドレスを入力してください。");
+            notifyEmail.focus();
+            return;
+          }
+          if (!/^re_[A-Za-z0-9_-]{9,}$/.test(apiKey)) {
+            setNotifyStatus("error", "Resend APIキーは「re_」から始まる正しい文字列を貼り付けてください。");
+            notifyApiKey.focus();
+            return;
+          }
+          if (!turnstileToken) {
+            setNotifyStatus("error", "スパム対策のチェック (Turnstile) の完了をお待ちください。");
+            return;
+          }
+
+          submitKeyNotifyBtn.disabled = true;
+          submitKeyNotifyBtn.textContent = "暗号化・送信中...";
+
+          try {
+            var encryptedBlock = await encryptPayload({
+              v: 1,
+              buyerId: buyerId,
+              notifyEmail: email,
+              resendApiKey: apiKey,
+              submittedAt: new Date().toISOString()
+            });
+
+            var res = await fetch(NOTIFY_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                buyerId: buyerId,
+                encryptedBlock: encryptedBlock,
+                turnstileToken: turnstileToken,
+                website: hp
+              })
+            });
+
+            var data = {};
+            try {
+              data = await res.json();
+            } catch (err) {}
+
+            if (!res.ok || !data.ok) {
+              throw new Error(data.error || "送信に失敗しました。時間をおくか下の返信テンプレートをご利用ください。");
+            }
+
+            setNotifyStatus("ok", "暗号化して送信しました。作業者[弊社]にて確認のうえ進めます(画面右上の×で閉じられます)。");
+            notifyApiKey.value = "";
+            var step3Cb = document.querySelector('.step-check[data-step="step3"]');
+            if (step3Cb && !step3Cb.checked) {
+              step3Cb.checked = true;
+              renderProgress();
+            }
+          } catch (err) {
+            setNotifyStatus("error", err && err.message ? err.message : "暗号化・送信中にエラーが発生しました。");
+            if (window.turnstile && turnstileWidgetId !== null) {
+              try {
+                window.turnstile.reset(turnstileWidgetId);
+              } catch (e) {}
+            }
+            turnstileToken = "";
+          } finally {
+            submitKeyNotifyBtn.disabled = false;
+            submitKeyNotifyBtn.textContent = "暗号化して送信";
+          }
+        });
+      }
     })();
   </script>
 </body>
