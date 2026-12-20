@@ -275,6 +275,21 @@
       opacity: 0.9;
     }
 
+    .btn-inline {
+      display: inline-block;
+      font-size: 0.63rem;
+      line-height: 1.3;
+      padding: 2px 8px;
+      border-radius: 6px;
+      vertical-align: 1px;
+      cursor: default;
+      white-space: nowrap;
+    }
+
+    .btn-inline:hover {
+      opacity: 1;
+    }
+
     .toc {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1022,7 +1037,7 @@
   <main class="container">
     <header class="hero">
       <span class="brand">kito2718 Lab / ご案内ガイド</span>
-      <h1>ランニングコスト0円サイト お客様向け 準備ガイド</h1>
+      <h1>ランニングコスト0円サイト Basicプラン 準備ガイド</h1>
       <p>お客様ご自身の名義で無料アカウントを作成いただき、安全にWebサイト(LP)を公開・引き渡しするためのガイドです。</p>
       <p>当方がログインパスワードを一切お預かりしないため安全です。</p>
       <div class="badges">
@@ -1048,10 +1063,11 @@
     </section>
 
     <nav class="toc" aria-label="全体の流れ">
+      <p>弊社が作業開始するために、<br/>先にお客様自身の作業が必要です。お手数ですが、以下の手順に従って作業を進めてください。</p>
       <p class="toc-title">全体の流れ (公開前は Step 1〜3、納品完了時に Step 4 を実施します)</p>
       <div class="toc-grid">
         <a class="toc-item" href="#step1"><strong>Step 1 (約3分)</strong>Cloudflare 無料登録</a>
-        <a class="toc-item" href="#step2"><strong>Step 2 (約3分)</strong>制作者をメンバー招待</a>
+        <a class="toc-item" href="#step2"><strong>Step 2 (約3分)</strong>作業者[弊社]をメンバー招待</a>
         <a class="toc-item" href="#step3"><strong>Step 3 (約5分)</strong>Resend 登録 &amp; キー共有</a>
         <a class="toc-item" href="#step4"><strong>Step 4 (約1分 / 納品時)</strong>招待解除で引き渡し完了</a>
       </div>
@@ -1061,22 +1077,22 @@
       <div class="step-header">
         <div>
           <span class="step-label">作業の前に</span>
-          <h2>ランニングコストを0円にするために、下記２つの無料サービスを使用します。</h2>
+          <h2>弊社では、ランニングコスト0円を実現するために、下記２つの無料サービスを使用します。</h2>
         </div>
         <span class="step-time">事前確認</span>
       </div>
 
-      <p>ランニングコストを0円にするために、以下の2つの無料サービスを利用します。</p>
       <div class="service-intro-grid">
         <div class="service-intro-card">
-          <strong>1. Cloudflare (クラウドフレア)</strong>
+          <strong>1.<br/>Cloudflare (クラウドフレア)</strong>
           <p>世界中のWebサイトを公開・高速配信している大手インフラ企業のサービスです。(無料枠を利用します)</p>
         </div>
         <div class="service-intro-card">
-          <strong>2. Resend (リセンド)</strong>
+          <strong>2.<br/>Resend (リセンド)</strong>
           <p>お問い合わせフォームからのお客様(管理者)宛てメールを届けるためのメール配信サービスです。<br/>(無料枠を利用します。月3,000通まで無料です)</p>
         </div>
       </div>
+      <p>2つの無料サービスは、利用にあたってアカウント登録が必要になります(無料)。その手続きを進めてください。</p>
 
       <h3>準備するもの</h3>
       <ol class="prep-list">
@@ -1096,10 +1112,7 @@
       </ol>
 
       <div class="callout callout-ok">
-        <strong>ご用意いただく必要がないもの:</strong> クレジットカード情報・携帯電話番号(SMS認証)・レンタルサーバー契約は一切不要です。<br>
-        <strong>該当オプション時のみ:</strong><br/>
-        &emsp;・ +独自ドメインプランの場合はドメイン管理画面のログイン情報が必要です。<br/>
-        &emsp;・ +500円プランの場合はGoogleアカウントが必要です。
+        <strong>下記情報は不要です</strong><br/>・クレジットカード情報・携帯電話番号(SMS認証)・レンタルサーバー契約は、弊社に渡す必要がなく安心です。<br>
       </div>
     </section>
 
@@ -1107,32 +1120,32 @@
       <div class="step-header">
         <div>
           <span class="step-label">重要 / 共有いただく情報</span>
-          <h2>作業完了後に、弊社へお送りいただくもの</h2>
+          <h2>作業完了後に、弊社へ「お送りいただくもの」の確認</h2>
         </div>
         <span class="step-time">事前確認</span>
       </div>
 
-      <p>作業が完了しましたら(Step 1〜3まで)、Webサイトとお問い合わせフォームを構築するために、以下の <strong>2つの情報</strong> を作業者[弊社]へお送りください。</p>
+      <p>Step 1〜3までの作業が完了したら、弊社はサイト構築を開始することができます。<br/>以下 <strong>2つの情報</strong> を このページにある <span class="btn btn-primary btn-inline">APIキーを暗号化して通知する</span> ボタンで送信してください。</p>
       <ol class="prep-list">
         <li><strong>Resend APIキー (<span class="ui-path">re_xxxxxxxxxxxxxxxxxxxx</span> のような <span class="ui-path">re_</span> から始まる英数字)</strong>
-          <span class="sub-note"><a href="#step3">Step 3</a> の中で新しく発行していただく送信専用キーです。</span>
+          <span class="sub-note"><a href="#step3">Step 3</a> で案内します。</span>
         </li>
-        <li><strong>通知先メールアドレス</strong>
-          <span class="sub-note">お客様からのお問合せが届いたときに転送するお客様のメールアドレスです。</span>
+        <li><strong>お客様ご自身のメールアドレス</strong>
+          <span class="sub-note"><a href="#step3">Step 3</a> で案内します。御社サイトを見たユーザーからのお問合せメールを、受信するためのメールアドレスです。</span>
         </li>
       </ol>
 
       <div class="callout callout-danger">
-        <span class="callout-title">【超重要】APIキーは「作成した直後の1回」しか画面に表示されません</span>
-        <span class="ui-path">Resend APIキー</span> (<span class="ui-path">re_...</span>) は、<span class="ui-path">Done</span> を押して閉じたあと二度と再表示できません。必ずコピーしてメモ帳などへ控えてから <a href="#share-template-box">弊社への返信テンプレート</a> でお送りください。<br>
-        万が一控え忘れたり権限を間違えたりした場合も、やり直しは簡単です (<a href="#resend-reissue">→ 失敗したときの再取得手順を見る</a>)。
+        <span class="callout-title">【超重要】Resend APIキーは「作成した直後の1回」しか画面に表示されません</span>
+        <span class="ui-path">Resend APIキー</span> (<span class="ui-path">re_</span> から始まる英数字) は、<span class="ui-path">Done</span> を押して閉じたあと二度と再表示できません。必ずコピーしてメモ帳などに控えてから <a href="#share-template-box">弊社への返信テンプレート</a> でお送りください。<br>
+        しかし、万が一控え忘れたり権限を間違えたりした場合も、やり直しは簡単です (<a href="#resend-reissue">→ 失敗したときの再取得手順を見る</a>)。
       </div>
     </section>
 
     <div class="service-divider service-divider--cloudflare">
       <div class="service-divider-top">
         <span class="service-divider-badge">操作サイト① Cloudflare</span>
-        <span class="service-divider-title">ここからは https://dash.cloudflare.com/ での作業です。</span>
+        <span class="service-divider-title">ここからは https://dash.cloudflare.com/ での作業になります。</span>
       </div>
     </div>
 
@@ -1146,9 +1159,9 @@
         <span class="step-time">目安: 3分</span>
       </div>
       <ol class="steps-list">
-        <li>Webサイトの公開先となる <strong>Cloudflare</strong> の登録ページを開きます:<br>
+        <li><strong>Cloudflare</strong> のページを開きます:<br>
           <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">https://dash.cloudflare.com/sign-up</a>
-          <span class="sub-note">英語で表示された場合は、右上の言語選択から <span class="ui-path">日本語</span> に切り替え →「私はロボットではありません」にチェック → Sign up押下。</span>
+          <span class="sub-note">右上の言語選択から <span class="ui-path">日本語</span> に切り替え →「私はロボットではありません」にチェック → Sign up押下。</span>
         </li>
       </ol>
 
@@ -1162,8 +1175,8 @@
       </figure>
 
       <ol class="steps-list" start="2">
-        <li>受信確認ができるメールアドレスと任意のパスワードを <span class="ui-path">メール</span>・<span class="ui-path">パスワード</span> 欄に入力し、人間確認が表示された場合はチェックを入れて <span class="ui-path">サインアップ</span> をクリックします(登録完了と同時に管理画面へログインし、確認メールが自動送信されます)。
-          <span class="sub-note"><span class="ui-path">Googleで続行</span> ボタンからの Google ログインだと、より簡単です。</span>
+        <li>[準備するもの]で準備した「お客様ご自身のメールアドレス」と「任意のパスワード」を <span class="ui-path">メール</span>・<span class="ui-path">パスワード</span> 欄に入力し、[人間確認が表示された場合はチェックを入れて] <span class="ui-path">サインアップ</span> をクリックします(登録完了と同時に管理画面へログインし、確認メールが自動送信されます)。
+          <span class="sub-note">※<span class="ui-path">Googleで続行</span> ボタンからの Google ログインだと、より簡単です。</span>
         </li>
       </ol>
 
@@ -1177,8 +1190,8 @@
       </figure>
 
       <ol class="steps-list" start="3">
-        <li>サインアップ直後に自動ログインした Cloudflare ホーム画面の上部に、<span class="ui-path">利用可能なすべての Cloudflare 機能を有効化</span> という確認メール送信の案内バナーが表示されます。この画面はこのままにして、メールソフトを起動します。
-          <span class="sub-note"><strong>※メールを見てください。</strong>登録メールアドレス宛てに確認メールが送信されています。届いていない場合は、バナー右側の<span class="ui-path">確認メールを再送信</span> をクリックしてください。</span>
+        <li>自動ログインになった Cloudflare ホーム画面の上部には、<span class="ui-path">利用可能なすべての Cloudflare 機能を有効化</span> というメール確認の表示がされています。この画面はこのままにして、メール受信を確認します。
+          <span class="sub-note"><strong>※メールを見てください。</strong>「お客様ご自身のメールアドレス」宛てに確認メールが送信されています。届いていない場合は、バナー右側の<span class="ui-path">確認メールを再送信</span> をクリックしてください。</span>
         </li>
       </ol>
 
@@ -1192,7 +1205,7 @@
       </figure>
 
       <ol class="steps-list" start="4">
-        <li>いつもお使いのメールソフトを開き、Cloudflare から届いた確認メール (件名: <span class="ui-path">[要対応] メールアドレスを確認してください</span>) をダブルクリックで開きます。</li>
+        <li>受信したメールを開き、Cloudflare から届いた確認メール (件名: <span class="ui-path">[要対応] メールアドレスを確認してください</span>) を開きます。</li>
       </ol>
 
       <figure class="shot-figure">
@@ -1223,7 +1236,7 @@
       </div>
       <label class="check-box">
         <input type="checkbox" class="step-check" data-step="step1">
-        Step 1が完了した。
+        Step 1完了
       </label>
     </section>
 
@@ -1235,7 +1248,7 @@
         </div>
         <span class="step-time">目安: 3分</span>
       </div>
-      <p>作業者[弊社]へ「サイト公開作業だけを行える権限」を一時的に付与する作業になります。<br>(※パスワードを渡さずに作業するための安全な手続きです。)</p>
+      <p>作業者[弊社]へ、「サイト公開作業だけ許可」する作業です。(※パスワードを渡さず済むため安全です。)</p>
       <ol class="steps-list">
         <li>Cloudflare 管理画面の左メニュー下部にある <span class="ui-path">設定</span> をクリックします。</li>
       </ol>
@@ -1295,7 +1308,7 @@
 
       <label class="check-box">
         <input type="checkbox" class="step-check" data-step="step2">
-        Step 2 完了: Administrator のみ ON にして作業者[弊社]へ招待を送信した
+        Step 2 完了: Administrator のみ ON にした。
       </label>
     </section>
 
@@ -1311,23 +1324,28 @@
         <div>
           <span class="step-label">公開前準備 / Step 3</span>
           <h2>Resend 無料アカウントを作成し、送信APIキーを共有する</h2>
+          <p>次は、Resend のサイトでの作業となります。</p>
         </div>
         <span class="step-time">目安: 5分</span>
       </div>
 
+
       <div class="callout callout-danger">
         <span class="callout-title">【重要】このステップで作る「2つの情報」を必ず弊社へお送りください</span>
-        この Step 3 で発行する <strong>1. <span class="ui-path">Resend APIキー</span> (<span class="ui-path">re_xxxxxxxxxxxxxxxxxxxx</span> のような文字列)</strong> と、Resend 登録に使った <strong>2. 通知先メールアドレス</strong> は、作業完了後に作業者[弊社]へ送っていただく必要があります (<a href="#share-template-box">→ 弊社への返信テンプレートへ</a>)。<br>
-        <strong>【注意】:</strong> APIキーは<strong>発行直後の1回しか画面に表示されません</strong>。作業を始める前に必ずメモ帳などを開いておき、<span class="ui-path">Done</span> ボタンで閉じる前にコピーしてください。もし控え忘れたり設定を間違えた場合でも、約1分で作り直せます (<a href="#resend-reissue">→ 失敗したときの再取得手順へ</a>)。
+        <p> <strong>1. <span class="ui-path">Resend APIキー</span> (<span class="ui-path">re_xxxxxxxxxxxxxxxxxxxx</span> のような文字列)</strong><br/>
+            <strong>2. <span class="ui-path">お客様ご自身のメールアドレス</span></strong></p>
+        このページにある <span class="btn btn-primary btn-inline">APIキーを暗号化して通知する</span> ボタンで送るのが推奨です。暗号化して送信されるので安心です。<br>
+        <p><strong>【注意】:</strong> APIキーは<strong>発行直後の1回しか画面に表示されません</strong>。作業を始める前に必ずメモ帳などを開いておき、<span class="ui-path">Done</span> ボタンで閉じる前にコピーしてください。
+          <br/>もし、控え忘れたり設定を間違えた場合でも、約1分で作り直せます (<a href="#resend-reissue">→ 失敗したときの再取得手順へ</a>)。</p>
       </div>
 
       <p>ここから、お客様[消費者]からのお問合せを依頼者[管理者]へメール送信するための設定を行います。<br/>(月3,000通・1日100通まで無料、クレカ不要)</p>
       <ol class="steps-list">
         <li><strong>Resend</strong> の登録ページを開き、<span class="ui-path">Create a Resend account</span> 画面から無料アカウントを作成します:<br>
           <a href="https://resend.com/signup" target="_blank" rel="noopener noreferrer">https://resend.com/signup</a>
-          <span class="sub-note"><span class="ui-path">Email</span>・<span class="ui-path">Password</span> を入力して <span class="ui-path">Create account</span> をクリックします。(※<span class="ui-path">Log in with Google</span>でのアカウント登録だと簡単です)。</span>
-          <span class="sub-note">&emsp;<span class="ui-path">Email</span>: "準備するもの"で準備したお客様ご自身のメールアドレス。<br/>&emsp;<span class="ui-path">Password</span>: "準備するもの"で準備した任意のパスワード。</span>
-          <span class="sub-note">※パスワードは英字・数字・記号の3種類すべてを含めて12文字以上。</span>
+          <span class="sub-note">「準備するもの」で準備した<span class="ui-path">お客様ご自身のメールアドレス</span>・<span class="ui-path">任意のパスワード</span> を入力して <span class="ui-path">Create account</span> をクリックします。</span>
+          <span class="sub-note">&emsp;<span class="ui-path">Email</span>: お客様ご自身のメールアドレス<br/>&emsp;<span class="ui-path">Password</span>: 任意のパスワード</span>
+          <span class="sub-note">&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;※パスワードは英字・数字・記号の3種類すべてを含めて12文字以上。</span>
         </li>
       </ol>
 
@@ -1354,9 +1372,9 @@
       </figure>
 
       <ol class="steps-list" start="3">
-        <li><span class="ui-path">Add API Key</span> モーダルが開いたら、以下を設定して左下の <span class="ui-path">Add</span> をクリックします:
+        <li><span class="ui-path">Add API Key</span> Popup画面 が開いたら、以下を設定して左下の <span class="ui-path">Add</span> をクリックします:
           <ul>
-            <li><strong>Name</strong>: 分かりやすい名前にしてください (例: <span class="ui-path">lp-contact-form</span> や <span class="ui-path">ランニングコスト0円</span>)</li>
+            <li><strong>Name</strong>: 分かりやすい名前を適当に。 (例: <span class="ui-path">ランニングコスト0円 太郎 など</span>) ※弊社では使いません。</li>
             <li><strong>Permission</strong>: 必ず <strong><span class="ui-path">Sending access</span></strong> を選択</li>
             <li><strong>Domain</strong>: デフォルトの <span class="ui-path">All domains</span> のままで問題ありません</li>
           </ul>
@@ -1389,7 +1407,8 @@
       </figure>
 
       <ol class="steps-list" start="5">
-        <li>勝手に、元の <span class="ui-path">API keys</span> 一覧画面に戻ります。作成した API キーが追加されていることが確認できます。下の <strong>「APIキーを暗号化して通知する」ボタン</strong>、または返信テンプレートを使って、さきほどコピーした API キーを作業者[弊社]へお知らせください。</li>
+        <li>勝手に、元の <span class="ui-path">API keys</span> 一覧画面に戻ります。作成した API キーが追加されていることが確認できます。<br/>
+          下の <span class="btn btn-primary btn-inline">APIキーを暗号化して通知する</span>ボタンを押下して、さきほどコピーした API キーを貼り付けてください。</li>
       </ol>
 
       <figure class="shot-figure">
@@ -1401,50 +1420,40 @@
         <figcaption class="shot-caption">画面 3-5: 「Done」を押すと元の API keys 一覧画面に戻り、作成した API キーが追加されていることを確認できます</figcaption>
       </figure>
 
-      <div class="callout callout-warn" id="resend-reissue">
-        <span class="callout-title">失敗したときの再取得手順 (コピーし忘れ・Permission を間違えた場合)</span>
-        <span class="ui-path">Done</span> を押して画面を閉じると、セキュリティ上同じ APIキーを再表示できません (You can only see this key once. Store it safely.)。コピーし忘れた場合や <span class="ui-path">Permission</span> を間違えて作った場合も、以下の手順ですぐに削除して作り直せますのでご安心ください:
-        <ol class="steps-list">
-          <li>Resend 左メニューの <span class="ui-path">API keys</span> (<a href="https://resend.com/api-keys" target="_blank" rel="noopener noreferrer">https://resend.com/api-keys</a>) を開きます。</li>
-          <li>作り直したいキーの行の右端にある <span class="ui-path">...</span> をクリックし、<span class="ui-path">Delete API key</span> を選択します。</li>
-          <li>確認画面 (<span class="ui-path">Delete API Key</span>) が開いたら、入力欄に <strong>そのキーの名前 (例: <span class="ui-path">lp-contact-form</span> や <span class="ui-path">ランニングコスト0円</span>)</strong> をそのまま入力し、<span class="ui-path">Delete API Key</span> ボタンをクリックして削除します。</li>
-          <li><a href="#step3-create-key">Step 3 の手順2 (+ Create API key)</a> へ戻り、今度は <span class="ui-path">Permission</span> に必ず <strong><span class="ui-path">Sending access</span></strong> を選んで新しく作成します。</li>
-          <li>発行直後の画面で <span class="ui-path">Done</span> を押す前に新しい <span class="ui-path">re_...</span> キーをコピーして控え、下の <a href="#share-template-box">弊社への返信テンプレート</a> でお送りください。</li>
-        </ol>
-      </div>
-
-      <div class="callout callout-ok">
-        <span class="callout-title">独自ドメインなし (標準プラン) のメール仕様について</span>
-        独自ドメインを使わない標準プランでは、<strong>Resend に登録したお客様のメールアドレス宛て</strong> に問い合わせ通知が届きます (メール内の「返信」ボタンでそのまま問い合わせ者へ返信できます)。通知先としたいメールアドレスで Resend をご登録ください。
-      </div>
-
       <div class="notify-action-card" id="encrypted-notify-box">
         <div class="notify-action-text">
-          <strong>暗号化して作業者[弊社]へ直接通知する (ブラウザ内暗号化)</strong>
-          <p>ポップアップに「ご購入者名 / 注文番号」「通知先メールアドレス」「Resend APIキー」を入力すると、送信前にお使いのブラウザ内で公開鍵暗号化し、平文のキーをサーバーへ渡さずに通知できます。</p>
+          <strong>APIキーを暗号化して通知する(作業者[弊社]へ送信されます)</strong>
+          <p>下記ボタンで表示される<span class="ui-path">お客様ご自身のメールアドレス</span>, <span class="ui-path">Resend APIキー</span>を入力して送信してください。<br/>暗号化して送信されるので安心です。</p>
+          <button type="button" class="btn btn-primary" id="openKeyNotifyBtn">APIキーを暗号化して通知する</button>
           <div class="notify-security-badges">
             <span class="notify-sec-badge">RSA-2048 + AES-256-GCM 暗号化</span>
             <span class="notify-sec-badge">購入者突合ID対応</span>
             <span class="notify-sec-badge">Turnstile スパム対策済</span>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" id="openKeyNotifyBtn">APIキーを暗号化して通知する</button>
       </div>
 
-      <div class="template-wrap" id="share-template-box">
-        <div class="template-head">
-          <strong>弊社への返信テンプレート (コピペ用 / トークルーム等で送る場合):</strong>
-          <button type="button" class="btn copy-btn" id="copyTemplateBtn">テンプレートをコピー</button>
-        </div>
-        <pre class="share-template" id="shareTemplate">Cloudflare のメンバー招待を送信しました。
-Resend の APIキー (Sending access) と通知先メールアドレスは以下です。
-・Resend APIキー: re_xxxxxxxxxxxxxxxxxxxx
-・通知先メールアドレス: example@gmail.com</pre>
+      <div class="callout callout-warn" id="resend-reissue">
+        <span class="callout-title">失敗したときの再取得手順 (コピーし忘れ・Permission を間違えた場合)</span>
+        <span class="ui-path">Done</span> を押して画面を閉じると、セキュリティ上同じ APIキーを再表示できません。しかし、コピーし忘れた場合や <span class="ui-path">Permission</span> を間違えて作った場合も、以下の手順ですぐに削除して作り直せますのでご安心ください。
+        <ol class="steps-list">
+          <br/>
+          <li>Resend 左メニューの <span class="ui-path">API keys</span> (<a href="https://resend.com/api-keys" target="_blank" rel="noopener noreferrer">https://resend.com/api-keys</a>) を開きます。</li>
+          <li>作り直したいキーの行の右端にある <span class="ui-path">...</span> をクリックし、<span class="ui-path">Delete API key</span> を選択します。</li>
+          <li>確認画面 (<span class="ui-path">Delete API Key</span>) が開いたら、入力欄に <strong>表示されているキーの名前 (例: <span class="ui-path">ランニングコスト0円 太郎 など</span>)</strong> をそのまま入力し、<span class="ui-path">Delete API Key</span> ボタンをクリックして削除します。</li>
+          <li><a href="#step3-create-key">Step 3 の手順2と手順3</a> へ戻り、新しく作成します。</li>
+          <li>発行直後の画面で <span class="ui-path">Done</span> を押す前に新しい <span class="ui-path">re_...</span> キーをコピーして控え、上の <span class="btn btn-primary btn-inline">APIキーを暗号化して通知する</span> ボタンで通知ください。</li>
+        </ol>
+      </div>
+
+      <div class="callout callout-ok">
+        <span class="callout-title">Basicプラン のメール仕様について</span>
+        +独自ドメインプランでない場合は、<strong>お客様ご自身のメールアドレス</strong> にユーザーからの問合せ通知が届きます(メール内の「返信」ボタンでそのままユーザー様へ返信できます)。
       </div>
 
       <label class="check-box">
         <input type="checkbox" class="step-check" data-step="step3">
-        Step 3 完了: Resend APIキー (Sending access) を発行し、弊社へ共有した
+        Step 3 完了: Resend APIキーを、<span class="btn btn-primary btn-inline">APIキーを暗号化して通知する</span> ボタンで通知した。
       </label>
     </section>
 
@@ -1463,7 +1472,7 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
         </div>
         <span class="step-time">目安: 1分</span>
       </div>
-      <p>LPの公開とテストメール受信をご確認いただいたあと、最後に作業者[弊社]のアクセス権限を削除して納品完了となります。</p>
+      <p>お客様のサイトの公開とテストメール受信をご確認いただいたあと、最後に作業者[弊社]のアクセス権限を削除して完了となります。</p>
       <ol class="steps-list">
         <li>Cloudflare 管理画面の左メニュー <span class="ui-path">アカウントを管理</span> → <span class="ui-path">設定</span> → <span class="ui-path">Access management</span> → <span class="ui-path">Account members</span> を開きます。</li>
         <li>一覧から作業者[弊社]のメールアドレスの行を探し、右端の <span class="ui-path">...</span> ボタンからメンバー削除/権限解除を実行します。
@@ -1486,7 +1495,7 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
       </div>
       <label class="check-box">
         <input type="checkbox" class="step-check" data-step="step4">
-        Step 4 完了: 納品確認後に作業者[弊社]のメンバー権限を削除した
+        Step 4 完了: 納品確認後に作業者[弊社]を削除した
       </label>
     </section>
 
@@ -1499,7 +1508,7 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
       </div>
 
       <details class="faq-item">
-        <summary>Q. なぜパスワードを教えずに作業してもらえるのですか?</summary>
+        <summary>Q. なぜパスワードを教えずに作業できるのですか?</summary>
         <p>Cloudflare には「複数人で1つのアカウントを共同管理するメンバー招待機能」が標準で備わっているためです。必要な権限 (Administrator) だけを一時的にお渡しいただき、納品時に削除することで、パスワード流出や不正アクセスのリスクをゼロにできます。</p>
       </details>
 
@@ -1510,12 +1519,12 @@ Resend の APIキー (Sending access) と通知先メールアドレスは以下
 
       <details class="faq-item">
         <summary>Q. Resend の無料枠を超えると勝手に課金されますか?</summary>
-        <p>クレジットカードを登録しない限り勝手に課金されることはありません。無料枠は「月 3,000通 / 1日 100通まで」のため、通常のLPお問い合わせ窓口であれば十分無料で運用いただけます。</p>
+        <p>クレジットカードを登録しない限り勝手に課金されることはありません。無料枠は「月 3,000通 / 1日 100通まで」のため、通常のお問合せ窓口であれば十分無料で運用いただけます。</p>
       </details>
 
       <details class="faq-item">
         <summary>Q. Resend の APIキー画面をうっかり閉じてしまい、控え忘れました。</summary>
-        <p>セキュリティ上、同じキーの再表示はできません。左メニュー「API keys」から該当キー右端の「...」→「Delete API key」で削除したうえで、もう一度「+ Create API key」から作り直していただければ大丈夫です(<a href="#resend-reissue">→ 失敗したときの再取得手順はこちら</a>)。</p>
+        <p>ご安心ください。簡単に削除して作り直せます。<a href="#resend-reissue">失敗したときの再取得手順はこちら</a> を参照してください。<br/>セキュリティ上、同じキーの再表示はできません。</p>
       </details>
     </section>
 
