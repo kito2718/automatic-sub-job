@@ -267,32 +267,42 @@ sequenceDiagram
 - **作業PC・ツール環境**
   - Node.js (`npx.cmd wrangler` および `node tools/*.mjs` が動く環境であればどの PC でも作業可)
   - Bitwarden (認証情報・APIキー管理用 / 別 PC でもログインで同期可能)
-  - ソースパス:
-    - `PJ-004_zero-cost-lp-service/tools/generate_case_runbook.bat`
+  - githubからcloneしとく: https://github.com/kito2718/automatic-sub-job.git
 
-- **秘密鍵・設定ファイル (ローカル `secrets/`配下 / Bitwarden 直下にもバックアップ保管済)**
-  - `secrets/guide_signing_secret.txt`: BasicプランガイドURLの署名鍵(Cloudflare Pages `GUIDE_URL_SIGNING_SECRET` と `PJ-004_受注管理台帳GAS` にも同じ値を使用)
-  - `secrets/notify_key_private.pem`: 暗号化通知メールの復号用秘密鍵
+- **秘密鍵・設定ファイルを配置する(Bitwarden直下にデータ保存している)**
+  - `PJ-004_zero-cost-lp-service/secrets/guide_signing_secret.txt`: BasicプランガイドURLの署名鍵(Cloudflare Pages `GUIDE_URL_SIGNING_SECRET` と `PJ-004_受注管理台帳GAS` にも同じ値を使用)
+  - `PJ-004_zero-cost-lp-service/secrets/notify_key_private.pem`: 暗号化通知メールの復号用秘密鍵
 
 - **Google スプレッドシート / GAS (初回1回だけ準備して全案件で使い回し)**
   - **`PJ-004_受注管理台帳`(`Orders` シート)**: [スプレッドシート](https://docs.google.com/spreadsheets/d/1SF5dK9Gbv-sYzZ30zjIqdOGveKjpAaLHFCg52-iDsyI/edit?gid=0#gid=0) / [Apps Script (`PJ-004_受注管理台帳GAS`)](https://script.google.com/u/0/home/projects/1jYEIhAGf3rLs_DBT8tvncfjJOWOnDjzk6t7CPr8EczlZJq2sb1x3UYp8/edit)
-  - 導入スクリプト: [`tools/gas/order_ledger_handler.gs`](./tools/gas/order_ledger_handler.gs) (スクリプト プロパティ `GUIDE_URL_SIGNING_SECRET` 登録済み / Gmail手動取込み対応 / 編集時トリガー `onOrdersEdit` は任意)
+     1. higash2026@gmail.com で Google ドライブにログイン → 新規スプレッドシートを作成 → ファイル名を PJ-004_受注管理台帳 に変更。
+
+     2. スプレッドシート上部メニュー 拡張機能 → Apps Script を開き、プロジェクト名を PJ-004_受注管理台帳GAS に変更。
+
+     3. コード.gs の初期コードを全削除し、order_ledger_handler.gs の全コードを貼り付けて Ctrl + S で保存。
+
+     4. Apps Script 左メニューの歯車アイコン (プロジェクトの設定) → 最下部 スクリプト プロパティ で以下を登録して保存。
+         - プロパティ: GUIDE_URL_SIGNING_SECRET
+         - 値: secrets/guide_signing_secret.txt の中身 (64文字)
+
+     5. スプレッドシートに戻って F5 で再読み込み → 上部メニュー PJ-004 受注台帳 → 1. Ordersシート初期セットアップ を実行(初回のみ Google アクセス承認を許可)。
+
   - **`お問い合わせ管理`** (`+500円プラン` 原本 / `/copy` 配布用): `https://docs.google.com/spreadsheets/d/1nD35wI1nevpaDdFbuA9_aBJCPqxIGZ3XvwN-nQ6kez8/copy`
-
-- **業務用アカウント(全部: `higash2026@gmail.com` に統一)**
-  - Google アカウント: Gmail 受信・スプレッドシート・GAS用
-  - Cloudflare アカウント: 各種準備ガイドホスティング・Turnstile用 / 依頼様[管理者]からのメンバー招待
-  - Resend アカウント: 各種準備ガイドからの暗号化通知メール送信用
-
-- **Cloudflare Pages 準備ガイド & ローカルツール群**
-  - 準備ガイド本番環境: `kito2718-lp-guide` (`https://kito2718-lp-guide.pages.dev/` / `gas-setup.html`)
-    - 環境変数登録済み: `GUIDE_URL_SIGNING_SECRET` / `TURNSTILE_SECRET_KEY` / `RESEND_API_KEY` (すべてシークレット) / `NOTIFY_EMAIL` (`higash2026@gmail.com`)
-  - 署名付き URL 発行ツール: [`tools/make_guide_url.mjs`](./tools/make_guide_url.mjs) (自分自身の動作確認用に `ADMIN-CHECK` で 1 本ブックマーク推奨)
-  - 案件専用手順書生成ツール: [`tools/generate_case_runbook.mjs`](./tools/generate_case_runbook.mjs) / [`tools/generate_case_runbook.bat`](./tools/generate_case_runbook.bat)
 
 - **出品チャネル側の準備**
   - ココナラ / BOOTH / 自社販促サイトの出品ページ
   - BOOTH ダウンロード商品用の固定ファイル (`はじめに.txt` 等): ガイド URL は載せず「担当より BOOTH のメッセージ欄で専用 URL をお送りします」と記載しておく
+
+- **(設定済)業務用アカウント(全部: `higash2026@gmail.com` に統一)**
+  - Google アカウント: Gmail 受信・スプレッドシート・GAS用
+  - Cloudflare アカウント: 各種準備ガイドホスティング・Turnstile用 / 依頼様[管理者]からのメンバー招待
+  - Resend アカウント: 各種準備ガイドからの暗号化通知メール送信用
+
+- **(情報だけ)Cloudflare Pages 準備ガイド & ローカルツール群**
+  - 準備ガイド本番環境: `kito2718-lp-guide` (`https://kito2718-lp-guide.pages.dev/` / `gas-setup.html`)
+    - 環境変数登録済み: `GUIDE_URL_SIGNING_SECRET` / `TURNSTILE_SECRET_KEY` / `RESEND_API_KEY` (すべてシークレット) / `NOTIFY_EMAIL` (`higash2026@gmail.com`)
+  - 署名付き URL 発行ツール: [`tools/make_guide_url.mjs`](./tools/make_guide_url.mjs) (自分自身の動作確認用に `ADMIN-CHECK` で 1 本ブックマーク推奨)
+  - 案件専用手順書生成ツール: [`tools/generate_case_runbook.mjs`](./tools/generate_case_runbook.mjs) / [`tools/generate_case_runbook.bat`](./tools/generate_case_runbook.bat)
 
 ---
 
