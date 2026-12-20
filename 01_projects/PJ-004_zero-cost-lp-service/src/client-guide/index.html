@@ -1579,8 +1579,7 @@
         </div>
 
         <p class="notify-modal-note">
-          ※送信ボタンを押した瞬間に、お客様のブラウザ内で公開鍵暗号化 (RSA-2048 OAEP + AES-256-GCM) を実行してから送信します。平文の API キーやメールアドレスがサーバーやメール本文に残ることはありません。<br/>
-          ※ココナラ等のプラットフォーム規約上、外部送信を控えたい場合はキャンセルし、下の「返信テンプレート」をトークルームへ貼り付けてお送りください。
+          ※送信ボタンを押した瞬間に、公開鍵暗号方式で暗号化を実行して送信します。<br/>
         </p>
       </form>
     </div>
@@ -2033,7 +2032,7 @@
               throw new Error(data.error || "送信に失敗しました。時間をおくか下の返信テンプレートをご利用ください。");
             }
 
-            setNotifyStatus("ok", "暗号化して送信しました。作業者[弊社]にて確認のうえ進めます(画面右上の×で閉じられます)。");
+            setNotifyStatus("ok", "暗号化して送信が成功しました。");
             notifyApiKey.value = "";
             var step3Cb = document.querySelector('.step-check[data-step="step3"]');
             if (step3Cb && !step3Cb.checked) {
