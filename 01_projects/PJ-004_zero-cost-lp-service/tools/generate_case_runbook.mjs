@@ -81,7 +81,7 @@ export function parseVariableDefinitions(markdownText) {
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
     if (/^##\s+/.test(line)) {
-      if (/^##\s+定義(\s|$)/.test(line.trim())) {
+      if (/^##\s+●?(定義|可変変数)(\s|$)/.test(line.trim())) {
         inDefSection = true;
         continue;
       }

@@ -37,10 +37,12 @@
   - Basicプラン準備ガイド: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/index.html`
   - +500円プラン準備ガイド: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/gas-setup.html`
   - 画像: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/images/*.png`
-  - 共通レスポンスヘッダミドルウェア (noindex付与): `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/functions/_middleware.js`
+  - 署名付きURLアクセス制御ミドルウェア (403拒否 + noindex付与): `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/functions/_middleware.js`
   - 暗号化キー通知API: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/functions/api/notify-key.js`
   - 専用URL発行ツール: `01_projects/PJ-004_zero-cost-lp-service/tools/make_guide_url.mjs`
+  - 受注管理台帳GAS (自動採番 & 署名URL生成): `01_projects/PJ-004_zero-cost-lp-service/tools/gas/order_ledger_handler.gs`
   - 案件専用手順書生成ツール: `01_projects/PJ-004_zero-cost-lp-service/tools/generate_case_runbook.mjs` (ダブルクリック起動: `tools/generate_case_runbook.bat`)
+  - Gmail自動監視ツール: `01_projects/PJ-004_zero-cost-lp-service/tools/watch_gmail_runbook.mjs` (起動: `tools/watch_gmail_runbook.bat`)
   - URLのsig引数(署名鍵)はBitwardenに保管: Basicプラン準備ガイドURLのsig引数の署名鍵
   - メール復号用の秘密鍵はBitwardenに保管: Basicプラン準備ガイドURLからのメール復号用秘密鍵option
 <br/>
@@ -129,75 +131,193 @@
          ```
 ---
 
-## 2. 提供プラン一覧
+## 1. 提供プラン一覧
 
 依頼様[管理者]向けメニューは **Basicプラン** がベース。
 オプションについては下記表を参照。
 
-| プラン名 | 構成 | 月額維持費 | 依頼様[管理者]のGoogle作業 | 依頼様[管理者]への通知 | お客様[消費者]への自動返信 | 位置づけ |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Basicプラン** | ・Cloudflare完結<br/>・独自ドメインなし<br/> (`Pages + Functions + Turnstile + Resend`) | **0円** | **不要** | **あり** (`Reply-To`付で返信可) | なし (`Resend`無料仕様) | 標準<br/>V-00<br/>V-01<br/>V-03 |
-| **+500円プラン** | **GAS連携型** (`Cloudflare Pages + Google Apps Script`) | **0円** | あり (シート+GAS承認必須) | **あり** (+`Inquiries`シート自動記録) | あり (独自ドメイン不要) | V-02 |
-| **+独自ドメインプラン** | ・Cloudflare完結<br/>・独自ドメイン<br/>・DNS認証代行 | 0円 (ドメイン年1,500〜2,000円実費) | **不要** | **あり** | **あり** (`noreply@独自ドメイン`) | V-05<br/>V-10 |
-| ここから↓は検討中<br/>**OPプラン** | アクセス解析 / お引っ越し / 英語ページ / 特急 等 | 0円〜 (内容により要見積) | 内容による | **あり** | - | V-04<br/>V-06<br/>V-07<br/>V-08<br/>V-09 |
+- **Basicプラン**
+- **+500円プラン**
+- **+独自ドメインプラン**
+- あとは検討中
 
 ---
 
-## 3. 事前準備 (必要なもの)
+## 2. 全体業務フロー
 
-### 依頼様[管理者]側に用意してもらうもの
-- サイト英語名(例: "tanaka-salon-lp" / "https://xxxxx.pages.dev/"のxxxxxの部分になる)。
-- メールアドレス
-- `RESEND_API_KEY` ... 問合せメールを送信するための専用キー。Basicプラン準備ガイド完了で受け取る。※実は`+500円プラン`では不要。
-  [送受信情報]
-  - Basicプラン(独自ドメインなし)
-    - From: onboarding@resend.dev, To: 依頼様[管理者], Reply-To(返信先): お客様[消費者]
-  - +独自ドメインプラン
-    - ① 問い合わせ通知　 → From: 依頼様[管理者], To: 依頼様[管理者], Reply-To(返信先): お客様[消費者]
-    - ② サンクス自動返信 → From: 依頼様[管理者], To: お客様[消費者], Reply-To(返信先): 依頼様[管理者]
-- `+500円プラン`かどうか ... 依頼様[管理者]でGAS系作業をやってもらう必要がある。
-- `+独自ドメインプラン`かどうか ... `+500円プラン`は不要になる。
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client as 依頼様[管理者]
+    participant Platform as 購入PF (ココナラ/BOOTH/自社)
+    participant Sheet as 受注台帳 (Gmail+GAS+Sheet)
+    participant Guide as 準備ガイド (CF Pages)
+    participant Op as 作業者[弊社] (PC+Bitwarden)
+    participant Prod as 本番環境 (CF/Resend/GAS)
 
-### 作業者[弊社]側に用意するもの
-- Node.js(`npx.cmd wrangler`)が動く環境ならどのPCでも作業可。
-- Bitwarden(認証情報・APIキー管理用) ... 別PCでもログインで同期可能。
-- 作業者[弊社]メールアドレス: higash2026@gmail.com (依頼様[管理者]からメンバー招待してもらう必要がある)
+    rect rgb(241, 245, 249)
+        Note over Client,Prod: 開始点: 受注・注文番号採番・初回案内 (4. 注文番号を採番する)
+        Client->>Platform: 商品を購入
+        Platform->>Sheet: 第1段階メール送信 (higash2026@gmail.com)
+        Sheet->>Sheet: Orders末尾へ追記・採番 ([CC|BT|HG]-YYYYMMDD-NNN) & 署名付きURL & プラン別初回案内文を自動生成
+        Sheet-->>Op: 受注・初回案内メッセージ (K列) 確認
+        Op->>Platform: 署名付きURL (?order=...&sig=...)・事前準備案内を送付 (自社は自動返信)
+        Platform->>Client: 初回案内メッセージ通知
+    end
+
+    rect rgb(254, 225, 254)
+        Note over Client,Prod: 事前準備・APIキー受取 (本線ルート vs 例外的ココナラルート)
+        Client->>Guide: 署名付きURLで準備ガイド閲覧 (注文番号自動入力 / readOnly)
+        Client->>Prod: Step 1〜2: Cloudflare登録 & 作業者[弊社]をAdministrator招待
+        Prod-->>Op: Cloudflare招待メール着弾
+        Client->>Prod: Step 3: Resend登録 & APIキー (Sending access) 発行
+
+        alt 本線ルート (BOOTH / 自社販促サイト)
+            Client->>Guide: 「APIキーを暗号化して通知する」ボタン押下 (ブラウザ内暗号化)
+            Guide->>Sheet: 暗号化通知メール送信 (higash2026@gmail.com)
+            Sheet-->>Op: 暗号化通知メール着弾
+            Op->>Op: ローカル復号 & 個別HTML手順書生成 (generate_case_runbook.bat / 自動監視予定)
+        else 例外的ココナラルート (トークルーム完結 / 規約安全)
+            Client->>Platform: 返信テンプレートをトークルームへ貼付 (注文番号は自動埋込済)
+            Platform-->>Op: トークルーム通知確認
+            Op->>Op: 手動確認 / トークルーム完結フローで対応
+        end
+        Op->>Op: Bitwardenフォルダ作成 (名前: 注文番号) & キー一時保存
+    end
+
+    rect rgb(219, 234, 254)
+        Note over Client,Prod: Basicプラン 構築 (独自ドメインなし / 月額0円)
+        Op->>Prod: wrangler pages deploy & Turnstile発行 & 環境変数登録 (RESEND_API_KEY等)
+        Op->>Prod: 本番URLでテスト送信・通知メール受信確認
+    end
+
+    rect rgb(220, 252, 231)
+        Note over Client,Prod: +500円プラン 構築 (GAS連携 / スプレッドシート記録+自動返信)
+        Op->>Prod: 手順A: Turnstile発行
+        Op->>Platform: GASガイド署名付きURL・原本/copy URL・Secret Key 送付
+        Platform->>Client: 3点案内通知
+        Client->>Prod: 手順B: シート複製・プロパティ3項目設定・GASウェブアプリ承認
+        Client->>Platform: GASウェブアプリURLを共有
+        Op->>Prod: 手順C: index.html設定 & wrangler pages deploy & 4点通電確認
+    end
+
+    rect rgb(243, 232, 255)
+        Note over Client,Prod: +独自ドメインプラン 構築 (DNS認証 + Resend自動返信)
+        Op->>Prod: Basic手順に加えて Resend Domains でDNS認証 & FROM_EMAIL追加
+        Client->>Prod: ドメイン管理画面でDNSレコード設定 (別途案内)
+        Op->>Prod: 本番URLで通知メール・サンクス自動返信の両方を確認
+    end
+
+    rect rgb(241, 245, 249)
+        Note over Client,Prod: 納品・権限解除・後片付け (全プラン共通)
+        Op->>Platform: 完成URL・ZIP・Step 4 (招待解除) 署名付きURL を納品送付
+        Platform->>Client: 納品通知
+        Client->>Prod: Step 4: Cloudflareから作業者[弊社]メンバーを削除
+        Op->>Op: Bitwardenの注文番号フォルダ削除 & %TEMP%個別HTML削除
+        Op->>Sheet: Ordersシートのステータスを「5.完了」へ更新
+    end
+```
+
+---
+
+## 3. 事前準備(必要なもの)
+
+### 依頼様[管理者]側に用意してもらうもの (プラン別 / 初回案内メッセージに含める内容)
+`Orders` シートの K 列 (初回案内メッセージ) は、下記の内容がプラン別・チャネル別に自動生成されます。
+
+- **Basicプラン**(共通)
+  - **依頼様[管理者]に準備いただくもの**
+    - ご希望のサイト英語名 (例: `tanaka-salon-lp`)
+    - Cloudflare / Resend 登録用メールアドレス
+    - Cloudflare のメンバー招待(`higash2026@gmail.com` を `Administrator` のみ ON)
+  - **作業者[弊社]へ教えて頂くもの**
+    - `RESEND_API_KEY`(`re_...`)
+    - 通知先メールアドレス
+    - *(※本線: 暗号化ボタン / ココナラ: トークルーム返信テンプレ)*
+  - **メール送信仕様(`From` / `To` / `Reply-To`)**
+    -  `From`: `onboarding@resend.dev`
+    -  `To`: 依頼様[管理者]
+    -  `Reply-To`: お客様[消費者]<br/>
+    -  ・自動返信: なし
+- **`+500円プラン`** (GAS連携)
+  - **依頼様[管理者]に準備いただくもの**
+    - 上記 (Basic共通) に加えて:
+    - ご自身の **Google アカウント** (パスワード共有不要)
+    - 手順 B の GAS 設定・ウェブアプリ承認 (`gas-setup.html`) 
+  - **作業者[弊社]へ教えて頂くもの**
+    - 上記に加えて:
+    - GAS ウェブアプリ URL(`https://script.google.com/macros/s/.../exec`)
+    - *(※実際は `RESEND_API_KEY` 不使用でも稼働可)*
+  - **メール送信仕様(`From` / `To` / `Reply-To`)**
+      - 依頼様[管理者]通知 + `Inquiries` シート自動記録
+      - お客様[消費者]サンクス自動返信あり (Gmail無料枠: 1日実質50件まで)
+- **`+独自ドメインプラン`**
+  - **依頼様[管理者]に準備いただくもの**
+    - 上記 (Basic共通) に加えて:
+    - 使用する独自ドメイン名
+    - DNS レコード設定のためドメイン管理画面へログインできる環境 (パスワード共有不要)
+  - **作業者[弊社]へ教えて頂くもの**
+    - 独自ドメイン名
+    - DNS 認証レコード設定完了の連絡
+  - **メール送信仕様(`From` / `To` / `Reply-To`)**
+    - ①通知: `From`/`To`=依頼様[管理者], `Reply-To`=お客様[消費者]
+    - ②自動返信: `From`=依頼様[管理者], `To`=お客様[消費者], `Reply-To`=依頼様[管理者] |
+
+### 作業者[弊社]側で用意するもの
+- Node.js (`npx.cmd wrangler`) が動く環境ならどの PC でも作業可。
+- Bitwarden (認証情報・APIキー管理用) ... 別 PC でもログインで同期可能。
+- 作業者[弊社]メールアドレス: `higash2026@gmail.com` (依頼様[管理者]からメンバー招待してもらう必要がある)。
+- `secrets/guide_signing_secret.txt` (URL 署名鍵) / `secrets/notify_key_private.pem` (メール復号用秘密鍵) ... Bitwarden 直下にもバックアップ保管。
 
 ---
 
 ## 4. 注文番号を採番する
-基本的には higash2026@gmail.com に第一段階メールを受信すると、スプレッドシートに自動追加する。
+
+> **★ ここが受注〜納品フローのスタート地点です。**
+> 第1段階メール(購入通知メール)受信で、GAS(`tools/gas/order_ledger_handler.gs`) が Googleスプレッドシート(**`PJ-004_受注管理台帳`**)に、自動追記 → 自動採番する。
 
 ### 採番ルール
 - 形式: **`[CC|BT|HG]-YYYYMMDD-NNN`** (例: `HG-20261219-001`)
   - `CC`: ココナラ / `BT`: BOOTH / `HG`: 自社販促サイト
   - `YYYYMMDD`: 受注日 (8桁)
-  - `NNN`: 同一チャネル・同一日の 3 桁連番 (`001`〜)
+  - `NNN`: 全受注件数の 3桁連番(`001`〜)
 
-### 管理方式 (`Gmail → Google スプレッドシート`)
-- `higash2026@gmail.com` の Gmail で第 1 段階メール (購入通知メール) を受信したら、同アカウントの Google スプレッドシート **`PJ-004_受注管理台帳`** (シート名: **`Orders`**) の末尾行へ追記して自動採番・一元管理する。
+### 管理方式 (`Gmail → GAS → Google スプレッドシート`)
+- **スプレッドシート (`PJ-004_受注管理台帳`)**: https://docs.google.com/spreadsheets/d/1SF5dK9Gbv-sYzZ30zjIqdOGveKjpAaLHFCg52-iDsyI/edit?gid=0#gid=0
+- **Apps Script (`PJ-004_受注管理台帳GAS`)**: https://script.google.com/u/0/home/projects/1jYEIhAGf3rLs_DBT8tvncfjJOWOnDjzk6t7CPr8EczlZJq2sb1x3UYp8/edit
+- **使用スクリプト**: [`./tools/gas/order_ledger_handler.gs`](./tools/gas/order_ledger_handler.gs)
+- **スクリプト プロパティ** (`PJ-004_受注管理台帳` の Apps Script → プロジェクトの設定):
+  - `GUIDE_URL_SIGNING_SECRET`: `secrets/guide_signing_secret.txt` と同じ 64 桁の署名鍵 (必須)
+  - `OPERATOR_INVITE_EMAIL`: `higash2026@gmail.com` (任意 / 既定値あり)
+  - `PROCESSED_LABEL`: `PJ-004_受注登録済` (任意 / 既定値あり)
+- **トリガー**:
+  - *(任意・推奨)* 関数 `onOrdersEdit` を編集時トリガーに設定 (メニュー **`3. 入力時の自動署名トリガーを有効化`** からワンクリック登録可 / `B`・`C` 列入力で `O` 列 `sig` を自動計算)
+  - *(保留中)* 関数 `pollPurchaseEmails` を時間主導型・5 分おきに設定 (Gmail 自動取込を開始するタイミングのみ)
 
-### スプレッドシート列構成 (`Orders` シート / A〜L列)
-| 列 | 項目名 | 入力 / 数式 (2行目の例) | 説明 |
+### スプレッドシート列構成 (`Orders` シート / A〜O列)
+| 列 | 項目名 | 生成方法 | 説明 |
 | :---: | :--- | :--- | :--- |
-| `A` | 注文番号 | `=IF(OR(B2="",C2=""),"",C2&"-"&TEXT(B2,"yyyymmdd")&"-"&TEXT(COUNTIFS($B$2:B2,B2,$C$2:C2,C2),"000"))` | 自動採番 (`[CC|BT|HG]-YYYYMMDD-NNN`) |
-| `B` | 受注日 | `YYYY/MM/DD` (`Ctrl + ;`) | 購入通知メールの受信日 |
-| `C` | チャネルコード | プルダウン (`CC` / `BT` / `HG`) | `CC`=ココナラ / `BT`=BOOTH / `HG`=自社 |
-| `D` | 元注文番号 | 手入力 | ココナラトークルームID / BOOTH注文番号 / 自社決済ID |
-| `E` | プラン | プルダウン (`Basic` / `+500円` / `+独自ドメイン`) | 契約プラン |
-| `F` | 依頼様[管理者]名 | 手入力 | 購入アカウント名・ニックネーム |
-| `G` | ステータス | プルダウン (`1.ガイド送付待` / `2.準備完了待` / `3.制作・設置中` / `4.納品・解除待` / `5.完了` / `キャンセル`) | 進捗管理 |
-| `H` | Basic準備ガイドURL | `=IF(A2="","","https://kito2718-lp-guide.pages.dev/?order="&A2)` | 注文番号自動入力付き URL (`make_guide_url.mjs` で `sig` 付与も可) |
-| `I` | +500円GASガイドURL | `=IF(A2="","","https://kito2718-lp-guide.pages.dev/gas-setup.html?order="&A2)` | `+500円プラン` 案内用 URL |
-| `J` | 納品時Step4 URL | `=IF(A2="","","https://kito2718-lp-guide.pages.dev/?order="&A2&"#step4")` | 納品時の招待解除案内用 URL |
-| `K` | 初回案内メッセージ | `=IF(A2="","","ご購入ありがとうございます。以下の専用準備ガイドに沿って事前準備をお願いいたします。"&CHAR(10)&H2&CHAR(10)&"※手順2の招待先メールアドレス: higash2026@gmail.com")` | トークルーム / メッセージ欄へのコピペ用 |
-| `L` | 備考 | 手入力 | 希望サイト英語名など |
+| `A` | 注文番号 | 数式 | `=IF(OR(B2="",C2=""),"",C2&"-"&TEXT(B2,"yyyymmdd")&"-"&TEXT(ROW()-1,"000"))` (Bitwarden フォルダ名にも使用) |
+| `B` | 受注日 | 入力 / GAS 自動 | 購入通知メールの受信日 (`YYYY/MM/DD`) |
+| `C` | チャネルコード | プルダウン / GAS 自動 | `CC`=ココナラ / `BT`=BOOTH / `HG`=自社 |
+| `D` | 元注文番号 | 第1段階メール抽出 / 手入力 | ココナラトークルームID / BOOTH注文番号 / 自社決済ID |
+| `E` | `OP:+500円` | チェックボックス | `Basic` (必須ベース) に OR 結合 (`TRUE`/`FALSE`) |
+| `F` | `OP:+独自ドメイン` | チェックボックス | `Basic` (必須ベース) に OR 結合 (`TRUE`/`FALSE`) |
+| `G` | `OP:その他` | 自由入力 | `Basic` に OR 結合するその他オプション (例: アクセス解析, 特急) |
+| `H` | 依頼様[管理者]名 | 第1段階メール抽出 / 手入力 | 購入アカウント名・ニックネーム |
+| `I` | ステータス | プルダウン | `1.ガイド送付待` / `2.準備完了待` / `3.制作・設置中` / `4.納品・解除待` / `5.完了` / `キャンセル` |
+| `J` | Basic準備ガイドURL | 数式 | `=IF(OR(A2="",O2=""),"","https://kito2718-lp-guide.pages.dev/?order="&A2&"&sig="&O2)` |
+| `K` | +500円GASガイドURL | 数式 | `=IF(OR(A2="",O2=""),"","https://kito2718-lp-guide.pages.dev/gas-setup.html?order="&A2&"&sig="&O2)` |
+| `L` | 納品時Step4 URL | 数式 | `=IF(OR(A2="",O2=""),"","https://kito2718-lp-guide.pages.dev/?order="&A2&"&sig="&O2&"#step4")` |
+| `M` | 初回案内メッセージ | 数式 | `C` 列 (`CC` vs `BT`/`HG`)・`E`〜`G` 列 (OP)・`J`〜`K` 列を参照して自動切替 |
+| `N` | 備考 | 自動 / 手入力 | 取込元メール件名や希望サイト英語名など |
+| `O` | 署名 `sig` (自動) | GAS 自動計算 | スクリプト プロパティ `GUIDE_URL_SIGNING_SECRET` から計算 (※カスタム関数は仕様上 `PropertiesService` を読めないため、`O` 列のみ GAS 計算にして秘密鍵をシートから完全に隔離しています) |
 
 ### 運用ルール・注意点
-- **末尾追記・行削除禁止**: 新規受注は必ず **末尾行へ追記** し、採番済みの過去行は削除しない (行削除すると `COUNTIFS` による以降の連番がずれるため、キャンセル時は G 列を `キャンセル` に変更する)。
-- **BOOTH 固定ファイル運用**: BOOTH のダウンロード商品に添付する固定ファイル (`はじめに.txt` 等) にはガイド URL を載せず、「担当より BOOTH のメッセージ欄で専用 URL をお送りします」と案内し、ココナラと同じ個別メッセージ送付へ統一してオペミスを防ぐ。
+- **末尾追記・行削除禁止**: 新規受注は必ず **末尾行へ追記** し、採番済みの過去行は削除しない (`ROW()-1` の番号ずれ防止のため、キャンセル時は `I` 列を `キャンセル` に変更する)。
+- **BOOTH 固定ファイル運用**: BOOTH のダウンロード商品に添付する固定ファイル (`はじめに.txt` 等) にはガイド URL を載せず、「担当より BOOTH のメッセージ欄で専用 URL をお送りします」と案内し、個別メッセージ送付へ統一してオペミスを防ぐ。
 - **セキュリティ厳守**: スプレッドシートには **`RESEND_API_KEY` や `TURNSTILE_SECRET_KEY` 等の秘密鍵を絶対に記載しない** (秘密鍵は Bitwarden のみで管理)。
-- **将来の自動化**: 第 1 段階の購入通知メールには秘密情報が含まれないため、受注増加時は `higash2026@gmail.com` の GAS 時間主導トリガーで Gmail を検知し、`Orders` シート末尾へ自動追記する拡張が可能。
+- **初回実メール後の調整**: 実物のココナラ・BOOTH 購入通知メールが届いたら、`order_ledger_handler.gs` 冒頭の `CHANNEL_RULES` (検索クエリ・正規表現) を実メール形式に合わせて微調整する。
 
 ---
 
@@ -211,10 +331,10 @@
 ## 3. Basicプランの手順
 
 ### 3-1. 依頼様[管理者]への準備ガイド案内
-**URL (`https://kito2718-lp-guide.pages.dev/`) のみは非推奨。**
-(それでもURLのみを通知する場合は、注文番号を依頼様[管理者]が手入力してもらう必要がある。)
-1. プロジェクトルート(`01_projects\PJ-004_zero-cost-lp-service`) で `node tools/make_guide_url.mjs <注文番号>` を実行する(Basic用 / Step 4解除用 / `+500円プラン` GAS用 の 3 URL が出力される)。
-2. 準備ガイドの URL (通常 URL または注文番号付き URL) を、購入プラットフォームの非公開連絡経路(ココナラのトークルーム / BOOTH の注文詳細メッセージ欄)で依頼様[管理者]へ送付する。
+引数なし URL (`https://kito2718-lp-guide.pages.dev/`) はサーバー側で **403 拒否** されるため、**必ず署名付き専用 URL (`?order=<注文番号>&sig=<署名>`)** を案内する。
+1. `Orders` シート `J` 列 (または `M` 列の初回案内メッセージ) から署名付き URL をコピーする *(手動発行時は `01_projects\PJ-004_zero-cost-lp-service` で `node tools/make_guide_url.mjs <注文番号>` を実行)*。
+2. 購入プラットフォームの非公開連絡経路(ココナラのトークルーム / BOOTH の注文詳細メッセージ欄 / 自社サイト自動返信)で依頼様[管理者]へ送付する。
+   - *(※作業者[弊社]自身の動作確認用 URL は `node tools/make_guide_url.mjs ADMIN-CHECK` で 1 本発行してブックマークしておくと便利です)*
 
 完了したら下記が届くはず。届かなければ催促する。
 - Cloudflare のメンバー招待(Step 2 の結果、Cloudflare から招待メールが届く)

@@ -225,41 +225,71 @@ test("middleware computes and verifies HMAC-SHA256 signatures accurately", async
   assert.equal(await verifyOrderSignature("bad/order", sig, secret), false);
 });
 
-test("handleAccessControl allows unsigned requests and adds noindex headers on HTML", async () => {
-  const htmlNext = async () =>
-    new Response("<html>guide ok</html>", { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
-  const pngNext = async () =>
-    new Response("PNG", { status: 200, headers: { "Content-Type": "image/png" } });
-  const apiNext = async () =>
-    new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "Content-Type": "application/json" } });
+test("handleAccessControl blocks unsigned and forged requests with 403", async () => {
+  const env = { GUIDE_URL_SIGNING_SECRET: "test-signing-secret-abcdef" };
+  const nextOk = async () => new Response("<html>secret guide</html>", { status: 200, headers: { "Content-Type": "text/html" } });
 
   for (const url of [
     "https://kito2718-lp-guide.pages.dev/",
     "https://kito2718-lp-guide.pages.dev/gas-setup.html",
-    "https://kito2718-lp-guide.pages.dev/?order=TEST-2026",
+    "https://kito2718-lp-guide.pages.dev/images/01_cloudflare_signup.png",
+    "https://kito2718-lp-guide.pages.dev/?order=123",
+    "https://kito2718-lp-guide.pages.dev/?order=123&sig=forgedsig",
   ]) {
-    const res = await handleAccessControl({ request: new Request(url), env: {}, next: htmlNext });
-    assert.equal(res.status, 200, `Expected 200 for ${url}`);
-    assert.equal(res.headers.get("X-Robots-Tag"), "noindex, nofollow");
-    assert.equal(res.headers.get("Cache-Control"), "no-cache");
+    const res = await handleAccessControl({ request: new Request(url), env, next: nextOk });
+    assert.equal(res.status, 403, `Expected 403 for ${url}`);
     const txt = await res.text();
-    assert.equal(txt, "<html>guide ok</html>");
+    assert.equal(txt.includes("secret guide"), false);
+    assert.ok(txt.includes("ご購入者様専用"));
   }
-
-  const imgRes = await handleAccessControl({
-    request: new Request("https://kito2718-lp-guide.pages.dev/images/01_cloudflare_signup.png"),
-    env: {},
-    next: pngNext,
-  });
-  assert.equal(imgRes.status, 200);
-  assert.equal(imgRes.headers.get("X-Robots-Tag"), null);
 
   const apiRes = await handleAccessControl({
     request: new Request("https://kito2718-lp-guide.pages.dev/api/notify-key", { method: "POST" }),
-    env: {},
-    next: apiNext,
+    env,
+    next: nextOk,
+  });
+  assert.equal(apiRes.status, 403);
+  const apiJson = await apiRes.json();
+  assert.equal(apiJson.ok, false);
+});
+
+test("handleAccessControl allows valid signed URL and sets HttpOnly Secure cookie", async () => {
+  const secret = "test-signing-secret-abcdef";
+  const env = { GUIDE_URL_SIGNING_SECRET: secret };
+  const order = "ORD-2026-777";
+  const sig = await computeOrderSignature(order, secret);
+
+  const res = await handleAccessControl({
+    request: new Request(`https://kito2718-lp-guide.pages.dev/?order=${order}&sig=${sig}`),
+    env,
+    next: async () => new Response("<html>ok guide</html>", { status: 200, headers: { "Content-Type": "text/html" } }),
+  });
+  assert.equal(res.status, 200);
+  const setCookie = res.headers.get("Set-Cookie") || "";
+  assert.ok(setCookie.includes(`${AUTH_COOKIE_NAME}=`));
+  assert.ok(setCookie.includes("HttpOnly"));
+  assert.ok(setCookie.includes("Secure"));
+  assert.ok(setCookie.includes("SameSite=Lax"));
+  assert.equal(res.headers.get("X-Robots-Tag"), "noindex, nofollow");
+
+  // Subsequent image & API requests with that valid cookie should pass
+  const cookiePair = setCookie.split(";")[0];
+  const imgRes = await handleAccessControl({
+    request: new Request("https://kito2718-lp-guide.pages.dev/images/01_cloudflare_signup.png", {
+      headers: { Cookie: cookiePair },
+    }),
+    env,
+    next: async () => new Response("PNG", { status: 200, headers: { "Content-Type": "image/png" } }),
+  });
+  assert.equal(imgRes.status, 200);
+
+  const apiRes = await handleAccessControl({
+    request: new Request("https://kito2718-lp-guide.pages.dev/api/notify-key", {
+      method: "POST",
+      headers: { Cookie: cookiePair },
+    }),
+    env,
+    next: async () => new Response(JSON.stringify({ ok: true }), { status: 200 }),
   });
   assert.equal(apiRes.status, 200);
-  const apiJson = await apiRes.json();
-  assert.equal(apiJson.ok, true);
 });

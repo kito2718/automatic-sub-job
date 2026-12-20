@@ -1543,8 +1543,8 @@
       <form id="keyNotifyForm" novalidate>
         <div class="notify-field">
           <label for="notifyBuyerId">注文番号 / ご購入者識別ID<span class="notify-req">必須</span></label>
-          <input type="text" id="notifyBuyerId" maxlength="100" placeholder="例: ココナラ太郎 / 注文番号 20261219-01" required>
-          <span class="notify-hint" id="notifyBuyerIdHint">ご購入時のアカウント名または注文番号をご入力ください(URLに ?order=... がある場合は自動入力されます)。</span>
+          <input type="text" id="notifyBuyerId" maxlength="100" placeholder="専用URLから自動入力されます" required>
+          <span class="notify-hint" id="notifyBuyerIdHint">専用URLの注文番号が自動入力されます(変更不要)。</span>
         </div>
 
         <div class="notify-field">
@@ -1748,18 +1748,26 @@
 
       renderProgress();
 
-      // URL order parameter handling (auto-fill when ?order= is present; clear to "" otherwise)
+      // Signed-URL order parameter handling (auto-fill & session persistence)
       var ORDER_SESSION_KEY = "kito2718_pj004_order_v1";
       var SIG_SESSION_KEY = "kito2718_pj004_sig_v1";
       var activeOrder = "";
+      var activeSig = "";
       try {
         var qsParams = new URLSearchParams(window.location.search || "");
         var qOrder = (qsParams.get("order") || "").trim();
+        var qSig = (qsParams.get("sig") || "").trim();
         if (qOrder) {
           activeOrder = qOrder;
+          sessionStorage.setItem(ORDER_SESSION_KEY, qOrder);
         } else {
-          sessionStorage.removeItem(ORDER_SESSION_KEY);
-          sessionStorage.removeItem(SIG_SESSION_KEY);
+          activeOrder = sessionStorage.getItem(ORDER_SESSION_KEY) || "";
+        }
+        if (qSig) {
+          activeSig = qSig;
+          sessionStorage.setItem(SIG_SESSION_KEY, qSig);
+        } else {
+          activeSig = sessionStorage.getItem(SIG_SESSION_KEY) || "";
         }
       } catch (err) {}
 
@@ -1784,7 +1792,7 @@
           notifyBuyerId.readOnly = true;
         }
         if (notifyBuyerIdHint) {
-          notifyBuyerIdHint.textContent = "URLの注文番号が自動入力されています(変更不要)。";
+          notifyBuyerIdHint.textContent = "専用URLの注文番号が自動入力されています(変更不要)。";
         }
         if (shareTemplate) {
           shareTemplate.textContent = [
@@ -1794,14 +1802,6 @@
             "・Resend APIキー: re_xxxxxxxxxxxxxxxxxxxx",
             "・通知先メールアドレス: example@gmail.com"
           ].join("\n");
-        }
-      } else {
-        if (notifyBuyerId) {
-          notifyBuyerId.value = "";
-          notifyBuyerId.readOnly = false;
-        }
-        if (notifyBuyerIdHint) {
-          notifyBuyerIdHint.textContent = "ご購入時のアカウント名または注文番号をご入力ください(URLに ?order=... がある場合は自動入力されます)。";
         }
       }
       var notifyEmail = document.getElementById("notifyEmail");
