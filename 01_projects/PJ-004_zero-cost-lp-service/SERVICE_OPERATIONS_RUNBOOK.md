@@ -309,7 +309,7 @@ sequenceDiagram
 ## 4. 注文番号を採番する
 
 > **★ ここが受注〜納品フローのスタート地点です。**
-> 第1段階メール(購入通知メール)受信後、スプレッドシート **`PJ-004_受注管理台帳`** のメニュー **`PJ-004 受注台帳` → `2. Gmailから購入メールを手動取込み`** を実行すると、GAS (`tools/gas/order_ledger_handler.gs`) が未取込メール (過去30日) を `Orders` シートへ追記し、注文番号の採番・署名 (`O`列)・署名付きURL・初回案内文を生成します。
+> 第1段階メール(購入通知メール)受信後、**`PJ-004_受注管理台帳`** のメニュー **`PJ-004 受注台帳` → `2. Gmailから購入メールを手動取込み`** を実行すると、GAS (`tools/gas/order_ledger_handler.gs`) が未取込メール (過去30日) を `Orders` シートへ追記し、自動採番される。
 
 ### 採番ルール
 - 形式: **`[CC|BT|HG]-YYYYMMDD-NNN`** (例: `HG-20261219-001`)
@@ -317,19 +317,18 @@ sequenceDiagram
   - `YYYYMMDD`: 受注日 (8桁)
   - `NNN`: 全受注件数の 3桁連番(`001`〜)
 
-### 管理方式 (`Gmail → GAS → Google スプレッドシート`)
+### 管理方式 (`Gmail → Google スプレッドシート`)
 - **スプレッドシート (`PJ-004_受注管理台帳`)**: https://docs.google.com/spreadsheets/d/1SF5dK9Gbv-sYzZ30zjIqdOGveKjpAaLHFCg52-iDsyI/edit?gid=0#gid=0
 - **Apps Script (`PJ-004_受注管理台帳GAS`)**: https://script.google.com/u/0/home/projects/1jYEIhAGf3rLs_DBT8tvncfjJOWOnDjzk6t7CPr8EczlZJq2sb1x3UYp8/edit
 - **使用スクリプト**: [`./tools/gas/order_ledger_handler.gs`](./tools/gas/order_ledger_handler.gs)
 - **スクリプト プロパティ** (`PJ-004_受注管理台帳` の Apps Script → プロジェクトの設定):
   - `GUIDE_URL_SIGNING_SECRET`: `secrets/guide_signing_secret.txt` と同じ 64 桁の署名鍵 (必須)
-  - `OPERATOR_INVITE_EMAIL`: `higash2026@gmail.com` (任意 / 既定値あり)
-  - `PROCESSED_LABEL`: `PJ-004_受注登録済` (任意 / 既定値あり)
-- **取込方法 / トリガー**:
-  - **Gmail 手動取込み**: メニュー **`PJ-004 受注台帳` → `2. Gmailから購入メールを手動取込み`** (`importPurchaseEmailsManually` / 過去30日の未ラベルメールを取込み、取込済みに `PJ-004_受注登録済` ラベルを付与)
-  - *(任意・推奨)* 関数 `onOrdersEdit` を編集時トリガーに設定 (メニュー **`4. 入力時の自動署名トリガーを有効化`** からワンクリック登録可 / `B`・`C` 列入力で `O` 列 `sig` を自動計算)
+  - `OPERATOR_INVITE_EMAIL`: `higash2026@gmail.com`
+  - `PROCESSED_LABEL`: `PJ-004_受注登録済`
+- **取込**:
+  - **Gmail 手動取込み**: メニュー **`PJ-004 受注台帳` → `2. Gmailから購入メールを手動取込み`**(過去30日の未ラベルメールを取込み、取込済みメールに `PJ-004_受注登録済` ラベルを付与)
 
-### スプレッドシート列構成 (`Orders` シート / A〜O列)
+### スプレッドシート列構成 (`Orders` シート / A〜P列)
 | 列 | 項目名 | 生成方法 | 説明 |
 | :---: | :--- | :--- | :--- |
 | `A` | 注文番号 | 数式 | `=IF(OR(B2="",C2=""),"",C2&"-"&TEXT(B2,"yyyymmdd")&"-"&TEXT(ROW()-1,"000"))` (Bitwarden フォルダ名にも使用) |
@@ -341,18 +340,13 @@ sequenceDiagram
 | `G` | `OP:その他` | 自由入力 | `Basic` に OR 結合するその他オプション (例: アクセス解析, 特急) |
 | `H` | 依頼様[管理者]名 | 第1段階メール抽出 / 手入力 | 購入アカウント名・ニックネーム |
 | `I` | ステータス | プルダウン | `1.ガイド送付待` / `2.準備完了待` / `3.制作・設置中` / `4.納品・解除待` / `5.完了` / `キャンセル` |
-| `J` | Basic準備ガイドURL | 数式 | `=IF(OR(A2="",O2=""),"","https://kito2718-lp-guide.pages.dev/?order="&A2&"&sig="&O2)` |
-| `K` | +500円GASガイドURL | 数式 | `=IF(OR(A2="",O2=""),"","https://kito2718-lp-guide.pages.dev/gas-setup.html?order="&A2&"&sig="&O2)` |
-| `L` | 納品時Step4 URL | 数式 | `=IF(OR(A2="",O2=""),"","https://kito2718-lp-guide.pages.dev/?order="&A2&"&sig="&O2&"#step4")` |
+| `J` | Basic準備ガイドURL | 数式 | `=IF(OR(A2="",P2=""),"","https://kito2718-lp-guide.pages.dev/?order="&A2&"&sig="&P2)` |
+| `K` | +500円GASガイドURL | 数式 | `=IF(OR(A2="",P2=""),"","https://kito2718-lp-guide.pages.dev/gas-setup.html?order="&A2&"&sig="&P2)` |
+| `L` | 納品時Step4 URL | 数式 | `=IF(OR(A2="",P2=""),"","https://kito2718-lp-guide.pages.dev/?order="&A2&"&sig="&P2&"#step4")` |
 | `M` | 初回案内メッセージ | 数式 | `C` 列 (`CC` vs `BT`/`HG`)・`E`〜`G` 列 (OP)・`J`〜`K` 列を参照して自動切替 |
-| `N` | 備考 | 自動 / 手入力 | 取込元メール件名や希望サイト英語名など |
-| `O` | 署名 `sig` (自動) | GAS 自動計算 | スクリプト プロパティ `GUIDE_URL_SIGNING_SECRET` から計算 (※カスタム関数は仕様上 `PropertiesService` を読めないため、`O` 列のみ GAS 計算にして秘密鍵をシートから完全に隔離しています) |
-
-### 運用ルール・注意点
-- **末尾追記・行削除禁止**: 新規受注は必ず **末尾行へ追記** し、採番済みの過去行は削除しない (`ROW()-1` の番号ずれ防止のため、キャンセル時は `I` 列を `キャンセル` に変更する)。
-- **BOOTH 固定ファイル運用**: BOOTH のダウンロード商品に添付する固定ファイル (`はじめに.txt` 等) にはガイド URL を載せず、「担当より BOOTH のメッセージ欄で専用 URL をお送りします」と案内し、個別メッセージ送付へ統一してオペミスを防ぐ。
-- **セキュリティ厳守**: スプレッドシートには **`RESEND_API_KEY` や `TURNSTILE_SECRET_KEY` 等の秘密鍵を絶対に記載しない** (秘密鍵は Bitwarden のみで管理)。
-- **初回実メール後の調整**: 実物のココナラ・BOOTH 購入通知メールが届いたら、`order_ledger_handler.gs` 冒頭の `CHANNEL_RULES` (検索クエリ・正規表現) を実メール形式に合わせて微調整する。
+| `N` | 連絡先URL (トークルーム/BOOTH) | 数式 | `=IF(D2="","",IF(C2="CC","https://coconala.com/talkrooms/"&D2,IF(C2="BT","https://manage.booth.pm/orders/"&D2,"")))` (`M` 列のメッセージを貼る先を1クリックで開く用) |
+| `O` | 備考 | 自動 / 手入力 | 取込元メール件名や希望サイト英語名など |
+| `P` | 署名 `sig` (自動) | GAS 自動計算 | スクリプト プロパティ `GUIDE_URL_SIGNING_SECRET` から計算 (※カスタム関数は仕様上 `PropertiesService` を読めないため、`P` 列のみ GAS 計算にして秘密鍵をシートから完全に隔離しています) |
 
 ---
 
@@ -363,7 +357,7 @@ sequenceDiagram
 
 ---
 
-## 3. Basicプランの手順
+## 6. Basicプランの手順
 
 ### 3-1. 依頼様[管理者]への準備ガイド案内
 引数なし URL (`https://kito2718-lp-guide.pages.dev/`) はサーバー側で **403 拒否** されるため、**必ず署名付き専用 URL (`?order=<注文番号>&sig=<署名>`)** を案内する。

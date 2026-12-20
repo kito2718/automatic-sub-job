@@ -1,15 +1,16 @@
 /**
  * PJ-004_受注管理台帳 (Google スプレッドシート / Orders シート) 用 GAS
  *
- * 設計方針 (数式ベース + O列のみGAS署名):
+ * 設計方針 (数式ベース + P列のみGAS署名):
  * - A列 (注文番号)        : 数式 =IF(OR(B2="",C2=""),"",C2&"-"&TEXT(B2,"yyyymmdd")&"-"&TEXT(ROW()-1,"000"))
  * - E〜G列 (プラン/OP)    : Basic を必須ベースとし、E(OP:+500円) / F(OP:+独自ドメイン) / G(OP:その他) を OR 結合
- * - J〜L列 (署名付きURL)  : 数式で A列 と O列 (署名 sig) を結合
+ * - J〜L列 (署名付きURL)  : 数式で A列 と P列 (署名 sig) を結合
  * - M列 (初回案内文)      : 数式で C列 (CC / BT / HG)・E〜G列 (オプション)・J〜K列 を参照し自動切替
- * - O列 (署名 sig)        : GAS がスクリプト プロパティ GUIDE_URL_SIGNING_SECRET から計算してセット
+ * - N列 (連絡先URL)       : 数式で C列・D列 (元注文番号) からトークルーム / BOOTH 注文詳細 URL を生成
+ * - P列 (署名 sig)        : GAS がスクリプト プロパティ GUIDE_URL_SIGNING_SECRET から計算してセット
  *   ※Google スプレッドシートの仕様上、セル内のカスタム関数 (@customfunction) は
  *     PropertiesService.getScriptProperties() を読めない制限 (AuthMode.NONE) があるため、
- *     秘密鍵をシートへ露出させず安全に保つ目的で O列 のみ GAS で記入します。
+ *     秘密鍵をシートへ露出させず安全に保つ目的で P列 のみ GAS で記入します。
  *
  * 初回セットアップ (Google スプレッドシート「PJ-004_受注管理台帳」):
  * 1. 拡張機能 -> Apps Script を開き、このコードを貼り付けて保存
@@ -19,7 +20,7 @@
  *    - PROCESSED_LABEL          : PJ-004_受注登録済 (任意 / 既定値あり)
  * 3. スプレッドシートを再読み込み -> メニュー「PJ-004 受注台帳」->「1. Ordersシート初期セットアップ」
  * 4. 購入通知メール届いたら、メニュー「PJ-004 受注台帳」->「2. Gmailから購入メールを手動取込み」を実行
- * 5. (任意) 手入力時に O列 を即時自動計算したい場合はメニュー「4. 入力時の自動署名トリガーを有効化」を実行
+ * 5. (任意) 手入力時に P列 を即時自動計算したい場合はメニュー「4. 入力時の自動署名トリガーを有効化」を実行
  *
  * 注意:
  * - RESEND_API_KEY や各種秘密鍵は絶対にこのシートへ記録しないこと。
@@ -44,12 +45,13 @@ var HEADERS = [
   "OP:その他",            // G (自由入力 / BasicにOR結合)
   "依頼様[管理者]名",     // H (第1段階メールから抽出 / 手入力)
   "ステータス",           // I (プルダウン)
-  "Basic準備ガイドURL",   // J (数式: A列+O列)
-  "+500円GASガイドURL",   // K (数式: A列+O列)
-  "納品時Step4 URL",      // L (数式: A列+O列)
-  "初回案内メッセージ",   // M (数式: C/E/F/G/J/K参照)
-  "備考",                 // N (自由入力)
-  "署名 sig (自動)",      // O (GASが秘密鍵から計算)
+  "Basic準備ガイドURL",            // J (数式: A列+P列)
+  "+500円GASガイドURL",            // K (数式: A列+P列)
+  "納品時Step4 URL",               // L (数式: A列+P列)
+  "初回案内メッセージ",            // M (数式: C/E/F/G/J/K参照)
+  "連絡先URL (トークルーム/BOOTH)", // N (数式: C/D参照)
+  "備考",                          // O (自由入力)
+  "署名 sig (自動)",               // P (GASが秘密鍵から計算)
 ];
 
 var STATUS_LIST = [
@@ -66,12 +68,14 @@ var CHANNEL_RULES = [
   {
     channel: "CC",
     query: "(from:coconala.com OR subject:ココナラ) (購入 OR 取引)",
+    externalIdUrlRegex: /https?:\/\/coconala\.com\/talkrooms\/([A-Za-z0-9_-]+)/i,
     externalIdRegex: /(?:トークルーム|注文|取引|ID)[：:\s#]*([A-Za-z0-9_-]{4,32})/i,
     buyerNameRegex: /(?:購入者|依頼者|お名前)[：:\s]*([^\r\n]{1,40})/,
   },
   {
     channel: "BT",
     query: "(from:booth.pm OR subject:BOOTH) (注文 OR 購入)",
+    externalIdUrlRegex: /https?:\/\/manage\.booth\.pm\/orders\/([0-9]+)/i,
     externalIdRegex: /(?:注文番号|オーダー番号)[：:\s#]*([0-9]{4,20})/,
     buyerNameRegex: /(?:購入者|お客様|お名前)[：:\s]*([^\r\n]{1,40})/,
   },
@@ -88,7 +92,7 @@ function onOpen() {
     .createMenu("PJ-004 受注台帳")
     .addItem("1. Ordersシート初期セットアップ", "initializeOrdersSheet")
     .addItem("2. Gmailから購入メールを手動取込み", "importPurchaseEmailsManually")
-    .addItem("3. 未計算の署名(O列)を一括計算", "fillMissingSignatures")
+    .addItem("3. 未計算の署名(P列)を一括計算", "fillMissingSignatures")
     .addItem("4. 入力時の自動署名トリガーを有効化 (任意)", "installEditTrigger")
     .addItem("5. 数式を再適用 (2〜200行目)", "reapplyOrderFormulas")
     .addToUi();
@@ -173,27 +177,28 @@ function buildRow2MessageFormula_(inviteEmail) {
 }
 
 /**
- * A列 (注文番号) / J〜L列 (署名付きURL) / M列 (初回案内文) に数式を展開
+ * A列 (注文番号) / J〜L列 (署名付きURL) / M列 (初回案内文) / N列 (連絡先URL) に数式を展開
  */
 function applyFormulasToRows_(sheet, startRow, endRow) {
   var inviteEmail = getInviteEmail_();
   var fA = '=IF(OR(B2="",C2=""),"",C2&"-"&TEXT(B2,"yyyymmdd")&"-"&TEXT(ROW()-1,"000"))';
-  var fJ = '=IF(OR(A2="",O2=""),"","' + GUIDE_BASE_URL + '/?order="&A2&"&sig="&O2)';
-  var fK = '=IF(OR(A2="",O2=""),"","' + GUIDE_BASE_URL + '/gas-setup.html?order="&A2&"&sig="&O2)';
-  var fL = '=IF(OR(A2="",O2=""),"","' + GUIDE_BASE_URL + '/?order="&A2&"&sig="&O2&"#step4")';
+  var fJ = '=IF(OR(A2="",P2=""),"","' + GUIDE_BASE_URL + '/?order="&A2&"&sig="&P2)';
+  var fK = '=IF(OR(A2="",P2=""),"","' + GUIDE_BASE_URL + '/gas-setup.html?order="&A2&"&sig="&P2)';
+  var fL = '=IF(OR(A2="",P2=""),"","' + GUIDE_BASE_URL + '/?order="&A2&"&sig="&P2&"#step4")';
   var fM = buildRow2MessageFormula_(inviteEmail);
+  var fN = '=IF(D2="","",IF(C2="CC","https://coconala.com/talkrooms/"&D2,IF(C2="BT","https://manage.booth.pm/orders/"&D2,"")))';
 
   sheet.getRange(2, 1).setFormula(fA);
-  sheet.getRange(2, 10, 1, 4).setFormulas([[fJ, fK, fL, fM]]);
+  sheet.getRange(2, 10, 1, 5).setFormulas([[fJ, fK, fL, fM, fN]]);
 
   if (endRow > 2) {
     var srcA = sheet.getRange(2, 1);
     var dstA = sheet.getRange(Math.max(startRow, 3), 1, endRow - Math.max(startRow, 3) + 1, 1);
     srcA.copyTo(dstA, SpreadsheetApp.CopyPasteType.PASTE_FORMULA, false);
 
-    var srcJKLM = sheet.getRange(2, 10, 1, 4);
-    var dstJKLM = sheet.getRange(Math.max(startRow, 3), 10, endRow - Math.max(startRow, 3) + 1, 4);
-    srcJKLM.copyTo(dstJKLM, SpreadsheetApp.CopyPasteType.PASTE_FORMULA, false);
+    var srcJKLMN = sheet.getRange(2, 10, 1, 5);
+    var dstJKLMN = sheet.getRange(Math.max(startRow, 3), 10, endRow - Math.max(startRow, 3) + 1, 5);
+    srcJKLMN.copyTo(dstJKLMN, SpreadsheetApp.CopyPasteType.PASTE_FORMULA, false);
   }
 }
 
@@ -226,24 +231,24 @@ function initializeOrdersSheet() {
 
   applyFormulasToRows_(sheet, 2, SETUP_MAX_ROW);
   fillMissingSignatures();
-  SpreadsheetApp.getUi().alert("Orders シート (A〜O列 / 数式ベース) の初期セットアップが完了しました。");
+  SpreadsheetApp.getUi().alert("Orders シート (A〜P列 / 数式ベース) の初期セットアップが完了しました。");
 }
 
 function reapplyOrderFormulas() {
   var sheet = getOrCreateOrdersSheet_();
   applyFormulasToRows_(sheet, 2, SETUP_MAX_ROW);
-  SpreadsheetApp.getUi().alert("A列・J〜M列の数式を 2〜" + SETUP_MAX_ROW + " 行目へ再適用しました。");
+  SpreadsheetApp.getUi().alert("A列・J〜N列の数式を 2〜" + SETUP_MAX_ROW + " 行目へ再適用しました。");
 }
 
 /**
- * A列 (注文番号) が入っていて O列 (署名 sig) が空または不一致の行へ sig をセット
+ * A列 (注文番号) が入っていて P列 (署名 sig) が空または不一致の行へ sig をセット
  */
 function fillMissingSignatures() {
   var config = getConfig_();
   var sheet = getOrCreateOrdersSheet_();
   SpreadsheetApp.flush();
   var orderVals = sheet.getRange(2, 1, SETUP_MAX_ROW - 1, 1).getValues();
-  var sigVals = sheet.getRange(2, 15, SETUP_MAX_ROW - 1, 1).getValues();
+  var sigVals = sheet.getRange(2, 16, SETUP_MAX_ROW - 1, 1).getValues();
   var updated = 0;
 
   for (var i = 0; i < orderVals.length; i += 1) {
@@ -255,13 +260,13 @@ function fillMissingSignatures() {
       updated += 1;
     }
   }
-  sheet.getRange(2, 15, SETUP_MAX_ROW - 1, 1).setValues(sigVals);
+  sheet.getRange(2, 16, SETUP_MAX_ROW - 1, 1).setValues(sigVals);
   return updated;
 }
 
 /**
  * インストール型 onEdit トリガー用:
- * B列 (受注日) または C列 (チャネルコード) を編集した瞬間に O列 (署名 sig) を自動更新
+ * B列 (受注日) または C列 (チャネルコード) を編集した瞬間に P列 (署名 sig) を自動更新
  */
 function onOrdersEdit(e) {
   if (!e || !e.range) return;
@@ -282,7 +287,7 @@ function onOrdersEdit(e) {
   for (var r = startRow; r <= endRow; r += 1) {
     var orderId = String(sheet.getRange(r, 1).getValue() || "").trim();
     var sig = orderId ? computeOrderSignature_(orderId, config.signingSecret) : "";
-    sheet.getRange(r, 15).setValue(sig);
+    sheet.getRange(r, 16).setValue(sig);
   }
 }
 
@@ -301,7 +306,7 @@ function installEditTrigger() {
     .forSpreadsheet(ss)
     .onEdit()
     .create();
-  SpreadsheetApp.getUi().alert("自動署名トリガーを有効化しました。\nB列・C列を入力すると自動で O列 (sig) → J〜M列 が更新されます。");
+  SpreadsheetApp.getUi().alert("自動署名トリガーを有効化しました。\nB列・C列を入力すると自動で P列 (sig) → J〜M列 が更新されます。");
 }
 
 function getOrCreateLabel_(name) {
@@ -342,7 +347,7 @@ function findNextEmptyRow_(sheet) {
 
 /**
  * メニュー実行 (手動トリガー): Gmail から未取込の第1段階メール (過去30日) を検知し、
- * Orders シートの入力列のみ記入して A列採番・O列署名・J〜M列URL/案内文を自動反映する。
+ * Orders シートの入力列のみ記入して A列採番・P列署名・J〜N列URL/案内文を自動反映する。
  * (取込済みメールにはラベル PJ-004_受注登録済 を付けて二重登録を防止する)
  */
 function importPurchaseEmailsManually() {
@@ -363,13 +368,13 @@ function importPurchaseEmailsManually() {
       var subject = firstMsg.getSubject() || "";
       var combined = subject + "\n" + bodyText;
 
-      var extOrderId = extractFirstMatch_(rule.externalIdRegex, combined);
+      var extOrderId = extractFirstMatch_(rule.externalIdUrlRegex, combined) || extractFirstMatch_(rule.externalIdRegex, combined);
       var buyerName = extractFirstMatch_(rule.buyerNameRegex, combined);
       var opts = detectOptions_(combined);
       var orderDate = firstMsg.getDate();
 
       var targetRow = findNextEmptyRow_(sheet);
-      // 入力列 B〜I のみ書込 (A / J〜M の数式を保持)
+      // 入力列 B〜I のみ書込 (A / J〜N の数式を保持)
       sheet.getRange(targetRow, 2, 1, 8).setValues([[
         orderDate,
         rule.channel,
@@ -380,12 +385,12 @@ function importPurchaseEmailsManually() {
         buyerName,
         "1.ガイド送付待",
       ]]);
-      sheet.getRange(targetRow, 14).setValue("手動取込: " + subject.slice(0, 60));
+      sheet.getRange(targetRow, 15).setValue("手動取込: " + subject.slice(0, 60));
 
       SpreadsheetApp.flush();
       var orderId = String(sheet.getRange(targetRow, 1).getValue() || "").trim();
       if (orderId) {
-        sheet.getRange(targetRow, 15).setValue(computeOrderSignature_(orderId, config.signingSecret));
+        sheet.getRange(targetRow, 16).setValue(computeOrderSignature_(orderId, config.signingSecret));
       }
 
       thread.addLabel(label);
