@@ -317,3 +317,7 @@ POが全勝評価した系統2(note: 深津・塩谷・けんすう路線)＋系
   - Keep: 機械的な枝刈りを避け、Stage 1.5 の設計図PO確認と Stage 3 の赤入れ還流で質を上げる運用。
   - Problem: `Style 02`(PO式Zenn)を `WRITING_STYLE.md` に含めるか否かのPO最終判断、および `Style 03` の実戦テストがこれから。
   - Try: `Style 02` の採否を確定した上で、`Style 03` で実際に1本ドラフトを書いて手応えを確認する(必要なら `Style 04` 生活解像度エッセイへ展開)。
+
+
+---
+[ノッティ｜Threads×売る仕掛け](https://note.com/notti_jp)
