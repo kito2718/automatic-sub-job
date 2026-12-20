@@ -42,7 +42,6 @@
   - 専用URL発行ツール: `01_projects/PJ-004_zero-cost-lp-service/tools/make_guide_url.mjs`
   - 受注管理台帳GAS (自動採番 & 署名URL生成): `01_projects/PJ-004_zero-cost-lp-service/tools/gas/order_ledger_handler.gs`
   - 案件専用手順書生成ツール: `01_projects/PJ-004_zero-cost-lp-service/tools/generate_case_runbook.mjs` (ダブルクリック起動: `tools/generate_case_runbook.bat`)
-  - Gmail自動監視ツール: `01_projects/PJ-004_zero-cost-lp-service/tools/watch_gmail_runbook.mjs` (起動: `tools/watch_gmail_runbook.bat`)
   - URLのsig引数(署名鍵)はBitwardenに保管: Basicプラン準備ガイドURLのsig引数の署名鍵
   - メール復号用の秘密鍵はBitwardenに保管: Basicプラン準備ガイドURLからのメール復号用秘密鍵option
 <br/>
@@ -159,8 +158,8 @@ sequenceDiagram
         Note over Client,Prod: 開始点: 受注・注文番号採番・初回案内 (4. 注文番号を採番する)
         Client->>Platform: 商品を購入
         Platform->>Sheet: 第1段階メール送信 (higash2026@gmail.com)
-        Sheet->>Sheet: Orders末尾へ追記・採番 ([CC|BT|HG]-YYYYMMDD-NNN) & 署名付きURL & プラン別初回案内文を自動生成
-        Sheet-->>Op: 受注・初回案内メッセージ (K列) 確認
+        Sheet->>Sheet: メニュー「2. Gmailから購入メールを手動取込み」→ Orders追記・採番 & 署名付きURL & 初回案内文生成
+        Sheet-->>Op: 受注・初回案内メッセージ (M列) 確認
         Op->>Platform: 署名付きURL (?order=...&sig=...)・事前準備案内を送付 (自社は自動返信)
         Platform->>Client: 初回案内メッセージ通知
     end
@@ -176,7 +175,7 @@ sequenceDiagram
             Client->>Guide: 「APIキーを暗号化して通知する」ボタン押下 (ブラウザ内暗号化)
             Guide->>Sheet: 暗号化通知メール送信 (higash2026@gmail.com)
             Sheet-->>Op: 暗号化通知メール着弾
-            Op->>Op: ローカル復号 & 個別HTML手順書生成 (generate_case_runbook.bat / 自動監視予定)
+            Op->>Op: ローカル復号 & 個別HTML手順書生成 (generate_case_runbook.bat)
         else 例外的ココナラルート (トークルーム完結 / 規約安全)
             Client->>Platform: 返信テンプレートをトークルームへ貼付 (注文番号は自動埋込済)
             Platform-->>Op: トークルーム通知確認
@@ -220,17 +219,17 @@ sequenceDiagram
 
 ---
 
-## 3. 事前準備(必要なもの)
+## 3. 事前準備
 
-### 依頼様[管理者]側に用意してもらうもの (プラン別 / 初回案内メッセージに含める内容)
-`Orders` シートの K 列 (初回案内メッセージ) は、下記の内容がプラン別・チャネル別に自動生成されます。
+### 3-1. 用意してもらうもの(プラン別 / 初回案内メッセージに含める内容)
+`Orders` シートの M 列 (初回案内メッセージ) は、下記の内容がプラン別・チャネル別に自動生成されます。
 
 - **Basicプラン**(共通)
   - **依頼様[管理者]に準備いただくもの**
     - ご希望のサイト英語名 (例: `tanaka-salon-lp`)
     - Cloudflare / Resend 登録用メールアドレス
     - Cloudflare のメンバー招待(`higash2026@gmail.com` を `Administrator` のみ ON)
-  - **作業者[弊社]へ教えて頂くもの**
+  - **作業者[弊社]へ伝えて頂くもの**
     - `RESEND_API_KEY`(`re_...`)
     - 通知先メールアドレス
     - *(※本線: 暗号化ボタン / ココナラ: トークルーム返信テンプレ)*
@@ -244,7 +243,7 @@ sequenceDiagram
     - 上記 (Basic共通) に加えて:
     - ご自身の **Google アカウント** (パスワード共有不要)
     - 手順 B の GAS 設定・ウェブアプリ承認 (`gas-setup.html`) 
-  - **作業者[弊社]へ教えて頂くもの**
+  - **作業者[弊社]へ伝えて頂くもの**
     - 上記に加えて:
     - GAS ウェブアプリ URL(`https://script.google.com/macros/s/.../exec`)
     - *(※実際は `RESEND_API_KEY` 不使用でも稼働可)*
@@ -256,25 +255,51 @@ sequenceDiagram
     - 上記 (Basic共通) に加えて:
     - 使用する独自ドメイン名
     - DNS レコード設定のためドメイン管理画面へログインできる環境 (パスワード共有不要)
-  - **作業者[弊社]へ教えて頂くもの**
+  - **作業者[弊社]へ伝えて頂くもの**
     - 独自ドメイン名
     - DNS 認証レコード設定完了の連絡
   - **メール送信仕様(`From` / `To` / `Reply-To`)**
     - ①通知: `From`/`To`=依頼様[管理者], `Reply-To`=お客様[消費者]
     - ②自動返信: `From`=依頼様[管理者], `To`=お客様[消費者], `Reply-To`=依頼様[管理者] |
 
-### 作業者[弊社]側で用意するもの
-- Node.js (`npx.cmd wrangler`) が動く環境ならどの PC でも作業可。
-- Bitwarden (認証情報・APIキー管理用) ... 別 PC でもログインで同期可能。
-- 作業者[弊社]メールアドレス: `higash2026@gmail.com` (依頼様[管理者]からメンバー招待してもらう必要がある)。
-- `secrets/guide_signing_secret.txt` (URL 署名鍵) / `secrets/notify_key_private.pem` (メール復号用秘密鍵) ... Bitwarden 直下にもバックアップ保管。
+### 3-2. 弊社で準備するもの
+
+- **作業PC・ツール環境**
+  - Node.js (`npx.cmd wrangler` および `node tools/*.mjs` が動く環境であればどの PC でも作業可)
+  - Bitwarden (認証情報・APIキー管理用 / 別 PC でもログインで同期可能)
+  - ソースパス:
+    - `PJ-004_zero-cost-lp-service/tools/generate_case_runbook.bat`
+
+- **秘密鍵・設定ファイル (ローカル `secrets/`配下 / Bitwarden 直下にもバックアップ保管済)**
+  - `secrets/guide_signing_secret.txt`: BasicプランガイドURLの署名鍵(Cloudflare Pages `GUIDE_URL_SIGNING_SECRET` と `PJ-004_受注管理台帳GAS` にも同じ値を使用)
+  - `secrets/notify_key_private.pem`: 暗号化通知メールの復号用秘密鍵
+
+- **Google スプレッドシート / GAS (初回1回だけ準備して全案件で使い回し)**
+  - **`PJ-004_受注管理台帳`(`Orders` シート)**: [スプレッドシート](https://docs.google.com/spreadsheets/d/1SF5dK9Gbv-sYzZ30zjIqdOGveKjpAaLHFCg52-iDsyI/edit?gid=0#gid=0) / [Apps Script (`PJ-004_受注管理台帳GAS`)](https://script.google.com/u/0/home/projects/1jYEIhAGf3rLs_DBT8tvncfjJOWOnDjzk6t7CPr8EczlZJq2sb1x3UYp8/edit)
+  - 導入スクリプト: [`tools/gas/order_ledger_handler.gs`](./tools/gas/order_ledger_handler.gs) (スクリプト プロパティ `GUIDE_URL_SIGNING_SECRET` 登録済み / Gmail手動取込み対応 / 編集時トリガー `onOrdersEdit` は任意)
+  - **`お問い合わせ管理`** (`+500円プラン` 原本 / `/copy` 配布用): `https://docs.google.com/spreadsheets/d/1nD35wI1nevpaDdFbuA9_aBJCPqxIGZ3XvwN-nQ6kez8/copy`
+
+- **業務用アカウント(全部: `higash2026@gmail.com` に統一)**
+  - Google アカウント: Gmail 受信・スプレッドシート・GAS用
+  - Cloudflare アカウント: 各種準備ガイドホスティング・Turnstile用 / 依頼様[管理者]からのメンバー招待
+  - Resend アカウント: 各種準備ガイドからの暗号化通知メール送信用
+
+- **Cloudflare Pages 準備ガイド & ローカルツール群**
+  - 準備ガイド本番環境: `kito2718-lp-guide` (`https://kito2718-lp-guide.pages.dev/` / `gas-setup.html`)
+    - 環境変数登録済み: `GUIDE_URL_SIGNING_SECRET` / `TURNSTILE_SECRET_KEY` / `RESEND_API_KEY` (すべてシークレット) / `NOTIFY_EMAIL` (`higash2026@gmail.com`)
+  - 署名付き URL 発行ツール: [`tools/make_guide_url.mjs`](./tools/make_guide_url.mjs) (自分自身の動作確認用に `ADMIN-CHECK` で 1 本ブックマーク推奨)
+  - 案件専用手順書生成ツール: [`tools/generate_case_runbook.mjs`](./tools/generate_case_runbook.mjs) / [`tools/generate_case_runbook.bat`](./tools/generate_case_runbook.bat)
+
+- **出品チャネル側の準備**
+  - ココナラ / BOOTH / 自社販促サイトの出品ページ
+  - BOOTH ダウンロード商品用の固定ファイル (`はじめに.txt` 等): ガイド URL は載せず「担当より BOOTH のメッセージ欄で専用 URL をお送りします」と記載しておく
 
 ---
 
 ## 4. 注文番号を採番する
 
 > **★ ここが受注〜納品フローのスタート地点です。**
-> 第1段階メール(購入通知メール)受信で、GAS(`tools/gas/order_ledger_handler.gs`) が Googleスプレッドシート(**`PJ-004_受注管理台帳`**)に、自動追記 → 自動採番する。
+> 第1段階メール(購入通知メール)受信後、スプレッドシート **`PJ-004_受注管理台帳`** のメニュー **`PJ-004 受注台帳` → `2. Gmailから購入メールを手動取込み`** を実行すると、GAS (`tools/gas/order_ledger_handler.gs`) が未取込メール (過去30日) を `Orders` シートへ追記し、注文番号の採番・署名 (`O`列)・署名付きURL・初回案内文を生成します。
 
 ### 採番ルール
 - 形式: **`[CC|BT|HG]-YYYYMMDD-NNN`** (例: `HG-20261219-001`)
@@ -290,9 +315,9 @@ sequenceDiagram
   - `GUIDE_URL_SIGNING_SECRET`: `secrets/guide_signing_secret.txt` と同じ 64 桁の署名鍵 (必須)
   - `OPERATOR_INVITE_EMAIL`: `higash2026@gmail.com` (任意 / 既定値あり)
   - `PROCESSED_LABEL`: `PJ-004_受注登録済` (任意 / 既定値あり)
-- **トリガー**:
-  - *(任意・推奨)* 関数 `onOrdersEdit` を編集時トリガーに設定 (メニュー **`3. 入力時の自動署名トリガーを有効化`** からワンクリック登録可 / `B`・`C` 列入力で `O` 列 `sig` を自動計算)
-  - *(保留中)* 関数 `pollPurchaseEmails` を時間主導型・5 分おきに設定 (Gmail 自動取込を開始するタイミングのみ)
+- **取込方法 / トリガー**:
+  - **Gmail 手動取込み**: メニュー **`PJ-004 受注台帳` → `2. Gmailから購入メールを手動取込み`** (`importPurchaseEmailsManually` / 過去30日の未ラベルメールを取込み、取込済みに `PJ-004_受注登録済` ラベルを付与)
+  - *(任意・推奨)* 関数 `onOrdersEdit` を編集時トリガーに設定 (メニュー **`4. 入力時の自動署名トリガーを有効化`** からワンクリック登録可 / `B`・`C` 列入力で `O` 列 `sig` を自動計算)
 
 ### スプレッドシート列構成 (`Orders` シート / A〜O列)
 | 列 | 項目名 | 生成方法 | 説明 |

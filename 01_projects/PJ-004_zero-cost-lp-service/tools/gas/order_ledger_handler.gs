@@ -18,8 +18,8 @@
  *    - OPERATOR_INVITE_EMAIL    : higash2026@gmail.com (任意 / 既定値あり)
  *    - PROCESSED_LABEL          : PJ-004_受注登録済 (任意 / 既定値あり)
  * 3. スプレッドシートを再読み込み -> メニュー「PJ-004 受注台帳」->「1. Ordersシート初期セットアップ」
- * 4. (任意) 手入力時に O列 を即時自動計算したい場合はメニュー「3. 入力時の自動署名トリガーを有効化」を実行
- * 5. (保留中) Gmail 自動取込を行うタイミングで、トリガーから pollPurchaseEmails (時間主導型 / 5分おき) を追加
+ * 4. 購入通知メール届いたら、メニュー「PJ-004 受注台帳」->「2. Gmailから購入メールを手動取込み」を実行
+ * 5. (任意) 手入力時に O列 を即時自動計算したい場合はメニュー「4. 入力時の自動署名トリガーを有効化」を実行
  *
  * 注意:
  * - RESEND_API_KEY や各種秘密鍵は絶対にこのシートへ記録しないこと。
@@ -87,10 +87,10 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu("PJ-004 受注台帳")
     .addItem("1. Ordersシート初期セットアップ", "initializeOrdersSheet")
-    .addItem("2. 未計算の署名(O列)を一括計算", "fillMissingSignatures")
-    .addItem("3. 入力時の自動署名トリガーを有効化 (任意)", "installEditTrigger")
-    .addItem("4. 数式を再適用 (2〜200行目)", "reapplyOrderFormulas")
-    .addItem("5. 今すぐ購入メールを取り込む (手動テスト)", "pollPurchaseEmails")
+    .addItem("2. Gmailから購入メールを手動取込み", "importPurchaseEmailsManually")
+    .addItem("3. 未計算の署名(O列)を一括計算", "fillMissingSignatures")
+    .addItem("4. 入力時の自動署名トリガーを有効化 (任意)", "installEditTrigger")
+    .addItem("5. 数式を再適用 (2〜200行目)", "reapplyOrderFormulas")
     .addToUi();
 }
 
@@ -341,18 +341,19 @@ function findNextEmptyRow_(sheet) {
 }
 
 /**
- * 時間主導トリガー (保留中 / 必要時に手動登録): 第1段階メールを検知して入力列のみ記入
- * (数式列 A / J〜M は上書きせず、O列 sig を計算して自動反映する)
+ * メニュー実行 (手動トリガー): Gmail から未取込の第1段階メール (過去30日) を検知し、
+ * Orders シートの入力列のみ記入して A列採番・O列署名・J〜M列URL/案内文を自動反映する。
+ * (取込済みメールにはラベル PJ-004_受注登録済 を付けて二重登録を防止する)
  */
-function pollPurchaseEmails() {
+function importPurchaseEmailsManually() {
   var config = getConfig_();
   var sheet = getOrCreateOrdersSheet_();
   var label = getOrCreateLabel_(config.processedLabel);
-  var added = 0;
+  var importedLines = [];
 
   for (var i = 0; i < CHANNEL_RULES.length; i += 1) {
     var rule = CHANNEL_RULES[i];
-    var fullQuery = rule.query + " -label:" + config.processedLabel + " newer_than:14d";
+    var fullQuery = rule.query + " -label:" + config.processedLabel + " newer_than:30d";
     var threads = GmailApp.search(fullQuery, 0, 20);
 
     for (var t = 0; t < threads.length; t += 1) {
@@ -379,7 +380,7 @@ function pollPurchaseEmails() {
         buyerName,
         "1.ガイド送付待",
       ]]);
-      sheet.getRange(targetRow, 14).setValue("自動取込: " + subject.slice(0, 60));
+      sheet.getRange(targetRow, 14).setValue("手動取込: " + subject.slice(0, 60));
 
       SpreadsheetApp.flush();
       var orderId = String(sheet.getRange(targetRow, 1).getValue() || "").trim();
@@ -388,10 +389,17 @@ function pollPurchaseEmails() {
       }
 
       thread.addLabel(label);
-      added += 1;
+      importedLines.push("・" + (orderId || "(行" + targetRow + ")") + " [" + rule.channel + "] " + subject.slice(0, 40));
     }
   }
 
-  Logger.log("pollPurchaseEmails done. added=" + added);
-  return added;
+  var ui = SpreadsheetApp.getUi();
+  if (importedLines.length > 0) {
+    ui.alert(
+      importedLines.length + " 件の購入メールを取り込みました:\n\n" + importedLines.join("\n")
+    );
+  } else {
+    ui.alert("過去30日以内に、未取込の購入通知メールはありませんでした。");
+  }
+  return importedLines.length;
 }
