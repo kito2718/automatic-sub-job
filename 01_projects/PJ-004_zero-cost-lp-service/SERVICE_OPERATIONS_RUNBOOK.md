@@ -2,19 +2,36 @@
 
 本番への設置手順書です。
 
-## 定義
+## ●定義
 - **依頼様[管理者]**: サイトの依頼主・運営者 (Cloudflare / Resend / Google アカウントの所有者)
 - **作業者[弊社]**: 制作・設置代行の担当者 (本手順書の実行者)
 - **お客様[消費者]**: 公開サイトを閲覧し、フォームから問い合わせを行うエンドユーザー
-
----
-
-## 1. メンテ手順
-弊社では、[Basicプラン準備ガイド](https://kito2718-lp-guide.pages.dev/)、[+500円プラン準備ガイド](https://kito2718-lp-guide.pages.dev/gas-setup)をメンテする必要があります。
-※修正に関しては適宜実施してください。ここでは述べません。
 - **基本情報(公開URL)**:
   - Basicプラン準備ガイド : https://kito2718-lp-guide.pages.dev/
   - +500円プラン準備ガイド: https://kito2718-lp-guide.pages.dev/gas-setup.html
+
+## ●可変変数 (案件別手順書の自動置換対象)
+`tools/generate_case_runbook.mjs` がこの表を動的に読み込み、案件専用手順書 (HTML) 内のプレースホルダを自動置換・リアルタイム入力連動します。今後、変数名や本文中の表記を変更する場合はこの表を合わせて更新してください。
+
+| 変数名 | 置換対象プレースホルダ (本文中の表記) | 取得元 | 説明 / 例 |
+| :--- | :--- | :--- | :--- |
+| `ORDER_ID` | `<注文番号>` | メール自動復号 | 注文番号 / ご購入者識別ID (`[CC\|BT\|HG]-YYYYMMDD-NNN` / 例: `HG-20261219-001`) Bitwardenフォルダ名にも使用する。|
+| `CLIENT_EMAIL` | `<依頼様[管理者]の受信メールアドレス>` | メール自動復号 | 依頼様[管理者]の通知先メールアドレス |
+| `RESEND_API_KEY` | `re_xxxxxxxx...`, `re_xxxxx` | メール自動復号 | 依頼様[管理者]の Resend APIキー (`Sending access`) |
+| `CLOUDFLARE_ACCOUNT_ID` | `<コピーしたAccount ID>` | 画面入力 | `wrangler whoami` で確認した 32 桁の Account ID |
+| `PROJECT_NAME` | `<案件プロジェクト名>` | 画面入力 | サイト英語名 (例: `tanaka-salon-lp`) |
+| `LOCAL_PROJECT_DIR` | `<案件のローカルプロジェクトフォルダパス>` | 画面入力 | 作業PC上の納品用 LP プロジェクトフォルダパス |
+| `TURNSTILE_WIDGET_NAME` | `<案件名>` | 画面入力 | Turnstile ウィジェット名 (例: `tanaka-salon-lp-turnstile`) |
+| `TURNSTILE_SITE_KEY` | `<Turnstile Site Key>` | 画面入力 | Turnstile 公開鍵 (`public/index.html` の `data-sitekey`) |
+| `TURNSTILE_SECRET_KEY` | `0x4AAAAAAA...` | 画面入力 | Turnstile 秘密鍵 (Cloudflare 環境変数 / GAS 用) |
+| `GAS_WEBAPP_URL` | `https://script.google.com/macros/s/.../exec` | 画面入力 | `+500円プラン` で発行された GAS ウェブアプリ URL |
+| `FROM_EMAIL` | `noreply@独自ドメイン` | 画面入力 | `+独自ドメインプラン` 時の送信元アドレス (例: `noreply@example.com`) |
+
+---
+
+## ●メンテ手順
+弊社では、[Basicプラン準備ガイド](https://kito2718-lp-guide.pages.dev/)、[+500円プラン準備ガイド](https://kito2718-lp-guide.pages.dev/gas-setup)をメンテする必要があります。
+※修正に関しては適宜実施してください。ここでは述べません。
 - **基本情報(ソースコード)**:
   - **GitHub**: https://github.com/kito2718/automatic-sub-job.git
   - Basicプラン準備ガイド: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/index.html`
@@ -23,6 +40,7 @@
   - 共通レスポンスヘッダミドルウェア (noindex付与): `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/functions/_middleware.js`
   - 暗号化キー通知API: `01_projects/PJ-004_zero-cost-lp-service/src/client-guide/functions/api/notify-key.js`
   - 専用URL発行ツール: `01_projects/PJ-004_zero-cost-lp-service/tools/make_guide_url.mjs`
+  - 案件専用手順書生成ツール: `01_projects/PJ-004_zero-cost-lp-service/tools/generate_case_runbook.mjs` (ダブルクリック起動: `tools/generate_case_runbook.bat`)
   - URLのsig引数(署名鍵)はBitwardenに保管: Basicプラン準備ガイドURLのsig引数の署名鍵
   - メール復号用の秘密鍵はBitwardenに保管: Basicプラン準備ガイドURLからのメール復号用秘密鍵option
 <br/>
@@ -74,32 +92,44 @@
       ```
 
 - **動作確認** : 作業者[弊社]
-  - Basicプラン準備ガイド[URL](https://kito2718-lp-guide.pages.dev/)は、引数なし通常アクセスを推奨していません。
-   (導線としては残しています。その場合、「注文番号 / ご購入者識別ID」欄は空 `""` になり手入力する運用になります。)
-  - アクセス確認をする時は、下記手順で URL を生成してアクセスします。
-    ```bat
-    # 1. プロジェクトルート(`01_projects\PJ-004_zero-cost-lp-service`)に移動
-    cd 01_projects\PJ-004_zero-cost-lp-service
-    # 2. 注文番号を設定して実行
-    node tools/make_guide_url.mjs TEST-111
-    > === 署名付き専用ガイド URL ===
-    > 注文番号                  : TEST-111
-    > Basic準備ガイド           : https://kito2718-lp-guide.pages.dev/?order=TEST-111&sig=_uIOXFyXni6XX8KuFzNM-BKu
-    > 納品時 招待解除 (Step 4)  : https://kito2718-lp-guide.pages.dev/?order=TEST-111&sig=_uIOXFyXni6XX8KuFzNM-BKu#step4
-    > +500円プラン GAS設定ガイド: https://kito2718-lp-guide.pages.dev/gas-setup.html?order=TEST-111&sig=_uIOXFyXni6XX8KuFzNM-BKu
-    > ==============================
-    > ※ Basic準備ガイド URL をクリップボードへコピーしました。
-    ```
+  - Basicプラン準備ガイド[URL](https://kito2718-lp-guide.pages.dev/)のアクセス確認
+    - Basicプラン準備ガイド[URL](https://kito2718-lp-guide.pages.dev/)は、引数なし通常アクセスを推奨していません。
+     (導線としては残しています。その場合、「注文番号 / ご購入者識別ID」欄は空 `""` になり手入力する運用になります。)
+    - アクセス確認をする時は、下記手順で URL を生成してアクセスします。
+      ```bat
+      # 1. プロジェクトルート(`01_projects\PJ-004_zero-cost-lp-service`)に移動
+      cd 01_projects\PJ-004_zero-cost-lp-service
+      # 2. 注文番号を設定して実行
+      node tools/make_guide_url.mjs TEST-111
+      > === 署名付き専用ガイド URL ===
+      > 注文番号                  : TEST-111
+      > Basic準備ガイド           : https://kito2718-lp-guide.pages.dev/?order=TEST-111&sig=_uIOXFyXni6XX8KuFzNM-BKu
+      > 納品時 招待解除 (Step 4)  : https://kito2718-lp-guide.pages.dev/?order=TEST-111&sig=_uIOXFyXni6XX8KuFzNM-BKu#step4
+      > +500円プラン GAS設定ガイド: https://kito2718-lp-guide.pages.dev/gas-setup.html?order=TEST-111&sig=_uIOXFyXni6XX8KuFzNM-BKu
+      > ==============================
+      > ※ Basic準備ガイド URL をクリップボードへコピーしました。
+      ```
 
-- **Basicプラン準備ガイドからの通知メールの復号手順** : 作業者[弊社]
-  
-  1. 届いたメール本文の `-----BEGIN KITO2718 ENCRYPTED KEY-----` 〜 `-----END KITO2718 ENCRYPTED KEY-----` を丸ごとコピーする。
-  2. プロジェクトルート (`01_projects\PJ-004_zero-cost-lp-service`) で `node tools/decrypt_client_key.mjs` を実行すると、`ご購入者名 / 注文番号`・`通知先メールアドレス`・`RESEND_API_KEY` が表示される。
-  ※ 復号用秘密鍵 `secrets/notify_key_private.pem` は Bitwarden 直下にも保管している。
-
+  - Basicプラン準備ガイド[URL](https://kito2718-lp-guide.pages.dev/)からの依頼様[管理者]メール受信確認
+    1. 届いたメールを確認。開いておく。
+    2. プロジェクトに移動
+         ```bat
+         cd 01_projects\PJ-004_zero-cost-lp-service
+         ```
+    4. 届いたメール本文の `-----BEGIN KITO2718 ENCRYPTED KEY-----` 〜 `-----END KITO2718 ENCRYPTED KEY-----` を丸ごとコピーする。
+    5. decrypt_client_key.mjsを実行し、下記が表示されればOK
+         ```bat
+         node tools/decrypt_client_key.mjs
+         > === 復号結果 (取り扱い注意 / 画面共有NG) ===
+         > ご購入者名 / 注文番号 : HG-20261220-001
+         > 通知先メールアドレス  : aad@aaa.com
+         > RESEND_API_KEY        : re_test_dummy_1234567890
+         > ブラウザ送信日時(UTC) : 2026-12-20T04:43:12.656Z
+         > =============================================
+         ```
 ---
 
-## 1. 提供プラン一覧
+## 2. 提供プラン一覧
 
 依頼様[管理者]向けメニューは **Basicプラン** がベース。
 オプションについては下記表を参照。
@@ -113,7 +143,7 @@
 
 ---
 
-## 2. 事前準備 (必要なもの)
+## 3. 事前準備 (必要なもの)
 
 ### 依頼様[管理者]側に用意してもらうもの
 - サイト英語名(例: "tanaka-salon-lp" / "https://xxxxx.pages.dev/"のxxxxxの部分になる)。
@@ -125,7 +155,7 @@
   - +独自ドメインプラン
     - ① 問い合わせ通知　 → From: 依頼様[管理者], To: 依頼様[管理者], Reply-To(返信先): お客様[消費者]
     - ② サンクス自動返信 → From: 依頼様[管理者], To: お客様[消費者], Reply-To(返信先): 依頼様[管理者]
-- `+500円プラン`かどうか ... 依頼様[管理者]での作業が増える。※GAS系作業
+- `+500円プラン`かどうか ... 依頼様[管理者]でGAS系作業をやってもらう必要がある。
 - `+独自ドメインプラン`かどうか ... `+500円プラン`は不要になる。
 
 ### 作業者[弊社]側に用意するもの
@@ -135,18 +165,55 @@
 
 ---
 
-## 3. Bitwarden管理ルール
+## 4. 注文番号を採番する
+基本的には higash2026@gmail.com に第一段階メールを受信すると、スプレッドシートに自動追加する。
+
+### 採番ルール
+- 形式: **`[CC|BT|HG]-YYYYMMDD-NNN`** (例: `HG-20261219-001`)
+  - `CC`: ココナラ / `BT`: BOOTH / `HG`: 自社販促サイト
+  - `YYYYMMDD`: 受注日 (8桁)
+  - `NNN`: 同一チャネル・同一日の 3 桁連番 (`001`〜)
+
+### 管理方式 (`Gmail → Google スプレッドシート`)
+- `higash2026@gmail.com` の Gmail で第 1 段階メール (購入通知メール) を受信したら、同アカウントの Google スプレッドシート **`PJ-004_受注管理台帳`** (シート名: **`Orders`**) の末尾行へ追記して自動採番・一元管理する。
+
+### スプレッドシート列構成 (`Orders` シート / A〜L列)
+| 列 | 項目名 | 入力 / 数式 (2行目の例) | 説明 |
+| :---: | :--- | :--- | :--- |
+| `A` | 注文番号 | `=IF(OR(B2="",C2=""),"",C2&"-"&TEXT(B2,"yyyymmdd")&"-"&TEXT(COUNTIFS($B$2:B2,B2,$C$2:C2,C2),"000"))` | 自動採番 (`[CC|BT|HG]-YYYYMMDD-NNN`) |
+| `B` | 受注日 | `YYYY/MM/DD` (`Ctrl + ;`) | 購入通知メールの受信日 |
+| `C` | チャネルコード | プルダウン (`CC` / `BT` / `HG`) | `CC`=ココナラ / `BT`=BOOTH / `HG`=自社 |
+| `D` | 元注文番号 | 手入力 | ココナラトークルームID / BOOTH注文番号 / 自社決済ID |
+| `E` | プラン | プルダウン (`Basic` / `+500円` / `+独自ドメイン`) | 契約プラン |
+| `F` | 依頼様[管理者]名 | 手入力 | 購入アカウント名・ニックネーム |
+| `G` | ステータス | プルダウン (`1.ガイド送付待` / `2.準備完了待` / `3.制作・設置中` / `4.納品・解除待` / `5.完了` / `キャンセル`) | 進捗管理 |
+| `H` | Basic準備ガイドURL | `=IF(A2="","","https://kito2718-lp-guide.pages.dev/?order="&A2)` | 注文番号自動入力付き URL (`make_guide_url.mjs` で `sig` 付与も可) |
+| `I` | +500円GASガイドURL | `=IF(A2="","","https://kito2718-lp-guide.pages.dev/gas-setup.html?order="&A2)` | `+500円プラン` 案内用 URL |
+| `J` | 納品時Step4 URL | `=IF(A2="","","https://kito2718-lp-guide.pages.dev/?order="&A2&"#step4")` | 納品時の招待解除案内用 URL |
+| `K` | 初回案内メッセージ | `=IF(A2="","","ご購入ありがとうございます。以下の専用準備ガイドに沿って事前準備をお願いいたします。"&CHAR(10)&H2&CHAR(10)&"※手順2の招待先メールアドレス: higash2026@gmail.com")` | トークルーム / メッセージ欄へのコピペ用 |
+| `L` | 備考 | 手入力 | 希望サイト英語名など |
+
+### 運用ルール・注意点
+- **末尾追記・行削除禁止**: 新規受注は必ず **末尾行へ追記** し、採番済みの過去行は削除しない (行削除すると `COUNTIFS` による以降の連番がずれるため、キャンセル時は G 列を `キャンセル` に変更する)。
+- **BOOTH 固定ファイル運用**: BOOTH のダウンロード商品に添付する固定ファイル (`はじめに.txt` 等) にはガイド URL を載せず、「担当より BOOTH のメッセージ欄で専用 URL をお送りします」と案内し、ココナラと同じ個別メッセージ送付へ統一してオペミスを防ぐ。
+- **セキュリティ厳守**: スプレッドシートには **`RESEND_API_KEY` や `TURNSTILE_SECRET_KEY` 等の秘密鍵を絶対に記載しない** (秘密鍵は Bitwarden のみで管理)。
+- **将来の自動化**: 第 1 段階の購入通知メールには秘密情報が含まれないため、受注増加時は `higash2026@gmail.com` の GAS 時間主導トリガーで Gmail を検知し、`Orders` シート末尾へ自動追記する拡張が可能。
+
+---
+
+## 5. Bitwarden管理ルール
 依頼様[管理者]のデータを安全に保持/廃棄するためにBitwardenを使用します。
 - 作業者[弊社]系情報は直下で。
-- 依頼様[管理者]系情報はフォルダで。(命名規則: C日付_管理者名)
+- 依頼様[管理者]系情報はフォルダで。(命名規則: <注文番号> / 例: HG-20261219-001)
 
 ---
 
 ## 3. Basicプランの手順
 
 ### 3-1. 依頼様[管理者]への準備ガイド案内
-引数なしの通常 URL (`https://kito2718-lp-guide.pages.dev/`) でも閲覧・送信できます(注文番号は空 `""` で依頼様[管理者]が手動入力)。入力ミスを防ぎたい場合は `?order=<注文番号>` 付き URL(または `make_guide_url.mjs` で発行した URL)を案内すると自動入力されます。
-1. *(自動入力させたい場合)* プロジェクトルート (`01_projects\PJ-004_zero-cost-lp-service`) で `node tools/make_guide_url.mjs <注文番号>` を実行する(Basic用 / Step 4解除用 / `+500円プラン` GAS用 の 3 URL が出力される)。
+**URL (`https://kito2718-lp-guide.pages.dev/`) のみは非推奨。**
+(それでもURLのみを通知する場合は、注文番号を依頼様[管理者]が手入力してもらう必要がある。)
+1. プロジェクトルート(`01_projects\PJ-004_zero-cost-lp-service`) で `node tools/make_guide_url.mjs <注文番号>` を実行する(Basic用 / Step 4解除用 / `+500円プラン` GAS用 の 3 URL が出力される)。
 2. 準備ガイドの URL (通常 URL または注文番号付き URL) を、購入プラットフォームの非公開連絡経路(ココナラのトークルーム / BOOTH の注文詳細メッセージ欄)で依頼様[管理者]へ送付する。
 
 完了したら下記が届くはず。届かなければ催促する。
@@ -161,11 +228,11 @@
 1. [Bitwarden](https://vault.bitwarden.com/#/login) へログイン
    - ID: `higash2026@gmail.com` / Password: 16桁のパスワード
 2. フォルダ作成: Web版の右上の **`+ 新規` → `フォルダ`** (ブラウザ拡張機能では右下 `+` → `フォルダ`) を開く
-   - フォルダー名: `Cyyyymmdd_依頼様[管理者]名`
+   - フォルダー名: `<注文番号>`
    - Nest folder under: `None`
    - → **保存**
 3. APIキーを追加: Web版の右上の **`+ 新規` → `ログイン`** を開く
-   - アイテム名: `Cyyyymmdd_依頼様[管理者]名`
+   - アイテム名: `<注文番号>`
    - フォルダー: 手順2で作成したフォルダ
    - ユーザー名: 依頼様[管理者]のメールアドレス(例: `example@gmail.com`)
    - パスワード: 空欄でOK
@@ -282,7 +349,7 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
    - 完成サイトURL
    - 納品用ソースコード一式(ZIP)
 2. 依頼様[管理者]へ準備ガイド Step 4 の URL ([https://kito2718-lp-guide.pages.dev/#step4](https://kito2718-lp-guide.pages.dev/#step4)) を案内し、ガイドに沿って作業者[弊社]アカウント (`higash2026@gmail.com`) のメンバー権限を削除 (招待解除) してもらう。
-3. Bitwarden に作成した依頼様[管理者]の案件アイテム・フォルダ (`Cyyyymmdd_管理者名`) を削除。
+3. Bitwarden に作成した依頼様[管理者]の案件アイテム・フォルダ (`<注文番号>`) を削除。
 
 #### ❌緊急セキュリティ対応 (画面共有やスクショでキーが露出してしまった場合)
 万が一、作業中のスクリーンショットや画面共有等で `RESEND_API_KEY` または `TURNSTILE_SECRET_KEY` が平文で見えてしまった場合は、以下2分でローテーションできます:
@@ -374,7 +441,7 @@ npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト�
 #### 手順 C: 作業者[弊社]側 Cloudflare Pages 公開・通電確認 (4点チェック)
 1. **Bitwarden への一時メモ (作業を日を跨ぐ場合・納品前に複数回修正する場合のみ)**:
    - 手順 A〜C を即日そのまま続けて完了する場合はメモ不要です。
-   - 作業を翌日に持ち越す場合や、納品完了まで控えを残したい場合のみ、Bitwarden の依頼様[管理者]フォルダ (`Cyyyymmdd_管理者名`) へ以下3点を一時メモします(納品完了時に手順 3-5 に従いフォルダごと削除します):
+   - 作業を翌日に持ち越す場合や、納品完了まで控えを残したい場合のみ、Bitwarden の依頼様[管理者]フォルダ (`<注文番号>`) へ以下3点を一時メモします(納品完了時に手順 3-5 に従いフォルダごと削除します):
      - GAS ウェブアプリ URL (`https://script.google.com/macros/s/.../exec` / 手順 B で依頼様[管理者]から共有されたもの)
      - Turnstile `Site Key` (手順 A で発行したもの)
      - Turnstile `Secret Key` (手順 A で発行したもの / 依頼様[管理者]への再案内が必要になった場合の控え)
