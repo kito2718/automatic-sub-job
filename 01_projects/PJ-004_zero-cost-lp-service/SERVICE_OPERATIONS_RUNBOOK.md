@@ -1,48 +1,162 @@
 # [PJ-004/PJ-005共用] ランニングコスト0円サイト 作業手順書 (`SERVICE_OPERATIONS_RUNBOOK`)
 
-Sprint 003 (2026-12-21) で確定した、**1本道のシンプル運用版**の本番設置・納品手順書です。
-*(旧版の署名URL・暗号化通知・ローカル復号・個別HTML生成・受注管理台帳GASは必須手順から外し、裏ツール/アーカイブへ整理しています。)*
+本番設置・納品の作業手順書です。
 
 ## ●定義
 - **依頼様[管理者]**: サイトの依頼主・運営者 (Cloudflare / Resend / ドメイン管理会社 / Google アカウントの所有者)
 - **作業者[弊社]**: 制作・設置代行の担当者 (本手順書の実行者)
 - **お客様[消費者]**: 公開サイトを閲覧し、フォームから問い合わせを行うエンドユーザー
-- **作業者共通アカウント**: `higash2026@gmail.com` (Google / Cloudflare `Account ID: d7bfaccd48922c8c46ec33f91c4dfaf6` / Bitwarden / BOOTH窓口メール)
+- **作業者[弊社]アカウント**: `higash2026@gmail.com`
+  - Google
+  - Cloudflare`Account ID: d7bfaccd48922c8c46ec33f91c4dfaf6`
+  - Bitwarden
+  - BOOTH窓口メール
 
 ---
 
 ## 1. 提供プラン・販売チャネル・技術選定
 
 ### 1-1. 提供プラン (実質2択 / 単価優先)
-- **商品名 / タイトル**: `月額0円サイト構築します(HTML持込OK / ゼロから制作の丸投げ可)`
+- **商品名 / タイトル**: `月額0円サイト構築します(HTML持込OK／ゼロから制作の丸投げ可)`
 - **価格 (税込)**:
   - **本体 (主軸)**: HTML持込・月額0円サイト構築代行 — **68,000円**
     - 表向きは静的HTML一式の持ち込み前提。既存サイトURLからの移行は相談された時だけ裏対応。
   - **有料オプション (1個のみ)**: ゼロからLP制作丸投げ — **+30,000円** (計 **98,000円**)
 - **誠実開示 (出品文・事前案内で必須)**:
   - `*.pages.dev` サブドメイン利用時は完全0円だが、独自ドメイン利用時の取得・更新実費 (年1,500〜2,000円程度) は依頼様負担。
-  - 無料枠上限: Resend 月3,000通 / 1日100通、Cloudflare Pages ビルド月500回。
+  - 無料枠上限: Resend 月3,000通 / 1日100通、サイトの更新・公開回数: 月500回まで無料 (閲覧数・アクセス数は無制限無料)。
 
-### 1-2. 販売チャネル (3チャネル)
+### 1-2. 販売チャネル (4チャネル)
 | チャネル | 受注者手数料 | 手取り目安 (68,000 / 98,000) | 役割・主なルール |
 | :--- | :--- | :---: | :--- |
 | **ココナラ** (開設済) | 一律 22% (税込) | 53,040円 / 76,440円 | 検索流入① (個人事業主・小規模店舗向け)。トークルーム完結・外部URL誘導NG・ZIP添付100MB迄可 |
 | **ランサーズ (パッケージ)** (未開設) | 一律 19.8% (税込) *(2026/12改定)* | 54,536円 / 78,596円 | 検索流入② (法人・中堅寄り)。仮払い完了確認まで着工NG・メッセージ添付100MB迄可・NDAマーク活用可 |
 | **BOOTH** (開設済) | 5.6% + 45円 *(2025/10改定)* | 64,147円 / 92,467円 | ブログ・SNS経由の低手数料直販窓口。メッセージZIP添付不可のため、自動DL固定ファイル `はじめに.txt` からメール1通で受取 |
+| **自社サイト** (未開設) | 0 | 58,000円 / 88,000円 | ブログ・SNS経由・Google検索。あとから検討する |
 
 ### 1-3. 標準技術構成 (Resend 1本統一) と GAS 裏対応の切り分け
-| ドメイン | お客様[消費者]へのサンクス自動返信 | 採用する仕組み | 扱い |
-| :--- | :---: | :--- | :---: |
-| **独自ドメインあり** (`example.com`) | 不要 | **Resend のみ** (GAS不要) | 標準 |
-| **独自ドメインあり** (`example.com`) | 必要 | **Resend のみ** (`RESEND_FROM_EMAIL` + `ENABLE_AUTOREPLY=true` / GAS不要) | 標準 |
-| **`*.pages.dev`** (独自ドメインなし) | 不要 | **Resend のみ** (`onboarding@resend.dev` / 管理者通知のみ) | 標準 |
-| **`*.pages.dev`** (独自ドメインなし) | 必要 | **GAS が必要** (Resend不要 / 依頼様Google承認操作3分前提 / 1日実質50件) | **裏対応 (付録A)** |
+|No| ドメイン | お客様[消費者]へのサンクス自動返信 | 採用する仕組み | 扱い |
+|---| :--- | :---: | :--- | :---: |
+|1| **独自ドメインあり** (`example.com`) | 不要 | **Resend のみ** (GAS不要) | 標準 |
+|2| **独自ドメインあり** (`example.com`) | 必要 | **Resend のみ** (`RESEND_FROM_EMAIL` + `ENABLE_AUTOREPLY=true` / GAS不要) | 標準 |
+|3| **`*.pages.dev`** (独自ドメインなし) | 不要 | **Resend のみ** (`onboarding@resend.dev` / 管理者通知のみ) | 標準 |
+|4| **`*.pages.dev`** (独自ドメインなし) | 必要 | **GAS が必要** (Resend不要 / 依頼様Google承認操作3分前提 / 1日実質50件) | **裏対応 (付録A)** |
 
 - 独自ドメインの有無に関わらず「問い合わせを Google スプレッドシートに自動記録したい」と希望された場合も、**裏対応 (付録A: GAS構成)** で対応する。
 
 ---
 
-## 2. 全体業務フロー
+## 2. 購入〜Cloudflare着手までフロー
+
+### 2-1. 依頼様[管理者]の事前作業(2点)
+1. **Cloudflare 新規登録 + メンバー招待**
+   - [Cloudflare](https://dash.cloudflare.com/) へアカウント登録 (**Googleログイン可**) し、`アカウントを管理 → 設定 → Access management → Account members` から **`higash2026@gmail.com`** を **`Administrator`** (最小必要権限) で招待する。
+2. **Resend 新規登録 + メンバー招待**
+   - [Resend](https://resend.com/) へアカウント登録 (**Googleログイン可**) し、`Settings → Team → Invite` から **`higash2026@gmail.com`** をメンバー招待 (`Admin` または `Member`) する。
+   - *(注)* 新規Gmail作成→引き渡し方式は、GoogleのSMS番号回数上限・別IPログインブロックリスクが高いため不採用とする。
+
+### 2-2. 購入時に一括回収する必須4項目
+1. **お問合せ通知先メールアドレス**(Resend 登録アドレスと同一 / パスワード共有不要)
+2. **独自ドメイン(希望時のみ)**: ドメイン名 + ドメイン管理会社のログインID / 仮パスワード *(納品後に本PWへ変更必須)*
+3. (2じゃないときのみ)**希望サイト英語名** (`https://<サイト英語名>.pages.dev` 用 / 英小文字・数字・`-` / 例: `tanaka-salon-lp`)
+4. **持ち込みHTML一式 (ZIP)** *(※Option「ゼロから制作」の場合は原稿・画像・参考URL)*
+
+*(※簡易図解が必要な場合のみ、[src/client-guide/](./src/client-guide/) の画像15枚から書き出したPDFを添付して案内する。)*
+
+### 2-3. 販売チャネル別の購入〜Cloudflare着手フロー
+
+#### 2-3-1. ココナラ (トークルーム完結)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client as 依頼様[管理者]
+    participant CC as ココナラ (トークルーム)
+    participant Op as 作業者[弊社]
+    participant Prod as Cloudflare / Resend
+
+    Client->>CC: 商品購入 (「購入にあたってのお願い」確認)
+    CC-->>Client: 購入時自動メッセージ表示 (事前作業2点 + 必須4項目テンプレ)
+    Client->>Prod: Cloudflare新規登録 (Googleログイン可) + higash2026@gmail.com を をメンバー招待
+    Client->>Prod: Resend新規登録 (Googleログイン可) + higash2026@gmail.com をメンバー招待
+    Client->>CC: 必須4項目 + HTML ZIP (100MB迄) を送信
+    CC->>Op: 送信
+    Prod->>Op: Cloudflare / Resend 招待
+    Op->>Prod: Cloudflare / Resend 招待を承認
+    Op->>Op: Bitwarden案件フォルダへ案件情報 (独自ドメイン時はドメイン管理会社仮PW等) を一時保管
+    Note over Op,Prod: Cloudflare着手! (手順 4-1 へ)
+```
+
+- 「購入にあたってのお願い」に事前作業2点・必須4項目を記載しておき、購入後のトークルーム内で ZIP (100MB迄) と合わせて受け取る。
+- **禁止事項**: 外部URL誘導・Googleフォーム誘導・メール誘導は一切行わない。
+- 通知メールに本文の一部が載る仕様が気になる場合は、独自ドメイン利用時の仮PW (ドメイン管理会社) を「メモのスクショ画像」で添付してもらう案内を添える。
+
+#### 2-3-2. ランサーズ (パッケージ / メッセージボード完結)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client as 依頼様[管理者]
+    participant LC as ランサーズ (メッセージボード)
+    participant Op as 作業者[弊社]
+    participant Prod as Cloudflare / Resend
+
+    Client->>LC: パッケージ相談
+    Op->>LC: 見積もり・納期回答
+    Client->>LC: 注文・仮払い完了
+    Note over LC,Op: ★仮払い完了確認までPW受取・着工NG
+    Op->>LC: 初回定型メッセージ1通を送付 (事前作業2点 + 必須4項目テンプレ)
+    Client->>Prod: Cloudflare新規登録 (Googleログイン可) + higash2026@gmail.com を Administrator 招待
+    Client->>Prod: Resend新規登録 (Googleログイン可) + higash2026@gmail.com をメンバー招待
+    Client->>LC: 必須4項目 + HTML ZIP (100MB迄) を送信
+    Op->>LC: 内容確認
+    Op->>Prod: Cloudflare / Resend 招待を承認
+    Op->>Op: Bitwarden案件フォルダへ案件情報 (独自ドメイン時はドメイン管理会社仮PW等) を一時保管
+    Note over Op,Prod: Cloudflare着手! (手順 4-1 へ)
+```
+
+- 見積もり相談 → 回答 → **「仮払い完了」を必ず確認してから** 初回定型メッセージ (事前作業2点 + 必須4項目) を送付し、メッセージボードで ZIP (100MB迄) と合わせて受け取る。
+- **仮払い完了前は絶対にパスワード受取・着工をしない。** 法人顧客には必要に応じて NDA マークを活用する。
+
+#### 2-3-3. BOOTH (自動DL `はじめに.txt` → メール1通完結)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client as 依頼様[管理者]
+    participant BT as BOOTH
+    participant Op as 作業者[弊社] (higash2026@gmail.com)
+    participant Prod as Cloudflare / Resend
+
+    Client->>BT: バリエーション選択して購入 (即時決済)
+    BT-->>Client: 固定ファイル「はじめに.txt」を自動DL表示
+    Note over Client: 事前作業2点・必須4項目・送付先メールを確認
+    Client->>Prod: Cloudflare新規登録 (Googleログイン可) + higash2026@gmail.com を Administrator 招待
+    Client->>Prod: Resend新規登録 (Googleログイン可) + higash2026@gmail.com をメンバー招待
+    Client->>Op: メール1通で「BOOTH注文番号 + 必須4項目 + HTML ZIP添付」を送信
+    Op->>Client: 受付確認メール返信
+    Op->>Prod: Cloudflare / Resend 招待を承認
+    Op->>Op: Bitwarden案件フォルダへ案件情報 (独自ドメイン時はドメイン管理会社仮PW等) を一時保管
+    Note over Op,Prod: Cloudflare着手! (手順 3 へ)
+```
+
+- BOOTH のメッセージ機能は **ZIP添付不可 (画像4枚迄)** のため、商品ファイルに固定の `はじめに.txt` (事前作業2点・必須4項目・送付先 `higash2026@gmail.com` を記載) を登録する。
+- 依頼様から **`higash2026@gmail.com` 宛のメール1通** で「BOOTH注文番号 + 必須4項目 + HTML ZIP添付」を受領する。
+- 商品説明欄に「即時決済のためキャンセル条件・納期目安・納品後のパスワード変更必須」を明記する。
+
+#### 2-3-4. 自社サイト (あとから検討)
+*(未開設 / あとから検討する)*
+
+### 2-4. Bitwarden 一時保管ルール
+作業中に預かった仮パスワードやAPIキーは、Bitwarden (`higash2026@gmail.com`) で案件単位に分離管理し、納品後にフォルダごと完全削除する。
+- **作業者[弊社]系情報**: Bitwarden 直下に保管
+- **依頼様[管理者]系情報**: 案件フォルダ (例: `CC-20261221-tanaka` / `LC-...` / `BT-...`) を作成して、発行した `RESEND_API_KEY` および独自ドメイン利用時のドメイン管理会社ログインID・仮PWを保管
+
+---
+
+## 3. 本番構築・公開手順
+
+### 3-1. 業務フロー
 
 ```mermaid
 sequenceDiagram
@@ -52,79 +166,50 @@ sequenceDiagram
     participant Op as 作業者[弊社] (PC + Bitwarden)
     participant Prod as 本番環境 (CF / Resend / ドメイン)
 
-    Note over Client,Op: Step 1: 購入・必須4項目一括回収 (ランサーズは仮払い完了後)
-    Client->>PF: 購入 (本体68,000円 / +Option 30,000円)
-    PF-->>Client: 初回案内 (事前作業2点 + 必須4項目テンプレ / BOOTHははじめに.txt)
-    Client->>Prod: Cloudflare新規登録 + higash2026@gmail.com を Administrator 招待
-    Client->>Prod: Resend新規登録 (メール + 仮パスワード)
-    Client->>PF: 必須4項目 + HTML ZIP (Option時は原稿・画像) を1回で送信
-    Note right of PF: ※BOOTHは higash2026@gmail.com へメール1通で送信
+    Note over Client,Op: 2. 購入〜Cloudflare着手まで(購入・必須4項目一括回収(ランサーズは仮払い完了後))
 
-    Note over Op,Prod: Step 2: Cloudflare着手・Bitwarden一時保管
-    Op->>Prod: Cloudflare招待を承認
-    Op->>Op: Bitwarden案件フォルダに Resend/ドメイン仮PW等 を一時保存
+    Note over Op,Prod: 3 本番構築・公開・通電確認
     opt Option (ゼロからLP制作) の場合のみ
         Op->>PF: LP制作 → 仮プレビュー確認 → 修正反映
     end
-
-    Note over Op,Prod: Step 3: 本番構築・公開・通電確認 (標準Resend構成)
-    Op->>Prod: Resendへ仮PWログイン → APIキー (Sending access) 発行
+    Op->>Op: 案件ローカルフォルダ準備 (public/ + functions/)
+    Op->>Prod: Resend (招待先チーム) へ切替 → APIキー (Sending access) 発行
     opt 独自ドメインありの場合
         Op->>Prod: Resend Domains登録 + ドメイン管理会社DNS設定 + Verify
     end
     Op->>Prod: wrangler pages deploy + Turnstile作成 + 環境変数登録 + 再デプロイ
     Op->>Prod: 本番URLでテスト送信・通知 (独自ドメイン時は自動返信も) 確認
 
-    Note over Client,Op: Step 4: 納品・後片付け
-    Op->>PF: 完成URL + 納品ZIP + 完了後お願い2点を送付
-    Client->>Prod: Cloudflareから作業者メンバーを削除
-    Client->>Prod: Resend (およびドメイン管理会社) の仮PWを本PWへ変更
+    Note over Client,Op: 4: 納品・後片付け
+    Op->>PF: 完成URL + 納品ZIP + 完了後お願いを送付
+    Client->>Prod: Cloudflare / Resend から作業者メンバーを削除
+    opt 独自ドメインありの場合
+        Client->>Prod: ドメイン管理会社の仮PWを本PWへ変更
+    end
     Op->>Op: Bitwarden案件フォルダを削除して取引完了
 ```
 
----
+### 3-2. 案件ローカルフォルダの準備 (ローカルPC)
+- **GitHub ではなく、作業者[弊社]の Windows PC 上に案件ごとに作成するローカル作業フォルダ** です (顧客データのため GitHub には上げません)。
+- `wrangler pages deploy public` を実行した際、`wrangler` が **同じ階層にある `functions/` を自動検出して問い合わせ API (`/api/contact`) も一緒に公開する** 仕組みのため、以下の並びで準備します:
+  ```text
+  <案件のローカルプロジェクトフォルダ> (例: D:\temp\tanaka-salon-lp\)
+  ├── public/                ← 公開するサイト本体 (持ち込みHTML一式 + form.js)
+  │   ├── index.html
+  │   ├── CSS・画像など
+  │   └── form.js            ← poc/public/form.js(from github)
+  └── functions/             ← お問い合わせ送信の裏方API (そのまま使い回し)
+      └── api/
+          └── contact.js     ← poc/functions/api/contact.js(from github)
+  ```
+- **準備手順**:
+  1. 作業者 PC 上に案件フォルダ (例: `D:\temp\<プロジェクト名>\`) 、直下に `public/`・`functions/api/` を新規作成する。
+  2. githubから [`./poc/functions/api/contact.js`](./poc/functions/api/contact.js) を `functions/api/` へ、[`./poc/public/form.js`](./poc/public/form.js) を `public/` へコピーする。
+  3. `public/` に依頼様[管理者]の持ち込み HTML 一式 (または Option で制作した LP 一式) を配置し、問い合わせフォームへ `form.js` と Turnstile の設置枠を組み込む (`data-sitekey` は手順 3-5 発行後に反映)。
+  4. そのまま手順 3-3〜3-6 へ進む (手順 5-1 の納品 ZIP 作成時もこのフォルダを使用する)。
 
-## 3. 購入〜Cloudflare着手まで (チャネル別受取 & Bitwarden一時保管)
-
-### 3-1. 依頼様[管理者]の事前作業 (2点のみ)
-1. **Cloudflare 新規登録 + メンバー招待**
-   - [Cloudflare](https://dash.cloudflare.com/) へ登録し、`アカウントを管理 → 設定 → Access management → Account members` から **`higash2026@gmail.com`** を **`Administrator`** (最小必要権限) で招待する。
-2. **Resend 新規登録 (メール + 仮パスワード)**
-   - [Resend](https://resend.com/) へ **Googleログイン(SSO)ではなく「メール + 仮パスワード」** で登録する (既存アカウント利用時は一時的な仮PWへ変更してもらう)。
-   - *(注)* 新規Gmail作成→引き渡し方式は、GoogleのSMS番号回数上限・別IPログインブロックリスクが高いため不採用とする。
-
-### 3-2. 購入時に一括回収する必須4項目
-1. **Resend ログインID (メールアドレス＝通知先と兼用) と仮パスワード**
-2. **希望サイト英語名** (`https://<サイト英語名>.pages.dev` 用 / 英小文字・数字・`-` / 例: `tanaka-salon-lp`)
-3. **持ち込みHTML一式 (ZIP)** *(※Option「ゼロから制作」の場合は原稿・画像・参考URL)*
-4. **独自ドメイン希望時のみ**: ドメイン名 + ドメイン管理会社のログインID / 仮パスワード
-
-*(※簡易図解が必要な場合のみ、[src/client-guide/](./src/client-guide/) の画像15枚から書き出したPDFを添付して案内する。)*
-
-### 3-3. チャネル別 受取手順
-- **ココナラ (トークルーム完結)**:
-  - 「購入にあたってのお願い」に事前作業2点・必須4項目を記載しておき、購入後のトークルーム内で ZIP と合わせて受け取る。
-  - **禁止事項**: 外部URL誘導・Googleフォーム誘導・メール誘導は一切行わない。
-  - 通知メールに本文の一部が載る仕様が気になる場合は、仮PWを「メモのスクショ画像」で添付してもらう案内を添える。
-- **ランサーズ パッケージ (メッセージボード完結)**:
-  - 見積もり相談 → 回答 → **「仮払い完了」を必ず確認してから** 初回定型メッセージ (事前作業2点 + 必須4項目) を送付し、メッセージボードで ZIP と合わせて受け取る。
-  - 仮払い完了前は絶対にパスワード受取・着工をしない。法人顧客には必要に応じて NDA マークを活用する。
-- **BOOTH (自動DL `はじめに.txt` → メール1通完結)**:
-  - BOOTH のメッセージ機能は **ZIP添付不可 (画像4枚迄)** のため、商品ファイルに固定の `はじめに.txt` (事前作業2点・必須4項目・送付先 `higash2026@gmail.com` を記載) を登録する。
-  - 依頼様から **`higash2026@gmail.com` 宛のメール1通** で「BOOTH注文番号 + 必須4項目 + HTML ZIP添付」を受領する。
-  - 商品説明欄に「即時決済のためキャンセル条件・納期目安・納品後のパスワード変更必須」を明記する。
-
-### 3-4. Bitwarden 一時保管ルール
-作業中に預かった仮パスワードやAPIキーは、Bitwarden (`higash2026@gmail.com`) で案件単位に分離管理し、納品後にフォルダごと完全削除する。
-- **作業者[弊社]系情報**: Bitwarden 直下に保管
-- **依頼様[管理者]系情報**: 案件フォルダ (例: `CC-20261221-tanaka` / `LC-...` / `BT-...`) を作成して、ログインID・仮PW・発行した `RESEND_API_KEY` を保管
-
----
-
-## 4. 本番構築・公開手順 (標準: Cloudflare Pages + Turnstile + Resend)
-
-### 4-1. Resend APIキー発行 (独自ドメイン時は DNS 認証も実施)
-1. 依頼様から預かったメール + 仮パスワードで [Resend](https://resend.com/) へログインする *(別PC認証コードが届いた場合は1回だけ転送してもらう)*。
+### 3-3. Resend APIキー発行 (独自ドメイン時は DNS 認証も実施)
+1. 作業者アカウント (`higash2026@gmail.com`) で [Resend](https://resend.com/) へログインし、招待承認済みの依頼様チームへ切り替える。
 2. **(独自ドメインありの場合のみ)**:
    - 左メニュー `Domains` で独自ドメインを追加し、表示された DNS レコード (TXT / MX / CNAME) をドメイン管理会社の管理画面 (仮PWでログイン) へ登録する。
    - Resend 側で **`Verify`** を押し、認証完了 (`Verified`) を確認する。
@@ -132,43 +217,53 @@ sequenceDiagram
    - 権限: **`Sending access`** (送信専用 / 最小権限)
    - 発行された `re_xxxxxxxx...` をコピーし、Bitwarden の案件フォルダへ一時保存する。
 
-### 4-2. Cloudflare Pages 初回公開 (`wrangler` 必須)
+### 3-4. Cloudflare Pages 初回公開 (`wrangler` 必須)
 1. Windows PowerShell を開き、作業者アカウントで認証済みであること・招待された依頼様の `Account ID` が見えていることを確認する *(PowerShell は作業完了まで閉じない)*:
    ```powershell
    npx.cmd wrangler whoami
+   > ┌────────────────────────────────┬──────────────────────────────────┐
+   > │ Account Name                   │ Account ID                       │
+   > ├────────────────────────────────┼──────────────────────────────────┤
+   > │ 依頼様[管理者]@xx.com's Account │ d7bfaccd48922c8c46ec33f91c4dfaf6 │
+   > └────────────────────────────────┴──────────────────────────────────┘
    ```
    - `Account Name` が依頼様[管理者]のメールアドレスになっている行の 32 桁 `Account ID` をコピーしてセットする:
    ```powershell
    $env:CLOUDFLARE_ACCOUNT_ID = "<コピーしたAccount ID>"
    ```
-2. 案件フォルダ (`public/` と `functions/` が並んでいるフォルダ) へ移動して初回デプロイする:
+2. 手順 3-2 で作成した案件フォルダ (`public/` と `functions/` が並んでいるフォルダ) へ移動して初回デプロイする:
    ```powershell
    cd "<案件のローカルプロジェクトフォルダパス>"
    npx.cmd wrangler pages project list
-   npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト名>" --branch=main
+   > ┌───────────────────┬─────────────────────────────┬──────────────┬───────────────┐
+   > │ Project Name      │ Project Domains             │ Git Provider │ Last Modified │
+   > ├───────────────────┼─────────────────────────────┼──────────────┼───────────────┤
+   > │ kito2718-lp-guide │ kito2718-lp-guide.pages.dev │ No           │ 9 hours ago   │
+   > └───────────────────┴─────────────────────────────┴──────────────┴───────────────┘
+   npx.cmd wrangler pages deploy public --project-name="<プロジェクト名>" --branch=main
    ```
    - 初回は `? The project you specified does not exist ...` と出るため **`> Create a new project`** を選択し、本番ブランチ名は `main` のまま Enter を押す。
-   - 表示された `https://<案件プロジェクト名>.pages.dev` がブラウザで開くことを確認する。
+   - 表示された `https://<プロジェクト名>.pages.dev` がブラウザで開くことを確認する。
    - *(独自ドメインありの場合)* Cloudflare ダッシュボードの対象 Pages プロジェクト → `カスタム ドメイン` でドメインを接続する。
 
 > **❌ 絶対NGトラップ**: [Cloudflare ダッシュボード](https://dash.cloudflare.com/) の `Workers & Pages` 右上にある青いボタン **「デプロイを作成する」** からフォルダを手動アップロードしてはいけません。
 > - **どうなるか**: ブラウザアップロードは静的ファイル専用となり、`functions/` (バックエンドAPI) が無効化されます。HTML 自体は表示されますが、フォーム送信時だけ `404 / 405` エラーになって動かなくなります。
 > - **リカバリ手段**: 上記の **`npx.cmd wrangler pages deploy ...` コマンドを PowerShell から再実行** すれば数秒で上書き復旧できます (またはダッシュボードの `デプロイ` 履歴から直前の成功デプロイをロールバックします)。
 
-### 4-3. Turnstile (無料スパム対策) の設定
+### 3-5. Turnstile (無料スパム対策) の設定
 1. [Cloudflare ダッシュボード](https://dash.cloudflare.com/) 左上が依頼様アカウントになっていることを確認し、左メニュー **`Turnstile`** を開く。
 2. 画面右上の白いボタン **「ウィジェットを手動で追加」** をクリックする。
    > **⚠️ 2026年UI注意点**: 大きく目立つ青いボタン **「Spin でセットアップ」** は AI コーディングエージェント自動連携用の別機能なので押しません。必ず白い **「ウィジェットを手動で追加」** を選びます。
    > **リカバリ手段**: 万が一「Spin でセットアップ」を押してしまっても設定は壊れません。ブラウザの「戻る」または左メニュー **`Turnstile`** を押し直し、白い **「ウィジェットを手動で追加」** を選び直せば復旧できます。
 3. 以下を入力して作成する:
    - **ウィジェット名**: 分かりやすい識別名 (CLI 実行時は英数字推奨 / 例: `tanaka-salon-lp-turnstile`)
-   - **ホスト名**: `<案件プロジェクト名>.pages.dev` *(独自ドメイン使用時はそれも追加)*
+   - **ホスト名**: `<プロジェクト名>.pages.dev` *(独自ドメイン使用時はそれも追加)*
    - **ウィジェットモード**: `Managed` (管理対象 / 推奨)
 4. 発行された 2 つのキーを控える:
    - **`Site Key`** (公開鍵): `public/index.html` の `data-sitekey="..."` に設定する。
-   - **`Secret Key`** (秘密鍵): 次の「4-4. 環境変数の設定」へ貼り付ける。
+   - **`Secret Key`** (秘密鍵): 次の「3-6. Cloudflare 環境変数の設定」へ貼り付ける。
 
-### 4-4. Cloudflare 環境変数の設定 & 再デプロイ & 通電確認
+### 3-6. Cloudflare 環境変数の設定 & 再デプロイ & 通電確認
 実際のフォーム処理スクリプト [`./poc/functions/api/contact.js`](./poc/functions/api/contact.js) が参照する環境変数名に正確に合わせて登録する。
 
 1. [Cloudflare ダッシュボード](https://dash.cloudflare.com/) (`Workers & Pages` → 対象プロジェクト → **`設定`** タブ → **`変数とシークレット`** / `プロダクション`) を開く。
@@ -177,8 +272,8 @@ sequenceDiagram
 | 変数名 | タイプ選択 | 設定値 | 備考 |
 | :--- | :---: | :--- | :--- |
 | `NOTIFY_EMAIL` | **`テキスト`** | `<依頼様[管理者]の受信メールアドレス>` | 通知先アドレス |
-| `RESEND_API_KEY` | **`シークレット`** | `re_xxxxxxxx...` | 手順 4-1 で発行したキー。**必ず「シークレット」を選択!** |
-| `TURNSTILE_SECRET_KEY` | **`シークレット`** | `0x4AAAAAAA...` | 手順 4-3 の Secret Key。**必ず「シークレット」を選択!** |
+| `RESEND_API_KEY` | **`シークレット`** | `re_xxxxxxxx...` | 手順 3-3 で発行したキー。**必ず「シークレット」を選択!** |
+| `TURNSTILE_SECRET_KEY` | **`シークレット`** | `0x4AAAAAAA...` | 手順 3-5 の Secret Key。**必ず「シークレット」を選択!** |
 | `RESEND_FROM_EMAIL` *(独自ドメイン時のみ)* | **`テキスト`** | `noreply@独自ドメイン` | Resend `Domains` 認証完了後のみ追加 (省略時は `onboarding@resend.dev`) |
 | `ENABLE_AUTOREPLY` *(独自ドメインで自動返信時のみ)* | **`テキスト`** | `true` | `"true"` 設定かつ `RESEND_FROM_EMAIL` が認証済み独自ドメインの時のみ自動返信実行 |
 
@@ -187,9 +282,9 @@ sequenceDiagram
 3. `public/index.html` の `data-sitekey` を本番 `Site Key` に更新済みであることを確認し、再デプロイする:
    ```powershell
    cd "<案件のローカルプロジェクトフォルダパス>"
-   npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト名>" --branch=main
+   npx.cmd wrangler pages deploy public --project-name="<プロジェクト名>" --branch=main
    ```
-   *(※PowerShell を閉じていた場合は手順 4-2 の `$env:CLOUDFLARE_ACCOUNT_ID = "..."` を再設定する。)*
+   *(※PowerShell を閉じていた場合は手順 3-4 の `$env:CLOUDFLARE_ACCOUNT_ID = "..."` を再設定する。)*
 4. 本番URLを開き、テスト送信して以下を確認する:
    - Turnstile ウィジェットが正常表示・認証され、送信完了表示になること
    - `NOTIFY_EMAIL` 宛に通知メールが届き、`Reply-To` にお客様[消費者]のアドレスが入っていること
@@ -201,11 +296,11 @@ sequenceDiagram
 
 ### 5-1. 納品クロージング手順
 1. 取引経路 (ココナラのトークルーム / ランサーズのメッセージボード / BOOTH はメール) で以下を送付する:
-   - 完成サイトURL (`https://<案件プロジェクト名>.pages.dev` または独自ドメイン)
+   - 完成サイトURL (`https://<プロジェクト名>.pages.dev` または独自ドメイン)
    - 納品用ソースコード一式 (ZIP)
    - **完了後にお願いする 2 点**:
-     1. Cloudflare (`アカウントを管理 → 設定 → Access management → Account members`) から作業者アカウント (`higash2026@gmail.com`) を削除する
-     2. **Resend (および独自ドメイン利用時のドメイン管理会社) の仮パスワードを、必ず本パスワードへ変更する**
+     1. Cloudflare (`アカウントを管理 → 設定 → Access management → Account members`) および Resend (`Settings → Team`) から作業者アカウント (`higash2026@gmail.com`) を削除する
+     2. *(独自ドメイン利用時のみ)* **ドメイン管理会社の仮パスワードを、必ず本パスワードへ変更する**
 2. 依頼様の確認完了後、Bitwarden の案件フォルダ (仮PW・APIキー) を完全削除する。
 
 ### 5-2. 緊急セキュリティ対応 (画面共有やスクショでキーが露出した場合)
@@ -215,7 +310,7 @@ sequenceDiagram
 3. **Cloudflare Pages**: `設定 → 変数とシークレット` で新しいキーを必ず **`シークレット`** として上書き保存 → PowerShell から再デプロイ:
    ```powershell
    cd "<案件のローカルプロジェクトフォルダパス>"
-   npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト名>" --branch=main
+   npx.cmd wrangler pages deploy public --project-name="<プロジェクト名>" --branch=main
    ```
 
 ---
@@ -237,7 +332,7 @@ sequenceDiagram
 ```powershell
 npx.cmd wrangler whoami
 $env:CLOUDFLARE_ACCOUNT_ID = "<コピーしたAccount ID>"
-npx.cmd wrangler turnstile widget create "<案件名>" --domain "<案件プロジェクト名>.pages.dev" --mode managed
+npx.cmd wrangler turnstile widget create "<案件名>" --domain "<プロジェクト名>.pages.dev" --mode managed
 ```
 - **`Site Key`**: 作業者の手元に控える (手順 C で `public/index.html` に設定)。
 - **`Secret Key`**: 原本 `/copy` URL (および GAS設定ガイド) とあわせて依頼様へ送る。
@@ -269,7 +364,7 @@ npx.cmd wrangler turnstile widget create "<案件名>" --domain "<案件プロ�
    cd "<案件のローカルプロジェクトフォルダパス>"
    npx.cmd wrangler whoami
    $env:CLOUDFLARE_ACCOUNT_ID = "<コピーしたAccount ID>"
-   npx.cmd wrangler pages deploy public --project-name="<案件プロジェクト名>" --branch=main
+   npx.cmd wrangler pages deploy public --project-name="<プロジェクト名>" --branch=main
    ```
 3. 本番URLから別メールアドレスで1件テスト送信し、**4点すべて** を確認する:
    1. ブラウザ上で CORS エラーが出ず完了表示になること
