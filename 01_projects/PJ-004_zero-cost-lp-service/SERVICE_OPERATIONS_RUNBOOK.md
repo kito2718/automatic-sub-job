@@ -8,7 +8,7 @@
 - **お客様[消費者]**: 公開サイトを閲覧し、フォームから問い合わせを行うエンドユーザー
 - **作業者[弊社]アカウント**: `higash2026@gmail.com`
   - Google
-  - Cloudflare`Account ID: d7bfaccd48922c8c46ec33f91c4dfaf6`
+  - Cloudflare (`Account ID: d7bfaccd48922c8c46ec33f91c4dfaf6`)
   - Bitwarden
   - BOOTH窓口メール
 
@@ -77,14 +77,14 @@ sequenceDiagram
 
     Client->>CC: 商品購入 (「購入にあたってのお願い」確認)
     CC-->>Client: 購入時自動メッセージ表示 (事前作業2点 + 必須4項目テンプレ)
-    Client->>Prod: Cloudflare新規登録 (Googleログイン可) + higash2026@gmail.com を をメンバー招待
+    Client->>Prod: Cloudflare新規登録 (Googleログイン可) + higash2026@gmail.com を Administrator 招待
     Client->>Prod: Resend新規登録 (Googleログイン可) + higash2026@gmail.com をメンバー招待
     Client->>CC: 必須4項目 + HTML ZIP (100MB迄) を送信
     CC->>Op: 送信
     Prod->>Op: Cloudflare / Resend 招待
     Op->>Prod: Cloudflare / Resend 招待を承認
     Op->>Op: Bitwarden案件フォルダへ案件情報 (独自ドメイン時はドメイン管理会社仮PW等) を一時保管
-    Note over Op,Prod: Cloudflare着手! (手順 4-1 へ)
+    Note over Op,Prod: Cloudflare着手! (手順 3 へ)
 ```
 
 - 「購入にあたってのお願い」に事前作業2点・必須4項目を記載しておき、購入後のトークルーム内で ZIP (100MB迄) と合わせて受け取る。
@@ -109,10 +109,11 @@ sequenceDiagram
     Client->>Prod: Cloudflare新規登録 (Googleログイン可) + higash2026@gmail.com を Administrator 招待
     Client->>Prod: Resend新規登録 (Googleログイン可) + higash2026@gmail.com をメンバー招待
     Client->>LC: 必須4項目 + HTML ZIP (100MB迄) を送信
-    Op->>LC: 内容確認
+    LC->>Op: 送信
+    Prod->>Op: Cloudflare / Resend 招待
     Op->>Prod: Cloudflare / Resend 招待を承認
     Op->>Op: Bitwarden案件フォルダへ案件情報 (独自ドメイン時はドメイン管理会社仮PW等) を一時保管
-    Note over Op,Prod: Cloudflare着手! (手順 4-1 へ)
+    Note over Op,Prod: Cloudflare着手! (手順 3 へ)
 ```
 
 - 見積もり相談 → 回答 → **「仮払い完了」を必ず確認してから** 初回定型メッセージ (事前作業2点 + 必須4項目) を送付し、メッセージボードで ZIP (100MB迄) と合わせて受け取る。
@@ -203,13 +204,14 @@ sequenceDiagram
           └── contact.js     ← poc/functions/api/contact.js(from github)
   ```
 - **準備手順**:
-  1. 作業者 PC 上に案件フォルダ (例: `D:\temp\<プロジェクト名>\`) 、直下に `public/`・`functions/api/` を新規作成する。
-  2. githubから [`./poc/functions/api/contact.js`](./poc/functions/api/contact.js) を `functions/api/` へ、[`./poc/public/form.js`](./poc/public/form.js) を `public/` へコピーする。
+  1. 作業者 PC 上に案件フォルダ (例: `D:\temp\<プロジェクト名>\`) と、その直下に `public/`・`functions/api/` を新規作成する。
+  2. GitHub (`kito2718/automatic-sub-job`) から [`./poc/functions/api/contact.js`](./poc/functions/api/contact.js) を `functions/api/` へ、[`./poc/public/form.js`](./poc/public/form.js) を `public/` へコピーする。
   3. `public/` に依頼様[管理者]の持ち込み HTML 一式 (または Option で制作した LP 一式) を配置し、問い合わせフォームへ `form.js` と Turnstile の設置枠を組み込む (`data-sitekey` は手順 3-5 発行後に反映)。
-  4. そのまま手順 3-3〜3-6 へ進む (手順 5-1 の納品 ZIP 作成時もこのフォルダを使用する)。
+  4. そのまま手順 3-3〜3-6 へ進む (手順 3-6 完了後、手順 4-1 の納品 ZIP 作成時もこのフォルダを使用する)。
 
 ### 3-3. Resend APIキー発行 (独自ドメイン時は DNS 認証も実施)
 1. 作業者アカウント (`higash2026@gmail.com`) で [Resend](https://resend.com/) へログインし、招待承認済みの依頼様チームへ切り替える。
+   - *(※2026-12-21 Resend 無料枠でのメンバー招待→Join承認→API Keys 作成→解除を実機確認済。Join 承認後、管理画面への反映まで少し時間がかかる場合あり)*
 2. **(独自ドメインありの場合のみ)**:
    - 左メニュー `Domains` で独自ドメインを追加し、表示された DNS レコード (TXT / MX / CNAME) をドメイン管理会社の管理画面 (仮PWでログイン) へ登録する。
    - Resend 側で **`Verify`** を押し、認証完了 (`Verified`) を確認する。
@@ -243,6 +245,7 @@ sequenceDiagram
    npx.cmd wrangler pages deploy public --project-name="<プロジェクト名>" --branch=main
    ```
    - 初回は `? The project you specified does not exist ...` と出るため **`> Create a new project`** を選択し、本番ブランチ名は `main` のまま Enter を押す。
+   - *(※独自ドメイン利用時はドメイン名由来の英小文字・ハイフン名を作業者側で決めてOK。例: `example-com`)*
    - 表示された `https://<プロジェクト名>.pages.dev` がブラウザで開くことを確認する。
    - *(独自ドメインありの場合)* Cloudflare ダッシュボードの対象 Pages プロジェクト → `カスタム ドメイン` でドメインを接続する。
 
@@ -292,18 +295,18 @@ sequenceDiagram
 
 ---
 
-## 5. 納品・クロージング & 緊急セキュリティ対応
+## 4. 納品・クロージング & 緊急セキュリティ対応
 
-### 5-1. 納品クロージング手順
+### 4-1. 納品クロージング手順
 1. 取引経路 (ココナラのトークルーム / ランサーズのメッセージボード / BOOTH はメール) で以下を送付する:
    - 完成サイトURL (`https://<プロジェクト名>.pages.dev` または独自ドメイン)
    - 納品用ソースコード一式 (ZIP)
    - **完了後にお願いする 2 点**:
      1. Cloudflare (`アカウントを管理 → 設定 → Access management → Account members`) および Resend (`Settings → Team`) から作業者アカウント (`higash2026@gmail.com`) を削除する
      2. *(独自ドメイン利用時のみ)* **ドメイン管理会社の仮パスワードを、必ず本パスワードへ変更する**
-2. 依頼様の確認完了後、Bitwarden の案件フォルダ (仮PW・APIキー) を完全削除する。
+2. 依頼様の確認完了後、Bitwarden の案件フォルダ (仮PW・APIキー) を完全削除する (必要に応じてローカル一時フォルダ `D:\temp\<プロジェクト名>\` も削除)。
 
-### 5-2. 緊急セキュリティ対応 (画面共有やスクショでキーが露出した場合)
+### 4-2. 緊急セキュリティ対応 (画面共有やスクショでキーが露出した場合)
 万が一、作業中に `RESEND_API_KEY` または `TURNSTILE_SECRET_KEY` が平文で見えてしまった場合は、以下でローテーションする:
 1. **Resend**: [Resend API keys](https://resend.com/api-keys) で新キーを作成 → 古いキーを `Delete API key`
 2. **Turnstile**: [Cloudflare ダッシュボード](https://dash.cloudflare.com/) の左メニュー `Turnstile` → 対象ウィジェットで **`Rotate Secret Key`**
