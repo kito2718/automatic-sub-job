@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>かんたん事前準備ガイド (Cloudflare・Resend 招待手順) | kito2718 Lab</title>
+  <style>
+    :root {
+      --ink: #182a2e;
+      --muted: #52666b;
+      --cf: #c25700;
+      --cf-bg: #fff6ee;
+      --cf-border: #f5cda7;
+      --rs: #0f6e5c;
+      --rs-bg: #eef9f6;
+      --rs-border: #b6dfd3;
+      --line: #d9e3e6;
+      --surface: #ffffff;
+      --bg: #f5f7f8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .page {
+      max-width: 820px;
+      margin: 24px auto;
+      background: var(--surface);
+      padding: 28px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .brand {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .summary {
+      background: #f0f5f7;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    .invite-box {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #9ab0b8;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    section {
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      break-inside: avoid;
+    }
+    .sec-cf { background: var(--cf-bg); border-color: var(--cf-border); }
+    .sec-rs { background: var(--rs-bg); border-color: var(--rs-border); }
+    .sec-end { background: #f8fafb; border-color: var(--line); }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .sec-cf h2 { color: var(--cf); }
+    .sec-rs h2 { color: var(--rs); }
+    ol {
+      margin: 0 0 12px 20px;
+      padding: 0;
+    }
+    li { margin-bottom: 4px; }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .shot {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px;
+    }
+    .shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .shot figcaption {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      text-align: center;
+    }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+    .no-print {
+      text-align: right;
+      margin-bottom: 12px;
+    }
+    .print-btn {
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      margin-top: 16px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .page { margin: 0; border: 0; padding: 8px 12px; max-width: 100%; }
+      .no-print { display: none; }
+      section { padding: 12px 14px; margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="no-print">
+      <button class="print-btn" onclick="window.print()">PDFとして保存 / 印刷</button>
+    </div>
+
+    <header>
+      <h1>かんたん事前準備ガイド (所要 約5分)</h1>
+      <span class="brand">kito2718 Lab｜月額0円サイト構築代行</span>
+    </header>
+
+    <div class="summary">
+      <strong>パスワード共有は不要です。</strong> どちらも <strong>「Googleでログイン」</strong> で無料登録でき、下のメールアドレスをメンバー招待していただくだけで着工できます。<br>
+      招待先メールアドレス: <span class="invite-box">higash2026@gmail.com</span>
+    </div>
+
+    <section class="sec-cf">
+      <h2>Step 1. Cloudflare 無料登録 + メンバー招待</h2>
+      <ol>
+        <li><strong>https://dash.cloudflare.com/</strong> を開き、無料登録します (Googleログイン可)。</li>
+        <li>登録メールの確認リンクをクリックしてダッシュボードを開きます。</li>
+        <li>左メニュー「<strong>アカウントを管理 → 設定 → Access management → Account members</strong>」→「<strong>Invite</strong>」を押します。</li>
+        <li>招待先に <span class="invite-box">higash2026@gmail.com</span> を入力し、権限で <strong>Administrator</strong> のみを選択して送信します。</li>
+      </ol>
+      <div class="shot-grid">
+        <figure class="shot">
+          <img src="../src/client-guide/images/01_cloudflare_signup.png" alt="Cloudflare 無料登録画面">
+          <figcaption>1. Cloudflare 無料登録</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../src/client-guide/images/02_cloudflare_members_menu.png" alt="Account members メニュー">
+          <figcaption>2. Account members を開く</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../src/client-guide/images/04_cloudflare_invite_email.png" alt="招待メールアドレス入力">
+          <figcaption>3. higash2026@gmail.com を入力</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../src/client-guide/images/05_cloudflare_admin_only.png" alt="Administrator権限選択">
+          <figcaption>4. Administrator のみ選択して送信</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec-rs">
+      <h2>Step 2. Resend 無料登録 + メンバー招待</h2>
+      <ol>
+        <li><strong>https://resend.com/</strong> を開き、無料登録します (Googleログイン可)。</li>
+        <li>ダッシュボード左下の「<strong>Settings → Team → Invite</strong>」をクリックします。</li>
+        <li>招待先に <span class="invite-box">higash2026@gmail.com</span> を入力し、Role を <strong>Admin</strong> または <strong>Member</strong> にして送信します。</li>
+      </ol>
+      <div class="shot-grid">
+        <figure class="shot">
+          <img src="../src/client-guide/images/06_resend_signup.png" alt="Resend 無料登録画面">
+          <figcaption>1. Resend 無料登録 (Googleログイン可)</figcaption>
+        </figure>
+        <figure class="shot" style="display:flex;align-items:center;justify-content:center;padding:16px;text-align:left;">
+          <div>
+            <strong>APIキー発行やDNS設定は不要です</strong>
+            <p class="note" style="margin-top:6px;">
+              メンバー招待さえしていただければ、APIキー発行や独自ドメイン認証はすべて作業者側で代行します。<br>
+              トークルームへは「Resend登録メールアドレス (=通知先)」だけお知らせください。
+            </p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec-end">
+      <h2>Step 3. 納品完了後の後片付け (作業が終わってから実施)</h2>
+      <ol>
+        <li><strong>Cloudflare</strong>: 「Account members」で <span class="invite-box">higash2026@gmail.com</span> の右端「...」からメンバーを削除します。</li>
+        <li><strong>Resend</strong>: 「Settings → Team」で <span class="invite-box">higash2026@gmail.com</span> の右端「...」からメンバーを削除します。</li>
+        <li><strong>(独自ドメイン利用時のみ)</strong> ドメイン管理会社へ一時共有した仮パスワードを、必ず本パスワードへ変更してください。</li>
+      </ol>
+      <div class="shot-grid" style="grid-template-columns: 1fr; max-width: 420px;">
+        <figure class="shot">
+          <img src="../src/client-guide/images/09_cloudflare_remove_member.png" alt="Cloudflare メンバー削除">
+          <figcaption>納品後のメンバー削除画面イメージ</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      ※ <code>*.pages.dev</code> 利用時は月額0円。独自ドメイン利用時はドメイン年額実費 (年1,500〜2,000円程度) がお客様負担となります。<br>
+      ※ 無料枠上限: サイト更新・公開回数 月500回まで無料 (閲覧数無制限無料) / Resend 送信 月3,000通・1日100通まで無料。
+    </footer>
+  </div>
+</body>
+</html>

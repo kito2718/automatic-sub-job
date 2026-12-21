@@ -215,6 +215,7 @@ sequenceDiagram
 2. **(独自ドメインありの場合のみ)**:
    - 左メニュー `Domains` で独自ドメインを追加し、表示された DNS レコード (TXT / MX / CNAME) をドメイン管理会社の管理画面 (仮PWでログイン) へ登録する。
    - Resend 側で **`Verify`** を押し、認証完了 (`Verified`) を確認する。
+   - *(※ぶっつけ本番時の重要注意: 依頼様がその独自ドメインで既にメール受信を使っている場合、既存MXレコードとの衝突を防ぐため Resend `Domains` にはルートドメインではなくサブドメイン 例: `mail.example.com` を登録し、`RESEND_FROM_EMAIL=noreply@mail.example.com` とする。また DNS 反映・SSL 発行に数分〜数時間かかるため余裕を持って実施する)*
 3. 左メニュー `API keys` → **`Create API Key`** をクリックする。
    - 権限: **`Sending access`** (送信専用 / 最小権限)
    - 発行された `re_xxxxxxxx...` をコピーし、Bitwarden の案件フォルダへ一時保存する。

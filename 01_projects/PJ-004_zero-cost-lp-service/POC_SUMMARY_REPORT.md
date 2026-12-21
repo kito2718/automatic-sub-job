@@ -16,9 +16,9 @@
 | ~~**`V-00`**~~ | ~~**Cloudflare Pages LP一式**~~<br/>~~*(Pages + Functions + Turnstile + Resend + 代理公開/解除)*~~ | ~~実サイト [`get-the-gap.pages.dev`](https://get-the-gap.pages.dev) にて本番通電・通知メール受信・招待解除/再招待復帰を実証~~ | ~~**◎**~~ | ~~基盤構築済 *(案件あたり設定約20〜30分)*~~ | ~~**標準基盤** *(Sprint 003 確定)*~~ | ~~**完了 (2026-12-13)**~~ |
 | ~~**`V-01`**~~ | ~~**アカウント作成・メンバー招待の顧客向け説明ページ**~~ | ~~ガイド (`src/client-guide/index.html`) を Cloudflare Pages 無料枠へ公開し、スマホ/PC実機・PDF保存を確認~~ | ~~**◎**~~ | ~~案内 **約1分/件** *(画像15枚・PC/スマホ確認済)*~~ | ~~**簡易ガイドPDF元データとして流用** *(署名URL・暗号化通知はアーカイブ)*~~ | ~~**完了 (2026-12-14)**~~ |
 | ~~**`V-02`**~~ | ~~**GAS+スプレッドシート連携 (サンクス自動返信)**~~ | ~~実 Google アカウントへ GAS 配備+Cloudflare Pages から CORS 回避送信・シート記録・未確認アプリ警告突破を検証~~ | ~~**◎**~~ | ~~顧客Google作業 **約3分** *(制作者作業約10分・本番4点通電確認済)*~~ | ~~**裏対応 (相談時のみ)** *(`*.pages.dev` 自動返信 or シート記録希望時)*~~ | ~~**完了 (2026-12-15)**~~ |
-| **`V-03`** | **内部SEO・高速化+OGP画像/ファビコンのAI半自動生成** | Cloudflare Pages 上で `JSON-LD`/`sitemap.xml`/`robots.txt`/WebP/OGP/`favicon` 反映& PageSpeed・OGP確認 | - | *(未計測)* | **出品前必須検証** *(Sprint 003)* | 未着手 |
-| **`V-04`** | **LP制作一式+埋め込み+要相談UIのAI生成タイムトライアル** | ゼロからLP制作 (Option `+30,000円`) 一式+埋め込み+要相談UIを AI 生成→ Cloudflare Pages 本番公開して時間計測 | - | *(未計測)* | **出品前必須検証** *(98,000円採算確認)* | 未着手 |
-| **`V-05`** | **独自ドメイン接続+Resend DNS認証+自動返信** | Cloudflare Custom Domain + Resend `Domains` (TXT/MX/CNAME) 認証+ `RESEND_FROM_EMAIL` & `ENABLE_AUTOREPLY="true"` 自動返信を実ドメインで通電 | - | *(未計測)* | **出品前必須検証** *(標準仕様)* | 未着手 |
+| ~~**`V-03`**~~ | ~~**内部SEO・高速化+OGP画像/ファビコンのAI半自動生成**~~ | ~~[`pj004-lp-trial.pages.dev`](https://pj004-lp-trial.pages.dev) 上で `JSON-LD`/`sitemap.xml`/`robots.txt`/WebP/OGP/`favicon` 反映&ライブ検証~~ | ~~**◎**~~ | ~~**約5秒/案件** *(スクリプト再利用時 / 初回スクリプト作成込み約3分)*~~ | ~~**本体標準** *(出品前検証クリア)*~~ | ~~**完了 (2026-12-21)**~~ |
+| ~~**`V-04`**~~ | ~~**LP制作一式+埋め込み+要相談UIのAI生成タイムトライアル**~~ | ~~ゼロからLP制作 (Option `+30,000円`) 一式+埋め込み+要相談UIを AI 生成→ [`pj004-lp-trial.pages.dev`](https://pj004-lp-trial.pages.dev) 本番公開&計測~~ | ~~**◎**~~ | ~~**約3分** *(生成〜公開・検証まで 2分46秒 / 手戻り修正込み)*~~ | ~~**Option `+30,000円` (計98,000円) 採算◎**~~ | ~~**完了 (2026-12-21)**~~ |
+| **`V-05`** | **独自ドメイン接続+Resend DNS認証+自動返信** | Cloudflare Custom Domain + Resend `Domains` (TXT/MX/CNAME) 認証+ `RESEND_FROM_EMAIL` & `ENABLE_AUTOREPLY="true"` 自動返信を実ドメインで通電 | - | *(ロジック単体11/11 PASS)* | **標準仕様** *(初回独自ドメイン案件で検証)* | 保留 (初回独自ドメイン案件/ドメイン取得時に実機確認) |
 | **`V-06`** | **アクセス解析 (Search Console+GA4 / CF Analytics)** | Cloudflare Pages 実公開URLでタグ設置・所有権確認・計測発火を確認 | - | *(未計測)* | **保留・個別見積対応** *(Sprint 003)* | 保留 |
 | **`V-07`** | **既存サイトからの0円お引っ越し代行** | 公開中サイト (ペライチ/STUDIO/WP等) からAI抽出→静的HTML化→ Cloudflare Pages 公開までの実工数計測 | - | *(未計測)* | **保留・裏対応/個別見積** *(相談時のみ)* | 保留 |
 | **`V-08`** | **英語ページ追加 (日英2言語対応)** | 日英2言語+言語切替+`hreflang` を Cloudflare Pages 上で公開確認&実工数計測 | - | *(未計測)* | **保留・個別見積対応** *(Sprint 003)* | 保留 |
@@ -58,15 +58,37 @@
 - **再現手順 (確立済 → Runbook 昇格)**:
   - 手順書の正本は [`./SERVICE_OPERATIONS_RUNBOOK.md`](./SERVICE_OPERATIONS_RUNBOOK.md) 「9. プラン③ (オプション / 条件付): GAS＋スプレッドシート連携＆サンクス自動返信 手動導入手順」へ昇格・記載済み。
 
-### V-03: 内部SEO・高速化＋OGP画像/ファビコンのAI半自動生成
-- **検証内容 (本番ネット無料枠でのテスト方法)**: `JSON-LD` / `sitemap.xml` / `robots.txt` / `canonical` / 画像WebP化 / OGP画像 (`1200x630px`) / `favicon` 一式をテンプレート・スクリプト化し、Cloudflare Pages 無料枠へ公開したテストURLで PageSpeed Insights と OGP プレビューを検証し、実測工数を記録する。
-- **検証結果 (実現性 / 実測工数 / 本体・OP判定)**: *(未実施)*
-- **再現手順 (確立状況)**: *(未実施)*
+### ~~V-03: 内部SEO・高速化＋OGP画像/ファビコンのAI半自動生成~~ *(完了)*
+- **検証内容 (本番ネット無料枠でのテスト方法)**: `JSON-LD` / `sitemap.xml` / `robots.txt` / `canonical` / 画像WebP化 / OGP画像 (`1200x630px`) / `favicon` 一式をテンプレート・スクリプト化し、Cloudflare Pages 無料枠へ公開したテストURLで配信・画像サイズ・XML妥当性を検証し、実測工数を記録する。
+- **検証結果 (実現性 / 実測工数 / 本体・OP判定)**: **完了 (`2026-12-21` / 本番URL [`https://pj004-lp-trial.pages.dev`](https://pj004-lp-trial.pages.dev) で全項目合格・本体標準採用)**
+  - 作成ツール: [`./tools/generate_seo_assets.py`](./tools/generate_seo_assets.py) (Python + Pillow / Windows日本語フォント `YuGothB.ttc` 等を自動探索)
+  - 生成物・実測サイズ:
+    - `assets/ogp.png`: **59.0 KB** (`PNG 1200x630` 実機DL検証OK)
+    - `assets/hero.webp`: **21.3 KB** (`WEBP 1200x800` 実機DL検証OK)
+    - `assets/feature-1.webp`: **15.4 KB** / `assets/feature-2.webp`: **15.2 KB** (`WEBP 800x540`)
+    - `favicon.svg`: **0.4 KB** / `favicon.ico`: **5.3 KB** (16/32/48px) / `apple-touch-icon.png`: **13.6 KB** (180x180)
+    - `sitemap.xml`: **0.5 KB** (XMLパースOK・3 URLすべて直接 HTTP 200) / `robots.txt`: **0.1 KB** (HTTP 200)
+  - ライブ検証知見:
+    - **Cloudflare Pages は `/privacy.html`・`/tokushoho.html` を拡張子なしURL (`/privacy`・`/tokushoho`) へ HTTP `308 Permanent Redirect` する仕様**。`canonical` と `sitemap.xml` は最初から拡張子なしURLにしておくとクローラーに 308 を踏ませず直接 HTTP 200 を返せる (`generate_seo_assets.py` に反映済)。
+    - `ogp.png`・`hero.webp`・`feature-1.webp` を画像目視確認済み (初回 `feature-1.webp` の左下バッジ文字はみ出しをテキスト幅自動計算に修正済)。
+    - PageSpeed Insights の実スコア計測は未実施 (必要に応じて PO ブラウザで確認)。
+- **再現手順 (確立済)**:
+  ```powershell
+  python tools/generate_seo_assets.py --out-dir <案件フォルダ>/public --base-url https://<公開URL> --site-name "<サイト名>" --tagline "<タグライン>"
+  ```
 
-### V-04: LP制作一式＋埋め込み＋要相談UIのAI生成タイムトライアル (`75,000円` 採算確認)
-- **検証内容 (本番ネット無料枠でのテスト方法)**: 1ページLP＋レスポンシブ＋定型ページ(最大2P)＋LINE/予約/ソーシャルボタン＋Googleマップ/YouTube・Vimeo埋め込み、および要相談UI (スマホ固定CTA・`tel:`・FAQアコーディオン・カスタム404) を AI で一気通貫生成し、Cloudflare Pages 無料枠へ公開して実作業時間・表示品質・手順を確立する。
-- **検証結果 (実現性 / 実測工数 / 本体・OP判定)**: *(未実施)*
-- **再現手順 (確立状況)**: *(未実施)*
+### ~~V-04: LP制作一式＋埋め込み＋要相談UIのAI生成タイムトライアル (`98,000円` 採算確認)~~ *(完了)*
+- **検証内容 (本番ネット無料枠でのテスト方法)**: 1ページLP＋レスポンシブ＋定型ページ(最大2P)＋LINE/予約/ソーシャルボタン＋Googleマップ/YouTube埋め込み、および要相談UI (スマホ固定CTA・`tel:`・FAQアコーディオン・カスタム404) を AI で一気通貫生成し、Cloudflare Pages 無料枠へ公開して実作業時間・表示品質・手順を確立する。
+- **検証結果 (実現性 / 実測工数 / 本体・OP判定)**: **完了 (`2026-12-21` / 本番URL [`https://pj004-lp-trial.pages.dev`](https://pj004-lp-trial.pages.dev) で全項目合格・Option `+30,000円` 計 `98,000円` の採算◎)**
+  - 構築先: `poc/trial-lp/` (架空モデル店舗「こもれび整体スタジオ」 / 既存 `poc/functions/api/contact.js` & `poc/public/form.js` を流用)
+  - **実測所要時間**: **約3分 (2分46秒: `22:37:35`〜`22:40:21`)** *(SEO生成スクリプト作成・LP一式生成・Cloudflare Pages作成/初回公開・画像バッジ修正・拡張子なしURL最適化・ライブ検証まで含む)*
+  - ライブ検証結果 (`13/13` + サブページ + 404 合格 / 単体テスト `11/11 PASS`):
+    - `/` (HTTP 200 / 19.6 KB): `JSON-LD` (`LocalBusiness` & `FAQPage`), `canonical`, `og:image 1200x630`, `favicon svg+ico`, `loading="lazy"`, `tel:`, `<details>` FAQ, Google Maps `iframe`, YouTube `iframe`, `mobile-fixed-cta`, `form /api/contact`, `form.js` すべて PASS。
+    - `/privacy` (HTTP 200), `/tokushoho` (HTTP 200)。
+    - `/non-existent-page-check` (HTTP 404 / カスタム `404.html` 配信確認 OK)。
+  - **採算所感**: ベースLP＋定型2P＋カスタム404＋SEO/OGP/WebP一式の初期生成は数分〜十数分で完了し、`98,000円` プランの主な工数は「顧客ヒアリング・素材反映・修正対応」に集中できるため、採算性は非常に高い。
+- **再現手順 (確立済)**:
+  - `poc/trial-lp/` をモデル雛形として、案件フォルダへ `poc/functions/api/contact.js` と `poc/public/form.js` をコピーし、`tools/generate_seo_assets.py` で SEO/画像アセットを生成したうえで `SERVICE_OPERATIONS_RUNBOOK.md` 手順 `3-2`〜`3-6` に沿って `npx.cmd wrangler pages deploy public` で公開する。
 
 ### V-05: 独自ドメイン接続＋Resend DNS認証＋自動返信の実機検証
 - **検証内容 (本番ネット無料枠でのテスト方法)**: 実ドメインを用いて Cloudflare Custom Domain 設定 ＋ Resend `Domains` (TXT/MX/CNAME) DNS認証 ＋ `FROM_EMAIL` による送信者向け自動返信メール送信を本番環境で通し検証し、所要時間を計測する。

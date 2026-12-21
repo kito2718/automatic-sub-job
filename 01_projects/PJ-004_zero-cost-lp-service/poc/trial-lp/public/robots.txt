@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pj004-lp-trial.pages.dev/sitemap.xml
