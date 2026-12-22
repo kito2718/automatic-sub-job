@@ -260,9 +260,14 @@
       color: var(--muted);
       text-align: center;
     }
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
     @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       body { background: #fff; font-size: 12px; }
-      .page { margin: 0; border: 0; padding: 8px 12px; max-width: 100%; }
+      .page { margin: 0; border: 0; padding: 4px 6px; max-width: 100%; }
       .no-print { display: none; }
       .thanks-main { font-size: 64px; }
       section { padding: 12px 14px; margin-bottom: 12px; }
@@ -429,7 +434,7 @@
     </section>
 
     <footer>
-      ※ <code>*.pages.dev</code> 利用時は月額0円。独自ドメイン利用時はドメイン年額実費 (年1,500〜2,000円程度) がお客様負担となります。<br>
+      ※ <code>*.pages.dev</code> 利用時はランニングコスト0円。独自ドメイン利用時はドメイン年額実費 (年1,500〜2,000円程度) がお客様負担となります。<br>
       ※ 無料枠上限: サイト更新・公開回数 月500回まで無料 (閲覧数無制限無料) / フォームからのお問い合わせ通知受信 (Resend) 月3,000通・1日100通まで無料 (超過してもサイト非表示や自動課金なし)。
     </footer>
   </div>

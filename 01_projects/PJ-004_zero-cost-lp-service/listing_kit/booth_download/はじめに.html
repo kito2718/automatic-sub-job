@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ご購入後の手順ガイド (BOOTH版) | kito2718 Lab</title>
+  <style>
+    :root {
+      --ink: #182a2e;
+      --muted: #52666b;
+      --cf: #c25700;
+      --cf-bg: #fff6ee;
+      --cf-border: #f5cda7;
+      --rs: #0f6e5c;
+      --rs-bg: #eef9f6;
+      --rs-border: #b6dfd3;
+      --mail: #1d4b8f;
+      --mail-bg: #f2f5ff;
+      --mail-border: #c5d2f0;
+      --line: #d9e3e6;
+      --surface: #ffffff;
+      --bg: #f5f7f8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    a {
+      color: #0f4c81;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .page {
+      max-width: 820px;
+      margin: 24px auto;
+      background: var(--surface);
+      padding: 28px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+    }
+    .header-lead {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .summary {
+      background: #f0f5f7;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+    }
+    .summary-services {
+      background: #eef4ff;
+      border-color: #b8cdf2;
+    }
+    .summary-services strong {
+      color: #1d4b8f;
+    }
+    .summary-divider {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 10px 0 8px;
+    }
+    .invite-box {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #9ab0b8;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    section {
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+    }
+    .sec-cf { background: var(--cf-bg); border-color: var(--cf-border); }
+    .sec-rs { background: var(--rs-bg); border-color: var(--rs-border); }
+    .sec-mail { background: var(--mail-bg); border-color: var(--mail-border); break-inside: avoid; }
+    .sec-end { background: #f8fafb; border-color: var(--line); break-inside: avoid; }
+    .sec-notes { background: #f8fafc; border-color: var(--line); break-inside: avoid; }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      break-after: avoid;
+    }
+    h3 {
+      margin: 12px 0 6px;
+      font-size: 14px;
+      break-after: avoid;
+    }
+    .sec-cf h2, .sec-cf h3 { color: var(--cf); }
+    .sec-rs h2, .sec-rs h3 { color: var(--rs); }
+    .sec-mail h2 { color: var(--mail); }
+    .prep-title {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--ink);
+      break-after: avoid;
+    }
+    .prep-list {
+      margin: 0 0 4px 20px;
+      padding: 0;
+    }
+    .prep-list li { margin-bottom: 5px; }
+    .sub-note {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .ui-path {
+      display: inline-block;
+      background: #e9eff2;
+      color: var(--ink);
+      border: 1px solid #c9d6dc;
+      border-radius: 4px;
+      padding: 0 5px;
+      font-size: 0.92em;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .callout {
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      border-left: 4px solid;
+      break-inside: avoid;
+    }
+    .callout-ok {
+      background: #ecfdf5;
+      border-color: #059669;
+      color: #065f46;
+    }
+    .callout-warn {
+      background: #fffbeb;
+      border-color: #d97706;
+      color: #92400e;
+    }
+    .callout-danger {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    ol {
+      margin: 0 0 10px 20px;
+      padding: 0;
+    }
+    li { margin-bottom: 4px; }
+    .sub-list {
+      margin: 4px 0 0 18px;
+      padding: 0;
+      font-size: 13px;
+    }
+    .sub-list li { margin-bottom: 3px; }
+    .notes-list {
+      margin: 0 0 0 18px;
+      padding: 0;
+      font-size: 12.5px;
+    }
+    .notes-list li { margin-bottom: 5px; }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .shot {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px;
+      margin: 0;
+      break-inside: avoid;
+    }
+    .shot-note-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+      break-inside: avoid;
+    }
+    .shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .shot figcaption {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      text-align: center;
+    }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+    .mail-meta {
+      margin: 0 0 10px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .mail-template {
+      background: #fff;
+      border: 1px solid var(--mail-border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: Consolas, "Yu Gothic", "Meiryo", monospace;
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      break-inside: avoid;
+    }
+    .thanks-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 0 10px;
+    }
+    .thanks-main {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--rs);
+      line-height: 1.25;
+    }
+    .thanks-sub {
+      margin-left: auto;
+      text-align: right;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .no-print {
+      text-align: right;
+      margin-bottom: 12px;
+    }
+    .print-btn {
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body { background: #fff; font-size: 12px; }
+      .page { margin: 0; border: 0; padding: 4px 6px; max-width: 100%; }
+      .no-print { display: none; }
+      .thanks-main { font-size: 36px; }
+      section { padding: 12px 14px; margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="no-print">
+      <button class="print-btn" onclick="window.print()">PDFとして保存 / 印刷</button>
+    </div>
+
+    <div class="thanks-banner">
+      <span class="thanks-main">ご購入ありがとうございます!</span>
+      <span class="thanks-sub">(kito2718 Lab / ランニングコスト0円サイト構築します)</span>
+    </div>
+
+    <header>
+      <h1>ご購入後の手順ガイド (BOOTH版・所要 約5分)</h1>
+      <p class="header-lead">この度は BOOTH にてご購入いただき、誠にありがとうございます。下記の手順に沿って事前準備のうえ、メールで必要情報とデータをお送りください。</p>
+    </header>
+
+    <div class="summary">
+      <strong>弊社へのパスワード送信不要です。</strong><br/>
+      <hr class="summary-divider">
+      <h3 class="prep-title">準備するもの</h3>
+      <ol class="prep-list">
+        <li><strong>お客様ご自身のメールアドレス</strong>
+          <span class="sub-note">上記2つのサービスのアカウント登録および、お問い合わせメールの受信に使用します (Googleメールアドレスだと簡単です)。</span>
+        </li>
+        <li><strong>任意のパスワード</strong> (Googleメールアドレスだと不要です)
+          <span class="sub-note">上記サービスの登録時に設定するお客様専用のパスワードです (<strong>弊社への通知は不要です</strong>)。</span>
+          <span class="sub-note">※メール+パスワードで Resend へ登録する場合は、<strong>英字(アルファベット)・数字・記号(特殊文字)の3種類すべてを含み、12文字以上</strong> のパスワードをご用意ください。</span>
+        </li>
+        <li><strong>インターネット接続環境</strong>
+          <span class="sub-note">PC・スマホどちらでも操作できますが、PCブラウザでの作業をおすすめします。</span>
+        </li>
+        <li><strong>弊社メールアドレス (招待先)</strong>
+          <span class="sub-note"><span class="invite-box">higash2026@gmail.com</span> (Step 1・Step 2 のメンバー招待で使用します)。</span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="summary summary-services">
+      <strong>ランニングコスト0円を実現するために、２つの無料サービスを使用します。</strong><br/>
+      1. Cloudflare (クラウドフレア)<br>
+      2. Resend (リセンド)<br>
+    </div>
+
+    <section class="sec-cf">
+      <h2>Step 1. Cloudflare 無料登録 + メンバー招待</h2>
+      <h3>1-A. Cloudflare 無料アカウントを作成する (手順 1〜5)</h3>
+      <p class="note" style="margin:0 0 8px;">※すでに Cloudflare アカウントをお持ちの場合は、この手順は不要です。1-B (手順 6) へ進んでください。</p>
+      <ol>
+        <li>Cloudflare の登録ページ <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">https://dash.cloudflare.com/sign-up</a> を開きます。英語表示の場合は、右上の言語選択から <span class="ui-path">日本語</span> に切り替え →「私はロボットではありません」にチェック → <span class="ui-path">Sign up</span> を押します。</li>
+        <li>[準備するもの]の「お客様ご自身のメールアドレス」と「任意のパスワード」を <span class="ui-path">メール</span>・<span class="ui-path">パスワード</span> 欄に入力し (確認が表示された場合はチェックを入れて)、<span class="ui-path">サインアップ</span> をクリックします (登録完了と同時に管理画面へログインし、確認メールが自動送信されます)。
+          <span class="sub-note">※<span class="ui-path">Googleで続行</span> だとより簡単です。</span>
+        </li>
+        <li>自動ログインになった Cloudflare ホーム画面の上部に <span class="ui-path">利用可能なすべての Cloudflare 機能を有効化</span> というメール確認バナーが表示されます。この画面は開いたままにして、メール受信を確認します (確認メールが届いていない場合は、バナー右側の <span class="ui-path">確認メールを再送信</span> をクリックしてください)。</li>
+        <li>受信トレイを開き、Cloudflare から届いた確認メール (件名: <span class="ui-path">[要対応] メールアドレスを確認してください</span>) を開きます。</li>
+        <li>メール本文内のオレンジ色の <span class="ui-path">メールを確認する</span> ボタンをクリックすると、メールアドレス認証が完了します (認証後、Cloudflare ホーム画面上部の青い案内バナーが消えます)。</li>
+      </ol>
+      <div class="shot-grid">
+        <figure class="shot">
+          <img src="../../src/client-guide/images/01_change_jp.png" alt="Cloudflare 登録ページの言語設定を日本語へ切り替える画面">
+          <figcaption>1. 英語表示時は右上の言語選択を「日本語」に切り替え</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../../src/client-guide/images/01_cloudflare_signup.png" alt="Cloudflare 無料アカウント作成画面">
+          <figcaption>2. メール・パスワードを入力し「サインアップ」(「Googleで続行」も可)</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../../src/client-guide/images/02_cloudflare_verify_email.png" alt="Cloudflare ホーム画面のメール認証案内バナー">
+          <figcaption>3. ホーム画面上部に確認メール送信済みの案内バナーが表示される</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../../src/client-guide/images/03_receive_%20email.png" alt="受信トレイに届いた Cloudflare 確認メールの一覧表示">
+          <figcaption>4. 受信トレイの「[要対応] メールアドレスを確認してください」を開く</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../../src/client-guide/images/04_receied_email_and_check_it.png" alt="Cloudflare 確認メール本文内の「メールを確認する」ボタン">
+          <figcaption>5. メール本文内の「メールを確認する」をクリックして認証完了</figcaption>
+        </figure>
+      </div>
+      <div class="callout callout-ok">
+        <strong>安心ポイント:</strong> クレジットカード登録しません。ランニングコストは一切かかりません。
+      </div>
+
+      <h3 style="margin-top:16px;">1-B. 作業者[弊社]をメンバー招待する (手順 6〜9)</h3>
+      <ol start="6">
+        <li>Cloudflare 管理画面の左メニュー下部にある <span class="ui-path">アカウントを管理</span> → <span class="ui-path">設定</span> をクリックします。</li>
+        <li>左サイドバーの <span class="ui-path">アカウント設定</span> 内にある <span class="ui-path">Access management</span> → <span class="ui-path">Account members</span> を開き、画面右上の青いボタン <span class="ui-path">+ メンバーを招待</span> をクリックします。</li>
+        <li><span class="ui-path">メールアドレスを追加する</span> 欄に弊社メールアドレス <span class="invite-box">higash2026@gmail.com</span> を入力し、下の <span class="ui-path">権限ポリシーを追加する</span> にある検索欄 (<span class="ui-path">ロール名で検索...</span>) に <span class="ui-path">Administrator</span> と入力します。</li>
+        <li>絞り込まれた一覧から <strong><span class="ui-path">Administrator</span> のスイッチだけを ON</strong> → <span class="ui-path">ポリシーを作成</span> → 画面右下の <span class="ui-path">メンバーを招待</span> をクリックして招待を送信します。</li>
+      </ol>
+      <div class="callout callout-danger">
+        <strong>絶対 NG のご注意:</strong> 一覧上部の <strong>全体的なロール (0/33)</strong> 一括スイッチや <strong>Super Administrator - All Privileges</strong> は絶対に ON にしないでください。お客様の請求情報やアカウント全体の管理権限が弊社へ渡らないようにするためです。
+      </div>
+      <div class="shot-grid">
+        <figure class="shot">
+          <img src="../../src/client-guide/images/02_cloudflare_members_menu.png" alt="Cloudflare 管理画面左メニューのアカウントを管理と設定">
+          <figcaption>6. 左メニュー下部の「アカウントを管理 → 設定」をクリック</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../../src/client-guide/images/03_cloudflare_members_menu.png" alt="Cloudflare Account members 画面と + メンバーを招待ボタン">
+          <figcaption>7. 「Access management → Account members」→「+ メンバーを招待」</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../../src/client-guide/images/04_cloudflare_invite_email.png" alt="Cloudflare メンバーを招待画面">
+          <figcaption>8. higash2026@gmail.com を入力し、ロール名で「Administrator」を検索</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../../src/client-guide/images/05_cloudflare_admin_only.png" alt="Cloudflare Administrator のみ ON にする権限設定画面">
+          <figcaption>9. Administrator のみ ON にして「ポリシーを作成 → メンバーを招待」</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec-rs">
+      <h2>Step 2. Resend 無料登録 + メンバー招待</h2>
+      <p style="margin:0 0 8px; font-size:13px;">ユーザー様[消費者]からのお問合せを依頼様[管理者]へメール通知するための設定を行います。<br/>
+        (月3,000通・1日100通まで無料。超えたら送信停止。クレジットカード不要)。</p>
+      <ol>
+        <li><strong>Resend</strong> の登録ページ <a href="https://resend.com/signup" target="_blank" rel="noopener noreferrer">https://resend.com/signup</a> を開き、<span class="ui-path">Create a Resend account</span> 画面から無料アカウントを作成します。(<span class="ui-path">Continue with Google</span> (Googleログイン) だと簡単です。)
+          <ul class="sub-list">
+            <li>[準備するもの]の <span class="ui-path">Email</span> (お客様ご自身のメールアドレス) と <span class="ui-path">Password</span> を入力して <span class="ui-path">Create account</span> をクリックし、届いた確認メール内のリンクで認証してログインします。</li>
+          </ul>
+        </li>
+        <li>ダッシュボード左下の <span class="ui-path">Settings</span> → <span class="ui-path">Team</span> → <span class="ui-path">Invite</span> をクリックします。</li>
+        <li>招待先に <span class="invite-box">higash2026@gmail.com</span> を入力し、Role を <strong>Admin</strong> または <strong>Member</strong> にして送信します (招待直後は「Pending」と表示されますが、弊社側で承諾すると自動で解除されます)。</li>
+      </ol>
+      <div class="shot-grid">
+        <figure class="shot">
+          <img src="../../src/client-guide/images/06_resend_signup.png" alt="Resend 無料登録画面">
+          <figcaption>1. Resend 登録画面 (Email・Password を入力し「Create account」、または Google ログイン)</figcaption>
+        </figure>
+        <div class="shot-note-card">
+          <div>
+            <strong>APIキー発行やDNS設定は不要です</strong>
+            <p class="note" style="margin-top:6px;">
+              メンバー招待さえしていただければ、APIキー発行や独自ドメイン認証はすべて作業者側で代行します。<br>
+              次の Step 3 のメールへ「Resendアカウント登録時メールアドレス (=通知先)」をご記入ください。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-warn">
+        <strong>独自ドメインなし (<code>*.pages.dev</code>) の場合のメール仕様:</strong> Resend の無料枠の仕様上、お問い合わせ通知は <strong>Resendアカウント登録時メールアドレス</strong> 宛てに届きます (届いたメールへそのまま「返信」してお客様へ返答できます)。
+      </div>
+    </section>
+
+    <section class="sec-mail">
+      <h2>Step 3. 弊社へメールで必要情報・データを送付 (コピペ用)</h2>
+      <p class="mail-meta">
+        <strong>送付先:</strong> <a href="mailto:higash2026@gmail.com">higash2026@gmail.com</a><br>
+        <strong>件名:</strong> <span class="invite-box">【BOOTH注文】ランニングコスト0円サイト構築 (注文番号: ここに記入 もしくは氏名)</span>
+      </p>
+      <pre class="mail-template">1. BOOTH 注文番号 もしくは氏名:
+2. ご購入プラン: [ ] HTML持込 (68,000円) / [ ] ゼロからLP制作 (98,000円)
+3. ユーザー様からのお問合せ通知先メールアドレス (独自ドメインなしの場合は、Step 2 の Resendアカウント登録時メールアドレスをご記入ください):
+4. 独自ドメイン利用のご希望:
+   [ ] なし (*.pages.dev で完全0円)
+   [ ] あり (ドメイン名:                    )
+       ドメイン管理会社名:
+       ログインID:
+       パスワード(納品後に必ずパスワードを変更してください):
+5. (4が「なし」の場合のみ) ご希望のサイト名(英語)(英小文字・数字・ハイフン / 例: tanaka-salon-lp):
+6. 添付データ:
+   - HTML持込の方: HTML / CSS / 画像一式を ZIP にして添付してください。
+   - ゼロからLP制作の方: 掲載したい原稿テキスト・画像・参考サイトURLを添付/記載してください。</pre>
+    </section>
+
+    <section class="sec-end">
+      <h2>Step 4. 納品完了後の後片付け (作業が終わってから実施)</h2>
+      <ol>
+        <li><strong>Cloudflare</strong>: 「Account members」で <span class="invite-box">higash2026@gmail.com</span> の右端「...」からメンバーを削除します。</li>
+        <li><strong>Resend</strong>: 「Settings → Team」で <span class="invite-box">higash2026@gmail.com</span> の右端「...」からメンバーを削除します。</li>
+        <li><strong>(独自ドメイン利用時のみ)</strong> ドメイン管理会社へ一時共有したパスワードを、必ずパスワード変更してください。</li>
+      </ol>
+      <div class="shot-grid" style="grid-template-columns: 1fr; max-width: 420px;">
+        <figure class="shot">
+          <img src="../../src/client-guide/images/09_cloudflare_remove_member.png" alt="Cloudflare メンバー削除">
+          <figcaption>1. Cloudflare メンバー削除画面イメージ</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec-notes">
+      <h2>ご注意事項</h2>
+      <ul class="notes-list">
+        <li>納期目安 (HTML持込: 5〜7日 / ゼロから制作: 10〜14日) は、招待と必要データを受領した時点からの目安です。</li>
+        <li>独自ドメイン利用時のみ、DNS設定を代行するためドメイン管理会社へのログインIDとパスワードをお預かりします。作業完了後は必ずパスワードを変更お願いいたします。</li>
+        <li>作業完了・納品後、Cloudflare と Resend のメンバー一覧から <span class="invite-box">higash2026@gmail.com</span> を削除していただくだけで完全に貴社管理となります。</li>
+        <li><code>*.pages.dev</code> ドメイン利用時はランニングコスト0円です。独自ドメイン利用時は、実費 (年1,500〜2,000円程度) がお客様のご負担となります。</li>
+        <li><strong>制限事項</strong>
+          <ul class="sub-list">
+            <li>サイトの更新・公開回数は月500回までです。超えたらサイト更新ができなくなります (超過しても自動課金なし / 翌月に回復 / 通常利用ではまず到達しません)。</li>
+            <li>ユーザー様からの問合せメール受信は月3,000通 / 1日100通まで無料です (※独自ドメイン時は1件2通消費のため、1日50件 / 月1,500件まで。超過しても自動課金なし / 翌月または翌9時に自動回復 / 通常利用ではまず到達しません)。</li>
+            <li>閲覧数・アクセス数は無制限無料です。</li>
+          </ul>
+        </li>
+        <li>キャンセル条件: 着手前はご相談のうえ対応、着手後の自己都合キャンセルは原則不可。</li>
+        <li>ご不明点がございましたら、そのまま <a href="mailto:higash2026@gmail.com">higash2026@gmail.com</a> または BOOTH のメッセージ機能までお気軽にご連絡ください。</li>
+      </ul>
+    </section>
+
+    <footer>
+      kito2718 Lab｜ランニングコスト0円サイト構築代行
+    </footer>
+  </div>
+</body>
+</html>

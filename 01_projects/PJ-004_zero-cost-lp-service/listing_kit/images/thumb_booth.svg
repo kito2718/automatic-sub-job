@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-label="ランニングコスト0円 LP・Webサイト構築">
+  <defs>
+    <linearGradient id="bgGrad_1200x1200" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b384a" />
+      <stop offset="100%" stop-color="#116c5f" />
+    </linearGradient>
+    <clipPath id="cardClip_1200x1200">
+      <rect x="54" y="54" width="1092" height="1092" rx="34" ry="34" />
+    </clipPath>
+    <filter id="cardShadow_1200x1200" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#04222c" flood-opacity="0.22" />
+    </filter>
+  </defs>
+
+  <!-- Background gradient -->
+  <rect x="0" y="0" width="1200" height="1200" fill="url(#bgGrad_1200x1200)" />
+
+  <!-- Decorative translucent circles -->
+  <circle cx="1110" cy="110" r="250" fill="#ffffff" fill-opacity="0.07" />
+  <circle cx="80" cy="1120" r="240" fill="#6ee7b7" fill-opacity="0.08" />
+
+  <!-- Main inner white card -->
+  <rect x="54" y="54" width="1092" height="1092" rx="34" ry="34" fill="#ffffff" fill-opacity="0.97" filter="url(#cardShadow_1200x1200)" />
+
+  <!-- Top emerald accent bar clipped to rounded card -->
+  <g clip-path="url(#cardClip_1200x1200)">
+    <rect x="54" y="54" width="1092" height="18" fill="#149b82" />
+  </g>
+
+  <!-- Top pill badge -->
+  <rect x="330.0" y="162" width="540" height="58" rx="28" ry="28" fill="#e0f5ef" />
+  <text x="600.0" y="201" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="27" font-weight="700" fill="#0d6b59">WordPress保守不要・商用利用OK</text>
+
+  <!-- Main headline -->
+  <text x="600.0" y="368" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-weight="800" fill="#0d7361" letter-spacing="-1">
+    <tspan font-size="66">ランニングコスト</tspan><tspan font-size="112" dx="8">0円</tspan>
+  </text>
+  <text x="600.0" y="476" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="60" font-weight="800" fill="#142a30">LP・Webサイト構築</text>
+  <text x="600.0" y="552" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="33" font-weight="700" fill="#475f66">HTML持込OK ／ ゼロから制作の丸投げ可</text>
+
+  <!-- Left Plan Card (Main) -->
+  <rect x="102.0" y="648" width="484.0" height="264" rx="22" ry="22" fill="#f1f8f6" stroke="#95cfc1" stroke-width="3" />
+  <text x="344.0" y="712" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="28" font-weight="700" fill="#115e50">HTML持込・設置代行</text>
+  <text x="344.0" y="806" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="56" font-weight="800" fill="#0f4452">68,000円</text>
+  <text x="344.0" y="870" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="22" font-weight="500" fill="#4c6268">フォーム + スパム対策付</text>
+
+  <!-- Right Plan Card (Option) -->
+  <rect x="614.0" y="648" width="484.0" height="264" rx="22" ry="22" fill="#115e50" />
+  <text x="856.0" y="712" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="28" font-weight="700" fill="#d6f5ec">ゼロからLP制作丸投げ</text>
+  <text x="856.0" y="806" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="56" font-weight="800" fill="#ffffff">98,000円</text>
+  <text x="856.0" y="870" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="22" font-weight="500" fill="#d6f5ec">SEO / OGP / 定型2P込</text>
+
+  <!-- Bottom footer -->
+  <line x1="102" y1="1050" x2="1098" y2="1050" stroke="#d6e4e0" stroke-width="2" />
+  <text x="600.0" y="1098" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="24" font-weight="700" fill="#52666c">Cloudflare Pages + Turnstile + Resend ｜ kito2718 Lab</text>
+</svg>
