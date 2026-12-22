@@ -135,7 +135,7 @@ sequenceDiagram
     Note over Client: 事前作業2点・必須4項目・送付先メールを確認
     Client->>Prod: Cloudflare新規登録 (Googleログイン可) + higash2026@gmail.com を Administrator 招待
     Client->>Prod: Resend新規登録 (Googleログイン可) + higash2026@gmail.com をメンバー招待
-    Client->>Op: メール1通で「BOOTH注文番号 + 必須4項目 + HTML ZIP添付」を送信
+    Client->>Op: メールで「BOOTH注文番号 + 必須4項目 + HTML ZIP添付」を送信
     Op->>Client: 受付確認メール返信
     Op->>Prod: Cloudflare / Resend 招待を承認
     Op->>Op: Bitwarden案件フォルダへ案件情報 (独自ドメイン時はドメイン管理会社仮PW等) を一時保管
