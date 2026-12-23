@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Abstract zero-cost web architecture illustration">
+  <defs>
+    <!-- Deep teal to vibrant emerald background -->
+    <linearGradient id="bgMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#072836" />
+      <stop offset="52%" stop-color="#0d4e56" />
+      <stop offset="100%" stop-color="#149b82" />
+    </linearGradient>
+
+    <!-- Soft ambient light blobs -->
+    <radialGradient id="glowCenter" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#14b8a6" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#0b384a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowLeft" cx="18%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0b384a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowRight" cx="84%" cy="76%" r="38%">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#0b384a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Glass card surface gradients -->
+    <linearGradient id="glassCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08" />
+    </linearGradient>
+    <linearGradient id="glassCardBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ccfbf1" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0.18" />
+    </linearGradient>
+
+    <!-- Icon gradients -->
+    <linearGradient id="accentMint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a7f3d0" />
+      <stop offset="100%" stop-color="#2dd4bf" />
+    </linearGradient>
+    <linearGradient id="arcGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#99f6e4" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0.3" />
+    </linearGradient>
+
+    <!-- Soft drop shadow -->
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#03161e" flood-opacity="0.38" />
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Subtle dot grid pattern -->
+    <pattern id="dotGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="18" r="1.4" fill="#d1fae5" fill-opacity="0.14" />
+    </pattern>
+  </defs>
+
+  <!-- Background layers -->
+  <rect x="0" y="0" width="1200" height="630" fill="url(#bgMain)" />
+  <rect x="0" y="0" width="1200" height="630" fill="url(#glowLeft)" />
+  <rect x="0" y="0" width="1200" height="630" fill="url(#glowCenter)" />
+  <rect x="0" y="0" width="1200" height="630" fill="url(#glowRight)" />
+  <rect x="0" y="0" width="1200" height="630" fill="url(#dotGrid)" />
+
+  <!-- Subtle concentric orbital rings -->
+  <g fill="none" stroke="#99f6e4">
+    <ellipse cx="600" cy="315" rx="480" ry="225" stroke-opacity="0.10" stroke-width="1.5" />
+    <ellipse cx="600" cy="315" rx="370" ry="170" stroke-opacity="0.12" stroke-width="1.2" stroke-dasharray="6 10" />
+    <circle cx="1090" cy="95" r="120" stroke-opacity="0.09" stroke-width="1.5" />
+    <circle cx="110" cy="545" r="145" stroke-opacity="0.09" stroke-width="1.5" />
+  </g>
+
+  <!-- Outer ambient decorative nodes -->
+  <g fill="#99f6e4" fill-opacity="0.45">
+    <circle cx="115" cy="175" r="4" />
+    <circle cx="170" cy="128" r="2.5" />
+    <circle cx="1055" cy="175" r="3.5" />
+    <circle cx="1010" cy="495" r="4" />
+    <circle cx="215" cy="505" r="3" />
+    <circle cx="600" cy="88" r="2.5" />
+    <circle cx="600" cy="542" r="2.5" />
+  </g>
+
+  <!-- Flowing luminous connecting arcs behind cards -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 328 295 C 400 220, 445 220, 492 285" stroke="url(#arcGrad1)" stroke-width="3" />
+    <path d="M 328 335 C 400 410, 445 410, 492 345" stroke="#5eead4" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="5 9" />
+    <path d="M 708 285 C 755 220, 800 220, 872 295" stroke="url(#arcGrad1)" stroke-width="3" />
+    <path d="M 708 345 C 755 410, 800 410, 872 335" stroke="#5eead4" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="5 9" />
+  </g>
+
+  <!-- Glowing transit nodes along arcs -->
+  <g filter="url(#softGlow)">
+    <circle cx="410" cy="236" r="5" fill="#ccfbf1" />
+    <circle cx="410" cy="394" r="3.5" fill="#5eead4" fill-opacity="0.8" />
+    <circle cx="790" cy="236" r="5" fill="#ccfbf1" />
+    <circle cx="790" cy="394" r="3.5" fill="#5eead4" fill-opacity="0.8" />
+  </g>
+
+  <!-- LEFT CARD: Edge-hosted web page skeleton -->
+  <g transform="translate(116, 200)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="228" height="230" rx="22" ry="22" fill="url(#glassCard)" stroke="url(#glassCardBorder)" stroke-width="1.8" />
+    <!-- Window bar -->
+    <rect x="0" y="0" width="228" height="42" rx="22" ry="22" fill="#ffffff" fill-opacity="0.08" />
+    <rect x="0" y="22" width="228" height="20" fill="#ffffff" fill-opacity="0.08" />
+    <circle cx="24" cy="21" r="4.5" fill="#99f6e4" fill-opacity="0.85" />
+    <circle cx="40" cy="21" r="4.5" fill="#a7f3d0" fill-opacity="0.55" />
+    <circle cx="56" cy="21" r="4.5" fill="#ffffff" fill-opacity="0.35" />
+    <!-- Skeleton layout bars -->
+    <rect x="24" y="64" width="180" height="58" rx="10" fill="url(#accentMint)" fill-opacity="0.28" stroke="#99f6e4" stroke-opacity="0.35" stroke-width="1.2" />
+    <circle cx="52" cy="93" r="13" fill="#ccfbf1" fill-opacity="0.65" />
+    <rect x="78" y="81" width="102" height="10" rx="5" fill="#ecfdf5" fill-opacity="0.72" />
+    <rect x="78" y="99" width="70" height="8" rx="4" fill="#ccfbf1" fill-opacity="0.45" />
+    <rect x="24" y="142" width="144" height="10" rx="5" fill="#ecfdf5" fill-opacity="0.58" />
+    <rect x="24" y="162" width="180" height="10" rx="5" fill="#ccfbf1" fill-opacity="0.38" />
+    <rect x="24" y="182" width="118" height="10" rx="5" fill="#ccfbf1" fill-opacity="0.28" />
+    <rect x="136" y="198" width="68" height="16" rx="8" fill="#5eead4" fill-opacity="0.78" />
+  </g>
+
+  <!-- CENTER CARD: Geometric Shield (Spam Protection & SSL) -->
+  <g transform="translate(476, 170)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="248" height="290" rx="28" ry="28" fill="url(#glassCard)" stroke="url(#glassCardBorder)" stroke-width="2" />
+    <!-- Soft inner halo -->
+    <circle cx="124" cy="145" r="92" fill="#5eead4" fill-opacity="0.12" />
+    <circle cx="124" cy="145" r="76" fill="none" stroke="#99f6e4" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="4 8" />
+    <!-- Shield outer -->
+    <path d="M 124 68 L 186 94 L 186 146 C 186 188 158 214 124 228 C 90 214 62 188 62 146 L 62 94 Z"
+          fill="url(#accentMint)" fill-opacity="0.28" stroke="#ccfbf1" stroke-width="3.2" stroke-linejoin="round" />
+    <!-- Shield inner -->
+    <path d="M 124 88 L 168 106 L 168 144 C 168 175 148 195 124 206 C 100 195 80 175 80 144 L 80 106 Z"
+          fill="#0d4e56" fill-opacity="0.45" stroke="#5eead4" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round" />
+    <!-- Crisp checkmark -->
+    <path d="M 101 146 L 118 163 L 150 126" fill="none" stroke="#f0fdfa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)" />
+    <!-- Accent bar below shield -->
+    <rect x="86" y="252" width="76" height="8" rx="4" fill="#99f6e4" fill-opacity="0.55" />
+  </g>
+
+  <!-- RIGHT CARD: Geometric Mail Envelope / Paper Plane Delivery -->
+  <g transform="translate(856, 200)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="228" height="230" rx="22" ry="22" fill="url(#glassCard)" stroke="url(#glassCardBorder)" stroke-width="1.8" />
+    <!-- Subtle glow behind envelope -->
+    <circle cx="114" cy="108" r="64" fill="#6ee7b7" fill-opacity="0.14" />
+    <!-- Envelope body -->
+    <g transform="translate(38, 62)">
+      <rect x="0" y="0" width="152" height="102" rx="14" ry="14" fill="#ffffff" fill-opacity="0.16" stroke="#ccfbf1" stroke-width="2.8" />
+      <path d="M 8 12 L 76 58 L 144 12" fill="none" stroke="#f0fdfa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 12 92 L 56 54" fill="none" stroke="#99f6e4" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" />
+      <path d="M 140 92 L 96 54" fill="none" stroke="#99f6e4" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" />
+      <!-- Tiny luminous badge on envelope -->
+      <circle cx="136" cy="12" r="10" fill="#34d399" stroke="#ecfdf5" stroke-width="2" filter="url(#softGlow)" />
+    </g>
+    <!-- Motion/delivery trail bars -->
+    <rect x="44" y="186" width="90" height="8" rx="4" fill="#ccfbf1" fill-opacity="0.55" />
+    <rect x="144" y="186" width="40" height="8" rx="4" fill="#5eead4" fill-opacity="0.72" />
+    <rect x="64" y="203" width="100" height="6" rx="3" fill="#99f6e4" fill-opacity="0.30" />
+  </g>
+</svg>
