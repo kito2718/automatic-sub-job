@@ -1,4 +1,4 @@
-# Get the Gap (PJ-006 案1) デプロイ & PJ-004/005 フィードバック手順書
+# Get the Gap (PJ-008) デプロイ & PJ-004/005 フィードバック手順書
 
 この手順書では、`src/` 配下の **Get the Gap (暗号資産取引所リアルタイム価格差モニター)** を Cloudflare Pages へ公開し、同時に `PJ-004` の実環境動作確認 (お問い合わせフォーム＋Turnstile＋Resend＋メンバー代理公開) まで完了させる手順をまとめています。
 
@@ -10,8 +10,8 @@ Cloudflare Pages Functions は **`public` の親フォルダ (ここでは `src/
 そのため、コマンド実行は必ず **`src/` フォルダをカレント** にして実行します。
 
 ```text
-01_projects/PJ-006_api-price-news-site/src/
-├── core/priceSpreadEngine.js      ← 純粋コア (PJ-007 Botでも再利用)
+01_projects/PJ-008_get-the-gap/src/
+├── core/priceSpreadEngine.js      ← 純粋コア (Bot展開でも再利用)
 ├── functions/api/prices.js        ← GET /api/prices
 ├── functions/api/contact.js       ← POST /api/contact (PJ-004検証兼用)
 ├── public/                        ← 静的サイト公開フォルダ
@@ -23,7 +23,7 @@ Cloudflare Pages Functions は **`public` の親フォルダ (ここでは `src/
 ## 2. 事前チェック (ローカル自動テスト)
 
 ```powershell
-node --test "01_projects/PJ-006_api-price-news-site/src/tests/test_price_engine.mjs"
+node --test "01_projects/PJ-008_get-the-gap/src/tests/test_price_engine.mjs"
 ```
 
 ---
@@ -32,7 +32,7 @@ node --test "01_projects/PJ-006_api-price-news-site/src/tests/test_price_engine.
 
 1. ターミナルで `src/` フォルダに移動します:
    ```powershell
-   cd "01_projects/PJ-006_api-price-news-site/src"
+   cd "01_projects/PJ-008_get-the-gap/src"
    ```
 2. Cloudflare へログインします (初回のみ / **開発者役 `higash2026@gmail.com` のブラウザが開きます**):
    ```powershell

@@ -21,9 +21,10 @@
 
 | ID | プロジェクト名 | ステータス | 現在のスプリント / 焦点 | 自律Lv | 月間売上 | フォルダ |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| `PJ-006` | [速報サイト / 価格監視サイト の開発 (`Get the Gap`)](01_projects/PJ-006_api-price-news-site/00_PROJECT_CHARTER.md) | `Experimenting (公開済・仮説検証中)` | [sprint-001](01_projects/PJ-006_api-price-news-site/sprint-001.md) 完了 ([get-the-gap.pages.dev](https://get-the-gap.pages.dev) 公開完) → **[sprint-002](01_projects/PJ-006_api-price-news-site/sprint-002.md)**: 収益化検討→実装→改修 *(次: `sprint-003` PJ-004 FB / `sprint-004` PJ-005 FB)* | Lv4 (本番稼働中) | `0円` | [PJ-006](01_projects/PJ-006_api-price-news-site/) |
-| `PJ-007` | デジタル庁(`jGrants`) 補助金速報サイトの開発 *(未起票)* | `Proposed (承認待ち / 未起票)` | `PJ-006` から分離 ([付箋R-06](_ideation/ideas.md): デジタル庁 `jGrants` 無料公開API × Cloudflare Pages 月額0円 / 事業者向けサイト)。`PJ-006` 進行状況を見て起票判断 | 予定Lv4 | `0円` | *(未起票)* |
-| `PJ-004` | [ランニングコスト0円LPサイト作れます。 (ココナラ出品検証)](01_projects/PJ-004_zero-cost-lp-service/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-004_zero-cost-lp-service/sprint-001.md): `PO-1`〜`PO-5` 技術検証完了 (Cloudflare完結型＋Resendメール受信実証済 / 実績: [get-the-gap.pages.dev](https://get-the-gap.pages.dev)) → 次: 招待解除確認 & ココナラ競合調査 (`PBI-003`) | Lv1 (将来Lv4) | `0円` | [PJ-004](01_projects/PJ-004_zero-cost-lp-service/) |
+| `PJ-008` | [Get the Gap (暗号資産リアルタイム価格差モニター)](01_projects/PJ-008_get-the-gap/00_PROJECT_CHARTER.md) | `Experimenting (公開済・仮説検証中)` | [sprint-001](01_projects/PJ-008_get-the-gap/sprint-001.md): もしもアフィリエイト承認済 → `books.html` かんたんリンク実装・本番公開 (`PJ-006`から独立) | Lv4 (本番稼働中) | `0円` | [PJ-008](01_projects/PJ-008_get-the-gap/) |
+| `PJ-006` | [速報サイト / 価格監視サイト の開発 (親R&D)](01_projects/PJ-006_api-price-news-site/00_PROJECT_CHARTER.md) | `Paused (保留)` | `Get the Gap` 本体を [`PJ-008`](01_projects/PJ-008_get-the-gap/) へ独立分離済(2026-12-26 / 親R&D・フィードバック知見保管) | Lv1 | `0円` | [PJ-006](01_projects/PJ-006_api-price-news-site/) |
+| `PJ-007` | [LPサイト制作プラン (HTMLデータ納品・PJ-004連携)](01_projects/PJ-007_lp-creation-service/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-007_lp-creation-service/sprint-001.md): 3フェーズ8ステップの Phase 1 着手 (`PBI-001` 市場・規約調査&PJ-004相互導線設計 / `PBI-002` 受注オペ・納品仕様整備) *(単体 58,000円 / ココナラ 60,000円)* | Lv1 (将来Lv4) | `0円` | [PJ-007](01_projects/PJ-007_lp-creation-service/) |
+| `PJ-004` | [ランニングコスト0円LPサイト制作サービス (`higash ai`)](01_projects/PJ-004_zero-cost-lp-service/00_PROJECT_CHARTER.md) | `Experimenting (公開済・仮説検証中)` | 3チャネル公開済(ココナラ / BOOTH / ランサーズ)＋Zenn/note公開済 → 残: SNS販促(`PBI-010`) / 自社サイト(`PBI-011`) / SEO(`PBI-012`) | Lv1 (将来Lv4) | `0円` | [PJ-004](01_projects/PJ-004_zero-cost-lp-service/) |
 | `PJ-005` | [ランニングコスト0円 販売サイト作れます。 (ココナラ出品検証)](01_projects/PJ-005_zero-cost-shop-service/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-005_zero-cost-shop-service/sprint-001.md): Stripe Payment Links PoC・特商法/手数料シミュレーター作成完了 → テスト決済通電 & 2ルート比較検証待ち (`PBI-002`) | Lv1 (将来Lv4) | `0円` | [PJ-005](01_projects/PJ-005_zero-cost-shop-service/) |
 | `PJ-701` | [中期育成: 情報発信メディア (「2都物語」制作メイキング)](01_projects/PJ-701_2to-making-media/00_PROJECT_CHARTER.md) | `Paused (保留)` | [sprint-001](01_projects/PJ-701_2to-making-media/sprint-001.md): `PBI-007`・`PBI-002`完了(文体・構成リバースエンジニアリング＋note #1標準語/佐賀弁・Zenn #1ドラフト完) → **保留中**: 「2都物語」本編の進捗待ち＆10記事ほど書き溜めてから公開(`PBI-003`)方針 | Lv1 | `0円` | [PJ-701](01_projects/PJ-701_2to-making-media/) |
 | `PJ-010` | [文章の構造解析＆文章再現生成エンジン(日本語コア・佐賀弁育成・バリエーション拡張)](01_projects/PJ-010_text-structure-style-engine/00_PROJECT_CHARTER.md) | `Discovery & Build (調査・実装)` | [sprint-001](01_projects/PJ-010_text-structure-style-engine/sprint-001.md): `Style 03`([STYLE_03_INSIGHT_PRACTICE.md](01_projects/PJ-010_text-structure-style-engine/STYLE_03_INSIGHT_PRACTICE.md) v1.0)完成＋PO Zenn 267本低Like原因診断完了 → 次: `Style 02`採否判断＆`Style 03`実戦検証(`PBI-003`) | 予定Lv2〜3 | `0円` | [PJ-010](01_projects/PJ-010_text-structure-style-engine/) |
@@ -37,9 +38,9 @@
 
 ## 3. ラボ全体サマリー
 
-- **稼働中プロジェクト数 (`Discovery & Build` / `Experimenting`)**: `7`
-- **保留中 (`Paused`)**: `1` *(`PJ-701`: 本編進捗＆10記事書き溜め待ち)*
-- **承認待ち (`Proposed`)**: `1` *(未起票: `PJ-007` 補助金速報)*
+- **稼働中プロジェクト数 (`Discovery & Build` / `Experimenting`)**: `8`
+- **保留中 (`Paused`)**: `2` *(`PJ-006`: `Get the Gap` を `PJ-008` へ独立済 / `PJ-701`: 本編進捗＆10記事書き溜め待ち)*
+- **承認待ち (`Proposed`)**: `0` *(※ `jGrants` 補助金速報は採番を外し `_ideation/ideas.md` ネタ帳へ戻し)*
 - **自律稼働中 (`Production`)**: `0`
 - **撤退・学び完了 (`Archived`)**: `2`
 
