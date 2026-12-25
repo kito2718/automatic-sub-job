@@ -543,7 +543,7 @@ sequenceDiagram
 ご自身の状況に合う方を選んでもらえればと思います。
 
 - **BOOTH**(ブログ経由の直販窓口): `<!-- TODO: BOOTH URL -->`
-- **ココナラ**: `<!-- TODO: ココナラ URL -->`
+- **ココナラ**: https://coconala.com/services/4615547
 - **ランサーズ(パッケージ)**: `<!-- TODO: ランサーズ URL -->`
 - **自社サイト**: `<!-- TODO: 自社HP URL -->`
 
