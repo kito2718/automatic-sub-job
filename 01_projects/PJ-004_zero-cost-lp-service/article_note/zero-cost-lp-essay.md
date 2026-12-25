@@ -61,9 +61,9 @@ Zenn記事もあることですし、自分で構築すれば0円です。自分
 でも、面倒なことはまかせたい。
 そんな方のお役に立てればと思っています。
 
-- **BOOTH**(ブログ経由の直販窓口): `<!-- TODO: BOOTH URL -->`
+- **BOOTH**(ブログ経由の直販窓口): https://kito2718.booth.pm/items/9513779
 - **ココナラ**: https://coconala.com/services/4615547
-- **ランサーズ(パッケージ)**: `<!-- TODO: ランサーズ URL -->`
+- **ランサーズ(パッケージ)**: https://www.lancers.jp/menu/detail/1365553
 - **自社サイト**: `<!-- TODO: 自社HP URL -->`
 
 - [無料サイト設置方法まとめ(Zenn記事)](https://zenn.dev/rg687076/articles/8f5eae87955745)
