@@ -2,8 +2,9 @@
 """
 PJ-004 Listing Thumbnail Generator (SVG master + synchronized PNG)
 Generates:
-  - listing_kit/images/thumb_coconala_lancers.svg / .png (1220x1016)
-  - listing_kit/images/thumb_booth.svg            / .png (1200x1200)
+  - listing_kit/images/thumb_coconala.svg / .png (1220x1016 / 90,000円・120,000円)
+  - listing_kit/images/thumb_lancers.svg  / .png (1220x1016 / 88,000円・118,000円)
+  - listing_kit/images/thumb_booth.svg    / .png (1200x1200 / 88,000円・118,000円)
 """
 
 from __future__ import annotations
@@ -33,7 +34,7 @@ def find_browser() -> Path:
     raise FileNotFoundError("Chrome or Edge executable not found.")
 
 
-def build_svg(w: int, h: int, badge_note: str) -> str:
+def build_svg(w: int, h: int, badge_note: str, main_price: str, full_price: str, brand: str = "higash ai") -> str:
     tall = h >= 1100
     mx = 54
     my = 54
@@ -116,18 +117,18 @@ def build_svg(w: int, h: int, badge_note: str) -> str:
   <!-- Left Plan Card (Main) -->
   <rect x="{left_x:.1f}" y="{plan_y}" width="{plan_w:.1f}" height="{plan_h}" rx="22" ry="22" fill="#f1f8f6" stroke="#95cfc1" stroke-width="3" />
   <text x="{left_cx:.1f}" y="{plan_y + plan_title_dy}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="28" font-weight="700" fill="#115e50">HTML持込・設置代行</text>
-  <text x="{left_cx:.1f}" y="{plan_y + plan_price_dy}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="56" font-weight="800" fill="#0f4452">68,000円</text>
+  <text x="{left_cx:.1f}" y="{plan_y + plan_price_dy}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="56" font-weight="800" fill="#0f4452">{escape(main_price)}</text>
   <text x="{left_cx:.1f}" y="{plan_y + plan_note_dy}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="22" font-weight="500" fill="#4c6268">フォーム + スパム対策付</text>
 
   <!-- Right Plan Card (Option) -->
   <rect x="{right_x:.1f}" y="{plan_y}" width="{plan_w:.1f}" height="{plan_h}" rx="22" ry="22" fill="#115e50" />
-  <text x="{right_cx:.1f}" y="{plan_y + plan_title_dy}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="28" font-weight="700" fill="#d6f5ec">ゼロからLP制作丸投げ</text>
-  <text x="{right_cx:.1f}" y="{plan_y + plan_price_dy}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="56" font-weight="800" fill="#ffffff">98,000円</text>
+  <text x="{right_cx:.1f}" y="{plan_y + plan_title_dy}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="27" font-weight="700" fill="#d6f5ec">ページ制作込み丸投げプラン</text>
+  <text x="{right_cx:.1f}" y="{plan_y + plan_price_dy}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="56" font-weight="800" fill="#ffffff">{escape(full_price)}</text>
   <text x="{right_cx:.1f}" y="{plan_y + plan_note_dy}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="22" font-weight="500" fill="#d6f5ec">SEO / OGP / 定型2P込</text>
 
   <!-- Bottom footer -->
   <line x1="{mx + 48}" y1="{foot_line_y}" x2="{w - mx - 48}" y2="{foot_line_y}" stroke="#d6e4e0" stroke-width="2" />
-  <text x="{cx:.1f}" y="{foot_text_y}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="24" font-weight="700" fill="#52666c">Cloudflare Pages + Turnstile + Resend ｜ kito2718 Lab</text>
+  <text x="{cx:.1f}" y="{foot_text_y}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="24" font-weight="700" fill="#52666c">Cloudflare Pages + Turnstile + Resend ｜ {escape(brand)}</text>
 </svg>
 """
 
@@ -188,13 +189,14 @@ def main() -> None:
     print(f"Using browser: {browser}")
 
     targets = [
-        ("thumb_coconala_lancers", 1220, 1016, "WordPress保守不要・商用利用OK"),
-        ("thumb_booth", 1200, 1200, "WordPress保守不要・商用利用OK"),
+        ("thumb_coconala", 1220, 1016, "WordPress保守不要・商用利用OK", "90,000円", "120,000円", "higash ai"),
+        ("thumb_lancers", 1220, 1016, "WordPress保守不要・商用利用OK", "88,000円", "118,000円", "higash ai"),
+        ("thumb_booth", 1200, 1200, "WordPress保守不要・商用利用OK", "88,000円", "118,000円", "higash ai"),
     ]
-    for stem, w, h, badge in targets:
+    for stem, w, h, badge, main_price, full_price, brand in targets:
         svg_path = out_dir / f"{stem}.svg"
         png_path = out_dir / f"{stem}.png"
-        svg_path.write_text(build_svg(w, h, badge), encoding="utf-8")
+        svg_path.write_text(build_svg(w, h, badge, main_price, full_price, brand), encoding="utf-8")
         print(f"Saved SVG: {svg_path.name} ({w}x{h}, {svg_path.stat().st_size:,} bytes)")
         render_svg_to_png(browser, svg_path, png_path, w, h)
 
