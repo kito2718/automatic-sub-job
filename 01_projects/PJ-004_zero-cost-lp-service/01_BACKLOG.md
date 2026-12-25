@@ -3,13 +3,18 @@
 > `00_PROJECT_CHARTER.md` の実現に向けた調査・設計・PoC検証・出品タスクの一覧です (優先順位順)。
 
 ## Ready / Next (次に取り組むタスク)
-- [ ] **Zenn技術記事・noteエッセー記事の本公開** (3チャネルURL反映済 → Web下書きへ同期して公開 / Zenn: https://zenn.dev/rg687076/articles/8f5eae87955745)
+- [ ] PBI-010: **SNS販促戦略の策定と告知投稿 (X / Facebook 等)** (Zenn・note・3チャネル出品への流入導線設計、ターゲット別投稿文の作成・展開)
+- [ ] PBI-011: **自社サイト(サービス紹介・直販窓口)の構築・公開** (手数料0%の直販窓口を自社ドッグフーディング構成で構築 / 公開後、Zenn・noteの「自社サイト: 準備中」をURLへ差し替え)
+- [ ] PBI-012: **集客SEO対策 (検索流入のストック化)** (狙う検索キーワード設計・Zenn/note/自社サイトのタイトル/見出し/相互リンク最適化・Google Search Console 登録と検索クエリ分析に基づくリライト)
 
 ## Backlog (アイデア・将来拡張・個別見積枠)
 - [ ] PBI-006: PoC テンプレートのバリエーション拡充 (店舗向け / コンサル向け / デジタル商品紹介向け) と BOOTH `Lv4` 既製品テンプレ販売化検討
 - [ ] PBI-008: **[保留・個別見積対応 `V-06`〜`V-10`]** 必要になったタイミング・相談発生時に検証する拡張項目 (アクセス解析 / 既存サイトからの0円お引っ越し移行 / 英語ページ対応 / お急ぎ特急納品 / Cloudflare Email Routing)
+- [ ] PBI-013: **「商材ローンチ完全セット(3フェーズ8ステップ)」の標準化・商材化検討** (PJ-004で1周完走・実測データ取得後、①市場・規約調査&導線設計 → ②商材開発&受注オペ整備 → ③チャネル公開 → ④ブログ連携 → ⑤SNS販促 → ⑥SEO対策 → ⑦効果測定/流入計測 → ⑧レビュー回収・実績化・改善ループ の型を他PJ再利用テンプレート化し、個人開発者向けデジタル教材やPJ-004納品後アップセル商材としての展開を検討)
 
 ## Done (完了済み)
+- [x] PBI-009: **noteエッセー記事の本公開** *(2026-12-26 完了: [article_note/zero-cost-lp-essay.md](./article_note/zero-cost-lp-essay.md) / 3チャネルURL・Zenn公開URL・金額表記・自社サイト「準備中」反映済)*
+- [x] **Zenn技術記事の本公開** *(2026-12-26 完了: https://zenn.dev/rg687076/articles/8f5eae87955745 / [article_zenn/zero-cost-lp-guide.md](./article_zenn/zero-cost-lp-guide.md) / 3チャネルURL反映・BOOTHおよび `はじめに.pdf` からのリンク開通)*
 - [x] PBI-004: **3チャネル出品キット公開 (ココナラ / ランサーズ / BOOTH 全公開済)** *(2026-12-25 完了: ココナラ https://coconala.com/services/4615547 / BOOTH https://kito2718.booth.pm/items/9513779 / ランサーズ https://www.lancers.jp/menu/detail/1365553 / `higash ai` ブランド統一・[listing_kit/](./listing_kit/))*
 - [x] PBI-003b: **[出品前最小検証] `V-03` 内部SEO/OGP/ファビコン・`V-04` LP AI生成タイムトライアル・Resend無料枠招待/解除** *(2026-12-21 完了: `https://pj004-lp-trial.pages.dev` / `tools/generate_seo_assets.py` 作成 / `V-05` 独自ドメイン実機確認のみ初回独自ドメイン案件・ドメイン取得時に実施予定・RunbookへMX衝突回避メモ追記済)*
 - [x] PBI-007: **[再設計 / Sprint 003] プラン単純化 (本体 `68,000円` + Option `+30,000円` 計 `98,000円`)・3チャネル選定 (ココナラ / ランサーズ パッケージ / BOOTH、CW/MENTA不採用)・初回やり取り簡略化 (Cloudflare・Resend メンバー招待 (Googleログイン可) / 独自ドメイン管理会社のみ仮PW預かり・納品後PW変更)・関連ドキュメント反映** *(2026-12-21 完了: [sprint-003.md](./sprint-003.md))*
