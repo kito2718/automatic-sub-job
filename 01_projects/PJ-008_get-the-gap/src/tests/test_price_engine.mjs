@@ -281,13 +281,16 @@ test("Separate monetization/guide pages link cleanly and comply with PR/theme/ha
   assert.match(indexHtml, /href="\.\/guide\.html"/);
   assert.match(indexHtml, /href="\.\/books\.html"/);
   assert.match(indexHtml, /Get-the-Gap-PJ008/);
-  assert.match(guideHtml, /国内4取引所比較ガイド/);
+  assert.match(guideHtml, /このサイトの見方/);
   assert.match(guideHtml, /bitFlyer/);
   assert.match(guideHtml, /GMOコイン/);
   assert.match(guideHtml, /PR表記/);
   assert.match(booksHtml, /おすすめ書籍・セキュリティ対策グッズ/);
   assert.match(booksHtml, /PR・広告表記/);
   assert.match(booksHtml, /moshimo-slot/);
+  for (const id of ["E3YlX", "8wG4Y", "gLmAY", "MWryu", "ibttu", "DpFcx", "NwvAR"]) {
+    assert.match(booksHtml, new RegExp(`msmaflink-${id}`), `books.html includes msmaflink-${id}`);
+  }
   assert.match(privacyHtml, /アフィリエイトプログラム/);
   assert.match(privacyHtml, /もしもアフィリエイト/);
   assert.match(privacyHtml, /紹介料/);

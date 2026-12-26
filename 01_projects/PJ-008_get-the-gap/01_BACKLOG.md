@@ -4,8 +4,7 @@
 > ※ 親プロジェクト `PJ-006_api-price-news-site` から `2026-12-26` に独立移管。
 
 ## Ready / Next (次に取り組むタスク)
-- [ ] PBI-001 (**`Sprint 001` / 進行中**): **もしもアフィリエイト「かんたんリンク」実装＆本番デプロイ** (`2026-12-26` 申請承認済 → `src/public/books.html` 6枠へ商品選定・タグ差込・PR表記確認・`wrangler pages deploy` 本番反映)
-- [ ] PBI-002: **暗号資産アフィリエイトASP申請＆`guide.html`接続** (アクセストレード / TCSアフィリエイト / A8.net / Ledger 等)
+- [ ] PBI-002: **暗号資産アフィリエイトASP申請＆`guide.html`接続** (2026-12-26 アクセストレード登録申請済・承認待ち / 承認後に `guide.html`・`STEP 1〜4`・`EXCHANGE_LINKS` へ接続 / TCSアフィリエイト・A8.net・Ledger 等)
 - [ ] PBI-003: **集客・計測・SEO対策** (Zenn / note / DEV.to 記事連携、X等のSNS販促、Cloudflare Web Analytics / Google Search Console、検索クエリ改善)
 
 ## Backlog (今後の拡張候補)
@@ -13,4 +12,5 @@
 - [ ] PBI-005: **汎用0円サイト基盤テンプレート販売** (`BOOTH` ＋ 海外 `Gumroad` / `Polar`)
 
 ## Done (完了済み)
+- [x] PBI-001 (**`Sprint 001` 完了 / 2026-12-26**): **もしもアフィリエイト「かんたんリンク」実装＆本番デプロイ** (`src/public/books.html` 全7枠 `E3YlX`/`8wG4Y`/`gLmAY`/`MWryu`/`ibttu`/`DpFcx`/`NwvAR` 本番開通・独自コラム5本追加・ダーク標準化・4ステップ導線＆テーブル押下遷移実装・単体テスト9/9パス)
 - [x] PBI-000 (**`PJ-006` より引き継ぎ**): MVP構築・`Cloudflare Pages` 本番公開 (`https://get-the-gap.pages.dev`, 2026-12-09)・UI/キャッシュ改修・`books.html`(6枠)/`guide.html`(5章)/`privacy.html` 基盤実装・もしもアフィリエイト申請承認 (`2026-12-26`)

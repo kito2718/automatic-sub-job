@@ -618,20 +618,22 @@ a {
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-radius: 6px;
   font-size: 0.9rem;
   font-weight: 800;
+  background: transparent;
+  border: 1.5px solid var(--border);
 }
 
 .pair-diff-chip.is-buy {
-  background: var(--buy-bg);
   color: var(--buy-fg);
+  border-color: var(--buy-fg);
 }
 
 .pair-diff-chip.is-sell {
-  background: var(--sell-bg);
   color: var(--sell-fg);
+  border-color: var(--sell-fg);
 }
 
 .pair-diff-tag {
@@ -647,23 +649,21 @@ a {
 }
 
 .pair-diff-result {
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-radius: 6px;
   font-size: 0.92rem;
   font-weight: 800;
-  background: var(--surface-sub);
+  background: transparent;
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
 }
 
 .pair-diff-result.is-positive {
-  background: var(--buy-bg);
   color: var(--buy-fg);
   border-color: var(--buy-fg);
 }
 
 .pair-diff-result.is-negative {
-  background: var(--danger-bg);
   color: var(--danger-fg);
   border-color: var(--danger-fg);
 }

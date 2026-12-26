@@ -15,15 +15,15 @@
 ## 2. Sprint Backlog (PO・Devタスク)
 
 ### POタスク (外部設定・確認)
-- [ ] もしもアフィリエイト管理画面 ([ログイン](https://af.moshimo.com/af/shop/login) / [管理画面トップ](https://af.moshimo.com/af/shop/index)) で提携済みプロモーション(Amazon / 楽天 / Yahoo!ショッピング等)を確認する
-- [ ] `books.html` 6枠へ掲載する商品(暗号資産の入門書・確定申告本・セキュリティ書籍・ハードウェアウォレット等)を選定し、[かんたんリンク作成画面](https://af.moshimo.com/af/shop/promotion/easy-link) でHTMLタグを取得する
-- [ ] 改修版を `cd "01_projects/PJ-008_get-the-gap/src"` → `npx wrangler pages deploy public --project-name=get-the-gap` で本番公開し、表示・リンク遷移・PR表記を確認する
+- [x] もしもアフィリエイト管理画面 ([ログイン](https://af.moshimo.com/af/shop/login) / [管理画面トップ](https://af.moshimo.com/af/shop/index)) で提携済みプロモーション(Amazon / 楽天 / Yahoo!ショッピング等)を確認する *(楽天市場 提携中を確認済)*
+- [x] `books.html` 6枠へ掲載する商品(暗号資産の入門書・確定申告本・セキュリティ書籍・耐火防水金庫等)を選定し、[かんたんリンク作成画面](https://af.moshimo.com/af/shop/promotion/easy-link) でHTMLタグを取得する *(計7枠分取得済)*
+- [x] 改修版を `cd "01_projects/PJ-008_get-the-gap/src"` → `npx.cmd wrangler pages deploy public --project-name=get-the-gap --branch=main` で本番公開し、表示・リンク遷移・PR表記を確認する
 
 ### Devタスク (`PBI-001`)
 - [x] `src/public/styles.css` にて「もしもかんたんリンク」のライト/ダーク自動追従・レスポンシブCSSを事前整備する (空スロット破線抑制 `.moshimo-slot:has(*)` 含む)
-- [ ] 取得した「かんたんリンク」HTMLタグを `src/public/books.html` の6枠へ差し込む(ライト/ダーク両対応・レスポンシブ表示確認)
+- [x] 取得した「かんたんリンク」HTMLタグを `src/public/books.html` の全7枠へ差し込む(ライト/ダーク両対応・レスポンシブ表示確認)
 - [x] PR / 広告表記および `src/public/privacy.html` の記載整合性を確認・本番運用仕様へ整備する (お問い合わせ `source` の `PJ006` → `PJ008` 整理・運用台帳 `accounts-inventory.md` 更新含む)
-- [x] 単体テスト `node --test "01_projects/PJ-008_get-the-gap/src/tests/test_price_engine.mjs"` の全件パスを確認する (アフィリエイトCSS・PR表記・`PJ008`チェック追加済 / タグ差込後に再実行予定)
+- [x] 単体テスト `node --test "01_projects/PJ-008_get-the-gap/src/tests/test_price_engine.mjs"` の全件パスを確認する (7枠IDチェック追加済・9/9パス)
 
 ---
 
@@ -32,6 +32,10 @@
 - 2026-12-26: `PJ-006_api-price-news-site` から `Get the Gap` のソース・設計書・収益化計画を独立移管し、`PJ-008_get-the-gap` を新規立ち上げ。もしもアフィリエイト申請承認を反映し、`Sprint 001` を開始。
 - 2026-12-26: Dev事前整備完了 (`styles.css` かんたんリンク対応・`privacy.html` PR表記本番仕様化・`index.html`/`app.js`/`contact.js` の `Get-the-Gap-PJ008` 統一・`accounts-inventory.md` 承認済更新・単体テスト強化＆全件パス確認)。残りは PO 側のかんたんリンクHTMLタグ取得 → `books.html` 差込 → 再テスト → 本番デプロイ。
 - 2026-12-26: もしもアフィリエイトのメディア登録条件「5記事以上・独自コンテンツ」および将来の暗号資産ASP審査 (`PBI-002`) 対策として、解説コラム一覧 (`columns.html`) ＋ 独自解説コラム記事5本 (`column-01-spread-basics.html`〜`column-05-security-basics.html`) を追加実装。全既存ページのナビ・フッター導線接続、単体テスト9件パス、Cloudflare Pages (`https://get-the-gap.pages.dev`) への本番デプロイおよび全URL HTTP 200 疎通確認を実施。
+- 2026-12-26: もしもかんたんリンク第1弾 (`世界一やさしい暗号資産の教科書 [ COIN CATS ]` / `msmaflink-E3YlX`) を `src/public/books.html` 枠1へ実装し、テスト通過後に本番デプロイ完了 (1/6枠開通)。
+- 2026-12-26: もしもかんたんリンク第2弾として枠3 (`msmaflink-MWryu` / 小山晃弘氏 確定申告本)、枠4 (`msmaflink-ibttu` / e-Tax対応ICカードリーダー)、枠6 (`msmaflink-NwvAR` / Yubico公式楽天市場店 YubiKey 5C NFC) を `src/public/books.html` へ組み込み・テスト通過・本番デプロイ完了 (計4/6枠開通)。枠5のハードウェアウォレットは楽天検索未ヒットのため、耐火バッグ/シードフレーズ保護グッズへ切替または `PBI-002` Ledger公式案件枠として運用検討。
+- 2026-12-26: もしもかんたんリンク第3弾 (`世界一やさしい暗号資産・ビットコインの教科書1年生` `msmaflink-8wG4Y` / `いまさら聞けないビットコインとブロックチェーン` `msmaflink-gLmAY`) を `books.html` セクション1へ組み込み、計6リンク本番稼働を達成。枠5はPO方針(Option 1)に従い『耐火バッグ / シードフレーズ物理保護グッズ』枠へ再構成済み。
+- 2026-12-26: もしもかんたんリンク最終枠 (`家庭用耐火・防水金庫` `msmaflink-DpFcx`) を `books.html` 枠5へ組み込み、全7枠(`E3YlX`, `8wG4Y`, `gLmAY`, `MWryu`, `ibttu`, `DpFcx`, `NwvAR`)本番稼働・単体テスト9/9パスを確認。`Sprint 001` (`PBI-001`) を完了。
 
 #### `books.html` 6枠 おすすめ商品候補 (もしもかんたんリンク検索用)
 
@@ -57,17 +61,19 @@
 
 | 指標 | 目標 | 実績 | 備考 |
 | :--- | :---: | :---: | :--- |
-| コスト (時間 / 円) | 0円 (無料枠内) | | Cloudflare Pages維持費0円 |
-| 反応 (PV / クリック) | 導線開通・クリック発生確認 | | |
-| 収益 (円) | 初発生 | | もしも合算 |
+| コスト (時間 / 円) | 0円 (無料枠内) | 0円 | Cloudflare Pages維持費0円 |
+| 反応 (PV / クリック) | 導線開通・クリック発生確認 | 導線開通済 (7枠本番稼働) | `books.html` にて全7リンク本番稼働 |
+| 収益 (円) | 初発生 | 0円 (計測開始) | もしも合算 |
 
 ---
 
 ## 4. 学びとふりかえり (Review, Learn & KPT)
-- **判定**: `Continue (継続)` / `Scale (拡大)` / `Pivot (改善・方針転換)` / `Archive (撤退・学び完了)`
+- **判定**: `Continue (継続)`
 - **できたこと / 得られた学び**:
-  - *(スプリント終了時に記入)*
+  - もしもアフィリエイトのメディア登録条件(5記事以上)への対応として独自コラム一覧＋5記事を追加し、将来の暗号資産ASP審査(`PBI-002`)の土台も同時に整備できた。
+  - 楽天かんたんリンクUIでは「商品名クリック＝確認ページ遷移」「表紙画像クリック＝HTML生成」という仕様があり、手順共有が重要だった。
+  - トップページをダーク標準・短縮イントロ・4ステップ導線・枠線差額チップ・クリック可能テーブル行(`isPr`切替対応)へ改善し、次のASP接続準備が整った。
 - **Keep / Problem / Try**:
-  - Keep:
-  - Problem:
-  - Try:
+  - Keep: ランニングコスト0円を維持しつつ、テスト自動化＋`wrangler pages deploy` で高速に本番検証を回せた。
+  - Problem: `Ledger` / `Trezor` は楽天上での公式流通が少なく検索ヒットしなかった。
+  - Try: 次スプリント(`PBI-002`)ではアクセストレード等の金融系ASPへ申請し、`guide.html`・`STEP 1〜4`・`EXCHANGE_LINKS` (`isPr: true`) へ高単価案件を接続する。また Yahoo!/Amazon の追加提携も順次進める。
