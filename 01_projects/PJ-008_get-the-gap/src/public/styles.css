@@ -889,18 +889,74 @@ a {
   margin: 0 0 12px;
 }
 
-.moshimo-slot:not(:empty),
-.affiliate-slot:not(:empty) {
+.moshimo-slot:has(*),
+.affiliate-slot:has(*) {
   margin-top: auto;
   padding-top: 10px;
   border-top: 1px dashed var(--border);
 }
 
 .moshimo-slot .easyLink-box {
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
   border-radius: 8px;
-  padding: 8px;
+  padding: 12px !important;
+  margin: 0 !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.moshimo-slot .easyLink-img {
+  flex: 0 0 100px;
+  max-width: 100px;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 6px;
+  text-align: center;
+}
+
+.moshimo-slot .easyLink-img img {
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain;
+}
+
+.moshimo-slot .easyLink-info {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.moshimo-slot .easyLink-info-name a {
+  color: var(--text) !important;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem !important;
+  line-height: 1.45;
+}
+
+.moshimo-slot .easyLink-info-name a:hover {
+  color: var(--primary) !important;
+  text-decoration: underline;
+}
+
+.moshimo-slot .easyLink-info-btn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px !important;
+}
+
+.moshimo-slot .easyLink-info-btn a {
+  flex: 1 1 92px;
+  min-width: 0;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 .btn-outline {
@@ -926,5 +982,30 @@ a {
   .summary-grid,
   .resource-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .moshimo-slot .easyLink-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .moshimo-slot .easyLink-img {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+
+  .moshimo-slot .easyLink-info {
+    flex: 1 1 auto;
+  }
+
+  .moshimo-slot .easyLink-info-btn {
+    flex-direction: column;
+  }
+
+  .moshimo-slot .easyLink-info-btn a {
+    width: 100% !important;
+    flex: 0 0 auto;
   }
 }

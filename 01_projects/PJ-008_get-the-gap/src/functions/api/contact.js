@@ -88,7 +88,7 @@ export async function handleContactPost({ request, env = {}, fetchImpl = globalT
   const name = String(payload.name ?? "").trim();
   const email = String(payload.email ?? "").trim();
   const message = String(payload.message ?? "").trim();
-  const source = String(payload.source ?? "Get-the-Gap-PJ006").trim();
+  const source = String(payload.source ?? "Get-the-Gap-PJ008").trim();
   const turnstileToken = String(payload.turnstileToken ?? "").trim();
 
   if (!name || name.length > 80) {

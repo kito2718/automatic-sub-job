@@ -249,9 +249,11 @@ test("Separate monetization/guide pages link cleanly and comply with PR/theme/ha
   const guideHtml = fs.readFileSync(path.join(SRC_ROOT, "public", "guide.html"), "utf8");
   const booksHtml = fs.readFileSync(path.join(SRC_ROOT, "public", "books.html"), "utf8");
   const privacyHtml = fs.readFileSync(path.join(SRC_ROOT, "public", "privacy.html"), "utf8");
+  const css = fs.readFileSync(path.join(SRC_ROOT, "public", "styles.css"), "utf8");
 
   assert.match(indexHtml, /href="\.\/guide\.html"/);
   assert.match(indexHtml, /href="\.\/books\.html"/);
+  assert.match(indexHtml, /Get-the-Gap-PJ008/);
   assert.match(guideHtml, /国内4取引所比較ガイド/);
   assert.match(guideHtml, /bitFlyer/);
   assert.match(guideHtml, /GMOコイン/);
@@ -260,6 +262,11 @@ test("Separate monetization/guide pages link cleanly and comply with PR/theme/ha
   assert.match(booksHtml, /PR・広告表記/);
   assert.match(booksHtml, /moshimo-slot/);
   assert.match(privacyHtml, /アフィリエイトプログラム/);
+  assert.match(privacyHtml, /もしもアフィリエイト/);
+  assert.match(privacyHtml, /紹介料/);
+  assert.match(css, /\.easyLink-box/);
+  assert.match(css, /\.easyLink-img/);
+  assert.match(css, /\.easyLink-info-name/);
 
   for (const [name, content] of [
     ["index.html", indexHtml],
