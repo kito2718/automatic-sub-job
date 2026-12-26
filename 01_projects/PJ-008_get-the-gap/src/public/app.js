@@ -6,6 +6,13 @@
 export const PLACEHOLDER_SITEKEY = "REPLACE_WITH_TURNSTILE_SITE_KEY";
 export const THEME_STORAGE_KEY = "get-the-gap-theme";
 
+export const EXCHANGE_LINKS = {
+  bitflyer: { url: "https://bitflyer.com/ja-jp/", label: "bitFlyer 公式サイト", isPr: false },
+  bitbank: { url: "https://bitbank.cc/", label: "bitbank 公式サイト", isPr: false },
+  gmo: { url: "https://coin.z.com/jp/", label: "GMOコイン 公式サイト", isPr: false },
+  coincheck: { url: "https://coincheck.com/ja/", label: "Coincheck 公式サイト", isPr: false },
+};
+
 export const SAMPLE_SNAPSHOT = {
   ok: true,
   site: "Get the Gap",
@@ -191,9 +198,19 @@ function renderPairTables(snapshot) {
             ? '<span class="pill pill-ok">正常</span>'
             : `<span class="pill pill-err" title="${q.error || ""}">取得エラー</span>`;
 
+        const exLink = EXCHANGE_LINKS[q.exchange];
+        const prRel = exLink?.isPr ? "noopener noreferrer sponsored" : "noopener noreferrer";
+        const prBadge = exLink?.isPr ? '<span class="pill pill-pr">PR</span>' : "";
+        const rowAttrs = exLink
+          ? ` class="exchange-row" data-exchange-url="${exLink.url}" title="${exLink.label}を新しいタブで開く"`
+          : "";
+        const exchangeCell = exLink
+          ? `<a class="exchange-link" href="${exLink.url}" target="_blank" rel="${prRel}"><strong>${q.exchangeName}</strong><span class="exchange-ext" aria-hidden="true">↗</span></a>${prBadge}${badges}`
+          : `<strong>${q.exchangeName}</strong>${badges}`;
+
         return `
-          <tr>
-            <td><strong>${q.exchangeName}</strong>${badges}</td>
+          <tr${rowAttrs}>
+            <td>${exchangeCell}</td>
             <td class="num-cell${q.isBestBuy ? " cell-best-buy" : ""}">${formatJpyValue(q.ask, decimals)}</td>
             <td class="num-cell${q.isBestSell ? " cell-best-sell" : ""}">${formatJpyValue(q.bid, decimals)}</td>
             <td class="num-cell">${
@@ -337,15 +354,34 @@ function initApp() {
     }
   };
 
-  if (themeSelect) {
-    const initialTheme = document.documentElement.getAttribute("data-theme") || "auto";
+  if (themeSelect && themeSelect.dataset.themeBound !== "1") {
+    themeSelect.dataset.themeBound = "1";
+    const initialTheme = document.documentElement.getAttribute("data-theme") || "dark";
     themeSelect.value = initialTheme;
     themeSelect.addEventListener("change", () => {
       const next = themeSelect.value;
-      document.documentElement.setAttribute("data-theme", next);
+      if (typeof window !== "undefined" && typeof window.__getTheGapApplyTheme === "function") {
+        window.__getTheGapApplyTheme(next);
+      } else {
+        document.documentElement.setAttribute("data-theme", next);
+      }
       try {
         localStorage.setItem(THEME_STORAGE_KEY, next);
       } catch {}
+    });
+  }
+
+  const pairTablesContainer = document.getElementById("pair-tables-container");
+  if (pairTablesContainer) {
+    pairTablesContainer.addEventListener("click", (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("a")) return;
+      const row = target.closest("tr.exchange-row[data-exchange-url]");
+      const url = row?.getAttribute("data-exchange-url");
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
     });
   }
 

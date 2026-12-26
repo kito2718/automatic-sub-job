@@ -1,22 +1,52 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="auto">
+<html lang="ja" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Get the Gap | 暗号資産取引所リアルタイム価格差モニター</title>
+  <title>Get the Gap | 暗号資産 価格差モニター</title>
   <meta name="description" content="国内4取引所(bitFlyer・bitbank・GMOコイン・Coincheck) のBTC・ETH・XRP価格をリアルタイム比較する無料モニター">
   <script>
     (function () {
+      var KEY = "get-the-gap-theme";
+      function applyTheme(theme) {
+        var next = theme === "light" || theme === "dark" || theme === "auto" ? theme : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        document.documentElement.style.colorScheme =
+          next === "light" ? "light" : next === "dark" ? "dark" : "light dark";
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) {
+          meta.setAttribute("content", next === "light" ? "light" : next === "dark" ? "dark" : "light dark");
+        }
+        return next;
+      }
+      window.__getTheGapApplyTheme = applyTheme;
+      var initial = "dark";
       try {
-        var saved = localStorage.getItem("get-the-gap-theme");
+        var saved = localStorage.getItem(KEY);
         if (saved === "light" || saved === "dark" || saved === "auto") {
-          document.documentElement.setAttribute("data-theme", saved);
+          initial = saved;
         }
       } catch (e) {}
+      applyTheme(initial);
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var sel = document.getElementById("theme-select");
+        if (!sel || sel.dataset.themeBound === "1") return;
+        sel.dataset.themeBound = "1";
+        sel.value = document.documentElement.getAttribute("data-theme") || "dark";
+        var onThemeChange = function () {
+          var next = applyTheme(sel.value);
+          try {
+            localStorage.setItem(KEY, next);
+          } catch (e) {}
+        };
+        sel.addEventListener("change", onThemeChange);
+        sel.addEventListener("input", onThemeChange);
+      });
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=20261226b">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
@@ -24,7 +54,7 @@
     <div class="container header-inner">
       <div class="brand-wrap">
         <a class="brand" href="#top">Get the Gap</a>
-        <span class="brand-sub">暗号資産取引所リアルタイム価格差モニター</span>
+        <span class="brand-sub">暗号資産 価格差モニター</span>
       </div>
 
       <div class="header-controls">
@@ -43,9 +73,9 @@
         </label>
         <label class="theme-select-wrap" aria-label="表示テーマ切替">
           <select id="theme-select" class="theme-select">
+            <option value="dark" selected>ダーク</option>
             <option value="auto">テーマ: OS自動</option>
             <option value="light">ライト</option>
-            <option value="dark">ダーク</option>
           </select>
         </label>
       </div>
@@ -66,20 +96,63 @@
         <div id="mode-banner" class="mode-banner" hidden></div>
         <!-- 将来 BOOTH へのリンクを設置予定 -->
         <div class="zero-cost-banner">
-          <span>このサイトはランニングコスト0円で運営しています。</span>
+          <a class="zero-cost-link" href="https://zenn.dev/rg687076/articles/8f5eae87955745" target="_blank" rel="noopener noreferrer">このサイトは「ランニングコスト0円」で運営しています。 ↗</a>
         </div>
         <h1>国内4取引所 リアルタイム価格差を一目で比較</h1>
         <p class="intro-lead">
-          <strong>実は、</strong>ビットコインやイーサリアム、リップルなどの暗号資産は、取引所ごとに価格が異なります。<br>
-          つまり安いところで買って高いところで売れば、それだけで利益を狙えます。<br>
-          逆に、何も知らずに高い取引所で買うと損をしてしまいます。<br><br>
-          そこで、このサイトでは価格差が一目でわかるように比較表示しています。
+          暗号資産は取引所ごとに価格が異なります。<br>
+          安く買い・高く売る判断に役立つよう、国内4取引所の価格差をリアルタイム比較します。
+        </p>
+      </div>
+    </section>
+
+    <section id="story-steps" class="section story-section">
+      <div class="container">
+        <h2 class="section-heading">価格差を活かすまでの4ステップ</h2>
+        <div class="story-grid">
+          <article class="story-card">
+            <span class="story-step-badge">STEP 1</span>
+            <h3>銀行口座を準備する</h3>
+            <p>まず日本円を入出金するための銀行口座が必要です。振込手数料の無料枠や即時入金に対応したネット銀行(住信SBIネット銀行・GMOあおぞらネット銀行・楽天銀行など)を用意しておくと移動コストを抑えやすくなります。</p>
+            <div class="story-affiliate-slot">
+              <!-- ▼ STEP 1 PR枠: ネット銀行(住信SBI・GMOあおぞら・楽天銀行等)アフィリエイトリンクをここに設置 ▼ -->
+            </div>
+          </article>
+          <article class="story-card">
+            <span class="story-step-badge">STEP 2</span>
+            <h3>暗号資産取引所の口座を開設する</h3>
+            <p>取引所ごとの価格差を比較して有利なレートを選ぶには、国内主要取引所(bitFlyer・bitbank・GMOコイン・Coincheck)のうち2社以上の口座があると選択肢が広がります。口座開設・維持費は基本無料です。</p>
+            <div class="story-affiliate-slot">
+              <!-- ▼ STEP 2 PR枠: 暗号資産取引所口座開設アフィリエイトリンクをここに設置 ▼ -->
+            </div>
+            <a class="story-card-link" href="./guide.html">4取引所の特徴を比較する →</a>
+          </article>
+          <article class="story-card">
+            <span class="story-step-badge">STEP 3</span>
+            <h3>日本円を入金して準備完了</h3>
+            <p>銀行口座から取引所へ日本円を入金すれば準備完了です。あとは下のリアルタイムモニターで「最安で買える取引所(Ask)」と「最高で売れる取引所(Bid)」を確認しましょう。</p>
+            <div class="story-affiliate-slot">
+              <!-- ▼ STEP 3 PR枠: 損益計算ツール(クリプタクト)や入門書リンク(もしも)をここに設置 ▼ -->
+            </div>
+            <a class="story-card-link" href="#tables">詳細比較テーブルへ ↓</a>
+          </article>
+          <article class="story-card">
+            <span class="story-step-badge">STEP 4</span>
+            <h3>比較テーブルを押して取引所へ移動</h3>
+            <p>下の比較テーブルで行をクリックすると、そのまま各暗号資産取引所の公式サイトへ移動できます。板取引(取引所)の最新レートと各種手数料を確認して判断しましょう。</p>
+            <div class="story-affiliate-slot">
+              <!-- ▼ STEP 4 PR枠: 下の比較テーブル各行リンク(app.js EXCHANGE_LINKS)で暗号資産ASPリンクへ一括切替可能 ▼ -->
+            </div>
+            <a class="story-card-link" href="./column-01-spread-basics.html">板取引と販売所の違いを読む →</a>
+          </article>
+        </div>
+        <p class="story-note">※ 売買・送金には各種手数料や価格変動リスクが伴います。最終判断はご自身の責任で行ってください。</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <h2 class="section-heading">3銘柄 リアルタイム価格差サマリー</h2>
+        <h2 class="section-heading">暗号資産(ビットコイン/イーサリアム/リップル) 10sec価格差サマリー</h2>
         <div id="summary-grid" class="summary-grid">
           <noscript>JavaScript を有効にするとリアルタイム価格比較が表示されます。</noscript>
         </div>
@@ -90,7 +163,7 @@
       <div class="container">
         <h2 class="section-heading">取引所別 詳細比較テーブル (3銘柄同時表示)</h2>
         <p class="section-note">
-          買値 (Ask) が安い取引所順に表示しています。<span class="pill pill-buy">最安で買える</span> と <span class="pill pill-sell">最高で売れる</span> をひと目で確認できます。
+          買値 (Ask) が安い取引所順に表示しています。<span class="pill pill-buy">最安で買える</span> と <span class="pill pill-sell">最高で売れる</span> をひと目で確認できます。各取引所の行をクリックすると公式サイト (新しいタブ) へ移動できます。
         </p>
         <div id="pair-tables-container" class="pair-tables-stack"></div>
       </div>
@@ -141,7 +214,7 @@
         </details>
         <details class="faq-item">
           <summary>ダークモードの切り替えはどうなっていますか?</summary>
-          <p>初期設定は「ライトモード基本 ＋ お使いの端末 (OS/ブラウザ) がダークモードの時は自動でダーク表示」です。ヘッダー右上のメニューから手動で固定することもできます。</p>
+          <p>初期設定は視認性の高い「ダークモード」です。ヘッダー右上のメニューから「OS自動」や「ライト」へいつでも切り替えできます。</p>
         </details>
       </div>
     </section>
@@ -211,6 +284,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=20261226b"></script>
 </body>
 </html>
