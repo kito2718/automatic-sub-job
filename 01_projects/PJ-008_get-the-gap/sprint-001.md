@@ -15,8 +15,8 @@
 ## 2. Sprint Backlog (PO・Devタスク)
 
 ### POタスク (外部設定・確認)
-- [ ] もしもアフィリエイト管理画面で提携済みプロモーション(Amazon / 楽天 / Yahoo!ショッピング等)を確認する
-- [ ] `books.html` 6枠へ掲載する商品(暗号資産の入門書・確定申告本・セキュリティ書籍・ハードウェアウォレット等)を選定し、「かんたんリンク」HTMLタグを取得する
+- [ ] もしもアフィリエイト管理画面 ([ログイン](https://af.moshimo.com/af/shop/login) / [管理画面トップ](https://af.moshimo.com/af/shop/index)) で提携済みプロモーション(Amazon / 楽天 / Yahoo!ショッピング等)を確認する
+- [ ] `books.html` 6枠へ掲載する商品(暗号資産の入門書・確定申告本・セキュリティ書籍・ハードウェアウォレット等)を選定し、[かんたんリンク作成画面](https://af.moshimo.com/af/shop/promotion/easy-link) でHTMLタグを取得する
 - [ ] 改修版を `cd "01_projects/PJ-008_get-the-gap/src"` → `npx wrangler pages deploy public --project-name=get-the-gap` で本番公開し、表示・リンク遷移・PR表記を確認する
 
 ### Devタスク (`PBI-001`)
@@ -31,6 +31,7 @@
 ### 進捗・調査メモ
 - 2026-12-26: `PJ-006_api-price-news-site` から `Get the Gap` のソース・設計書・収益化計画を独立移管し、`PJ-008_get-the-gap` を新規立ち上げ。もしもアフィリエイト申請承認を反映し、`Sprint 001` を開始。
 - 2026-12-26: Dev事前整備完了 (`styles.css` かんたんリンク対応・`privacy.html` PR表記本番仕様化・`index.html`/`app.js`/`contact.js` の `Get-the-Gap-PJ008` 統一・`accounts-inventory.md` 承認済更新・単体テスト強化＆全件パス確認)。残りは PO 側のかんたんリンクHTMLタグ取得 → `books.html` 差込 → 再テスト → 本番デプロイ。
+- 2026-12-26: もしもアフィリエイトのメディア登録条件「5記事以上・独自コンテンツ」および将来の暗号資産ASP審査 (`PBI-002`) 対策として、解説コラム一覧 (`columns.html`) ＋ 独自解説コラム記事5本 (`column-01-spread-basics.html`〜`column-05-security-basics.html`) を追加実装。全既存ページのナビ・フッター導線接続、単体テスト9件パス、Cloudflare Pages (`https://get-the-gap.pages.dev`) への本番デプロイおよび全URL HTTP 200 疎通確認を実施。
 
 #### `books.html` 6枠 おすすめ商品候補 (もしもかんたんリンク検索用)
 
@@ -44,6 +45,10 @@
 | 6 | アカウント防御 | `YubiKey 5C NFC` | 楽天市場に「Yubico 公式楽天市場店」、Amazonにも公式ストアがあり正規流通で安心 |
 
 #### PO向け「かんたんリンク」取得メモ
+- ログイン: https://af.moshimo.com/af/shop/login
+- 管理画面トップ: https://af.moshimo.com/af/shop/index
+- かんたんリンク作成画面: https://af.moshimo.com/af/shop/promotion/easy-link
+
 1. もしも管理画面で「楽天市場」「Yahoo!ショッピング」「Amazon.co.jp」の提携状況を確認する。Amazonのみ個別提携審査に時間がかかる場合は、**先に「楽天＋Yahoo!」の2ボタンでかんたんリンクを生成してスピード公開し、Amazon承認後に差し替える**のが憲章の方針 (`スピード vs 作り込み`) に合致する。
 2. かんたんリンク作成画面の「商品名」欄に全角カッコ `（）` が入っていたら半角 `()` にしてからソースをコピーすると単体テストのチェックをそのまま通せる (貼り付け後に Dev 側でも最終確認する)。
 

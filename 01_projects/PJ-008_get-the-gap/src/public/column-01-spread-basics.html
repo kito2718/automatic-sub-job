@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>販売所と取引所(板取引)の違いとは? スプレッドで損をしない基本ルール | Get the Gap</title>
+  <meta name="description" content="暗号資産の販売所と取引所(板取引)の仕組みの違い、スプレッドによる実質コスト差の試算例、Maker・Taker注文、Get the Gap の買値(Ask)・売値(Bid)の見方を解説します。">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("get-the-gap-theme");
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <a class="brand" href="./index.html">Get the Gap</a>
+        <span class="brand-sub">暗号資産取引所リアルタイム価格差モニター</span>
+      </div>
+      <div class="header-controls">
+        <a class="btn btn-sm btn-primary" href="./index.html">モニター画面へ戻る</a>
+      </div>
+    </div>
+    <nav class="site-subnav" aria-label="ページ案内">
+      <div class="container subnav-inner">
+        <a class="subnav-link" href="./index.html">価格モニター</a>
+        <a class="subnav-link" href="./guide.html">見方・4取引所比較ガイド</a>
+        <a class="subnav-link is-active" href="./columns.html" aria-current="page">解説コラム</a>
+        <a class="subnav-link" href="./books.html">おすすめ書籍・グッズ (PR)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="container narrow">
+      <div class="pr-notice" role="note">
+        <strong>免責表記:</strong> 本記事は暗号資産の一般的な取引仕組みとコスト構造に関する解説であり、投資助言や特定の取引所・銘柄の売買推奨を行うものではありません。手数料や仕様は必ず各取引所の最新公式案内をご確認ください。
+      </div>
+
+      <article class="card guide-article">
+        <div class="column-meta">
+          <span class="resource-cat">取引基礎</span>
+          <span>公開日: 2026-12-26</span>
+          <span>読了目安: 約4分</span>
+        </div>
+        <h1>販売所と取引所(板取引)の違いとは? スプレッドで損をしない基本ルール</h1>
+        <p class="article-lead">
+          暗号資産を売買する際、「取引手数料0円」と表示されているのに、買った瞬間に評価額が大きく下がっている経験はありませんか? その多くの原因は「販売所」と「取引所(板取引)」の仕組みの違い、そして買値と売値の差であるスプレッドにあります。この記事では両者の違いと確認の基本ルールを整理します。
+        </p>
+
+        <nav class="column-toc" aria-label="目次">
+          <p class="column-toc-title">目次</p>
+          <ol>
+            <li><a href="#sec1">販売所と取引所(板取引)の仕組み比較</a></li>
+            <li><a href="#sec2">10万円分を購入した場合の実質コスト差イメージ</a></li>
+            <li><a href="#sec3">Maker(指値)とTaker(成行)で変わる手数料</a></li>
+            <li><a href="#sec4">Get the Gap の表示データと販売所の関係</a></li>
+            <li><a href="#sec5">注文前に確認したい基本チェックリスト</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="sec1">1. 販売所と取引所(板取引)の仕組み比較</h2>
+        <p>
+          国内の多くの暗号資産サービスでは、同じアプリ・Webサイトの中に「販売所」と「取引所(板取引)」という2つの売買窓口があります。どちらも暗号資産を売買する機能ですが、相手方と価格の決まり方が大きく異なります。
+        </p>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>販売所</th>
+                <th>取引所(板取引)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>売買の相手方</strong></td>
+                <td>暗号資産交換業者(事業者)</td>
+                <td>他のユーザー(投資家同士)</td>
+              </tr>
+              <tr>
+                <td><strong>価格の決まり方</strong></td>
+                <td>事業者が買値・売値を提示</td>
+                <td>注文板(オーダーブック)の需給で決定</td>
+              </tr>
+              <tr>
+                <td><strong>スプレッド(価格差)</strong></td>
+                <td>広くなりやすい(実質コストに注意)</td>
+                <td>流動性が高い銘柄ほど狭くなりやすい</td>
+              </tr>
+              <tr>
+                <td><strong>明示的な取引手数料</strong></td>
+                <td>無料と表示されることが多い</td>
+                <td>数bp〜0.15%程度(マイナス報酬の例もある)</td>
+              </tr>
+              <tr>
+                <td><strong>注文方法と操作性</strong></td>
+                <td>数量や金額を入れるだけで簡単</td>
+                <td>指値・成行など注文条件の理解が必要</td>
+              </tr>
+              <tr>
+                <td><strong>約定の確実性</strong></td>
+                <td>提示額で即時成立しやすい</td>
+                <td>指値注文は価格が届くまで約定しない場合がある</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          販売所が「手数料無料」と案内されていても、事業者が在庫リスクや運用コストを吸収するために買値と売値の間に幅(スプレッド)を設けています。一方、取引所(板取引)はユーザー同士が価格を提示し合うため、取引量が厚い時間帯や主要銘柄ではスプレッドが小さくなる傾向があります。
+        </p>
+
+        <h2 id="sec2">2. 10万円分を購入した場合の実質コスト差イメージ</h2>
+        <p>
+          仕組みの違いを感覚的に掴むため、同じ10万円分のビットコイン(BTC)を買ってすぐ売却したと仮定した単純な試算例を見てみましょう。実際のスプレッド幅は相場状況や時間帯で常に変動するため、あくまで考え方の例です。
+        </p>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>ケース(仮定条件)</th>
+                <th>片道コスト目安</th>
+                <th>10万円購入時の往復差額イメージ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>販売所(往復スプレッド例: 4%)</strong></td>
+                <td>約2.0%</td>
+                <td>約4,000円前後の差額が発生し得る</td>
+              </tr>
+              <tr>
+                <td><strong>取引所(スプレッド0.05% + 手数料0.10%)</strong></td>
+                <td>約0.15%</td>
+                <td>約300円前後のコスト感になる場合がある</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-callout">
+          <strong>ポイント:</strong> 急激な価格変動が起きている時間帯は、販売所だけでなく取引所(板取引)でもスプレッドが一時的に拡大します。「いつもと同じコスト感覚」で成行注文を出すと想定より不利な価格で約定する可能性があるため、注文確認画面の提示レートを毎回チェックする習慣が重要です。
+        </div>
+
+        <h2 id="sec3">3. Maker(指値)とTaker(成行)で変わる手数料</h2>
+        <p>
+          取引所(板取引)を使う際は、注文が板に対してどのような役割を果たすかによって「Maker(メイカー)」と「Taker(テイカー)」に分類されることがあります。
+        </p>
+        <ul>
+          <li><strong>Maker(メイカー)</strong>: 現在の最良気配値ですぐに約定しない価格に「指値注文」を置き、板に流動性を供給する側です。手数料が安く設定されていたり、取引所や銘柄によってはマイナス手数料(約定するとわずかに日本円や暗号資産を受け取れる仕組み)が採用されていたりする場合があります。</li>
+          <li><strong>Taker(テイカー)</strong>: すでに板に並んでいる注文にぶつける「成行注文」や即時約定する指値注文を出し、板から流動性を消費する側です。すぐに約定できる利便性がある一方、Makerより高い手数料率が設定されるのが一般的です。</li>
+        </ul>
+        <p>
+          同じ取引所でもMakerとTakerで料率が異なる場合があるため、取引回数が増える人ほど各社の手数料表を事前確認しておく意義が大きくなります。なお、「必ず指値が得」というわけではなく、相場が一方向に動く局面では指値が約定せず機会損失になるケースもあります。
+        </p>
+
+        <h2 id="sec4">4. Get the Gap の表示データと販売所の関係</h2>
+        <p>
+          当サイト「Get the Gap」が国内4取引所(bitFlyer・bitbank・GMOコイン・Coincheck)の公式Public APIから取得している数値は、原則として各社の<strong>現物・取引所(板取引)のティッカー情報</strong>です。
+        </p>
+        <ul>
+          <li><strong>買値(Ask)</strong>: 取引所の板ですぐに買う場合の最良売り気配値です。</li>
+          <li><strong>売値(Bid)</strong>: 取引所の板ですぐに売る場合の最良買い気配値です。</li>
+          <li><strong>取引所内スプレッド</strong>: その取引所のAskとBidの差額です。これが狭いほど、その時点の板の買い値・売り値のギャップが小さいことを意味します。</li>
+        </ul>
+        <p>
+          したがって、実際の売買で販売所画面を開くと、当サイトのモニター画面に表示されている板レートとは大きく乖離した価格が表示される点に注意してください。比較の際は「取引所(板取引)の画面」かどうかを必ず揃えましょう。
+        </p>
+
+        <h2 id="sec5">5. 注文前に確認したい基本チェックリスト</h2>
+        <ul class="column-checklist">
+          <li>開いている注文画面が「販売所」ではなく「取引所(板取引)」であることを確認したか</li>
+          <li>購入したい銘柄が取引所(板取引)に対応しているか、最小注文単位を満たしているか</li>
+          <li>注文方式(成行か指値か)と、Maker/Takerそれぞれの最新手数料率を把握しているか</li>
+          <li>複数の取引所間で最良の買値(Ask)にどれくらい差があるか、モニター画面で確認したか</li>
+          <li>売買手数料だけでなく、入出金手数料や送金手数料も含めたトータルコストで見ているか</li>
+        </ul>
+
+        <p>
+          販売所は少額・操作の手軽さという面で分かりやすい一方、スプレッドによる実質コストが大きくなりやすい特徴があります。取引所(板取引)の仕組みと買値(Ask)・売値(Bid)の読み方を押さえておけば、比較モニターの数値がそのまま判断の材料として活かしやすくなります。
+        </p>
+
+        <div class="column-nav-links">
+          <a class="column-nav-card" href="./columns.html">
+            <span class="column-nav-label">← 一覧へ戻る</span>
+            <strong>解説コラム一覧</strong>
+          </a>
+          <a class="column-nav-card" href="./column-02-why-price-gap-happens.html">
+            <span class="column-nav-label">次のコラム →</span>
+            <strong>BTC・ETH・XRPで取引所間の価格差が生まれる理由と読み解き方</strong>
+          </a>
+        </div>
+
+        <div class="article-actions">
+          <a class="btn btn-primary" href="./index.html">リアルタイム価格モニターで確認する →</a>
+          <a class="btn btn-outline" href="./guide.html">見方・4取引所比較ガイド</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer">
+        <p><strong>免責事項:</strong> 本サイトは各取引所が公開する公式APIの価格情報を比較表示するツールであり、投資助言や売買推奨を行うものではありません。掲載内容の正確性・最新性・取引結果について一切の責任を負いません。</p>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 Get the Gap / kito2718 Lab</span>
+        <div class="footer-links">
+          <a href="./index.html">価格モニター</a>
+          <a href="./guide.html">比較ガイド</a>
+          <a href="./columns.html">解説コラム</a>
+          <a href="./books.html">書籍・グッズ (PR)</a>
+          <a href="./privacy.html">プライバシーポリシー & 免責事項</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

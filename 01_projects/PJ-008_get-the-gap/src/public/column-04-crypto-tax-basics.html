@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>暗号資産の損益計算・確定申告の基本(総平均法・移動平均法と取引履歴CSV管理) | Get the Gap</title>
+  <meta name="description" content="複数の暗号資産取引所を使う人が押さえておきたい課税タイミングの整理、総平均法と移動平均法の比較、取引履歴CSVや手数料記録を年間を通じて管理する実務ルールを解説します。">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("get-the-gap-theme");
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <a class="brand" href="./index.html">Get the Gap</a>
+        <span class="brand-sub">暗号資産取引所リアルタイム価格差モニター</span>
+      </div>
+      <div class="header-controls">
+        <a class="btn btn-sm btn-primary" href="./index.html">モニター画面へ戻る</a>
+      </div>
+    </div>
+    <nav class="site-subnav" aria-label="ページ案内">
+      <div class="container subnav-inner">
+        <a class="subnav-link" href="./index.html">価格モニター</a>
+        <a class="subnav-link" href="./guide.html">見方・4取引所比較ガイド</a>
+        <a class="subnav-link is-active" href="./columns.html" aria-current="page">解説コラム</a>
+        <a class="subnav-link" href="./books.html">おすすめ書籍・グッズ (PR)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="container narrow">
+      <div class="pr-notice" role="note">
+        <strong>免責表記:</strong> 本記事は日本の個人向け暗号資産税制に関する一般的な概念整理であり、個別の税務判断や税務代理を行うものではありません。税制は改正される場合があるため、実際の申告前には必ず国税庁の最新公表資料または税理士・所轄税務署へご確認ください。
+      </div>
+
+      <article class="card guide-article">
+        <div class="column-meta">
+          <span class="resource-cat">税金・管理</span>
+          <span>公開日: 2026-12-26</span>
+          <span>読了目安: 約5分</span>
+        </div>
+        <h1>暗号資産の損益計算・確定申告の基本(総平均法・移動平均法と取引履歴CSV管理)</h1>
+        <p class="article-lead">
+          複数の取引所を併用するほど、「どの価格で買って、いくらで売ったか」「送金手数料をどう扱うか」の記録が複雑になります。確定申告の直前に慌てて計算ミスを起こさないために、一般的な課税タイミングの整理と、年間を通じてできるCSV管理の基本をまとめます。
+        </p>
+
+        <nav class="column-toc" aria-label="目次">
+          <p class="column-toc-title">目次</p>
+          <ol>
+            <li><a href="#sec1">損益が発生しやすい主なタイミング</a></li>
+            <li><a href="#sec2">総平均法と移動平均法の比較</a></li>
+            <li><a href="#sec3">複数取引所を併用すると計算が複雑になる理由</a></li>
+            <li><a href="#sec4">年間を通じて実践したい取引履歴CSV管理ルール</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="sec1">1. 損益が発生しやすい主なタイミング</h2>
+        <p>
+          暗号資産は「日本円に戻した時だけ課税される」と誤解されることがありますが、日本の一般的な取扱いでは、以下のような取引で損益の認識が必要になるケースがあります。
+        </p>
+        <ul>
+          <li><strong>暗号資産を日本円に売却した時</strong>: 売却価額と取得価額の差額が損益になります。</li>
+          <li><strong>暗号資産同士を交換した時</strong>: たとえばBTCを使ってETHを購入した場合、その時点のBTCを時価で売却してETHを取得したものとして計算されます。</li>
+          <li><strong>商品やサービスの決済に使った時</strong>: 決済時点の時価で譲渡した扱いになります。</li>
+          <li><strong>ステーキング・レンディング・マイニング等の報酬を受け取った時</strong>: 取得時の時価をもとに所得として計上するケースが一般的です。</li>
+        </ul>
+        <p>
+          一方、自分名義の取引所Aから自分名義の取引所Bへ同じ暗号資産をそのまま移動しただけの場合は、原則として売却ではありません(ただし送金時に暗号資産で支払ったネットワーク手数料や出庫手数料の扱いは別途整理が必要です)。
+        </p>
+
+        <h2 id="sec2">2. 総平均法と移動平均法の比較</h2>
+        <p>
+          同じ銘柄を時期や価格を変えて複数回購入している場合、売却時の「1単位あたりの取得原価」を算出するルールとして、主に「総平均法」と「移動平均法」の2つが使われます。
+        </p>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>総平均法</th>
+                <th>移動平均法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>計算方法の概要</strong></td>
+                <td>1年間の購入合計額を合計数量で割って年間平均単価を算出</td>
+                <td>購入するたびに残高と購入額から新しい平均単価を再計算</td>
+              </tr>
+              <tr>
+                <td><strong>計算の手間</strong></td>
+                <td>比較的シンプル(手計算や表計算でも整理しやすい)</td>
+                <td>取引回数が多いと複雑(専用ツールの活用向き)</td>
+              </tr>
+              <tr>
+                <td><strong>期中の損益把握</strong></td>
+                <td>年末の購入が終わるまで最終単価が確定しない</td>
+                <td>取引時点ごとの損益を把握しやすい</td>
+              </tr>
+              <tr>
+                <td><strong>届出・継続性</strong></td>
+                <td>届出がない場合の一般的なデフォルト方法(条件等は要確認)</td>
+                <td>選択する場合は原則として所轄税務署への事前届出が必要</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-callout">
+          <strong>重要な注意点:</strong> 一度選択した評価方法は原則として継続適用が求められます。どの方法を選ぶべきか迷う場合や、法改正・申告区分(分離課税化の動向など)を確認したい場合は、必ずその年の国税庁FAQや税理士の見解を参照してください。
+        </div>
+
+        <h2 id="sec3">3. 複数取引所を併用すると計算が複雑になる理由</h2>
+        <p>
+          1つの取引所だけで完結していれば、その取引所の年間取引報告書とCSVだけで全体像を追えます。しかし2社・3社と取引所を増やすと、計算は次の理由で急に難しくなります。
+        </p>
+        <ul>
+          <li><strong>取得単価は「全取引所を合算」して求める必要がある</strong>: 同じBTCをA社とB社で買っている場合、取引所ごとにバラバラに平均単価を出すのではなく、同一銘柄として統合して計算します。</li>
+          <li><strong>取引所間の送金データが「入出金」に分断される</strong>: A社のCSVには「出庫」、B社のCSVには「入庫」として別々に記録されるため、紐づけができていないと誤って売却や不明な取得として計上されるリスクがあります。</li>
+          <li><strong>各社CSVのフォーマットが異なる</strong>: 日時の形式、手数料のマイナス表記、約定IDの有無などが取引所ごとに異なるため、手作業での突合はミスが起きやすくなります。</li>
+        </ul>
+
+        <h2 id="sec4">4. 年間を通じて実践したい取引履歴CSV管理ルール</h2>
+        <p>
+          取引回数が増えた後に1年分をまとめて整理しようとすると、一部の取引所が履歴ダウンロード期間を制限していたり、サービス仕様変更で過去明細が取りにくくなっていたりすることがあります。以下の習慣を月初や四半期ごとに行うだけでも負担を大きく減らせます。
+        </p>
+        <ul class="column-checklist">
+          <li>利用している全取引所の「約定履歴CSV」と「入出金履歴CSV」を四半期ごと(できれば毎月末)に保存しているか</li>
+          <li>ファイル名に「取引所名_期間_取得日」を付け、バックアップ先(クラウドストレージ等)に保管しているか</li>
+          <li>取引所間の送金や自己ウォレットへの移動について、日付・数量・手数料・目的の簡単メモを残しているか</li>
+          <li>取引履歴が複雑な場合に備え、専用損益計算ツールへのCSV取り込みテストを年末前に一度済ませたか</li>
+          <li>最新の税制改正や国税庁「暗号資産等に関する税務上の取扱い」に目を通しているか</li>
+        </ul>
+
+        <p>
+          暗号資産の税務整理は「年末に一気にやる作業」から「普段から履歴を残しておく仕組み」に変えるだけで、精度と安心感が大きく向上します。確定申告に関する書籍や実務ツールもあわせて確認し、自分に合った管理フローを整えておきましょう。
+        </p>
+
+        <div class="column-nav-links">
+          <a class="column-nav-card" href="./column-03-transfer-and-travel-rule.html">
+            <span class="column-nav-label">← 前のコラム</span>
+            <strong>複数取引所併用時の送金手数料・トラベルルール確認チェックリスト</strong>
+          </a>
+          <a class="column-nav-card" href="./column-05-security-basics.html">
+            <span class="column-nav-label">次のコラム →</span>
+            <strong>暗号資産アカウントを守るセキュリティ対策入門(FIDO2・2段階認証)</strong>
+          </a>
+        </div>
+
+        <div class="article-actions">
+          <a class="btn btn-primary" href="./books.html">確定申告関連の参考書籍を見る (PR) →</a>
+          <a class="btn btn-outline" href="./columns.html">解説コラム一覧</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer">
+        <p><strong>免責事項:</strong> 本サイトは各取引所が公開する公式APIの価格情報を比較表示するツールであり、投資助言や売買推奨を行うものではありません。掲載内容の正確性・最新性・取引結果について一切の責任を負いません。</p>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 Get the Gap / kito2718 Lab</span>
+        <div class="footer-links">
+          <a href="./index.html">価格モニター</a>
+          <a href="./guide.html">比較ガイド</a>
+          <a href="./columns.html">解説コラム</a>
+          <a href="./books.html">書籍・グッズ (PR)</a>
+          <a href="./privacy.html">プライバシーポリシー & 免責事項</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

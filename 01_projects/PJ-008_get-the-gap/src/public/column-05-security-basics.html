@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>暗号資産アカウントを守るセキュリティ対策入門(FIDO2・2段階認証・コールド保管) | Get the Gap</title>
+  <meta name="description" content="フィッシング詐欺やパスワード使い回しなどの主な攻撃手口から、パスワード管理・認証アプリ/FIDO2物理セキュリティキー・コールドウォレットによる3層防御と正規購入の注意点を解説します。">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("get-the-gap-theme");
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <a class="brand" href="./index.html">Get the Gap</a>
+        <span class="brand-sub">暗号資産取引所リアルタイム価格差モニター</span>
+      </div>
+      <div class="header-controls">
+        <a class="btn btn-sm btn-primary" href="./index.html">モニター画面へ戻る</a>
+      </div>
+    </div>
+    <nav class="site-subnav" aria-label="ページ案内">
+      <div class="container subnav-inner">
+        <a class="subnav-link" href="./index.html">価格モニター</a>
+        <a class="subnav-link" href="./guide.html">見方・4取引所比較ガイド</a>
+        <a class="subnav-link is-active" href="./columns.html" aria-current="page">解説コラム</a>
+        <a class="subnav-link" href="./books.html">おすすめ書籍・グッズ (PR)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="container narrow">
+      <div class="pr-notice" role="note">
+        <strong>免責表記:</strong> 本記事は暗号資産アカウントおよび秘密鍵保護に関する一般的な情報セキュリティ解説です。すべての脅威や被害を完全に防ぐことを保証するものではありません。最新の設定手順は各取引所・メーカーの公式案内をご確認ください。
+      </div>
+
+      <article class="card guide-article">
+        <div class="column-meta">
+          <span class="resource-cat">セキュリティ</span>
+          <span>公開日: 2026-12-26</span>
+          <span>読了目安: 約5分</span>
+        </div>
+        <h1>暗号資産アカウントを守るセキュリティ対策入門(FIDO2・2段階認証・コールド保管)</h1>
+        <p class="article-lead">
+          暗号資産は一度不正に出金されると、原則として取り戻すことが非常に困難です。どれほど有利な取引所や価格差を見つけても、アカウントが乗っ取られてしまえば元も子もありません。この記事では、現実的で運用しやすい「3層のセキュリティ対策」を整理します。
+        </p>
+
+        <nav class="column-toc" aria-label="目次">
+          <p class="column-toc-title">目次</p>
+          <ol>
+            <li><a href="#sec1">よくある3つの攻撃手口を知っておく</a></li>
+            <li><a href="#sec2">防御の第1層: メールアドレスとパスワードの分離</a></li>
+            <li><a href="#sec3">防御の第2層: 認証アプリ(TOTP)とFIDO2物理キー</a></li>
+            <li><a href="#sec4">防御の第3層: 自己保管(コールドウォレット)と購入時の鉄則</a></li>
+            <li><a href="#sec5">運用開始前のセキュリティチェックリスト</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="sec1">1. よくある3つの攻撃手口を知っておく</h2>
+        <p>
+          対策を選ぶ前に、まず個人ユーザーが巻き込まれやすい代表的なリスクを把握しておきましょう。
+        </p>
+        <ul>
+          <li><strong>フィッシング詐欺</strong>: 取引所や大手サービスを装ったメール・SMS・検索広告から偽ログイン画面へ誘導し、ID・パスワード・2段階認証コードを盗み取る手口です。</li>
+          <li><strong>リスト型攻撃(パスワード使い回し)</strong>: 他サービスから流出したメールアドレスとパスワードの組み合わせを使い、暗号資産取引所への不正ログインを試みる手口です。</li>
+          <li><strong>SIMスワップ・メール乗っ取り</strong>: 携帯電話回線の乗っ取りや、パスワード再設定メールが届くメールアカウント自体の乗っ取りによって、SMS認証や復旧手続きを突破する手口です。</li>
+        </ul>
+
+        <h2 id="sec2">2. 防御の第1層: メールアドレスとパスワードの分離</h2>
+        <p>
+          最も手軽で効果が高い基本は、「取引所の入口に使っているメールアカウント自体を守る」ことと「固有パスワードを徹底する」ことです。
+        </p>
+        <ul>
+          <li>パスワード管理ツールを利用し、取引所ごと・メールごとに長くて重複のないランダムパスワードを設定する。</li>
+          <li>取引所へのログインは検索エンジンの広告枠からではなく、必ず自分で登録した<strong>ブラウザのブックマーク</strong>または公式アプリから開く。</li>
+          <li>重要連絡に使うメールアカウントにも必ず強力な2段階認証を設定し、可能であれば普段のSNS・ショッピング登録用とは分離する。</li>
+        </ul>
+
+        <h2 id="sec3">3. 防御の第2層: 認証アプリ(TOTP)とFIDO2物理キー</h2>
+        <p>
+          2段階認証(MFA)にも複数の方式があり、フィッシングや乗っ取りへの耐性が異なります。各取引所が対応している範囲で、より強固な方式を選ぶのが基本です。
+        </p>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>認証方式</th>
+                <th>主な利点</th>
+                <th>注意点・弱点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SMS認証</strong></td>
+                <td>追加アプリ不要で設定しやすい</td>
+                <td>SIMスワップや偽サイトへのコード入力に弱い</td>
+              </tr>
+              <tr>
+                <td><strong>認証アプリ(TOTP)</strong></td>
+                <td>回線乗っ取りの影響を受けにくい</td>
+                <td>偽サイトにワンタイムコードを打ち込むと突破され得る</td>
+              </tr>
+              <tr>
+                <td><strong>FIDO2 / パスキー / 物理キー</strong></td>
+                <td>ドメイン検証によりフィッシング耐性が非常に高い</td>
+                <td>対応取引所・サービスが限られる場合がある。紛失対策に予備キーを推奨</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          物理セキュリティキー(YubiKey等)やパスキーを導入する場合は、万一の端末紛失・故障に備えてバックアップ用の認証手段(予備キーなど)もあわせて登録しておくことが重要です。
+        </p>
+
+        <h2 id="sec4">4. 防御の第3層: 自己保管(コールドウォレット)と購入時の鉄則</h2>
+        <p>
+          頻繁に売買しない長期保有資産については、取引所にすべて預けっぱなしにせず、秘密鍵をインターネットから切り離して保管する「ハードウェアウォレット(コールドウォレット)」を併用する考え方もあります。
+        </p>
+        <div class="info-callout">
+          <strong>購入と初期設定の鉄則:</strong>
+          ハードウェアウォレットは改ざんリスクを避けるため、<strong>中古品やフリマアプリ、出所不明の転売ショップからは絶対に購入しないでください。</strong>必ずメーカー公式サイトまたは正規認定チャネルから新品を入手し、初期設定時には自分で新しいシードフレーズ(リカバリーフレーズ)を生成してください。あらかじめフレーズが紙に書かれて同梱されている製品は危険なサインです。
+        </div>
+        <p>
+          また、生成したシードフレーズはスマホで写真を撮ったりクラウドに保存したりせず、オフラインの紙や耐火・耐水性を備えた金属プレート等へ記録し、厳重に保管します。いかなる理由であっても、第三者や「サポートを名乗る相手」にシードフレーズを教えてはいけません。
+        </p>
+
+        <h2 id="sec5">5. 運用開始前のセキュリティチェックリスト</h2>
+        <ul class="column-checklist">
+          <li>全取引所および登録メールに、他サービスと重複しない長い固有パスワードを設定したか</li>
+          <li>ログインURLをブックマーク登録し、メールやSNSのリンクから直接ログインしない習慣があるか</li>
+          <li>認証アプリ(TOTP)やパスキー・FIDO2物理キーなど、SMSより強固な2段階認証を有効化したか</li>
+          <li>出金時ホワイトリスト(事前登録アドレス以外への送金制限)やAPIキー権限の最小化を確認したか</li>
+          <li>自己保管する場合、シードフレーズをオンライン保存せず、正規新品のウォレットで管理しているか</li>
+        </ul>
+
+        <p>
+          セキュリティ対策は一度にすべてを完璧にする必要はありません。まずはブックマークログイン・固有パスワード・2段階認証の強化という基本の3点から確実に固めることが、安全に暗号資産サービスを利用する一番の近道です。
+        </p>
+
+        <div class="column-nav-links">
+          <a class="column-nav-card" href="./column-04-crypto-tax-basics.html">
+            <span class="column-nav-label">← 前のコラム</span>
+            <strong>暗号資産の損益計算・確定申告の基本(総平均法・移動平均法とCSV管理)</strong>
+          </a>
+          <a class="column-nav-card" href="./columns.html">
+            <span class="column-nav-label">一覧へ戻る →</span>
+            <strong>解説コラム一覧(全5記事)</strong>
+          </a>
+        </div>
+
+        <div class="article-actions">
+          <a class="btn btn-primary" href="./books.html">セキュリティ対策グッズ・書籍を見る (PR) →</a>
+          <a class="btn btn-outline" href="./index.html">価格モニターへ戻る</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer">
+        <p><strong>免責事項:</strong> 本サイトは各取引所が公開する公式APIの価格情報を比較表示するツールであり、投資助言や売買推奨を行うものではありません。掲載内容の正確性・最新性・取引結果について一切の責任を負いません。</p>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 Get the Gap / kito2718 Lab</span>
+        <div class="footer-links">
+          <a href="./index.html">価格モニター</a>
+          <a href="./guide.html">比較ガイド</a>
+          <a href="./columns.html">解説コラム</a>
+          <a href="./books.html">書籍・グッズ (PR)</a>
+          <a href="./privacy.html">プライバシーポリシー & 免責事項</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

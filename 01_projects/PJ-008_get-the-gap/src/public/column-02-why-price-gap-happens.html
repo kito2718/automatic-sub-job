@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>BTC・ETH・XRPで取引所間の価格差が生まれる理由と読み解き方 | Get the Gap</title>
+  <meta name="description" content="なぜ暗号資産は取引所ごとに価格が違うのか、価格差が開きやすい3つの局面、BTC・ETH・XRPの刻み幅と特徴、クロス価格差と買値差額の正確な読み解き方を解説します。">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("get-the-gap-theme");
+        if (saved === "light" || saved === "dark" || saved === "auto") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <a class="brand" href="./index.html">Get the Gap</a>
+        <span class="brand-sub">暗号資産取引所リアルタイム価格差モニター</span>
+      </div>
+      <div class="header-controls">
+        <a class="btn btn-sm btn-primary" href="./index.html">モニター画面へ戻る</a>
+      </div>
+    </div>
+    <nav class="site-subnav" aria-label="ページ案内">
+      <div class="container subnav-inner">
+        <a class="subnav-link" href="./index.html">価格モニター</a>
+        <a class="subnav-link" href="./guide.html">見方・4取引所比較ガイド</a>
+        <a class="subnav-link is-active" href="./columns.html" aria-current="page">解説コラム</a>
+        <a class="subnav-link" href="./books.html">おすすめ書籍・グッズ (PR)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="container narrow">
+      <div class="pr-notice" role="note">
+        <strong>免責表記:</strong> 本記事は公開価格データの見方と市場構造に関する一般的な解説であり、投資助言や裁定取引(アービトラージ)による利益を保証するものではありません。
+      </div>
+
+      <article class="card guide-article">
+        <div class="column-meta">
+          <span class="resource-cat">価格差の仕組み</span>
+          <span>公開日: 2026-12-26</span>
+          <span>読了目安: 約4分</span>
+        </div>
+        <h1>BTC・ETH・XRPで取引所間の価格差が生まれる理由と読み解き方</h1>
+        <p class="article-lead">
+          「Get the Gap」を開くと、同じ時刻のビットコイン(BTC)でも取引所によって数千円から数万円の差が出ていることがあります。なぜ統一された価格が存在しないのか、どのような場面で差が開きやすいのか、そして表示される2つの差額指標をどう読み解けばよいのかを解説します。
+        </p>
+
+        <nav class="column-toc" aria-label="目次">
+          <p class="column-toc-title">目次</p>
+          <ol>
+            <li><a href="#sec1">株式市場との違い: 単一の統一取引所が存在しない構造</a></li>
+            <li><a href="#sec2">取引所間の価格差が開きやすい3つの局面</a></li>
+            <li><a href="#sec3">BTC・ETH・XRP 3銘柄の見方と特徴比較</a></li>
+            <li><a href="#sec4">「クロス価格差」と「買値の取引所間差額」の違い</a></li>
+            <li><a href="#sec5">モニター画面の数字を扱う時の注意点</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="sec1">1. 株式市場との違い: 単一の統一取引所が存在しない構造</h2>
+        <p>
+          日本株であれば、東京証券取引所のような中心的な市場があり、どの証券会社を使っても原則として同じ板の価格が参照されます。一方、暗号資産には世界中の注文を一つにまとめる公的な中央取引所が存在しません。
+        </p>
+        <p>
+          国内の各暗号資産交換業者(bitFlyer・bitbank・GMOコイン・Coincheck など)は、それぞれ独立した注文板と参加者コミュニティを持っています。そのため、各社の中で買い注文と売り注文が釣り合う価格が別々に決まり、結果として取引所間に価格差(乖離)が発生します。
+        </p>
+
+        <h2 id="sec2">2. 取引所間の価格差が開きやすい3つの局面</h2>
+        <p>
+          通常時は自動売買ボットやマーケットメイカーが価格差を埋めるように動くため、乖離は比較的小さい範囲に収まることが多いです。しかし、以下のような局面では一時的に差が大きく開くことがあります。
+        </p>
+        <ul>
+          <li><strong>1. 急騰・急落によるタイムラグ</strong>: 海外の大手市場でニュースや経済指標をきっかけに価格が急変すると、各取引所の参加者が反応するまでに数秒〜数十秒のズレが生じます。反応が速い板と遅い板の間で一時的に乖離が発生します。</li>
+          <li><strong>2. 流動性(板の厚み)の違い</strong>: 大口注文が板の薄い取引所へ入った場合、売り注文または買い注文が複数段消化され、その取引所だけ瞬間的に価格が飛ぶことがあります。</li>
+          <li><strong>3. 参加者層とキャンペーンの影響</strong>: 国内個人投資家の売買が集中しやすい時間帯、入出金メンテナンスで送金が一時停止している期間、または特定銘柄の取引需要が偏っている期間には、裁定の働きが弱まり価格差が残りやすくなります。</li>
+        </ul>
+
+        <h2 id="sec3">3. BTC・ETH・XRP 3銘柄の見方と特徴比較</h2>
+        <p>
+          「Get the Gap」では国内で流動性が高く比較需要の大きい BTC/JPY・ETH/JPY・XRP/JPY の3銘柄を同時表示しています。円建ての金額差だけを見るとBTCが大きく見えますが、比較時は必ず<strong>パーセント(%)</strong>もあわせて確認するのが基本です。
+        </p>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>銘柄</th>
+                <th>モニター表示精度</th>
+                <th>価格差を見る際の着目点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BTC / JPY(ビットコイン)</strong></td>
+                <td>整数円(1円単位)</td>
+                <td>単価が大きいため数千円の差額が出やすいが、比率(%)で見ると0.05%〜0.15%程度に収まる場面も多い。</td>
+              </tr>
+              <tr>
+                <td><strong>ETH / JPY(イーサリアム)</strong></td>
+                <td>整数円(1円単位)</td>
+                <td>BTCに連動しつつ独自材料やネットワーク需要で動く。取引所ごとに板の厚みの差が出やすい。</td>
+              </tr>
+              <tr>
+                <td><strong>XRP / JPY(リップル)</strong></td>
+                <td>小数第3位(0.001円単位)</td>
+                <td>1通貨あたりの単価が小さいため、円額差はわずかに見えても比率(%)で比べるとBTCより広い場合がある。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          たとえば「BTCの価格差が+5,000円」と「XRPの価格差が+0.15円」では、元の単価が異なるため単純な円額比較ができません。予算10万円など同一の日本円ベースで比べる場合は、パーセント表示または画面下部の「かんたん価格差シミュレーター」で確認すると直感的に把握できます。
+        </p>
+
+        <h2 id="sec4">4. 「クロス価格差」と「買値の取引所間差額」の違い</h2>
+        <p>
+          当サイトのサマリーカードには2つの差額指標が表示されています。用途が異なるため、混同せずに使い分けることが大切です。
+        </p>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>指標名</th>
+                <th>計算式</th>
+                <th>どのような場面で参考にするか</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>クロス価格差</strong></td>
+                <td>最高Bid − 最安Ask</td>
+                <td>4社の中で「最も高く売れる板」と「最も安く買える板」の理論上の開きを見る指標。マイナスの場合はどの組み合わせでも即時売買では差益が出ない状態。</td>
+              </tr>
+              <tr>
+                <td><strong>買値の取引所間差額</strong></td>
+                <td>最高Ask − 最安Ask</td>
+                <td>「これから日本円で購入する」場合に、選ぶ取引所によって購入価格がどれくらい違うかを見る指標。常に0円以上の値になる。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-callout">
+          <strong>見方のコツ:</strong> クロス価格差がマイナスであっても、「これから1社で現物を買う」人にとっては<strong>買値の取引所間差額</strong>が実用的です。同じ購入予算でもAskが安い取引所を選ぶだけで取得数量がわずかに変わるため、まずは購入コストの比較から活用するのが現実的です。
+        </div>
+
+        <h2 id="sec5">5. モニター画面の数字を扱う時の注意点</h2>
+        <ul>
+          <li><strong>最良気配値(板の1本目)のみを参照している</strong>: まとまった金額を成行注文すると、2本目・3本目の注文も約定して平均取得価格が動きます(スリッページ)。</li>
+          <li><strong>キャッシュと通信のタイムラグがある</strong>: 各社APIのレートリミット保護のため、サーバー側で数秒間の共有キャッシュを使用しています。実際の注文前には必ず取引所画面の最新板をご確認ください。</li>
+          <li><strong>手数料・送金リスクは別計算</strong>: クロス価格差がプラスでも、売買手数料やブロックチェーン送金手数料、着金までの価格変動リスクを含めると結果がマイナスになることは珍しくありません。</li>
+        </ul>
+
+        <p>
+          取引所間の価格差は「単一市場ではない」という暗号資産ならではの構造から生まれます。円額ではなくパーセントや同額予算ベースで観察することで、市場の動きや各社の板の特徴を冷静に把握できるようになります。
+        </p>
+
+        <div class="column-nav-links">
+          <a class="column-nav-card" href="./column-01-spread-basics.html">
+            <span class="column-nav-label">← 前のコラム</span>
+            <strong>販売所と取引所(板取引)の違いとは?</strong>
+          </a>
+          <a class="column-nav-card" href="./column-03-transfer-and-travel-rule.html">
+            <span class="column-nav-label">次のコラム →</span>
+            <strong>複数取引所併用時の送金手数料・トラベルルール確認チェックリスト</strong>
+          </a>
+        </div>
+
+        <div class="article-actions">
+          <a class="btn btn-primary" href="./index.html">3銘柄のリアルタイム価格差を見る →</a>
+          <a class="btn btn-outline" href="./columns.html">解説コラム一覧</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-disclaimer">
+        <p><strong>免責事項:</strong> 本サイトは各取引所が公開する公式APIの価格情報を比較表示するツールであり、投資助言や売買推奨を行うものではありません。掲載内容の正確性・最新性・取引結果について一切の責任を負いません。</p>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 Get the Gap / kito2718 Lab</span>
+        <div class="footer-links">
+          <a href="./index.html">価格モニター</a>
+          <a href="./guide.html">比較ガイド</a>
+          <a href="./columns.html">解説コラム</a>
+          <a href="./books.html">書籍・グッズ (PR)</a>
+          <a href="./privacy.html">プライバシーポリシー & 免責事項</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

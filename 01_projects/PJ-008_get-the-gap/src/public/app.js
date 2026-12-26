@@ -207,12 +207,33 @@ function renderPairTables(snapshot) {
       })
       .join("");
 
+    const crossDiffNum = Number(data.crossSpreadJpy);
+    const diffResultClass =
+      Number.isFinite(crossDiffNum) && crossDiffNum > 0
+        ? "is-positive"
+        : Number.isFinite(crossDiffNum) && crossDiffNum < 0
+        ? "is-negative"
+        : "";
+    const diffFormulaHtml =
+      data.bestBuy && data.bestSell
+        ? `
+          <div class="pair-diff-formula" aria-label="最安買値と最高売値の差額">
+            <span class="pair-diff-chip is-buy"><span class="pair-diff-tag">最安買</span> ${formatJpyValue(data.bestBuy.ask, decimals)}</span>
+            <span class="pair-diff-op" aria-hidden="true">-</span>
+            <span class="pair-diff-chip is-sell"><span class="pair-diff-tag">最高売</span> ${formatJpyValue(data.bestSell.bid, decimals)}</span>
+            <span class="pair-diff-op" aria-hidden="true">=</span>
+            <span class="pair-diff-result ${diffResultClass}">${formatJpyValue(data.crossSpreadJpy, decimals, true)}</span>
+          </div>
+        `
+        : "";
+
     const card = document.createElement("article");
     card.id = `table-${pair}`;
     card.className = "pair-table-card";
     card.innerHTML = `
       <div class="pair-table-header">
         <h3>${data.meta?.label || pair} (${data.meta?.nameJa || ""})</h3>
+        ${diffFormulaHtml}
         <span class="updated-badge">クロス価格差: ${formatJpyValue(data.crossSpreadJpy, decimals, true)}</span>
       </div>
       <div class="table-wrap">

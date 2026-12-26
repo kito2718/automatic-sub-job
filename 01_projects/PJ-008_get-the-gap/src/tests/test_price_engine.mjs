@@ -193,6 +193,7 @@ test("handleContactPost sends notification via Resend and guards onboarding auto
 test("UI files meet DESIGN.md branding, light+OS dark mode, and simultaneous 3-pair requirements", () => {
   const html = fs.readFileSync(path.join(SRC_ROOT, "public", "index.html"), "utf8");
   const css = fs.readFileSync(path.join(SRC_ROOT, "public", "styles.css"), "utf8");
+  const appJs = fs.readFileSync(path.join(SRC_ROOT, "public", "app.js"), "utf8");
 
   assert.match(html, /Get the Gap/);
   assert.match(html, /暗号資産取引所リアルタイム価格差モニター/);
@@ -203,6 +204,9 @@ test("UI files meet DESIGN.md branding, light+OS dark mode, and simultaneous 3-p
 
   assert.match(css, /@media \(prefers-color-scheme: dark\)/);
   assert.match(css, /tabular-nums/);
+  assert.match(appJs, /pair-diff-formula/);
+  assert.match(css, /\.pair-diff-chip/);
+  assert.match(css, /\.pair-diff-result/);
 });
 
 test("handlePricesGet deduplicates repeated requests within 8-second shared cache", async () => {
@@ -276,5 +280,41 @@ test("Separate monetization/guide pages link cleanly and comply with PR/theme/ha
   ]) {
     assert.match(content, /get-the-gap-theme/, `${name} preserves shared theme logic`);
     assert.doesNotMatch(content, /[（）]/, `${name} avoids full-width parentheses`);
+  }
+});
+
+test("Column index and 5 independent articles meet media review quality and halfwidth rules", () => {
+  const columnFiles = [
+    "column-01-spread-basics.html",
+    "column-02-why-price-gap-happens.html",
+    "column-03-transfer-and-travel-rule.html",
+    "column-04-crypto-tax-basics.html",
+    "column-05-security-basics.html",
+  ];
+
+  const publicDir = path.join(SRC_ROOT, "public");
+  const columnsIndexPath = path.join(publicDir, "columns.html");
+  assert.equal(fs.existsSync(columnsIndexPath), true, "columns.html exists");
+  const columnsIndex = fs.readFileSync(columnsIndexPath, "utf8");
+  assert.match(columnsIndex, /get-the-gap-theme/);
+  assert.doesNotMatch(columnsIndex, /[（）]/);
+
+  for (const name of ["index.html", "guide.html", "books.html", "privacy.html"]) {
+    const content = fs.readFileSync(path.join(publicDir, name), "utf8");
+    assert.match(content, /href="\.\/columns\.html"/, `${name} links to columns.html`);
+  }
+
+  for (const file of columnFiles) {
+    const filePath = path.join(publicDir, file);
+    assert.equal(fs.existsSync(filePath), true, `${file} exists`);
+    assert.match(columnsIndex, new RegExp(`href="\\./${file}"`), `columns.html links to ${file}`);
+
+    const html = fs.readFileSync(filePath, "utf8");
+    assert.ok(html.length >= 4000, `${file} has substantial original content (got ${html.length})`);
+    assert.match(html, /get-the-gap-theme/, `${file} preserves shared theme logic`);
+    assert.match(html, /免責事項/, `${file} includes disclaimer`);
+    assert.match(html, /2026-12-26/, `${file} includes publication date`);
+    assert.doesNotMatch(html, /[（）]/, `${file} avoids full-width parentheses`);
+    assert.doesNotMatch(html, /必ず儲かる|ノーリスクで儲かる/, `${file} avoids investment advice claims`);
   }
 });
