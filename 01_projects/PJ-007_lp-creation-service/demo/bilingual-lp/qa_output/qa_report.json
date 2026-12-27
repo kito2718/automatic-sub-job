@@ -1,0 +1,217 @@
+{
+  "public_dir": "D:\\BizOwn\\000_Biw2\\53_SideJob-with-AI_0xx\\automatic-sub-job\\01_projects\\PJ-007_lp-creation-service\\demo\\bilingual-lp\\public",
+  "pages": [
+    "/",
+    "/en/",
+    "/privacy.html",
+    "/tokushoho.html"
+  ],
+  "screenshots": [
+    "preview_pc_1440.png",
+    "preview_tablet_768.png",
+    "preview_mobile_390.png"
+  ],
+  "summary": {
+    "total": 39,
+    "passed": 39,
+    "failed": 0,
+    "all_pass": true
+  },
+  "checks": [
+    {
+      "name": "no_forbidden_dirs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_forbidden_demo_strings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap_xml_exists",
+      "ok": true,
+      "detail": "sitemap.xml"
+    },
+    {
+      "name": "robots_txt_exists",
+      "ok": true,
+      "detail": "robots.txt"
+    },
+    {
+      "name": "http_200:/:pc_1440",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "no_overflow:/:pc_1440",
+      "ok": true,
+      "detail": "scrollWidth=1440, innerWidth=1440"
+    },
+    {
+      "name": "images_loaded:/:pc_1440",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "no_console_errors:/:pc_1440",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local_links_exist:/",
+      "ok": true,
+      "detail": "all ok"
+    },
+    {
+      "name": "seo_tags:/",
+      "ok": true,
+      "detail": "all ok"
+    },
+    {
+      "name": "json_ld_valid:/",
+      "ok": true,
+      "detail": "blocks=1"
+    },
+    {
+      "name": "http_200:/:tablet_768",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "no_overflow:/:tablet_768",
+      "ok": true,
+      "detail": "scrollWidth=768, innerWidth=768"
+    },
+    {
+      "name": "images_loaded:/:tablet_768",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "no_console_errors:/:tablet_768",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "http_200:/:mobile_390",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "no_overflow:/:mobile_390",
+      "ok": true,
+      "detail": "scrollWidth=390, innerWidth=390"
+    },
+    {
+      "name": "images_loaded:/:mobile_390",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "no_console_errors:/:mobile_390",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "http_200:/en/:pc_1440",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "no_overflow:/en/:pc_1440",
+      "ok": true,
+      "detail": "scrollWidth=1440, innerWidth=1440"
+    },
+    {
+      "name": "images_loaded:/en/:pc_1440",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "no_console_errors:/en/:pc_1440",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local_links_exist:/en/",
+      "ok": true,
+      "detail": "all ok"
+    },
+    {
+      "name": "seo_tags:/en/",
+      "ok": true,
+      "detail": "all ok"
+    },
+    {
+      "name": "json_ld_valid:/en/",
+      "ok": true,
+      "detail": "blocks=1"
+    },
+    {
+      "name": "http_200:/privacy.html:pc_1440",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "no_overflow:/privacy.html:pc_1440",
+      "ok": true,
+      "detail": "scrollWidth=1440, innerWidth=1440"
+    },
+    {
+      "name": "images_loaded:/privacy.html:pc_1440",
+      "ok": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "no_console_errors:/privacy.html:pc_1440",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local_links_exist:/privacy.html",
+      "ok": true,
+      "detail": "all ok"
+    },
+    {
+      "name": "seo_tags:/privacy.html",
+      "ok": true,
+      "detail": "all ok"
+    },
+    {
+      "name": "http_200:/tokushoho.html:pc_1440",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "no_overflow:/tokushoho.html:pc_1440",
+      "ok": true,
+      "detail": "scrollWidth=1440, innerWidth=1440"
+    },
+    {
+      "name": "images_loaded:/tokushoho.html:pc_1440",
+      "ok": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "no_console_errors:/tokushoho.html:pc_1440",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local_links_exist:/tokushoho.html",
+      "ok": true,
+      "detail": "all ok"
+    },
+    {
+      "name": "seo_tags:/tokushoho.html",
+      "ok": true,
+      "detail": "all ok"
+    },
+    {
+      "name": "bilingual_hreflang_reciprocal",
+      "ok": true,
+      "detail": "ja=ja/['en', 'ja', 'x-default'], en=en/['en', 'ja', 'x-default']"
+    }
+  ]
+}

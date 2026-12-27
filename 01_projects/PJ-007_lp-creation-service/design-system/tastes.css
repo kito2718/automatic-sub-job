@@ -1,0 +1,156 @@
+/* PJ-007 12 Design Taste Presets (T01 - T12) */
+
+[data-taste="business"] {
+  --font-heading: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --radius-card: 6px;
+  --radius-btn: 6px;
+  --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --border-width: 1px;
+  --heading-weight: 700;
+  --heading-tracking: 0.02em;
+}
+
+[data-taste="natural"] {
+  --font-heading: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --radius-card: 16px;
+  --radius-btn: 999px;
+  --shadow-card: 0 8px 24px rgba(24, 58, 44, 0.07);
+  --border-width: 1px;
+  --heading-weight: 700;
+  --heading-tracking: 0.03em;
+}
+
+[data-taste="minimal"] {
+  --font-heading: "Inter", "Noto Sans JP", sans-serif;
+  --font-body: "Inter", "Noto Sans JP", sans-serif;
+  --radius-card: 2px;
+  --radius-btn: 2px;
+  --shadow-card: none;
+  --border-width: 1px;
+  --heading-weight: 700;
+  --heading-tracking: -0.01em;
+}
+
+[data-taste="modern"] {
+  --font-heading: "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --radius-card: 14px;
+  --radius-btn: 10px;
+  --shadow-card: 0 14px 36px rgba(15, 23, 42, 0.08);
+  --border-width: 1px;
+  --heading-weight: 800;
+  --heading-tracking: -0.02em;
+}
+
+[data-taste="stylish"] {
+  --font-heading: "Oswald", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --radius-card: 0px;
+  --radius-btn: 0px;
+  --shadow-card: none;
+  --border-width: 1px;
+  --heading-weight: 600;
+  --heading-tracking: 0.06em;
+}
+
+[data-taste="elegant"] {
+  --font-heading: "Cormorant Garamond", "Noto Serif JP", serif;
+  --font-body: "Noto Sans JP", "Yu Gothic", sans-serif;
+  --radius-card: 4px;
+  --radius-btn: 2px;
+  --shadow-card: 0 10px 30px rgba(40, 28, 34, 0.06);
+  --border-width: 1px;
+  --heading-weight: 600;
+  --heading-tracking: 0.07em;
+}
+
+[data-taste="elegant"] .section-title::after,
+[data-taste="wa-modern"] .section-title::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: var(--accent);
+  margin: 14px auto 0;
+}
+
+[data-taste="casual"] {
+  --font-heading: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --radius-card: 12px;
+  --radius-btn: 10px;
+  --shadow-card: 0 8px 20px rgba(15, 23, 42, 0.07);
+  --border-width: 1.5px;
+  --heading-weight: 700;
+  --heading-tracking: 0.02em;
+}
+
+[data-taste="pop"] {
+  --font-heading: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --radius-card: 18px;
+  --radius-btn: 999px;
+  --shadow-card: 5px 5px 0 rgba(20, 20, 24, 0.14);
+  --border-width: 2px;
+  --heading-weight: 800;
+  --heading-tracking: 0.02em;
+}
+
+[data-taste="cute"] {
+  --font-heading: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  --font-body: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  --radius-card: 22px;
+  --radius-btn: 999px;
+  --shadow-card: 0 10px 26px rgba(120, 60, 88, 0.09);
+  --border-width: 1.5px;
+  --heading-weight: 700;
+  --heading-tracking: 0.04em;
+}
+
+[data-taste="wa-modern"] {
+  --font-heading: "Noto Serif JP", "Yu Mincho", serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --radius-card: 2px;
+  --radius-btn: 2px;
+  --shadow-card: 0 6px 22px rgba(24, 34, 28, 0.06);
+  --border-width: 1px;
+  --heading-weight: 600;
+  --heading-tracking: 0.08em;
+}
+
+[data-taste="wa-modern"] .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+[data-taste="retro"] {
+  --font-heading: "Shippori Mincho", "Yu Mincho", serif;
+  --font-body: "Noto Sans JP", "Yu Gothic", sans-serif;
+  --radius-card: 6px;
+  --radius-btn: 4px;
+  --shadow-card: 4px 4px 0 rgba(58, 42, 30, 0.14);
+  --border-width: 1.5px;
+  --heading-weight: 700;
+  --heading-tracking: 0.05em;
+}
+
+[data-taste="retro"] .card {
+  outline: 1px solid var(--border);
+  outline-offset: -6px;
+}
+
+[data-taste="creative"] {
+  --font-heading: "Space Grotesk", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --radius-card: 10px;
+  --radius-btn: 10px;
+  --shadow-card: 6px 6px 0 rgba(20, 16, 48, 0.12);
+  --border-width: 1.5px;
+  --heading-weight: 700;
+  --heading-tracking: -0.02em;
+}

@@ -1,0 +1,59 @@
+# Sprint 002: [PJ-007] LP制作方法・品質基準の確立 (`PBI-002b`) → 3チャネル出品キット作成・公開 (`PBI-003`)
+
+- **期間**: 2026-12-27 〜 2027-01-05
+- **ステータス**: 運用マニュアル ([LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md)) レビュー待ち *(実装着手はPO承認後)*
+- **Sprint Goal (このスプリントで達成する目的)**: 単体 `58,000円` (ココナラ `60,000円`) の商材として胸を張って納品できる **LP制作方法・ビジュアル品質基準・自動検証/スクショパイプライン (`PBI-002b`)** とランサーズ案Bの3プラン設計を確定したうえで、3チャネル出品キット作成・公開 (`PBI-003` / Step 3) へ進む。
+
+---
+
+## 1. 仮説 (Hypothesis)
+「12デザインテイスト × 100配色パレット × 3層画像調達 (支給 / SVG＋汎用SEO生成 / 文字なしAI画像) × 自動フルページスクショ&品質検証」の制作パイプラインを確立することで、制作スピード (AI活用) を維持しながら `58,000〜60,000円` 単体商材に相応しい見た目品質と再現性を両立でき、自信を持って3チャネル出品 (`PBI-003`) へ進めるはずだ。
+
+---
+
+## 2. Sprint Backlog (PO確認・決定チェックリスト & Devタスク)
+
+### 🔴 PO確認・決定チェックリスト (あなたのアクション)
+- [x] **PO-1 (LP制作方法5論点の方針決定)**: **確定済** (`2026-12-27`: 12デザインテイスト×100配色 / 3層画像調達 / Google Fonts・ライト固定 / CV構成整理・見出しリライト標準 / 自動フルページスクショQA / ランサーズ案B-2変形 → [02_LP_PRODUCTION_METHOD_PROPOSAL.md](./02_LP_PRODUCTION_METHOD_PROPOSAL.md))
+- [x] **PO-1b (ランサーズ プレミアム最終金額確認 & 実装着手Go)**: **`138,000円` (税込) 確定** (`2026-12-27`: スタンダード `118,000円` ＋ 日英2言語 `+20,000円`)
+- [ ] **PO-2 (新制作パイプライン試作レビュー)**: [demo/bilingual-lp/](./demo/bilingual-lp/) の試作結果・自動スクショ (`qa_output/preview_*.png`)・[catalog.html](./design-system/catalog.html) を確認する
+- [ ] **PO-3 (3チャネル出品キット最終レビュー・公開)**: `PBI-003` の出品文・サムネイル・BOOTH自動DLパックを確認し、3チャネルへ公開する
+
+### Devタスク (`PBI-002b`・`PBI-003`)
+- [x] [提案 / `PBI-002b`] LP制作方法の検討たたき台作成・確定仕様整理 ([02_LP_PRODUCTION_METHOD_PROPOSAL.md](./02_LP_PRODUCTION_METHOD_PROPOSAL.md)) *(2026-12-27 完了)*
+- [x] [実装 / `PBI-002b-1`] 12デザインテイスト定義 ([tastes.json](./design-system/tastes.json) + [tastes.css](./design-system/tastes.css) + [base.css](./design-system/base.css)) & 100配色パレット ([palettes.json](./design-system/palettes.json) / WCAG AA `100/100 PASS` 最小 `5.24:1`) & カタログ ([catalog.html](./design-system/catalog.html)) の作成 *(2026-12-27 完了)*
+- [x] [実装 / `PBI-002b-2`] 汎用版 [tools/generate_seo_assets.py](./tools/generate_seo_assets.py) の構築 (案件設定JSON/CLI引数対応・支給写真WebP最適化・OGP/ファビコン/`sitemap.xml` [`.html`有無切替・`hreflang`]/`robots.txt`) *(2026-12-27 完了)*
+- [x] [実装 / `PBI-002b-3`] 1コマンド自動フルページスクショ & 品質検証スクリプト ([tools/verify_and_capture_lp.py](./tools/verify_and_capture_lp.py): PC `1440px` / タブレット `768px` / スマホ `390px` 撮影＋品質自動チェック) の構築 *(2026-12-27 完了)*
+- [x] [試作 / `PBI-002b-4`] 新制作パイプラインでの日英2言語デモLP試作 ([demo/bilingual-lp/](./demo/bilingual-lp/) / 和モダン系 `T10` × 生成り×抹茶 `P071` / 自動QA **`39/39 PASS`** / 単体テスト **`6/6 OK`** / 目視確認済) と [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) 最終反映 *(2026-12-27 完了)*
+- [ ] [作成 / `PBI-003`] 3チャネル出品キット作成 (ココナラ `60,000円` / ランサーズ 案B-2変形 3プラン `58,000円` / `118,000円` / `138,000円` / BOOTH `58,000円` + 自動DLパック / サムネイル画像) および `PJ-004` 出品文への相互導線追記
+
+---
+
+## 3. 作業ログ・計測結果 (Progress & Measure)
+### 進捗・調査メモ
+- 2026-12-27 (運用マニュアル一本化): PO指摘 (「実装着手はまだ」「情報が散らばっていて分かりにくい」) を受け、確定仕様と受注〜制作〜納品の6ステップ運用フローを [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) 1冊へ再構成・一本化。先行作成した試作 (`design-system/`・`tools/`・`demo/`) は仮置き扱いとし、PO確認後に扱いを確定する。
+- 2026-12-27 (基盤実装・試作完了): POよりランサーズ プレミアム `138,000円` (税込) 確定。`PBI-002b-1`〜`4` を実装・検証完了。自動QA初回で検知した `tablet_768` ヘッダーはみ出し (`scrollWidth=876`) を `@media (max-width: 960px)` 切替へ修正し、目視確認で検知した `styles.css` 結合順バグ (パレット `:root` が `base.css` に上書き) と `scroll-behavior: smooth` によるスクショ途中撮影を解消。再実行で **`39/39 PASS`**・単体テスト **`6/6 OK`**・WCAG AA **`100/100 PASS` (最小 `5.24:1`)**。
+- 2026-12-27 (方針確定): POと LP制作方法5論点を確定 (12デザインテイスト×100配色パレット、3層画像調達、Google Fonts・ライト固定、CV構成整理・見出しリライト標準、1コマンド自動フルページスクショQA、ランサーズ案B-2変形: `58,000円` / `118,000円` / 日英2言語 `138,000円`[仮])。[02_LP_PRODUCTION_METHOD_PROPOSAL.md](./02_LP_PRODUCTION_METHOD_PROPOSAL.md)・[01_MARKET_AND_FUNNEL_DESIGN.md](./01_MARKET_AND_FUNNEL_DESIGN.md)・[LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) へ反映し、`PBI-002b-1`〜`4` に分解。
+- 2026-12-27: [sprint-001.md](./sprint-001.md) クローズ (`PO-1` 案① / `PO-2` 案B / `PO-3` Go) に伴い起票。LP制作方法の5論点たたき台 ([02_LP_PRODUCTION_METHOD_PROPOSAL.md](./02_LP_PRODUCTION_METHOD_PROPOSAL.md)) を作成。POとの方針協議待ち。
+
+### 実験・計測結果
+- **現在のAI依存度**: 制作パイプライン設計・実装・検証はAI活用、方針決定・最終検収はPO (`Lv1` / 将来 `Lv4` テンプレ販売化予定)
+
+| 指標 | 目標 | 実績 | 備考 |
+| :--- | :---: | :---: | :--- |
+| コスト (時間 / 円) | 制作基盤確立 / 0円 | - | 既存環境・無料ツール活用 |
+| 反応 (相談 / PV) | 公開後計測 | - | `PBI-007` で本格計測 |
+| 収益 (円) | 公開後計測 | 0円 | 単体 `58,000円` / ココナラ `60,000円` |
+
+---
+
+## 4. 学びとふりかえり (Review, Learn & KPT)
+- **判定**: *(スプリント完了時に記入: `Continue` / `Scale` / `Pivot` / `Archive`)*
+- **できたこと / 得られた学び**:
+  - 
+- **ルールベース化・`Lv4` 資産化への課題**:
+  - 
+- **Keep / Problem / Try**:
+  - Keep: 
+  - Problem: 
+  - Try: 

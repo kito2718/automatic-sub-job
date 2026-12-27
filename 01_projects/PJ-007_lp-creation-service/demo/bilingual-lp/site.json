@@ -1,0 +1,20 @@
+{
+  "out_dir": "public",
+  "base_url": "https://saryo-kinoha.example.com",
+  "site_name": "茶寮 季の葉",
+  "tagline": "静かな和空間で味わう、季節の日本茶と抹茶体験",
+  "badge": "完全予約制・日英対応",
+  "pills": ["少人数制60分", "京都宇治茶使用", "手ぶら参加OK"],
+  "monogram": "季",
+  "palette_id": "P071",
+  "serif": true,
+  "url_style": "html",
+  "pages": ["/", "/privacy.html", "/tokushoho.html"],
+  "bilingual": {
+    "enabled": true,
+    "ja_path": "/",
+    "en_path": "/en/"
+  },
+  "photo_src_dir": "src_photos",
+  "ogp_bg_image": "src_photos/hero.jpg"
+}

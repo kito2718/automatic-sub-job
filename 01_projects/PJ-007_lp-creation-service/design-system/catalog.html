@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja" data-taste="wa-modern">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PJ-007 デザインシステム カタログ (12テイスト × 100配色 = 1,200通り)</title>
+  <link id="dynamic-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./tastes.css">
+  <style>
+    .catalog-shell {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .sidebar h1 {
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .sidebar small {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+    .ctrl-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .taste-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .taste-btn {
+      padding: 7px 8px;
+      font-size: 0.76rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+    .taste-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .palette-tools {
+      display: grid;
+      gap: 8px;
+    }
+    .palette-tools input,
+    .palette-tools select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .palette-list {
+      display: grid;
+      gap: 6px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .pal-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.76rem;
+      text-align: left;
+    }
+    .pal-item.is-active {
+      outline: 2px solid var(--primary);
+      font-weight: 700;
+    }
+    .swatches {
+      display: inline-flex;
+      gap: 3px;
+    }
+    .swatches i {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      display: inline-block;
+    }
+    .preview-pane {
+      padding: 28px;
+      background: var(--bg);
+    }
+    .preview-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--bg-muted);
+      margin-bottom: 24px;
+      font-size: 0.84rem;
+    }
+    .css-box {
+      width: 100%;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-muted);
+      color: var(--text);
+      resize: vertical;
+      min-height: 120px;
+    }
+    @media (max-width: 900px) {
+      .catalog-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="catalog-shell">
+    <aside class="sidebar">
+      <div>
+        <h1>PJ-007 デザインカタログ</h1>
+        <small>12テイスト × 100配色 = 1,200通り</small>
+      </div>
+      <div>
+        <span class="ctrl-label">1. デザインテイスト (12種)</span>
+        <div id="taste-buttons" class="taste-grid"></div>
+      </div>
+      <div class="palette-tools">
+        <span class="ctrl-label">2. 配色パレット (100種 / WCAG AA検証済)</span>
+        <select id="group-filter" aria-label="配色グループ絞り込み">
+          <option value="all">すべての系統 (100)</option>
+        </select>
+        <input id="palette-search" type="search" placeholder="例: 抹茶 / P071 / navy">
+        <div id="palette-list" class="palette-list"></div>
+      </div>
+      <div>
+        <span class="ctrl-label">3. CSS変数コピペ</span>
+        <textarea id="css-output" class="css-box" readonly></textarea>
+        <button id="copy-css" class="btn btn-primary btn-sm btn-block" type="button" style="margin-top:8px;">CSS変数をコピー</button>
+      </div>
+    </aside>
+
+    <main class="preview-pane">
+      <div class="preview-bar">
+        <div id="active-summary">読み込み中...</div>
+        <div id="active-industries" style="color:var(--text-muted);"></div>
+      </div>
+
+      <section class="hero" style="border-radius:var(--radius-card); border:var(--border-width) solid var(--border);">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">LIVE DESIGN PREVIEW</span>
+            <h1>伝わる構成と、<br>ブランドに合う佇まいを。</h1>
+            <p class="hero-lead">この画面は <code>file://</code> でそのまま開き、12デザインテイストと100配色パレットの組み合わせをリアルタイム確認できます。</p>
+            <div class="hero-actions">
+              <a href="#sample-cards" class="btn btn-primary">無料相談する</a>
+              <a href="#sample-table" class="btn btn-outline">料金プランを見る</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="step-num">SELECTED TOKENS</div>
+            <h3 id="card-taste-title">和モダン系</h3>
+            <p id="card-taste-desc"></p>
+            <div style="display:flex; gap:8px; margin-top:16px;" id="swatch-strip"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sample-cards" class="section" style="padding:40px 0;">
+        <div class="section-head">
+          <span class="section-kicker">Features</span>
+          <h2 class="section-title">選ばれる3つの理由</h2>
+          <p class="section-desc">カード角丸・影・境界線・見出し書体が12テイストごとに切り替わります。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><h3>① 明快な導線設計</h3><p>支給原稿をもとに、成果につながりやすい王道のLP構成へ整理します。</p></article>
+          <article class="card"><h3>② 高コントラスト配色</h3><p>全100パレットが WCAG AA (4.5:1以上) を満たすため、読みやすさが安定します。</p></article>
+          <article class="card"><h3>③ 素のHTML/CSS納品</h3><p>ビルド不要。どのサーバーにもそのまま置けて、将来の修正も簡単です。</p></article>
+        </div>
+      </section>
+
+      <section id="sample-table" class="section" style="padding:12px 0 36px;">
+        <div class="table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr><th>プラン</th><th>内容</th><th>税込価格</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>ベーシック</strong></td><td>LP制作のみ (HTMLデータZIP納品)</td><td class="price-val">58,000円</td></tr>
+              <tr><td><strong>スタンダード</strong></td><td>LP制作 ＋ ランニングコスト0円サイト構築一式</td><td class="price-val">118,000円</td></tr>
+              <tr><td><strong>プレミアム</strong></td><td>スタンダード ＋ 日英2言語ページ追加</td><td class="price-val">138,000円</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./catalog_data.js"></script>
+  <script>
+    const catalog = window.PJ007_CATALOG;
+    let activeTaste = catalog.tastes.find(t => t.slug === "wa-modern") || catalog.tastes[0];
+    let activePalette = catalog.palettes.find(p => p.id === "P071") || catalog.palettes[0];
+
+    const tasteBox = document.getElementById("taste-buttons");
+    const groupSelect = document.getElementById("group-filter");
+    const searchInput = document.getElementById("palette-search");
+    const paletteList = document.getElementById("palette-list");
+    const cssOutput = document.getElementById("css-output");
+    const fontLink = document.getElementById("dynamic-font");
+
+    const groups = [...new Set(catalog.palettes.map(p => p.group))];
+    groups.forEach(g => {
+      const opt = document.createElement("option");
+      opt.value = g;
+      opt.textContent = g;
+      groupSelect.appendChild(opt);
+    });
+
+    function applySelection() {
+      document.documentElement.setAttribute("data-taste", activeTaste.slug);
+      fontLink.href = activeTaste.google_fonts_url;
+      const root = document.documentElement.style;
+      const keys = ["bg", "bg_muted", "surface", "text", "text_muted", "primary", "primary_hover", "on_primary", "accent", "border"];
+      keys.forEach(k => root.setProperty("--" + k.replaceAll("_", "-"), activePalette[k]));
+
+      document.getElementById("active-summary").textContent =
+        `${activeTaste.id} ${activeTaste.name_ja} × ${activePalette.id} ${activePalette.name_ja} (${activePalette.name_en})`;
+      document.getElementById("active-industries").textContent =
+        "想定業種: " + activeTaste.recommended_industries.join(" / ");
+      document.getElementById("card-taste-title").textContent = `${activeTaste.id}: ${activeTaste.name_ja}`;
+      document.getElementById("card-taste-desc").textContent = activeTaste.description;
+
+      const strip = document.getElementById("swatch-strip");
+      strip.innerHTML = ["bg_muted", "primary", "accent", "text", "border"]
+        .map(k => `<span style="width:28px;height:28px;border-radius:6px;background:${activePalette[k]};border:1px solid rgba(0,0,0,0.15);" title="${k}: ${activePalette[k]}"></span>`)
+        .join("");
+
+      cssOutput.value = [
+        `/* ${activeTaste.id} ${activeTaste.name_ja} × ${activePalette.id} ${activePalette.name_ja} */`,
+        `:root {`,
+        ...keys.map(k => `  --${k.replaceAll("_", "-")}: ${activePalette[k]};`),
+        `}`,
+      ].join("\n");
+
+      document.querySelectorAll(".taste-btn").forEach(b => b.classList.toggle("is-active", b.dataset.slug === activeTaste.slug));
+      document.querySelectorAll(".pal-item").forEach(b => b.classList.toggle("is-active", b.dataset.id === activePalette.id));
+    }
+
+    function renderTastes() {
+      tasteBox.innerHTML = "";
+      catalog.tastes.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "taste-btn";
+        btn.dataset.slug = t.slug;
+        btn.textContent = `${t.id} ${t.name_ja}`;
+        btn.addEventListener("click", () => { activeTaste = t; applySelection(); });
+        tasteBox.appendChild(btn);
+      });
+    }
+
+    function renderPalettes() {
+      const grp = groupSelect.value;
+      const q = searchInput.value.trim().toLowerCase();
+      paletteList.innerHTML = "";
+      catalog.palettes
+        .filter(p => grp === "all" || p.group === grp)
+        .filter(p => !q || `${p.id} ${p.name_ja} ${p.name_en} ${p.group}`.toLowerCase().includes(q))
+        .forEach(p => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pal-item";
+          btn.dataset.id = p.id;
+          btn.innerHTML = `<span>${p.id} ${p.name_ja}</span><span class="swatches"><i style="background:${p.bg_muted}"></i><i style="background:${p.primary}"></i><i style="background:${p.accent}"></i></span>`;
+          btn.addEventListener("click", () => { activePalette = p; applySelection(); });
+          paletteList.appendChild(btn);
+        });
+      document.querySelectorAll(".pal-item").forEach(b => b.classList.toggle("is-active", b.dataset.id === activePalette.id));
+    }
+
+    groupSelect.addEventListener("change", renderPalettes);
+    searchInput.addEventListener("input", renderPalettes);
+    document.getElementById("copy-css").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(cssOutput.value);
+      const btn = document.getElementById("copy-css");
+      btn.textContent = "コピーしました";
+      setTimeout(() => { btn.textContent = "CSS変数をコピー"; }, 1200);
+    });
+
+    renderTastes();
+    renderPalettes();
+    applySelection();
+  </script>
+</body>
+</html>
