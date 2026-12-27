@@ -3,7 +3,8 @@
 > `00_PROJECT_CHARTER.md` の実現に向けたタスク一覧です。`PJ-004` `PBI-013` の「商材ローンチ完全セット (3フェーズ8ステップ)」をそのまま適用しています (優先順位順)。
 
 ## Phase 1: 設計・整備 (基盤づくり) *(Sprint 002 継続 / Ready / Next)*
-- [ ] PBI-002b: **[Step 2 拡張 / Sprint 002 優先] LP制作方法・品質基準・制作パイプラインの確立** — `58,000〜60,000円` 単体商品として通用するデザイン品質・画像素材調達(支給/フリー/AI画像生成)・技術スタック・構成ブラッシュアップ・自動スクショ/品質チェック仕組みを確定し、ランサーズ案Bの3プラン構成へ落とし込む *(検討たたき台 → [02_LP_PRODUCTION_METHOD_PROPOSAL.md](./02_LP_PRODUCTION_METHOD_PROPOSAL.md) / [sprint-002.md](./sprint-002.md))*
+- [ ] PBI-002b: **[Step 2 拡張 / Sprint 002 優先] LP制作方法・品質基準・制作パイプラインの確立** — `58,000〜60,000円` 単体商品として通用する12デザインテイスト×100配色・3層画像調達・Google Fonts・定番7ブロック構成整理・自動スクショ品質確認の確定 *(仕様正本 → [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) / [DESIGN.md](./DESIGN.md) / [COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) / [sprint-002.md](./sprint-002.md))*
+- [ ] PBI-002c: **[拡張アイデア] 配色確認用サイトの企画・設計** — 依頼様が `HTML一式.zip` をアップロード (ブラウザ内完結・サーバー保存なし) して100配色パレットをリアルタイム着せ替え確認できる別サイト (BOOTH / 自社サイト・無料集客用) および、外部URL誘導を避けるココナラ / ランサーズ向けローカル配色切替確認HTMLの検討 *(メモ → [DESIGN.md](./DESIGN.md))*
 
 ## Phase 2: 公開・集客 (認知と流入づくり) *(Next)*
 - [ ] PBI-003: **[Step 3] チャネル公開 (3チャネル出品キット作成・公開)** — ココナラ (`60,000円`) / ランサーズ パッケージ (`58,000円`) / BOOTH (`58,000円` + 自動DL `はじめに.pdf`) の出品文・サムネ画像作成と公開、あわせて `PJ-004` 側出品文への相互導線追記
@@ -21,5 +22,5 @@
 
 ## Done (完了済み)
 - [x] PBI-002: **[Step 2] 商材開発 & 受注オペ整備** *(2026-12-27 完了: [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) / [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) / `PO-1` 案①確定)*
-- [x] PBI-001: **[Step 1] 市場・規約調査 & 導線設計** *(2026-12-27 完了: [01_MARKET_AND_FUNNEL_DESIGN.md](./01_MARKET_AND_FUNNEL_DESIGN.md) / `PO-2` 案B確定)*
+- [x] PBI-001: **[Step 1] 市場・規約調査 & 導線設計** *(2026-12-27 完了: [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) へ統合済・旧メモファイルは重複解消のため削除 / `PO-2` 案B確定)*
 - [x] 起案・憲章・バックログ・初回スプリント立ち上げ (2026-12-26)
