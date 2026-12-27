@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-label="スマホ対応LP制作 HTML一式ZIP納品">
+  <defs>
+    <linearGradient id="grad_1200x1200" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2545" />
+      <stop offset="100%" stop-color="#14508c" />
+    </linearGradient>
+    <clipPath id="clip_1200x1200">
+      <rect x="54" y="54" width="1092" height="1092" rx="34" ry="34" />
+    </clipPath>
+    <filter id="sh_1200x1200" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#07182e" flood-opacity="0.28" />
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="1200" fill="url(#grad_1200x1200)" />
+  <circle cx="1120" cy="100" r="260" fill="#ffffff" fill-opacity="0.06" />
+  <circle cx="80" cy="1130" r="240" fill="#60a5fa" fill-opacity="0.10" />
+
+  <rect x="54" y="54" width="1092" height="1092" rx="34" ry="34" fill="#ffffff" fill-opacity="0.98" filter="url(#sh_1200x1200)" />
+
+  <g clip-path="url(#clip_1200x1200)">
+    <rect x="54" y="54" width="1092" height="18" fill="#1d63b8" />
+  </g>
+
+  <rect x="320.0" y="158" width="560" height="56" rx="28" ry="28" fill="#e6f0fb" />
+  <text x="600.0" y="196" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="25" font-weight="700" fill="#0f4c81">全サーバー対応・ビルド不要・静的HTML納品</text>
+
+  <text x="600.0" y="356" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="78" font-weight="800" fill="#0f4c81" letter-spacing="-1">スマホ対応LP制作</text>
+  <text x="600.0" y="458" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="52" font-weight="800" fill="#13233b">HTML一式ZIP納品</text>
+  <text x="600.0" y="532" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="30" font-weight="700" fill="#465c78">12テイスト × 100配色から番号で選べる</text>
+
+  <!-- Left Price Card -->
+  <rect x="102.0" y="626" width="425.9" height="304" rx="22" ry="22" fill="#0f4c81" />
+  <text x="315.0" y="702" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="26" font-weight="700" fill="#d9ebff">LP制作のみ (税込)</text>
+  <text x="315.0" y="802" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="68" font-weight="800" fill="#ffffff">58,000円</text>
+  <rect x="190.0" y="852" width="250" height="42" rx="21" ry="21" fill="#ffffff" fill-opacity="0.16" />
+  <text x="315.0" y="881" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="21" font-weight="700" fill="#ffffff">修正2回まで標準対応</text>
+
+  <!-- Right Deliverables Card -->
+  <rect x="555.9" y="626" width="542.1" height="304" rx="22" ry="22" fill="#f3f7fc" stroke="#b9d0ea" stroke-width="3" />
+  <text x="587.9" y="682" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="24" font-weight="800" fill="#0f4c81">標準で含まれる内容</text>
+  <g font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="24" font-weight="700" fill="#1b304c">
+    <text x="587.9" y="734">✓ 12テイスト × 100配色 (WCAG AA)</text>
+    <text x="587.9" y="780">✓ CVにつなげるための7構成整理</text>
+    <text x="587.9" y="826">✓ 定型ページ最大2P・SEO / OGP</text>
+    <text x="587.9" y="872">✓ 3サイズ全画面スクショ事前確認</text>
+  </g>
+  <text x="827.0" y="908" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="18" font-weight="600" fill="#526987">※原稿・画像支給 / サーバー設置は含みません</text>
+
+  <line x1="102" y1="1054" x2="1098" y2="1054" stroke="#d4e0ed" stroke-width="2" />
+  <text x="600.0" y="1102" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="23" font-weight="700" fill="#4b6280">HTML / CSS / JS ・ 商用利用OK ｜ higash ai</text>
+</svg>

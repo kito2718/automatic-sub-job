@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1016" viewBox="0 0 1220 1016" role="img" aria-label="スマホ対応LP制作 3プラン">
+  <defs>
+    <linearGradient id="grad_lancers" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b2545" />
+      <stop offset="100%" stop-color="#14508c" />
+    </linearGradient>
+    <clipPath id="clip_lancers">
+      <rect x="54" y="54" width="1112" height="908" rx="34" ry="34" />
+    </clipPath>
+    <filter id="sh_lancers" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#07182e" flood-opacity="0.28" />
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1220" height="1016" fill="url(#grad_lancers)" />
+  <circle cx="1140" cy="100" r="250" fill="#ffffff" fill-opacity="0.06" />
+  <circle cx="80" cy="946" r="230" fill="#60a5fa" fill-opacity="0.10" />
+
+  <rect x="54" y="54" width="1112" height="908" rx="34" ry="34" fill="#ffffff" fill-opacity="0.98" filter="url(#sh_lancers)" />
+  <g clip-path="url(#clip_lancers)">
+    <rect x="54" y="54" width="1112" height="18" fill="#1d63b8" />
+  </g>
+
+  <rect x="310.0" y="114" width="600" height="54" rx="27" ry="27" fill="#e6f0fb" />
+  <text x="610.0" y="150" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="24" font-weight="700" fill="#0f4c81">12テイスト × 100配色 ｜ 基本SEO / OGP込</text>
+
+  <text x="610.0" y="274" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="72" font-weight="800" fill="#0f4c81" letter-spacing="-1">スマホ対応LP制作</text>
+  <text x="610.0" y="352" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="40" font-weight="800" fill="#13233b">HTML納品 ／ 0円公開丸投げ ／ 日英2言語</text>
+  <text x="610.0" y="410" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="26" font-weight="700" fill="#465c78">目的に合わせて選べる3プラン (修正2回まで・税込)</text>
+
+  <!-- Card 1: Basic -->
+  <rect x="94.0" y="472" width="330.7" height="330" rx="20" ry="20" fill="#f3f7fc" stroke="#b9d0ea" stroke-width="3" />
+  <text x="259.3" y="524" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="24" font-weight="800" fill="#0f4c81">ベーシック</text>
+  <text x="259.3" y="556" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="19" font-weight="700" fill="#4b6280">LP制作のみ (HTML納品)</text>
+  <text x="259.3" y="634" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="46" font-weight="800" fill="#13233b">58,000円</text>
+  <line x1="120.0" y1="666" x2="398.7" y2="666" stroke="#cbd9e8" stroke-width="2" />
+  <text x="259.3" y="702" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="18" font-weight="700" fill="#2c4463">全サーバー対応ZIP</text>
+  <text x="259.3" y="734" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="18" font-weight="700" fill="#2c4463">定型2P・SEO / OGP</text>
+  <text x="259.3" y="770" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="17" font-weight="600" fill="#5b7290">納期目安: 7日</text>
+
+  <!-- Card 2: Standard (Featured) -->
+  <rect x="444.7" y="456" width="330.7" height="346" rx="20" ry="20" fill="#0f4c81" />
+  <rect x="534.0" y="440" width="152" height="36" rx="18" ry="18" fill="#1d63b8" stroke="#ffffff" stroke-width="3" />
+  <text x="610.0" y="465" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="18" font-weight="800" fill="#ffffff">おすすめ</text>
+  <text x="610.0" y="524" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="25" font-weight="800" fill="#ffffff">スタンダード</text>
+  <text x="610.0" y="556" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="19" font-weight="700" fill="#d9ebff">LP + 0円公開丸投げ</text>
+  <text x="610.0" y="634" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="46" font-weight="800" fill="#ffffff">118,000円</text>
+  <line x1="470.7" y1="666" x2="749.3" y2="666" stroke="#4e83b5" stroke-width="2" />
+  <text x="610.0" y="702" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="18" font-weight="700" fill="#eef6ff">維持費0円公開・SSL</text>
+  <text x="610.0" y="734" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="18" font-weight="700" fill="#eef6ff">フォーム＋スパム対策</text>
+  <text x="610.0" y="770" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="17" font-weight="600" fill="#cde3fb">納期目安: 14日</text>
+
+  <!-- Card 3: Premium -->
+  <rect x="795.3" y="472" width="330.7" height="330" rx="20" ry="20" fill="#f3f7fc" stroke="#1b5fa0" stroke-width="3" />
+  <text x="960.7" y="524" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="24" font-weight="800" fill="#0f4c81">プレミアム</text>
+  <text x="960.7" y="556" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="19" font-weight="700" fill="#4b6280">丸投げ + 日英2言語</text>
+  <text x="960.7" y="634" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="46" font-weight="800" fill="#13233b">138,000円</text>
+  <line x1="821.3" y1="666" x2="1100.0" y2="666" stroke="#cbd9e8" stroke-width="2" />
+  <text x="960.7" y="702" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="18" font-weight="700" fill="#2c4463">英語ページ追加</text>
+  <text x="960.7" y="734" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="18" font-weight="700" fill="#2c4463">hreflang / 日英切替UI</text>
+  <text x="960.7" y="770" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="17" font-weight="600" fill="#5b7290">納期目安: 18日</text>
+
+  <line x1="102" y1="874" x2="1118" y2="874" stroke="#d4e0ed" stroke-width="2" />
+  <text x="610.0" y="920" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="22" font-weight="700" fill="#4b6280">3サイズ全画面スクショ確認付 ・ 原稿支給 ｜ higash ai</text>
+</svg>

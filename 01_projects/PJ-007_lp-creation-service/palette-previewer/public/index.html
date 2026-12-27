@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>配色確認ツール | higash ai (BOOTH・自社サイト向け)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-title-group">
+      <span class="brand-badge">higash ai</span>
+      <h1 class="app-title">配色確認ツール <span class="title-sub">(BOOTH・自社サイト向け)</span></h1>
+    </div>
+    <div class="safety-badge" role="status">
+      <span class="safety-dot" aria-hidden="true"></span>
+      <span>完全ブラウザ内処理・アップロードしたZIPはサーバーへ一切送信されません</span>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <aside class="control-panel" aria-label="配色・表示設定パネル">
+      <!-- 1. ZIPアップロード -->
+      <section class="panel-section">
+        <h2 class="section-heading">1. HTML一式ZIPを読み込む</h2>
+        <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="ZIPファイルをドロップまたはクリックして選択">
+          <p class="drop-zone-main">ZIPファイルをここにドロップ</p>
+          <p class="drop-zone-sub">またはクリックしてファイルを選択</p>
+          <input type="file" id="zip-input" accept=".zip,application/zip" class="sr-only">
+        </div>
+        <div class="zip-actions">
+          <button type="button" id="load-demo-btn" class="btn btn-secondary btn-full">
+            デモLP (茶寮 季の葉) で試す
+          </button>
+        </div>
+        <p id="loaded-file-info" class="file-info">未読み込み</p>
+      </section>
+
+      <!-- 2. ページ選択 -->
+      <section class="panel-section">
+        <h2 class="section-heading">2. 表示ページ</h2>
+        <label for="page-select" class="sr-only">表示するHTMLページを選択</label>
+        <select id="page-select" class="control-select" disabled>
+          <option value="">ZIPを読み込むと表示されます</option>
+        </select>
+      </section>
+
+      <!-- 3. 100配色パレット選択 -->
+      <section class="panel-section palette-section">
+        <div class="section-heading-row">
+          <h2 class="section-heading">3. 配色パレット (100色)</h2>
+          <button type="button" id="reset-palette-btn" class="btn-link">元の配色に戻す</button>
+        </div>
+        <div class="filter-stack">
+          <label for="group-filter" class="sr-only">配色グループで絞り込み</label>
+          <select id="group-filter" class="control-select">
+            <option value="all">すべてのグループ (100配色)</option>
+          </select>
+          <label for="palette-search" class="sr-only">配色をキーワード検索</label>
+          <input
+            type="search"
+            id="palette-search"
+            class="control-input"
+            placeholder="例: P071 / 抹茶 / navy"
+            autocomplete="off"
+          >
+        </div>
+        <p id="palette-count" class="meta-caption">100 / 100件表示中</p>
+        <div id="palette-list" class="palette-list" role="listbox" aria-label="100配色パレット一覧"></div>
+      </section>
+
+      <!-- 4. デザインテイスト (任意) -->
+      <section class="panel-section">
+        <h2 class="section-heading">4. デザインテイスト (任意)</h2>
+        <label for="taste-select" class="sr-only">デザインテイストを選択</label>
+        <select id="taste-select" class="control-select">
+          <option value="">元のテイストを維持</option>
+        </select>
+        <p class="meta-caption">※角丸・余白・見出しフォントを切り替えて比較できます。</p>
+      </section>
+
+      <!-- 5. 希望内容コピー -->
+      <section class="panel-section">
+        <h2 class="section-heading">5. 選択内容をコピーして返信</h2>
+        <label for="selection-output" class="sr-only">希望配色とテイストのテキスト</label>
+        <textarea id="selection-output" class="copy-textarea" rows="3" readonly></textarea>
+        <button type="button" id="copy-btn" class="btn btn-primary btn-full">選択内容をコピー</button>
+        <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+      </section>
+    </aside>
+
+    <section class="preview-workspace" aria-label="LPプレビュー領域">
+      <div class="preview-toolbar">
+        <div class="viewport-group" role="group" aria-label="プレビュー画面幅">
+          <button type="button" class="vp-btn is-active" data-width="100%" data-mode="desktop">PC (100%)</button>
+          <button type="button" class="vp-btn" data-width="768px" data-mode="tablet">タブレット (768px)</button>
+          <button type="button" class="vp-btn" data-width="390px" data-mode="mobile">スマホ (390px)</button>
+        </div>
+
+        <div class="active-palette-chip" id="active-palette-chip">
+          <span class="chip-swatches" id="active-swatches" aria-hidden="true"></span>
+          <span class="chip-label" id="active-palette-label">元の配色</span>
+        </div>
+
+        <label class="force-toggle" title="CSS変数を使わない一般的なHTMLでも強制的に配色を当てて確認できます">
+          <input type="checkbox" id="force-mode-toggle">
+          <span>汎用HTML強制適用</span>
+        </label>
+      </div>
+
+      <div id="status-banner" class="status-banner is-hidden" role="alert"></div>
+
+      <div class="preview-stage" id="preview-stage">
+        <div id="empty-state" class="empty-state">
+          <div class="empty-card">
+            <p class="empty-title">HTML一式ZIPを読み込んで配色を確認できます</p>
+            <p class="empty-desc">
+              お送りした <code>HTML一式.zip</code> を左のパネルへドロップすると、100種類の配色パレットと12種類のデザインテイストをリアルタイムに試せます。<br>
+              処理はすべてお使いのブラウザ内で完結し、ファイルは外部サーバーに送信されません。
+            </p>
+            <button type="button" id="empty-demo-btn" class="btn btn-primary">
+              デモLP (茶寮 季の葉) を開く
+            </button>
+          </div>
+        </div>
+
+        <div id="iframe-shell" class="iframe-shell is-hidden">
+          <iframe
+            id="preview-frame"
+            class="preview-frame"
+            sandbox="allow-scripts allow-same-origin"
+            title="LPプレビュー"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./catalog_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
