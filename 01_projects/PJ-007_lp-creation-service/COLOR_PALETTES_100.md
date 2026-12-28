@@ -1,6 +1,6 @@
 # COLOR_PALETTES_100.md: [PJ-007] 100配色パレット一覧表
 
-> デザイン定義の本体は [DESIGN.md](./DESIGN.md)、日常の運用フローは [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) を参照してください。
+> デザイン定義の本体は [DESIGN.md](./DESIGN.md)、日常の運用フローは [RunBook.md](./RunBook.md) を参照してください。
 > 全100配色は、文字と背景のコントラスト比が **`WCAG AA` (`4.5:1` 以上)** を満たしています (仮置きデータ検証済: 全100件合格・最小 `5.24:1`)。
 
 ## 表の見方

@@ -1,6 +1,6 @@
 # DESIGN.md: [PJ-007] LPサイト制作 デザイン定義書
 
-> 日常の受注〜制作〜納品フローは [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) にまとめています。
+> 日常の受注〜制作〜納品フローは [RunBook.md](./RunBook.md) にまとめています。
 > 本ファイルは、LPの **構成・12デザインスタイル・画像ルール・技術仕様** の定義書です。100配色パレットの一覧表は [COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) に分けています。
 
 ---

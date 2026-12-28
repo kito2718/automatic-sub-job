@@ -14,22 +14,22 @@
 ## 2. Sprint Backlog (PO確認・決定チェックリスト & Devタスク)
 
 ### 🔴 PO確認・決定チェックリスト (確定済)
-- [x] **PO-1 (仮プレビュー確認方式の確定)**: **案① 確定** (`2026-12-27`: PC・スマホ全画面スクショ画像＋確認用ZIP送付を標準、BOOTH等で希望時のみ `noindex` 付き一時 `*.pages.dev` URLを使用 → [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) 反映済)
-- [x] **PO-2 (ランサーズ3プラン構成 & 相互案内表現の確認)**: **案B 確定** (`2026-12-27`: `PJ-004` 完全分離・単体特化 / 3プラン差分詳細は `Sprint 002` の `PBI-002b` で確定 → [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) へ統合済)
+- [x] **PO-1 (仮プレビュー確認方式の確定)**: **案① 確定** (`2026-12-27`: PC・スマホ全画面スクショ画像＋確認用ZIP送付を標準、BOOTH等で希望時のみ `noindex` 付き一時 `*.pages.dev` URLを使用 → [RunBook.md](./RunBook.md) 反映済)
+- [x] **PO-2 (ランサーズ3プラン構成 & 相互案内表現の確認)**: **案B 確定** (`2026-12-27`: `PJ-004` 完全分離・単体特化 / 3プラン差分詳細は `Sprint 002` の `PBI-002b` で確定 → [RunBook.md](./RunBook.md) へ統合済)
 - [x] **PO-3 (Phase 1 完了レビュー・Go判断)**: **Go 確定** (`2026-12-27`: `Sprint 002` 着手承認。ただし出品キット作成の前に LP制作方法の検討 `PBI-002b` を先行実施)
 
 ### Devタスク (`PBI-001`・`PBI-002`)
-- [x] [調査 / `PBI-001`] ココナラ・ランサーズ パッケージ・BOOTH の「LP制作・HTML納品」競合相場・推奨カテゴリ・ランサーズ3プラン(ベーシック/スタンダード/プレミアム)設計・同一出品者サービス間導線規約の整理 *(2026-12-27 完了 → [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) へ統合済・旧メモ削除済)*
-- [x] [設計 / `PBI-001`] `PJ-004` ⇔ `PJ-007` 相互導線マップ (出品文・見積相談・納品後・Zenn/note) の策定 *(2026-12-27 完了 → [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) へ統合済・旧メモ削除済)*
-- [x] [整備 / `PBI-002`] `LP_PRODUCTION_RUNBOOK.md` (受注〜ヒアリング〜AI制作〜SEO/OGP生成〜プレビュー〜修正2回〜ZIP納品手順) および顧客ヒアリングシート・納品ZIP品質チェックリストの作成 *(2026-12-27 完了 → [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) / [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md))*
-- [x] [整備 / `PBI-002`] 既存デモ (`pj004-lp-trial.pages.dev`)・自動化スクリプト (`PJ-004/tools/generate_seo_assets.py`) の共用ルール整理と、必要に応じた追加業種サンプル検討 *(2026-12-27 完了 → [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md))*
+- [x] [調査 / `PBI-001`] ココナラ・ランサーズ パッケージ・BOOTH の「LP制作・HTML納品」競合相場・推奨カテゴリ・ランサーズ3プラン(ベーシック/スタンダード/プレミアム)設計・同一出品者サービス間導線規約の整理 *(2026-12-27 完了 → [RunBook.md](./RunBook.md) へ統合済・旧メモ削除済)*
+- [x] [設計 / `PBI-001`] `PJ-004` ⇔ `PJ-007` 相互導線マップ (出品文・見積相談・納品後・Zenn/note) の策定 *(2026-12-27 完了 → [RunBook.md](./RunBook.md) へ統合済・旧メモ削除済)*
+- [x] [整備 / `PBI-002`] `RunBook.md` (受注〜ヒアリング〜AI制作〜SEO/OGP生成〜プレビュー〜修正2回〜ZIP納品手順) および顧客ヒアリングシート・納品ZIP品質チェックリストの作成 *(2026-12-27 完了 → [RunBook.md](./RunBook.md) / [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md))*
+- [x] [整備 / `PBI-002`] 既存デモ (`pj004-lp-trial.pages.dev`)・自動化スクリプト (`PJ-004/tools/generate_seo_assets.py`) の共用ルール整理と、必要に応じた追加業種サンプル検討 *(2026-12-27 完了 → [RunBook.md](./RunBook.md))*
 
 ---
 
 ## 3. 作業ログ・計測結果 (Progress & Measure)
 ### 進捗・調査メモ
-- 2026-12-27 (クローズ): PO判断 (`PO-1` 案① / `PO-2` 案B / `PO-3` Go) を確定し、[LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md)・[01_BACKLOG.md](./01_BACKLOG.md)・ダッシュボードへ反映 *(旧 `01_MARKET_AND_FUNNEL_DESIGN.md` は後続整理で削除・統合済)*。出品キット作成前に LP制作方法・品質基準を検討する `PBI-002b` を先頭にした [sprint-002.md](./sprint-002.md) へ移行。
-- 2026-12-27: Devタスク4件完了。①3チャネル競合相場・カテゴリ・規約調査 (ランサーズ3プラン案A/B比較、BOOTHの完成済みデジタル資料パック構成対策、同一PF内 `PJ-004` 相互導線マップ・`README_DELIVERY.md` のPF版/直販版分離ルール) を整理 *(後に [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) へ統合・旧メモ削除済)*。②受注〜納品手順書・20項目品質チェックリスト・`PJ-004` 資産共用ルールを [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) に整備 (`generate_seo_assets.py` にデモ店舗文言・色・拡張子なし `sitemap.xml` がハードコードされている落とし穴を特定し、ローカルコピー＆差し替え必須ルールを明記)。③全チャネル共通 [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) を作成。PO確認 (`PO-1`〜`PO-3`) 待ち。
+- 2026-12-27 (クローズ): PO判断 (`PO-1` 案① / `PO-2` 案B / `PO-3` Go) を確定し、[RunBook.md](./RunBook.md)・[01_BACKLOG.md](./01_BACKLOG.md)・ダッシュボードへ反映 *(旧 `01_MARKET_AND_FUNNEL_DESIGN.md` は後続整理で削除・統合済)*。出品キット作成前に LP制作方法・品質基準を検討する `PBI-002b` を先頭にした [sprint-002.md](./sprint-002.md) へ移行。
+- 2026-12-27: Devタスク4件完了。①3チャネル競合相場・カテゴリ・規約調査 (ランサーズ3プラン案A/B比較、BOOTHの完成済みデジタル資料パック構成対策、同一PF内 `PJ-004` 相互導線マップ・`README_DELIVERY.md` のPF版/直販版分離ルール) を整理 *(後に [RunBook.md](./RunBook.md) へ統合・旧メモ削除済)*。②受注〜納品手順書・20項目品質チェックリスト・`PJ-004` 資産共用ルールを [RunBook.md](./RunBook.md) に整備 (`generate_seo_assets.py` にデモ店舗文言・色・拡張子なし `sitemap.xml` がハードコードされている落とし穴を特定し、ローカルコピー＆差し替え必須ルールを明記)。③全チャネル共通 [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) を作成。PO確認 (`PO-1`〜`PO-3`) 待ち。
 - 2026-12-26: `PJ-007` 憲章 ([00_PROJECT_CHARTER.md](./00_PROJECT_CHARTER.md))・バックログ ([01_BACKLOG.md](./01_BACKLOG.md))・`Sprint 001` を起票。`PJ-004` 確定価格 (`58,000円` / ココナラ `60,000円`) と「3フェーズ8ステップ」の型を継承。
 
 ### 実験・計測結果
