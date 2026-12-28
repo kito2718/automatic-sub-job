@@ -1,0 +1,165 @@
+{
+  "order": 2,
+  "id": "PJ-004",
+  "name": "0円LPサイト構築代行 (CF+Resend)",
+  "shortName": "0円サイト構築 (CF)",
+  "badgeColor": "#1f6f54",
+  "folderSuffix": "",
+  "allowCustomProjectId": false,
+  "firstMessageMode": "pj004",
+  "channels": [
+    {
+      "id": "coconala",
+      "label": "ココナラ",
+      "mode": "pf",
+      "alertType": "warn",
+      "alertHtml": "<strong>ココナラ厳守ルール:</strong> 48時間以内に初回案内と <code>04_CLIENT_QUICK_GUIDE.pdf</code> を送付。外部URL・Googleフォーム・メール誘導厳禁。",
+      "fee": "22%",
+      "rule": "トークルーム完結 / 外部URL厳禁 / ZIP 100MB迄"
+    },
+    {
+      "id": "lancers",
+      "label": "ランサーズ",
+      "mode": "pf",
+      "alertType": "warn",
+      "alertHtml": "<strong>ランサーズ厳守ルール:</strong> <strong>「仮払い完了」確認までパスワード受取・着工厳禁!</strong> 法人顧客は必要に応じて NDA マークを活用。",
+      "fee": "19.8%",
+      "rule": "仮払い完了まで着工厳禁 / ZIP 100MB迄"
+    },
+    {
+      "id": "booth",
+      "label": "BOOTH",
+      "mode": "direct",
+      "alertType": "ok",
+      "alertHtml": "<strong>BOOTH運用ルール:</strong> 自動DLの <code>はじめに.pdf</code> に従い、<code>higash2026@gmail.com</code> 宛メール1通で「BOOTH注文番号 + 必須4項目 + HTML ZIP」を受領。",
+      "fee": "5.6% + 45円",
+      "rule": "はじめに.pdf → メール1通で受取"
+    },
+    {
+      "id": "own",
+      "label": "自社サイト (未開設)",
+      "mode": "direct",
+      "alertType": "ok",
+      "alertHtml": "<strong>自社サイト:</strong> 手数料0%の直販窓口 (今後開設予定)。",
+      "fee": "0%",
+      "rule": "手数料0%直販"
+    }
+  ],
+  "plans": [
+    {
+      "id": "deploy-only",
+      "label": "HTML持込・0円サイト構築代行",
+      "prices": {
+        "coconala": { "price": "90,000円", "take": "70,200円", "lead": "7〜10日" },
+        "lancers": { "price": "88,000円", "take": "70,576円", "lead": "7〜10日" },
+        "booth": { "price": "88,000円", "take": "83,027円", "lead": "7〜10営業日" },
+        "own": { "price": "58,000円", "take": "58,000円", "lead": "7〜10営業日" }
+      }
+    },
+    {
+      "id": "full-package",
+      "label": "ゼロからLP制作丸投げ込み",
+      "prices": {
+        "coconala": { "price": "120,000円", "take": "93,600円", "lead": "14日" },
+        "lancers": { "price": "118,000円", "take": "94,636円", "lead": "14日" },
+        "booth": { "price": "118,000円", "take": "111,347円", "lead": "10〜14営業日" },
+        "own": { "price": "88,000円", "take": "88,000円", "lead": "10〜14営業日" }
+      }
+    }
+  ],
+  "extraFields": [
+    { "key": "cfProjectName", "label": "Cloudflare Pages プロジェクト名", "type": "text", "placeholder": "例: tanaka-salon-lp" },
+    { "key": "cfAccountId", "label": "依頼様 Cloudflare Account ID", "type": "text", "placeholder": "32桁のAccount ID" },
+    { "key": "customDomain", "label": "独自ドメイン (任意)", "type": "text", "placeholder": "例: example.com" },
+    { "key": "notifyEmail", "label": "お問い合わせ通知先メール", "type": "text", "placeholder": "Resend登録アドレス(独自ドメインなし時)" }
+  ],
+  "steps": [
+    {
+      "key": "1",
+      "short": "S1",
+      "title": "受注・初回案内 (CF/Resend招待依頼・Bitwarden準備)",
+      "showChannelAlert": true,
+      "showFirstMessage": true,
+      "description": "Cloudflare と Resend の新規登録＋ higash2026@gmail.com へのメンバー招待を依頼し、Bitwarden に案件フォルダを作成します。",
+      "checks": [
+        { "id": "s1-1", "text": "Cloudflare / Resend への招待案内＋必須4項目の回収依頼を送付" },
+        { "id": "s1-2", "text": "Bitwarden に案件フォルダを作成した" }
+      ],
+      "actions": [
+        { "id": "open_workdir", "label": "管理フォルダを開く", "style": "default" }
+      ]
+    },
+    {
+      "key": "2",
+      "short": "S2",
+      "title": "招待承認 & 必須4項目・HTML ZIP回収",
+      "checks": [
+        { "id": "s2-1", "text": "Cloudflare の Administrator 招待を承認した" },
+        { "id": "s2-2", "text": "Resend のメンバー招待を承認した (独自ドメインなし時は通知先=登録アドレス確認)" },
+        { "id": "s2-3", "text": "必須4項目と持ち込みHTML ZIPを受領し materials/ へ保存した" }
+      ],
+      "actions": [
+        { "id": "open_materials", "label": "materials フォルダを開く", "style": "default" }
+      ]
+    },
+    {
+      "key": "3",
+      "short": "S3",
+      "title": "ローカル準備 (public/ + functions/) & Resend APIキー発行",
+      "description": "PJ-004/poc/ から contact.js と form.js を同期し、public/ にHTML一式を配置します。独自ドメインあり時は Resend Domains 認証も実施。",
+      "checks": [
+        { "id": "s3-1", "text": "public/ に持ち込みHTML一式と form.js、functions/api/contact.js を配置した" },
+        { "id": "s3-2", "text": "Resend で Sending access の APIキーを発行し Bitwarden 案件フォルダへ保管した" },
+        { "id": "s3-3", "text": "(独自ドメイン時) Resend Domains DNS登録・Verified 確認" }
+      ],
+      "actions": [
+        { "id": "pj004_sync_poc", "label": "PoC API/form.js を同期", "style": "primary" },
+        { "id": "open_public", "label": "public フォルダを開く", "style": "default" },
+        { "id": "pj004_preflight_check", "label": "構成チェックを実行", "style": "default" }
+      ]
+    },
+    {
+      "key": "4",
+      "short": "S4",
+      "title": "Cloudflare Pages 公開・Turnstile・環境変数・通電確認",
+      "showPj004DeployPanel": true,
+      "calloutType": "warn",
+      "calloutHtml": "<strong>絶対NGトラップ:</strong> ダッシュボードの「デプロイを作成する」手動アップロードは <code>functions/</code> が無効化されるため厳禁! 必ず <code>wrangler pages deploy</code> を使用。Turnstile は「ウィジェットを手動で追加」(Spin でセットアップは押さない)。<code>RESEND_API_KEY</code> と <code>TURNSTILE_SECRET_KEY</code> は必ず <strong>シークレット</strong> で登録。",
+      "checks": [
+        { "id": "s4-1", "text": "wrangler pages deploy で初回公開し URL が開くことを確認" },
+        { "id": "s4-2", "text": "Turnstile 作成 → Site Key を public/index.html に設定・再デプロイ" },
+        { "id": "s4-3", "text": "環境変数 (NOTIFY_EMAIL / RESEND_API_KEY / TURNSTILE_SECRET_KEY) 登録・シークレット設定確認" },
+        { "id": "s4-4", "text": "本番URLでテスト送信し、通知メール受信 (独自ドメイン時は自動返信も) を確認" }
+      ],
+      "actions": [
+        { "id": "pj004_preflight_check", "label": "公開前チェックを実行", "style": "primary" }
+      ]
+    },
+    {
+      "key": "5",
+      "short": "S5",
+      "title": "完成URL & 納品ZIP送付・完了後お願い案内",
+      "checks": [
+        { "id": "s5-1", "text": "納品ZIP (public/ + functions/) を作成・送付し完成URLを共有" },
+        { "id": "s5-2", "text": "完了後お願い2点 (CF/Resendメンバー削除・独自ドメイン仮PW変更) を案内" }
+      ],
+      "actions": [
+        { "id": "pj004_make_delivery_zip", "label": "納品ZIPを作成 (public+functions)", "style": "primary" },
+        { "id": "open_delivery_zip", "label": "納品ZIPをフォルダで表示", "style": "default" }
+      ]
+    },
+    {
+      "key": "6",
+      "short": "S6",
+      "title": "メンバー解除確認・Bitwarden & 一時フォルダ削除",
+      "description": "依頼様の確認・メンバー解除が完了したら、Bitwarden 案件フォルダとローカル一時フォルダを完全削除します。",
+      "checks": [
+        { "id": "s6-1", "text": "CF/Resend の作業者メンバー削除を確認 (または案内完了)" },
+        { "id": "s6-2", "text": "Bitwarden 案件フォルダを削除した" }
+      ],
+      "actions": [
+        { "id": "cleanup", "label": "一時フォルダ & ZIPを削除 (後片付け)", "style": "danger" }
+      ]
+    }
+  ]
+}

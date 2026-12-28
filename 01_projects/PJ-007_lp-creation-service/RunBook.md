@@ -1,7 +1,6 @@
 # [PJ-007] LPサイト制作 運用手順書 (`RunBook`)
 
-> **クイック起動 (ボタン実行フル版)**: **[RunBook.bat](./RunBook.bat)** をダブルクリックすると、ローカル専用サーバー (`tools/RunBook_server.py` / `127.0.0.1`) が起動して **[RunBook.html](./RunBook.html)** がブラウザで開きます。Step 1〜6 のフォルダ作成・`site.json` 編集・SEO/画像生成・3サイズ撮影 & プレビュー表示・ZIP作成・納品前自動チェック・後片付け削除・複数案件切替保存がすべてブラウザ上のボタンで完結します。**ブラウザのタブを閉じるとサーバーも自動で終了**します。
-> *(閲覧・コマンドコピーだけなら [RunBook.html](./RunBook.html) を直接開いても使えます。)*
+> **普段の運用・ボタン実行 (全PJ共通ハブへ一本化)**: **[02_operations/order-hub/RunBookHub.bat](../../02_operations/order-hub/RunBookHub.bat)** をダブルクリックすると、黒い画面を出さずに **[RunBookHub.html](../../02_operations/order-hub/RunBookHub.html)** がブラウザで開きます。`PJ-007`・`PJ-004`・他PJの受注フォルダ作成〜進捗チェック〜SEO/画像生成〜3画面スクショ確認〜ZIP作成〜納品前自動チェック〜後片付け削除・メンテナンス実行まで、すべて1つの画面で完結します。**ブラウザのタブを閉じるとサーバーも自動で終了**します。
 
 - **ブランド / 窓口**: `higash ai` / 窓口メール: `higash2026@gmail.com`
 - **呼称ルール**:
@@ -53,7 +52,7 @@ sequenceDiagram
 
     Note over Client,Op: Step 1: 受注・初回受付 (1stコンタクト)
     Client->>PF: 購入 (ランサーズは見積回答→仮払い完了確認まで着工NG)
-    Op->>Op: RunBook.bat のボタン (または init_case_workspace.bat) で作業フォルダ作成
+    Op->>Op: RunBookHub.bat のボタン (または init_case_workspace.bat) で作業フォルダ作成
     Op->>PF: ヒアリングシート + 配色見本index.html を同時送付
     Note right of Op: ※BOOTHは自動DLの はじめに.pdf で案内
 
@@ -94,7 +93,7 @@ sequenceDiagram
 
 ## 3. Step別・実務手順
 
-> **通常運用**: **[RunBook.bat](./RunBook.bat)** をダブルクリックして開いた **[RunBook.html](./RunBook.html)** 上で、各ステップのボタンからそのまま実行できます (進行中の複数案件は `D:\temp\_pj007_cases.json` と各案件フォルダの `runbook_state.json` に自動保存されます)。以下は手動実行する場合のコマンド一覧です。
+> **通常運用**: **[02_operations/order-hub/RunBookHub.bat](../../02_operations/order-hub/RunBookHub.bat)** から開いた **[RunBookHub.html](../../02_operations/order-hub/RunBookHub.html)** 上で、新規受注 (フォルダ作成) と各ステップのボタンを実行できます (案件ごとの進捗は各フォルダの `runbook_state.json` に自動保存)。以下は手動実行する場合のコマンド一覧です。
 
 ### Step 1: 受注・初回受付 (1stコンタクト)
 - **0. 最初に作業フォルダを作成 (1コマンド)**:
@@ -148,7 +147,7 @@ sequenceDiagram
 7. **最終 CTA (申し込み・問い合わせエリア) ＋ アクセス・運営者情報**: 最終行動導線と住所・地図・連絡先などの信頼情報を置く。
 
 #### (c) 3つの絶対事故防止ルール
-1. **顧客データはローカルPCのみ**: Step 1 で作成した Git 管理外の `D:\temp\<案件名>-lp\` のみを使用し、GitHub へ絶対に入れない *(まだ未作成の場合は Step 1 の `RunBook.bat` または `tools\init_case_workspace.bat` を先に実行する)*。
+1. **顧客データはローカルPCのみ**: Step 1 で作成した Git 管理外の `D:\temp\<案件名>-lp\` のみを使用し、GitHub へ絶対に入れない *(まだ未作成の場合は `RunBookHub.bat` の「＋ 新規受注 (フォルダ作成)」または `tools\init_case_workspace.bat` を先に実行する)*。
 2. **`functions/` は単体納品に入れない**: 一般レンタルサーバーで `/api/contact` が `404` エラーになるため、`PJ-007` 単体ZIPには Cloudflare Pages 専用の `functions/api/contact.js` や Turnstile 前提の `form.js` を含めない (静的フォームHTMLは `action="YOUR_FORM_ENDPOINT"` 注記付きで渡す)。
 3. **URL拡張子とパスはどのサーバーでも動く形式に統一**: レンタルサーバー・自社サーバー・Cloudflare Pages 問わず動作するよう、**`.html` 付き・相対パス** (`/privacy.html` 等) で `canonical`・`sitemap.xml`・内部リンクを統一する。
 
@@ -199,7 +198,7 @@ sequenceDiagram
 ### Step 6: 検収・クローズ・後片付け
 1. 取引窓口で完成ZIPを納品連絡し、検収・レビューを依頼する。
 2. *(ランサーズ スタンダード `118,000円` / プレミアム `138,000円` で0円サイト構築込みの場合)* そのまま [PJ-004 作業手順書](../PJ-004_zero-cost-lp-service/SERVICE_OPERATIONS_RUNBOOK.md) の公開手順 (Cloudflare / Turnstile / Resend) へ引き継ぐ。
-3. 取引完了後、ローカル一時フォルダ (`D:\temp\<案件名>-lp\`) と確認用・納品用ZIPを削除して完了 (`RunBook.html` の「一時フォルダ & ZIPを削除」ボタンから安全に実行できます)。
+3. 取引完了後、ローカル一時フォルダ (`D:\temp\<案件名>-lp\`) と確認用・納品用ZIPを削除して完了 (`RunBookHub.html` の「一時フォルダ & ZIPを削除」ボタンから安全に実行できます)。
 
 ---
 
@@ -237,9 +236,8 @@ python -m unittest discover -s tools\tests -v
 ---
 
 ## 付録: 関連ドキュメント
-- [RunBook.bat](./RunBook.bat) — `RunBook` ローカル実行モード起動ランチャー (ブラウザ終了でサーバー自動停止)
-- [RunBook.html](./RunBook.html) — `RunBook` インタラクティブ画面本体 (単体で開けばコピー専用版)
-- [tools/RunBook_server.py](./tools/RunBook_server.py) — ローカル専用ミニサーバー (`127.0.0.1` のみ)
+- [RunBookHub.bat](../../02_operations/order-hub/RunBookHub.bat) — 全PJ共通の起動ランチャー (黒い画面非表示・ブラウザ終了でサーバー自動停止)
+- [RunBookHub.html](../../02_operations/order-hub/RunBookHub.html) — 全PJ横断 受注一覧・実行・メンテナンス画面本体
 - [DESIGN.md](./DESIGN.md) — 用語メモ・CVにつなげるための7構成・12デザインスタイル定義・画像3層ルール・技術仕様・配色確認用サイト仕様
 - [COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) — 100配色パレット (`P001`〜`P100`) 一覧表
 - [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) — Step 1 で依頼様へそのままコピペ送付するテンプレート

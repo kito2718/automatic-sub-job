@@ -1,0 +1,91 @@
+{
+  "order": 3,
+  "id": "PJ-005",
+  "name": "0円販売サイト構築 (Stripe)",
+  "shortName": "0円販売サイト (Stripe)",
+  "badgeColor": "#7c3aed",
+  "folderSuffix": "",
+  "allowCustomProjectId": false,
+  "firstMessageMode": "generic",
+  "channels": [
+    { "id": "coconala", "label": "ココナラ", "mode": "pf", "alertType": "warn", "alertHtml": "<strong>ココナラ厳守ルール:</strong> 外部URL・メール誘導厳禁 / ZIP添付 100MB迄。", "fee": "22%", "rule": "外部URL厳禁" },
+    { "id": "lancers", "label": "ランサーズ", "mode": "pf", "alertType": "warn", "alertHtml": "<strong>ランサーズ厳守ルール:</strong> 仮払い完了まで着工厳禁。", "fee": "19.8%", "rule": "仮払い後着工" },
+    { "id": "booth", "label": "BOOTH", "mode": "direct", "alertType": "ok", "alertHtml": "<strong>BOOTH:</strong> 窓口メール経由で資料受領。", "fee": "5.6% + 45円", "rule": "メール1通完結" },
+    { "id": "own", "label": "自社サイト", "mode": "direct", "alertType": "ok", "alertHtml": "<strong>自社サイト:</strong> 手数料0%直販。", "fee": "0%", "rule": "手数料0%" }
+  ],
+  "plans": [
+    {
+      "id": "standard",
+      "label": "標準構築プラン",
+      "prices": {
+        "coconala": { "price": "要確認", "take": "-", "lead": "14日" },
+        "lancers": { "price": "要確認", "take": "-", "lead": "14日" },
+        "booth": { "price": "要確認", "take": "-", "lead": "14営業日" },
+        "own": { "price": "要確認", "take": "-", "lead": "14営業日" }
+      }
+    }
+  ],
+  "extraFields": [
+    { "key": "shopUrl", "label": "公開予定URL (任意)", "type": "text", "placeholder": "例: https://shop.example.com" }
+  ],
+  "steps": [
+    {
+      "key": "1",
+      "short": "S1",
+      "title": "受注・ヒアリング",
+      "showChannelAlert": true,
+      "checks": [
+        { "id": "s1-1", "text": "販売商品・価格・特商法表記・アカウント体制を確認した" }
+      ],
+      "actions": [
+        { "id": "open_workdir", "label": "管理フォルダを開く", "style": "default" }
+      ]
+    },
+    {
+      "key": "2",
+      "short": "S2",
+      "title": "商品情報・Stripe Payment Links 準備",
+      "checks": [
+        { "id": "s2-1", "text": "Stripe アカウント準備・Payment Links 作成を確認" },
+        { "id": "s2-2", "text": "商品原稿・画像素材を materials/ へ格納" }
+      ],
+      "actions": [
+        { "id": "open_materials", "label": "materials フォルダを開く", "style": "default" }
+      ]
+    },
+    {
+      "key": "3",
+      "short": "S3",
+      "title": "サイト構築・特商法整備",
+      "checks": [
+        { "id": "s3-1", "text": "静的サイト・決済リンク・特商法表記を実装" }
+      ],
+      "actions": [
+        { "id": "open_deliverables", "label": "deliverables フォルダを開く", "style": "default" }
+      ]
+    },
+    {
+      "key": "4",
+      "short": "S4",
+      "title": "テスト決済・プレビュー確認",
+      "checks": [
+        { "id": "s4-1", "text": "テスト決済通電・表示確認・依頼様レビュー完了" }
+      ],
+      "actions": [
+        { "id": "generic_make_zip", "label": "納品ZIPを作成", "style": "primary" },
+        { "id": "open_delivery_zip", "label": "納品ZIPをフォルダで表示", "style": "default" }
+      ]
+    },
+    {
+      "key": "5",
+      "short": "S5",
+      "title": "納品・一時フォルダ削除",
+      "checks": [
+        { "id": "s5-1", "text": "本番引き継ぎ・検収完了・一時データ削除" }
+      ],
+      "actions": [
+        { "id": "cleanup", "label": "一時フォルダ & ZIPを削除 (後片付け)", "style": "danger" }
+      ]
+    }
+  ]
+}

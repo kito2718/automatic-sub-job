@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>[higash ai] 横断 受注・運用 RunBook Hub</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-alt: #f7f9fc;
+      --border: #d4dce6;
+      --border-strong: #b0becf;
+      --text: #162233;
+      --muted: #526277;
+      --navy: #0f4c81;
+      --navy-hover: #0b3960;
+      --navy-bg: #eef4fb;
+      --warn-bg: #fff5f5;
+      --warn-border: #d64545;
+      --warn-text: #841b1b;
+      --ok-bg: #edf7f1;
+      --ok-border: #2a7f4e;
+      --ok-text: #175230;
+      --code-bg: #141e2c;
+      --code-text: #eaf0f8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    .is-hidden { display: none !important; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    code {
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.91em;
+      background: #e9eef5;
+      padding: 1px 5px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+    .app-title { margin: 0; font-size: 19px; font-weight: 800; color: var(--text); }
+    .app-sub { margin: 2px 0 0; font-size: 12.2px; color: var(--muted); }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .root-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .root-bar input {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-hover); }
+    .btn-ok { background: var(--ok-border); border-color: var(--ok-border); color: #fff; }
+    .btn-ok:hover:not(:disabled) { background: #1f643c; }
+    .btn-danger { background: #c53030; border-color: #c53030; color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #9b2c2c; }
+    .btn-danger-outline { border-color: #e0a5a5; color: var(--warn-text); background: var(--warn-bg); }
+    .btn-danger-outline:hover:not(:disabled) { background: #fce8e8; }
+    .btn-sm { padding: 4px 9px; font-size: 11.5px; }
+    .btn-filter.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 11.8px;
+      font-weight: 700;
+    }
+    .pill-ok { background: var(--ok-bg); border-color: #a9d5ba; color: var(--ok-text); }
+    .pill-warn { background: var(--warn-bg); border-color: #ebb5b5; color: var(--warn-text); }
+    .pill-price { background: var(--navy-bg); border-color: #bfd3ea; color: var(--navy); }
+    .pill-muted { background: #eef1f5; border-color: #d1d9e4; color: #526277; }
+    .pj-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* Orders Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.6px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: var(--surface-alt); font-weight: 700; color: var(--text); white-space: nowrap; }
+    tr.order-row { cursor: pointer; }
+    tr.order-row:hover td { background: #f6f9fd; }
+    tr.order-row.is-selected td { background: var(--navy-bg); }
+    .cp-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .cp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #f4f6f9;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .cp-pill.is-done {
+      background: var(--ok-bg);
+      border-color: #9ad1b0;
+      color: var(--ok-text);
+    }
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .empty-box {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      font-size: 13px;
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 6px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+    }
+    .field input[readonly] { background: #f1f5f9; color: #334155; font-family: Consolas, monospace; font-size: 12px; }
+    .field textarea { resize: vertical; min-height: 54px; }
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.2px;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Step Cards */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .step-card.is-done {
+      border-color: #a9d5ba;
+      background: #fbfefc;
+    }
+    .step-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .step-card.is-done .step-badge { background: var(--ok-border); }
+    .step-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .step-check input { width: 16px; height: 16px; cursor: pointer; margin: 0; }
+
+    .checklist {
+      list-style: none;
+      margin: 6px 0 8px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .checklist label > span { min-width: 0; overflow-wrap: anywhere; }
+    .checklist input { margin-top: 4px; width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
+
+    .callout {
+      border-radius: 7px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 12.6px;
+      border-left: 4px solid;
+      overflow-wrap: anywhere;
+    }
+    .callout-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .callout-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .callout-info { background: var(--navy-bg); border-color: var(--navy); color: var(--text); }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; align-items: center; }
+    .action-log {
+      margin: 8px 0;
+      padding: 8px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-family: Consolas, monospace;
+      font-size: 11.7px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .action-log.is-ok { background: var(--ok-bg); border-color: #a9d5ba; color: var(--ok-text); }
+    .action-log.is-fail { background: var(--warn-bg); border-color: #ebb5b5; color: var(--warn-text); }
+
+    /* Code / Message boxes */
+    .cmd-block {
+      margin: 8px 0;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid #26354a;
+      background: var(--code-bg);
+    }
+    .cmd-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 10px;
+      background: #1d2a3d;
+      color: #c8d5e5;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .cmd-copy {
+      border: 1px solid #49607e;
+      background: #27374f;
+      color: #fff;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cmd-pre {
+      margin: 0;
+      padding: 9px 11px;
+      color: var(--code-text);
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg-box {
+      margin: 8px 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .msg-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .msg-pre {
+      margin: 0;
+      padding: 9px 11px;
+      font-family: Consolas, "Yu Gothic", Meiryo, monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Collapsible details */
+    details.panel-details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      margin: 8px 0;
+      overflow: hidden;
+    }
+    details.panel-details summary {
+      cursor: pointer;
+      padding: 8px 12px;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--navy);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.panel-details summary::-webkit-details-marker { display: none; }
+    details.panel-details[open] summary { border-bottom: 1px solid var(--border); }
+    .details-body { padding: 11px 12px; background: #fff; }
+    .editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+
+    /* QA & Screenshots */
+    .qa-box { margin: 8px 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; }
+    .qa-head { padding: 7px 12px; font-size: 12.8px; font-weight: 800; }
+    .qa-head.is-pass { background: var(--ok-bg); color: var(--ok-text); border-bottom: 1px solid #a9d5ba; }
+    .qa-head.is-fail { background: var(--warn-bg); color: var(--warn-text); border-bottom: 1px solid #ebb5b5; }
+    .qa-list {
+      list-style: none;
+      margin: 0;
+      padding: 8px 12px;
+      max-height: 210px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 12px;
+      font-size: 11.8px;
+    }
+    .qa-item { display: flex; align-items: flex-start; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+    .qa-tag { font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+    .qa-tag-pass { background: #d4edda; color: #155724; }
+    .qa-tag-fail { background: #f8d7da; color: #721c24; }
+
+    .shot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0; }
+    .shot-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .shot-card:hover { border-color: var(--navy); }
+    .shot-cap {
+      padding: 5px 8px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .shot-img-wrap { height: 185px; overflow: hidden; background: #e9edf2; }
+    .shot-img-wrap img { width: 100%; height: auto; display: block; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 200;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .modal-card.modal-wide { max-width: 1040px; }
+    .modal-head {
+      padding: 10px 15px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .modal-body { padding: 13px 15px; overflow-y: auto; font-size: 13px; }
+    .modal-body img { max-width: 100%; height: auto; display: block; margin: 0 auto; border: 1px solid var(--border); }
+    .modal-foot {
+      padding: 10px 15px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .mono-path {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      background: #f4f6f9;
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      overflow-wrap: anywhere;
+      margin: 6px 0;
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #162233;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 300;
+    }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 820px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .qa-list, .editor-grid { grid-template-columns: 1fr; }
+      .shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .container { padding: 10px 10px 40px; }
+      .form-grid, .shot-grid { grid-template-columns: 1fr; }
+      .card, .step-card { padding: 12px 13px; }
+      .btn { white-space: normal; text-align: center; }
+    }
+    @media print {
+      .header-actions, .root-bar, .filter-bar, .row-actions, .action-bar, .cmd-copy, .modal-backdrop, .toast { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">[higash ai] 横断 受注・運用 RunBook Hub</h1>
+        <p class="app-sub">PJ-007 / PJ-004 / PJ-005 / 他PJ の受注フォルダ作成〜進捗チェック〜納品〜後片付けを一元管理</p>
+      </div>
+      <div class="header-actions">
+        <span class="pill pill-muted" id="server-status-pill">閲覧モード (RunBookHub.bat から起動)</span>
+        <button type="button" class="btn btn-sm btn-danger-outline is-hidden" id="btn-shutdown-server">サーバー終了</button>
+      </div>
+      <div class="root-bar is-hidden" id="root-bar">
+        <label for="hub-base-dir" style="font-weight:700;color:#162233;">案件フォルダ保存先:</label>
+        <input type="text" id="hub-base-dir" value="D:\temp" autocomplete="off">
+        <button type="button" class="btn btn-sm" id="btn-reload-orders">再読込</button>
+        <span id="save-indicator" class="is-hidden" style="color:#175230;font-weight:700;">自動保存済</span>
+      </div>
+    </header>
+
+    <!-- Offline fallback note -->
+    <section class="card" id="offline-note">
+      <div class="callout callout-info" style="margin:0;">
+        <strong>起動方法:</strong> <code>02_operations\order-hub\RunBookHub.bat</code> をダブルクリックして開いてください。ブラウザのタブを閉じるとローカルサーバーも自動で終了します。
+        <br>※本ツール本体 (<code>02_operations/order-hub/</code>) は GitHub 管理でどのPCでもそのまま動き、顧客案件フォルダは保存先 (<code>D:\temp\</code> 等) のみで安全に管理されます。
+      </div>
+    </section>
+
+    <!-- Cross-Project Order List -->
+    <section class="card is-hidden" id="orders-section">
+      <div class="card-head">
+        <h2 class="card-title">📋 全プロジェクト横断 受注一覧 <span class="pill pill-muted" id="orders-count-pill">0件</span></h2>
+        <button type="button" class="btn btn-primary" id="btn-new-order">＋ 新規受注 (フォルダ作成)</button>
+      </div>
+      <div class="filter-bar" id="filter-bar"></div>
+      <div id="orders-container"></div>
+    </section>
+
+    <!-- Active Order Detail & Dynamic Step Runner -->
+    <section id="active-order-section" class="is-hidden">
+      <div class="card" id="active-meta-card">
+        <div class="card-head">
+          <h2 class="card-title">
+            <span class="pj-badge" id="active-pj-badge">PJ-007</span>
+            <span id="active-folder-heading"></span>
+          </h2>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span class="pill pill-price" id="active-price-pill"></span>
+            <span class="pill pill-ok" id="active-progress-pill">0 / 6</span>
+            <button type="button" class="btn btn-sm" id="btn-active-open-dir">📁 フォルダを開く</button>
+          </div>
+        </div>
+
+        <div class="form-grid" id="active-fields-grid"></div>
+      </div>
+
+      <div id="active-steps-container"></div>
+
+      <details class="panel-details" id="active-pricing-details">
+        <summary>
+          <span>チャネル別 料金・ルール早見表 (クリックで開閉)</span>
+          <span style="font-size:11.5px;color:#526277;">参考情報</span>
+        </summary>
+        <div class="details-body table-wrap" id="active-pricing-body"></div>
+      </details>
+    </section>
+
+    <!-- Consolidated Maintenance Tools -->
+    <details class="panel-details is-hidden" id="maint-section" style="margin-top:14px;">
+      <summary>
+        <span>🔧 メンテナンスツール (価格改定・文言修正・ツール更新時のみ)</span>
+        <span style="font-size:11.5px;color:#526277;">クリックで開閉</span>
+      </summary>
+      <div class="details-body">
+        <p style="margin:0 0 8px;font-size:12.4px;color:#526277;">普段の受注〜納品では使いません。PJ-007 の価格・出品文・PDF・配色確認用サイトを更新した時だけ実行します。</p>
+        <div class="cmd-block">
+          <div class="cmd-head">
+            <span>PJ-007 出品サムネイル3種の再生成</span>
+            <span style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-ok" data-maint-task="pj007_thumbnails">実行</button>
+              <button type="button" class="cmd-copy" data-copy-maint="maint-cmd-thumb">コピー</button>
+            </span>
+          </div>
+          <pre class="cmd-pre" id="maint-cmd-thumb">python 01_projects\PJ-007_lp-creation-service\listing_kit\generate_listing_thumbnails.py</pre>
+        </div>
+        <div class="cmd-block">
+          <div class="cmd-head">
+            <span>PJ-007 BOOTH自動DL PDF (はじめに.pdf) の再生成</span>
+            <span style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-ok" data-maint-task="pj007_pdfs">実行</button>
+              <button type="button" class="cmd-copy" data-copy-maint="maint-cmd-pdf">コピー</button>
+            </span>
+          </div>
+          <pre class="cmd-pre" id="maint-cmd-pdf">python 01_projects\PJ-007_lp-creation-service\listing_kit\build_pdfs.py</pre>
+        </div>
+        <div class="cmd-block">
+          <div class="cmd-head">
+            <span>PJ-007 配色確認用サイトの資産再ビルド &amp; 再公開 (※デプロイは手動)</span>
+            <span style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-ok" data-maint-task="pj007_build_previewer">資産ビルドのみ実行</button>
+              <button type="button" class="cmd-copy" data-copy-maint="maint-cmd-prev">コピー</button>
+            </span>
+          </div>
+          <pre class="cmd-pre" id="maint-cmd-prev">python 01_projects\PJ-007_lp-creation-service\palette-previewer\build_previewer_assets.py
+cd 01_projects\PJ-007_lp-creation-service\palette-previewer
+npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=main</pre>
+        </div>
+        <div class="cmd-block">
+          <div class="cmd-head">
+            <span>PJ-007 変更後の自動チェック (文字数上限・PF規約・寸法・PDF・ツール)</span>
+            <span style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-ok" data-maint-task="pj007_unittest">実行</button>
+              <button type="button" class="cmd-copy" data-copy-maint="maint-cmd-test">コピー</button>
+            </span>
+          </div>
+          <pre class="cmd-pre" id="maint-cmd-test">python -m unittest discover -s 01_projects\PJ-007_lp-creation-service\tools\tests -v</pre>
+        </div>
+        <div class="action-log is-hidden" id="log-maint"></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- New Order Modal -->
+  <div class="modal-backdrop is-hidden" id="new-order-modal" role="dialog" aria-modal="true" aria-labelledby="new-order-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="new-order-title">＋ 新規受注 (管理フォルダ作成から開始)</span>
+        <button type="button" class="btn btn-sm" id="new-order-cancel-x">閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="field field-full">
+            <label for="new-workflow">1. プロジェクト種別</label>
+            <select id="new-workflow"></select>
+          </div>
+          <div class="field field-full is-hidden" id="new-custom-pj-wrap">
+            <label for="new-custom-pj">プロジェクトID (例: PJ-003 / PJ-010)</label>
+            <input type="text" id="new-custom-pj" placeholder="PJ-003" autocomplete="off">
+          </div>
+          <div class="field field-full">
+            <label for="new-case-slug">2. 案件名 (全角OK / 例: 20261228-田中整体)</label>
+            <input type="text" id="new-case-slug" placeholder="例: 20261228-田中整体" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="new-channel">3. 受注チャネル</label>
+            <select id="new-channel"></select>
+          </div>
+          <div class="field">
+            <label for="new-plan">4. プラン</label>
+            <select id="new-plan"></select>
+          </div>
+          <div class="field field-full">
+            <label for="new-site-name">5. 依頼様名 / サイト名 (任意)</label>
+            <input type="text" id="new-site-name" placeholder="例: 田中整体院" autocomplete="off">
+          </div>
+          <div class="field field-full">
+            <div class="mono-path" id="new-folder-preview">作成されるフォルダ: -</div>
+            <label class="inline-check"><input type="checkbox" id="new-open-folder" checked>作成後にエクスプローラーで開く</label>
+          </div>
+        </div>
+        <div class="action-log is-hidden" id="log-new-order"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="new-order-cancel-btn">キャンセル</button>
+        <button type="button" class="btn btn-primary" id="btn-create-order-submit">管理フォルダを作成して開始</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cleanup Modal -->
+  <div class="modal-backdrop is-hidden" id="cleanup-modal" role="dialog" aria-modal="true" aria-labelledby="cleanup-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="cleanup-title">案件フォルダとZIPの完全削除</span>
+        <button type="button" class="btn btn-sm" id="cleanup-cancel-x">閉じる</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 8px;">以下のフォルダ・ファイルを PC から完全削除します。取引完了・検収済みであることを確認してください。</p>
+        <div class="mono-path" id="cleanup-target-dir"></div>
+        <label class="inline-check" style="margin:6px 0;"><input type="checkbox" id="cleanup-delete-zips" checked>確認用・納品用ZIPもあわせて削除する</label>
+        <div class="field" style="margin-top:8px;">
+          <label for="cleanup-confirm-input">誤削除防止のためフォルダ名 (<strong id="cleanup-expected-name"></strong>) を入力してください</label>
+          <input type="text" id="cleanup-confirm-input" autocomplete="off">
+        </div>
+        <div class="action-log is-hidden" id="log-cleanup"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="cleanup-cancel-btn">キャンセル</button>
+        <button type="button" class="btn btn-danger" id="cleanup-confirm-btn">完全削除を実行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop is-hidden" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <span id="lightbox-title">スクリーンショット拡大表示</span>
+        <button type="button" class="btn btn-sm" id="lightbox-close-btn">閉じる</button>
+      </div>
+      <div class="modal-body"><img id="lightbox-img" alt="拡大プレビュー"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CLIENT_ID = "hub_" + Math.random().toString(36).slice(2) + "_" + Date.now().toString(36);
+      const PREVIEWER_URL = "https://higash-lp-palette.pages.dev";
+      const SHOT_LABELS = {
+        "preview_pc_1440.png": "PC (1440px)",
+        "preview_tablet_768.png": "タブレット (768px)",
+        "preview_mobile_390.png": "スマホ (390px)"
+      };
+
+      let connected = false;
+      let heartbeatTimer = null;
+      let saveTimer = null;
+      let workflows = [];
+      let wfById = {};
+      let orders = [];
+      let activeFilter = "ALL";
+      let activeOrder = null;
+      let activeDisk = null;
+      let cleanupTargetFolder = "";
+
+      const els = {
+        statusPill: document.getElementById("server-status-pill"),
+        shutdownBtn: document.getElementById("btn-shutdown-server"),
+        rootBar: document.getElementById("root-bar"),
+        baseDir: document.getElementById("hub-base-dir"),
+        btnReload: document.getElementById("btn-reload-orders"),
+        saveIndicator: document.getElementById("save-indicator"),
+        offlineNote: document.getElementById("offline-note"),
+        ordersSection: document.getElementById("orders-section"),
+        ordersCountPill: document.getElementById("orders-count-pill"),
+        filterBar: document.getElementById("filter-bar"),
+        ordersContainer: document.getElementById("orders-container"),
+        btnNewOrder: document.getElementById("btn-new-order"),
+        activeSection: document.getElementById("active-order-section"),
+        activePjBadge: document.getElementById("active-pj-badge"),
+        activeFolderHeading: document.getElementById("active-folder-heading"),
+        activePricePill: document.getElementById("active-price-pill"),
+        activeProgressPill: document.getElementById("active-progress-pill"),
+        btnActiveOpenDir: document.getElementById("btn-active-open-dir"),
+        activeFieldsGrid: document.getElementById("active-fields-grid"),
+        activeStepsContainer: document.getElementById("active-steps-container"),
+        activePricingBody: document.getElementById("active-pricing-body"),
+        // New order modal
+        newModal: document.getElementById("new-order-modal"),
+        newWorkflow: document.getElementById("new-workflow"),
+        newCustomPjWrap: document.getElementById("new-custom-pj-wrap"),
+        newCustomPj: document.getElementById("new-custom-pj"),
+        newCaseSlug: document.getElementById("new-case-slug"),
+        newChannel: document.getElementById("new-channel"),
+        newPlan: document.getElementById("new-plan"),
+        newSiteName: document.getElementById("new-site-name"),
+        newFolderPreview: document.getElementById("new-folder-preview"),
+        newOpenFolder: document.getElementById("new-open-folder"),
+        logNewOrder: document.getElementById("log-new-order"),
+        newCancelX: document.getElementById("new-order-cancel-x"),
+        newCancelBtn: document.getElementById("new-order-cancel-btn"),
+        btnCreateSubmit: document.getElementById("btn-create-order-submit"),
+        // Cleanup modal
+        cleanupModal: document.getElementById("cleanup-modal"),
+        cleanupTargetDir: document.getElementById("cleanup-target-dir"),
+        cleanupDeleteZips: document.getElementById("cleanup-delete-zips"),
+        cleanupExpectedName: document.getElementById("cleanup-expected-name"),
+        cleanupConfirmInput: document.getElementById("cleanup-confirm-input"),
+        logCleanup: document.getElementById("log-cleanup"),
+        cleanupCancelX: document.getElementById("cleanup-cancel-x"),
+        cleanupCancelBtn: document.getElementById("cleanup-cancel-btn"),
+        cleanupConfirmBtn: document.getElementById("cleanup-confirm-btn"),
+        // Lightbox
+        lightboxModal: document.getElementById("lightbox-modal"),
+        lightboxTitle: document.getElementById("lightbox-title"),
+        lightboxImg: document.getElementById("lightbox-img"),
+        lightboxCloseBtn: document.getElementById("lightbox-close-btn"),
+        toast: document.getElementById("toast")
+      };
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("is-show");
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(() => els.toast.classList.remove("is-show"), 2200);
+      }
+
+      function esc(val) {
+        return String(val == null ? "" : val)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function baseDirVal() {
+        return (els.baseDir.value || "D:\\temp").trim().replace(/[\\/]+$/, "");
+      }
+
+      function setLog(el, text, kind) {
+        if (!el) return;
+        if (!text) {
+          el.classList.add("is-hidden");
+          el.textContent = "";
+          return;
+        }
+        el.textContent = text;
+        el.className = "action-log" + (kind === "ok" ? " is-ok" : kind === "fail" ? " is-fail" : "");
+      }
+
+      async function apiGet(url) {
+        const res = await fetch(url, { cache: "no-store" });
+        const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || data.output || `HTTP ${res.status}`);
+        }
+        return data;
+      }
+
+      async function apiPost(url, payload) {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload || {})
+        });
+        const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+        return { httpOk: res.ok, status: res.status, data };
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          showToast("コピーしました");
+        } catch (_err) {
+          showToast("コピーに失敗しました");
+        }
+      }
+
+      function getWf(wfId) {
+        return wfById[wfId] || wfById.GENERIC || workflows[0];
+      }
+
+      function getChannelObj(wf, chId) {
+        return (wf.channels || []).find((c) => c.id === chId) || (wf.channels || [])[0] || { id: chId, label: chId, mode: "pf" };
+      }
+
+      function getPlanObj(wf, planId) {
+        return (wf.plans || []).find((p) => p.id === planId) || (wf.plans || [])[0] || { id: planId, label: planId, prices: {} };
+      }
+
+      function buildFirstMessage(wf, order) {
+        const ch = getChannelObj(wf, order.channel);
+        const plan = getPlanObj(wf, order.plan);
+        const isPf = ch.mode === "pf";
+        if (wf.firstMessageMode === "pj007") {
+          const colorLine = isPf
+            ? "・添付の「配色見本.zip」内 index.html から近い番号 (例: T10 和モダン系 / P071):"
+            : `・以下の「配色確認用サイト」で12スタイル×100配色をお試しいただき、希望番号をお知らせください:\n  ${PREVIEWER_URL}`;
+          const biNote = plan.bilingual ? "\n※英語ページ作成のため、英語原稿もあわせてお送りください。" : "";
+          const head = ch.id === "lancers"
+            ? "ご注文・仮払いありがとうございます! 担当の higash ai です。"
+            : "このたびはご購入ありがとうございます! 担当の higash ai です。";
+          return `${head}
+制作を進めるにあたり、以下の項目をご返信ください。
+(未定の項目は「お任せ」「未定」で大丈夫です)
+
+【必須項目 (1〜4)】
+1. サイト名 / 屋号・キャッチコピー: ${order.siteName || ""}
+2. 掲載する原稿テキスト・写真 / ロゴ素材一式${biNote}
+3. お問い合わせ・導線希望 (LINE / 予約 / 決済 / mailto: / tel: / 問い合わせフォーム枠[見た目のみ・送信機能なし])
+4. 定型ページ希望 (特商法表記 / プライバシー / 会社概要 から最大2P＋掲載情報)
+
+【任意項目 (5〜8)】
+5. 公開予定URL (SEOタグ・サイトマップ設定用)
+6. 希望デザインスタイル・配色
+${colorLine}
+7. 埋め込み希望 (Googleマップ / YouTube・Vimeo / SNS URL)
+8. 追加UI (スマホ画面下の常時表示ボタン[予約・相談] / FAQ開閉 / 404ページ)
+
+※ご支給いただく原稿・写真・ロゴ等の著作権・肖像権は、依頼様側で権利確認済みのものをご提供ください。`;
+        }
+        if (wf.firstMessageMode === "pj004") {
+          const head = ch.id === "lancers"
+            ? "ご注文・仮払いありがとうございます! 担当の higash ai です。"
+            : "このたびはご購入ありがとうございます! 担当の higash ai です。";
+          return `${head}
+ランニングコスト0円サイトの構築にあたり、以下の【事前作業2点】と【必須4項目】のご対応・ご返信をお願いいたします。
+
+【事前作業2点 (Googleログイン可・パスワード共有不要)】
+1. Cloudflare 新規登録 → アカウント設定 → Account members から「higash2026@gmail.com」を Administrator で招待
+2. Resend 新規登録 → Settings → Team → Invite から「higash2026@gmail.com」をメンバー招待
+   (※独自ドメインなし時は、受信したいメールアドレスで Resend 登録してください)
+
+【必須4項目】
+1. お問い合わせ通知先メールアドレス:
+2. 独自ドメイン (希望時のみ / ドメイン名＋管理会社ログインID・仮PW ※納品後に本PWへ変更必須):
+3. 希望サイト英語名 (独自ドメインなし時のみ / 例: tanaka-salon-lp):
+4. 持ち込みHTML一式 (ZIP)`;
+        }
+        return `このたびはご依頼ありがとうございます! 担当の higash ai です。\n案件「${order.siteName || order.caseSlug}」を進めるにあたり、必要な資料・ご要望をお送りください。`;
+      }
+
+      function buildAiPrompt(wf, order) {
+        const v = order.vars || {};
+        const orderDir = `${baseDirVal()}\\${order.folderName}`;
+        return `${order.projectId} 案件のLP制作をお願いします。
+- 作業フォルダ (ローカルのみ): ${orderDir}
+- 公開先フォルダ: ${orderDir}\\public\\
+- サイト名: ${order.siteName || "(ヒアリング内容参照)"}
+- デザインスタイル: ${v.style || "(属性に合わせて選定)"}
+- 配色パレット: ${v.palette || "P001"}
+- 公開予定URL: ${v.baseUrl || "https://example.com"}
+
+厳守ルール:
+1. 素の HTML / CSS / 最小JS (ライトモード固定・Google Fonts 1〜2種)
+2. 01_projects/PJ-007_lp-creation-service/DESIGN.md の CVにつなげるための7構成で整理
+3. 全URLは .html 付き・相対パスで統一 (functions/ 非同梱)
+4. verify_and_capture_lp.py で全項目 PASS を確認`;
+      }
+
+      /* ---------- Render Filters & Orders Table ---------- */
+      function renderFilterBar() {
+        els.filterBar.innerHTML = "";
+        const mkBtn = (id, label, count) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-sm btn-filter" + (activeFilter === id ? " is-active" : "");
+          btn.dataset.filter = id;
+          btn.textContent = `${label} (${count})`;
+          btn.addEventListener("click", () => {
+            activeFilter = id;
+            renderFilterBar();
+            renderOrdersTable();
+          });
+          return btn;
+        };
+        els.filterBar.appendChild(mkBtn("ALL", "すべて", orders.length));
+        for (const wf of workflows) {
+          const cnt = orders.filter((o) => o.workflowId === wf.id).length;
+          els.filterBar.appendChild(mkBtn(wf.id, wf.id === "GENERIC" ? "汎用PJ" : wf.id, cnt));
+        }
+      }
+
+      function renderOrdersTable() {
+        const list = activeFilter === "ALL" ? orders : orders.filter((o) => o.workflowId === activeFilter);
+        els.ordersCountPill.textContent = `${orders.length}件`;
+        if (list.length === 0) {
+          els.ordersContainer.innerHTML = `<div class="empty-box">表示中の受注フォルダはありません。右上の「<strong>＋ 新規受注 (フォルダ作成)</strong>」から開始してください。</div>`;
+          return;
+        }
+        const rowsHtml = list.map((o) => {
+          const wf = getWf(o.workflowId);
+          const ch = getChannelObj(wf, o.channel);
+          const pl = getPlanObj(wf, o.plan);
+          const isSel = activeOrder && activeOrder.folderName === o.folderName;
+          const cps = (wf.steps || []).map((s) => {
+            const done = Boolean(o.steps && o.steps[s.key]);
+            return `<span class="cp-pill ${done ? "is-done" : ""}" title="${esc(s.title)}">${done ? "✅" : "⬜"}${esc(s.short)}</span>`;
+          }).join("");
+          return `<tr class="order-row ${isSel ? "is-selected" : ""}" data-folder="${esc(o.folderName)}">
+            <td><span class="pj-badge" style="background:${esc(wf.badgeColor || "#0f4c81")}">${esc(o.projectId)}</span></td>
+            <td><strong>${esc(o.folderName)}</strong>${o.siteName ? `<div style="font-size:11.6px;color:#526277;">${esc(o.siteName)}</div>` : ""}</td>
+            <td>${esc(ch.label)}<div style="font-size:11.2px;color:#526277;">${esc(pl.label)}</div></td>
+            <td><div class="cp-wrap">${cps}</div></td>
+            <td><div class="row-actions">
+              <button type="button" class="btn btn-sm ${isSel ? "btn-primary" : ""}" data-row-open="${esc(o.folderName)}">${isSel ? "選択中" : "開く"}</button>
+              <button type="button" class="btn btn-sm" data-row-explorer="${esc(o.folderName)}" title="フォルダを開く">📁</button>
+              <button type="button" class="btn btn-sm btn-danger-outline" data-row-del="${esc(o.folderName)}">削除</button>
+            </div></td>
+          </tr>`;
+        }).join("");
+
+        els.ordersContainer.innerHTML = `<div class="table-wrap"><table>
+          <thead><tr><th>PJ</th><th>フォルダ / 依頼様</th><th>窓口 / プラン</th><th>チェックポイント (進捗)</th><th>操作</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table></div>`;
+
+        for (const tr of els.ordersContainer.querySelectorAll("tr[data-folder]")) {
+          tr.addEventListener("click", (e) => {
+            if (e.target.closest("button")) return;
+            selectOrder(tr.dataset.folder);
+          });
+        }
+        for (const b of els.ordersContainer.querySelectorAll("button[data-row-open]")) {
+          b.addEventListener("click", () => selectOrder(b.dataset.rowOpen));
+        }
+        for (const b of els.ordersContainer.querySelectorAll("button[data-row-explorer]")) {
+          b.addEventListener("click", () => openPathTarget(b.dataset.rowExplorer, "workdir", null));
+        }
+        for (const b of els.ordersContainer.querySelectorAll("button[data-row-del]")) {
+          b.addEventListener("click", () => openCleanupModal(b.dataset.rowDel));
+        }
+      }
+
+      /* ---------- Active Order Rendering ---------- */
+      function renderActiveOrder() {
+        if (!activeOrder) {
+          els.activeSection.classList.add("is-hidden");
+          return;
+        }
+        els.activeSection.classList.remove("is-hidden");
+        const wf = getWf(activeOrder.workflowId);
+        const ch = getChannelObj(wf, activeOrder.channel);
+        const pl = getPlanObj(wf, activeOrder.plan);
+        const pInfo = (pl.prices && pl.prices[ch.id]) || { price: "-", take: "-", lead: "-" };
+
+        els.activePjBadge.textContent = activeOrder.projectId;
+        els.activePjBadge.style.background = wf.badgeColor || "#0f4c81";
+        els.activeFolderHeading.textContent = activeOrder.folderName;
+        els.activePricePill.textContent = `税込 ${pInfo.price} / 手取り ${pInfo.take}`;
+        updateActiveProgressBadge();
+
+        // Fields grid (locked folderName + editable meta + extraFields + notes)
+        els.activeFieldsGrid.innerHTML = "";
+        const addField = (labelText, inputEl, full) => {
+          const d = document.createElement("div");
+          d.className = "field" + (full ? " field-full" : "");
+          const lbl = document.createElement("label");
+          lbl.textContent = labelText;
+          d.appendChild(lbl);
+          d.appendChild(inputEl);
+          els.activeFieldsGrid.appendChild(d);
+        };
+
+        const roFolder = document.createElement("input");
+        roFolder.type = "text";
+        roFolder.readOnly = true;
+        roFolder.value = `${baseDirVal()}\\${activeOrder.folderName}`;
+        addField("管理フォルダ (作成時に確定・誤変更防止)", roFolder, false);
+
+        const chSel = document.createElement("select");
+        for (const c of wf.channels || []) {
+          const o = document.createElement("option");
+          o.value = c.id;
+          o.textContent = c.label;
+          chSel.appendChild(o);
+        }
+        chSel.value = activeOrder.channel;
+        chSel.addEventListener("change", () => {
+          activeOrder.channel = chSel.value;
+          scheduleSaveActive();
+          renderOrdersTable();
+          renderActiveOrder();
+        });
+        addField("受注チャネル", chSel, false);
+
+        const plSel = document.createElement("select");
+        for (const p of wf.plans || []) {
+          const o = document.createElement("option");
+          o.value = p.id;
+          o.textContent = p.label;
+          plSel.appendChild(o);
+        }
+        plSel.value = activeOrder.plan;
+        plSel.addEventListener("change", () => {
+          activeOrder.plan = plSel.value;
+          scheduleSaveActive();
+          renderOrdersTable();
+          renderActiveOrder();
+        });
+        addField("プラン", plSel, false);
+
+        const siteInput = document.createElement("input");
+        siteInput.type = "text";
+        siteInput.id = "active-site-name";
+        siteInput.value = activeOrder.siteName || "";
+        siteInput.addEventListener("input", () => {
+          activeOrder.siteName = siteInput.value;
+          scheduleSaveActive();
+          renderOrdersTable();
+        });
+        addField("依頼様名 / サイト名", siteInput, false);
+
+        for (const ef of wf.extraFields || []) {
+          let inp;
+          if (ef.type === "select") {
+            inp = document.createElement("select");
+            for (const optVal of ef.options || []) {
+              const o = document.createElement("option");
+              o.value = optVal;
+              o.textContent = optVal || "未定";
+              inp.appendChild(o);
+            }
+            inp.value = (activeOrder.vars && activeOrder.vars[ef.key]) || "";
+            inp.addEventListener("change", () => {
+              activeOrder.vars = activeOrder.vars || {};
+              activeOrder.vars[ef.key] = inp.value;
+              scheduleSaveActive();
+            });
+          } else {
+            inp = document.createElement("input");
+            inp.type = "text";
+            inp.placeholder = ef.placeholder || "";
+            inp.value = (activeOrder.vars && activeOrder.vars[ef.key]) || "";
+            inp.addEventListener("input", () => {
+              activeOrder.vars = activeOrder.vars || {};
+              activeOrder.vars[ef.key] = inp.value;
+              scheduleSaveActive();
+              if (ef.key === "cfProjectName" || ef.key === "cfAccountId") {
+                updatePj004DeployCmds();
+              }
+            });
+          }
+          addField(ef.label, inp, false);
+        }
+
+        const notesEl = document.createElement("textarea");
+        notesEl.id = "active-notes";
+        notesEl.placeholder = "納期開始日・修正メモ・依頼者連絡ログなど (自動保存)";
+        notesEl.value = activeOrder.notes || "";
+        notesEl.addEventListener("input", () => {
+          activeOrder.notes = notesEl.value;
+          scheduleSaveActive();
+        });
+        addField("案件メモ (runbook_state.json に自動保存)", notesEl, true);
+
+        // Render Steps
+        els.activeStepsContainer.innerHTML = "";
+        for (const step of wf.steps || []) {
+          els.activeStepsContainer.appendChild(buildStepCard(wf, step));
+        }
+
+        // Render Pricing Details
+        const prRows = (wf.channels || []).map((c) => {
+          const cols = (wf.plans || []).map((p) => {
+            const info = (p.prices && p.prices[c.id]) || { price: "-", take: "-" };
+            return `${esc(p.label)}: <strong>${esc(info.price)}</strong> (手取り ${esc(info.take)})`;
+          }).join("<br>");
+          return `<tr><td><strong>${esc(c.label)}</strong></td><td>${cols}</td><td>${esc(c.fee || "-")}</td><td>${esc(c.rule || "-")}</td></tr>`;
+        }).join("");
+        els.activePricingBody.innerHTML = `<table><thead><tr><th>チャネル</th><th>プラン価格</th><th>手数料</th><th>ルール</th></tr></thead><tbody>${prRows}</tbody></table>`;
+      }
+
+      function updateActiveProgressBadge() {
+        if (!activeOrder) return;
+        const wf = getWf(activeOrder.workflowId);
+        const keys = (wf.steps || []).map((s) => String(s.key));
+        const done = keys.filter((k) => Boolean(activeOrder.steps && activeOrder.steps[k])).length;
+        activeOrder.doneCount = done;
+        activeOrder.totalSteps = keys.length;
+        els.activeProgressPill.textContent = `${done} / ${keys.length} 完了`;
+      }
+
+      function buildStepCard(wf, step) {
+        const isDone = Boolean(activeOrder.steps && activeOrder.steps[step.key]);
+        const card = document.createElement("div");
+        card.className = "step-card" + (isDone ? " is-done" : "");
+        card.id = `active-step-${step.key}`;
+
+        const head = document.createElement("div");
+        head.className = "step-card-head";
+        const title = document.createElement("h3");
+        title.className = "step-title";
+        title.innerHTML = `<span class="step-badge">${esc(step.short)}</span>${esc(step.title)}`;
+        const lblCheck = document.createElement("label");
+        lblCheck.className = "step-check";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.dataset.step = step.key;
+        cb.checked = isDone;
+        cb.addEventListener("change", () => {
+          activeOrder.steps = activeOrder.steps || {};
+          activeOrder.steps[step.key] = cb.checked;
+          card.classList.toggle("is-done", cb.checked);
+          updateActiveProgressBadge();
+          // Sync top Order List immediately!
+          const rowItem = orders.find((o) => o.folderName === activeOrder.folderName);
+          if (rowItem) rowItem.steps = { ...activeOrder.steps };
+          renderOrdersTable();
+          saveActiveNow(true);
+        });
+        lblCheck.appendChild(cb);
+        lblCheck.appendChild(document.createTextNode("完了"));
+        head.appendChild(title);
+        head.appendChild(lblCheck);
+        card.appendChild(head);
+
+        if (step.showChannelAlert) {
+          const ch = getChannelObj(wf, activeOrder.channel);
+          const al = document.createElement("div");
+          al.className = "callout " + (ch.alertType === "ok" ? "callout-ok" : "callout-warn");
+          al.innerHTML = ch.alertHtml || "";
+          card.appendChild(al);
+        }
+        if (step.calloutHtml) {
+          const co = document.createElement("div");
+          co.className = "callout " + (step.calloutType === "ok" ? "callout-ok" : step.calloutType === "warn" ? "callout-warn" : "callout-info");
+          co.innerHTML = step.calloutHtml;
+          card.appendChild(co);
+        }
+        if (step.description) {
+          const p = document.createElement("p");
+          p.style.margin = "4px 0 6px";
+          p.style.fontSize = "12.8px";
+          p.textContent = step.description;
+          card.appendChild(p);
+        }
+
+        if (Array.isArray(step.checks) && step.checks.length) {
+          const ul = document.createElement("ul");
+          ul.className = "checklist";
+          for (const ck of step.checks) {
+            const li = document.createElement("li");
+            const l = document.createElement("label");
+            const c = document.createElement("input");
+            c.type = "checkbox";
+            c.dataset.check = ck.id;
+            c.checked = Boolean(activeOrder.checks && activeOrder.checks[ck.id]);
+            c.addEventListener("change", () => {
+              activeOrder.checks = activeOrder.checks || {};
+              activeOrder.checks[ck.id] = c.checked;
+              scheduleSaveActive();
+            });
+            const sp = document.createElement("span");
+            sp.textContent = ck.text;
+            l.appendChild(c);
+            l.appendChild(sp);
+            li.appendChild(l);
+            ul.appendChild(li);
+          }
+          card.appendChild(ul);
+        }
+
+        if (step.showFirstMessage) {
+          const msg = buildFirstMessage(wf, activeOrder);
+          const box = document.createElement("div");
+          box.className = "msg-box";
+          box.innerHTML = `<div class="msg-head"><span>初回案内メッセージ (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
+          box.querySelector("button").addEventListener("click", () => copyText(msg));
+          card.appendChild(box);
+        }
+
+        if (step.showSiteJsonEditor) {
+          card.appendChild(buildSiteJsonEditorPanel(step.key));
+        }
+
+        if (step.showPj004DeployPanel) {
+          card.appendChild(buildPj004DeployPanel());
+        }
+
+        const logEl = document.createElement("div");
+        logEl.className = "action-log is-hidden";
+        logEl.id = `log-step-${step.key}`;
+
+        const qaEl = document.createElement("div");
+        qaEl.className = "is-hidden";
+        qaEl.id = `qa-step-${step.key}`;
+
+        const galEl = document.createElement("div");
+        galEl.className = "shot-grid is-hidden";
+        galEl.id = `gal-step-${step.key}`;
+
+        if (Array.isArray(step.actions) && step.actions.length) {
+          const bar = document.createElement("div");
+          bar.className = "action-bar";
+          for (const act of step.actions) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn btn-sm" + (act.style === "primary" ? " btn-primary" : act.style === "ok" ? " btn-ok" : act.style === "danger" ? " btn-danger" : "");
+            btn.dataset.actionId = act.id;
+            btn.textContent = act.label;
+            btn.addEventListener("click", () => handleStepAction(btn, wf, act.id, logEl, qaEl, galEl));
+            bar.appendChild(btn);
+          }
+          card.appendChild(bar);
+        }
+
+        card.appendChild(logEl);
+        if (step.showPreviewGallery || step.showFinalQa || wf.id === "PJ-004") {
+          card.appendChild(qaEl);
+          if (activeDisk && activeDisk.qaReport && (step.showPreviewGallery || step.showFinalQa)) {
+            renderQaReport(qaEl, activeDisk.qaReport);
+          }
+        }
+        if (step.showPreviewGallery || step.showFinalQa) {
+          card.appendChild(galEl);
+          if (activeDisk && Array.isArray(activeDisk.screenshots) && activeDisk.screenshots.length) {
+            renderGallery(galEl, activeDisk.screenshots, activeOrder.folderName);
+          }
+        }
+        return card;
+      }
+
+      function buildSiteJsonEditorPanel(stepKey) {
+        const cfg = (activeDisk && activeDisk.siteJson) || {};
+        const det = document.createElement("details");
+        det.className = "panel-details";
+        det.innerHTML = `<summary><span>site.json を画面上で編集</span><span style="font-size:11px;color:#526277;">クリックで開閉</span></summary>
+          <div class="details-body">
+            <div class="editor-grid">
+              <div class="field"><label>site_name</label><input type="text" data-sj="site_name" value="${esc(cfg.site_name || activeOrder.siteName || "")}"></div>
+              <div class="field"><label>base_url</label><input type="text" data-sj="base_url" value="${esc(cfg.base_url || "https://example.com")}"></div>
+              <div class="field"><label>tagline</label><input type="text" data-sj="tagline" value="${esc(cfg.tagline || "")}"></div>
+              <div class="field"><label>badge</label><input type="text" data-sj="badge" value="${esc(cfg.badge || "")}"></div>
+              <div class="field"><label>pills (カンマ区切り)</label><input type="text" data-sj="pills" value="${esc(Array.isArray(cfg.pills) ? cfg.pills.join(", ") : "")}"></div>
+              <div class="field"><label>palette_id</label><input type="text" data-sj="palette_id" value="${esc(cfg.palette_id || "P001")}"></div>
+            </div>
+            <div class="action-bar" style="margin-top:8px;">
+              <button type="button" class="btn btn-sm btn-primary" data-sj-save="1">site.json を保存</button>
+              <button type="button" class="btn btn-sm" data-sj-open="1">エディタで開く</button>
+            </div>
+          </div>`;
+        det.querySelector("[data-sj-save]").addEventListener("click", async () => {
+          const logEl = document.getElementById(`log-step-${stepKey}`);
+          const next = {
+            ...(cfg || {}),
+            out_dir: "public",
+            photo_src_dir: "src_photos",
+            site_name: det.querySelector('[data-sj="site_name"]').value.trim(),
+            base_url: det.querySelector('[data-sj="base_url"]').value.trim() || "https://example.com",
+            tagline: det.querySelector('[data-sj="tagline"]').value.trim(),
+            badge: det.querySelector('[data-sj="badge"]').value.trim(),
+            pills: det.querySelector('[data-sj="pills"]').value.split(",").map((s) => s.trim()).filter(Boolean),
+            palette_id: det.querySelector('[data-sj="palette_id"]').value.trim().toUpperCase() || "P001",
+            url_style: "html"
+          };
+          const { httpOk, data } = await apiPost("/api/order/site-json", { baseDir: baseDirVal(), folderName: activeOrder.folderName, siteJson: next });
+          setLog(logEl, httpOk && data.ok ? `[OK] site.json を保存しました` : `エラー: ${data.error}`, httpOk && data.ok ? "ok" : "fail");
+          if (data.disk) activeDisk = data.disk;
+        });
+        det.querySelector("[data-sj-open]").addEventListener("click", () => {
+          openPathTarget(activeOrder.folderName, "site_json", document.getElementById(`log-step-${stepKey}`));
+        });
+        return det;
+      }
+
+      function buildPj004DeployPanel() {
+        const wrap = document.createElement("div");
+        wrap.id = "pj004-deploy-panel";
+        wrap.innerHTML = `<div class="cmd-block"><div class="cmd-head"><span>Cloudflare Pages 初回・再デプロイ (PowerShell)</span><button type="button" class="cmd-copy" data-copy-pj004="deploy">コピー</button></div><pre class="cmd-pre" id="pj004-cmd-deploy"></pre></div>
+          <div class="cmd-block"><div class="cmd-head"><span>Turnstile ウィジェット作成 (CLI版)</span><button type="button" class="cmd-copy" data-copy-pj004="turnstile">コピー</button></div><pre class="cmd-pre" id="pj004-cmd-turnstile"></pre></div>
+          <div class="table-wrap" style="margin-top:6px;"><table>
+            <thead><tr><th>環境変数名</th><th>タイプ</th><th>設定値メモ</th></tr></thead>
+            <tbody>
+              <tr><td><code>NOTIFY_EMAIL</code></td><td>テキスト</td><td id="pj004-env-email"></td></tr>
+              <tr><td><code>RESEND_API_KEY</code></td><td><strong>シークレット</strong></td><td>re_xxxx... (Bitwarden保管)</td></tr>
+              <tr><td><code>TURNSTILE_SECRET_KEY</code></td><td><strong>シークレット</strong></td><td>0x4AAA... (Turnstile発行値)</td></tr>
+              <tr><td><code>RESEND_FROM_EMAIL</code></td><td>テキスト (独自ドメイン時)</td><td>noreply@独自ドメイン</td></tr>
+              <tr><td><code>ENABLE_AUTOREPLY</code></td><td>テキスト (独自ドメイン時)</td><td>true</td></tr>
+            </tbody>
+          </table></div>`;
+        wrap.querySelector('[data-copy-pj004="deploy"]').addEventListener("click", () => copyText(document.getElementById("pj004-cmd-deploy").textContent));
+        wrap.querySelector('[data-copy-pj004="turnstile"]').addEventListener("click", () => copyText(document.getElementById("pj004-cmd-turnstile").textContent));
+        window.setTimeout(updatePj004DeployCmds, 0);
+        return wrap;
+      }
+
+      function updatePj004DeployCmds() {
+        const dep = document.getElementById("pj004-cmd-deploy");
+        const tur = document.getElementById("pj004-cmd-turnstile");
+        const eml = document.getElementById("pj004-env-email");
+        if (!activeOrder || !dep) return;
+        const v = activeOrder.vars || {};
+        const proj = v.cfProjectName || "<プロジェクト名>";
+        const acc = v.cfAccountId || "<依頼様AccountID>";
+        const dir = `${baseDirVal()}\\${activeOrder.folderName}`;
+        dep.textContent = `cd "${dir}"\nnpx.cmd wrangler whoami\n$env:CLOUDFLARE_ACCOUNT_ID = "${acc}"\nnpx.cmd wrangler pages deploy public --project-name="${proj}" --branch=main`;
+        if (tur) tur.textContent = `npx.cmd wrangler turnstile widget create "${proj}-turnstile" --domain "${proj}.pages.dev" --mode managed`;
+        if (eml) eml.textContent = v.notifyEmail || "<依頼様受信メール>";
+      }
+
+      function renderQaReport(container, report) {
+        if (!container || !report || !report.summary || !Array.isArray(report.checks)) {
+          if (container) { container.classList.add("is-hidden"); container.innerHTML = ""; }
+          return;
+        }
+        const ok = Boolean(report.summary.all_pass);
+        const head = ok ? `PASS: ${report.summary.passed} / ${report.summary.total} 項目すべて合格` : `FAIL: ${report.summary.failed} 件不合格 (${report.summary.passed} / ${report.summary.total})`;
+        const list = report.checks.map((c) => `<li class="qa-item"><span class="qa-tag ${c.ok ? "qa-tag-pass" : "qa-tag-fail"}">${c.ok ? "PASS" : "FAIL"}</span><span><strong>${esc(c.name)}</strong>${c.detail ? " — " + esc(c.detail) : ""}</span></li>`).join("");
+        container.className = "qa-box";
+        container.innerHTML = `<div class="qa-head ${ok ? "is-pass" : "is-fail"}">${esc(head)}</div><ul class="qa-list">${list}</ul>`;
+      }
+
+      function renderGallery(container, shots, folderName) {
+        if (!container) return;
+        if (!shots || shots.length === 0) {
+          container.classList.add("is-hidden");
+          container.innerHTML = "";
+          return;
+        }
+        container.classList.remove("is-hidden");
+        container.innerHTML = "";
+        for (const s of shots) {
+          const url = `/api/order/screenshot?baseDir=${encodeURIComponent(baseDirVal())}&folderName=${encodeURIComponent(folderName)}&name=${encodeURIComponent(s.name)}&t=${s.mtime || Date.now()}`;
+          const lbl = SHOT_LABELS[s.name] || s.name;
+          const kb = s.sizeBytes ? `${Math.round(s.sizeBytes / 1024)} KB` : "";
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "shot-card";
+          b.innerHTML = `<div class="shot-cap"><span>${esc(lbl)}</span><span style="color:#526277;font-weight:500;">${esc(kb)} 拡大</span></div><div class="shot-img-wrap"><img src="${url}" alt="${esc(lbl)}"></div>`;
+          b.addEventListener("click", () => {
+            els.lightboxTitle.textContent = `${lbl} (${s.name})`;
+            els.lightboxImg.src = url;
+            els.lightboxModal.classList.remove("is-hidden");
+          });
+          container.appendChild(b);
+        }
+      }
+
+      /* ---------- Server Actions & Persistence ---------- */
+      async function openPathTarget(folderName, target, logEl) {
+        const { httpOk, data } = await apiPost("/api/order/open-path", { baseDir: baseDirVal(), folderName, target });
+        if (!httpOk || !data.ok) {
+          setLog(logEl, `エラー: ${data.error || "開けませんでした"}`, "fail");
+          showToast(data.error || "開けませんでした");
+          return;
+        }
+        showToast(data.dryRun ? `確認OK: ${data.path}` : "フォルダ/ファイルを開きました");
+      }
+
+      async function handleStepAction(btn, wf, actionId, logEl, qaEl, galEl) {
+        const openMap = {
+          open_workdir: "workdir",
+          open_src_photos: "src_photos",
+          open_public: "public",
+          open_qa: "qa_output",
+          open_materials: "materials",
+          open_deliverables: "deliverables",
+          open_delivery_zip: "delivery_zip_select"
+        };
+        if (openMap[actionId]) {
+          await openPathTarget(activeOrder.folderName, openMap[actionId], logEl);
+          return;
+        }
+        if (actionId === "copy_ai_prompt") {
+          await copyText(buildAiPrompt(wf, activeOrder));
+          return;
+        }
+        if (actionId === "cleanup") {
+          openCleanupModal(activeOrder.folderName);
+          return;
+        }
+
+        const prev = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "実行中...";
+        setLog(logEl, "実行中です...", "");
+        try {
+          const { httpOk, data } = await apiPost("/api/order/action", {
+            baseDir: baseDirVal(),
+            folderName: activeOrder.folderName,
+            actionId
+          });
+          setLog(logEl, data.output || data.error || "", httpOk && data.ok ? "ok" : "fail");
+          if (data.disk) activeDisk = data.disk;
+          if (actionId === "handoff_pj004" && httpOk && data.ok && data.newOrder) {
+            await reloadOrders(data.newOrder.folderName);
+            showToast(`PJ-004 案件を作成しました: ${data.newOrder.folderName}`);
+            return;
+          }
+          if (data.qaReport || (data.disk && data.disk.qaReport)) {
+            renderQaReport(qaEl, data.qaReport || data.disk.qaReport);
+          }
+          if (data.disk && Array.isArray(data.disk.screenshots) && (actionId === "pj007_verify_preview" || actionId === "pj007_verify_delivery")) {
+            renderGallery(galEl, data.disk.screenshots, activeOrder.folderName);
+          }
+          showToast(httpOk && data.ok ? "処理が完了しました" : "エラー/不合格があります");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prev;
+        }
+      }
+
+      function scheduleSaveActive() {
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(() => saveActiveNow(true), 350);
+      }
+
+      async function saveActiveNow(silent) {
+        if (!connected || !activeOrder) return;
+        const { httpOk, data } = await apiPost("/api/order/save", {
+          baseDir: baseDirVal(),
+          ...activeOrder
+        });
+        if (httpOk && data.ok) {
+          els.saveIndicator.classList.remove("is-hidden");
+          window.clearTimeout(saveActiveNow._t);
+          saveActiveNow._t = window.setTimeout(() => els.saveIndicator.classList.add("is-hidden"), 1800);
+          if (!silent) showToast("保存しました");
+        }
+      }
+
+      async function reloadOrders(selectFolderName) {
+        if (!connected) return;
+        try {
+          const data = await apiGet(`/api/orders?baseDir=${encodeURIComponent(baseDirVal())}`);
+          orders = data.orders || [];
+          renderFilterBar();
+          renderOrdersTable();
+          const target = selectFolderName !== undefined ? selectFolderName : (activeOrder ? activeOrder.folderName : "");
+          if (target && orders.some((o) => o.folderName === target)) {
+            await selectOrder(target);
+          } else if (!target && activeOrder && !orders.some((o) => o.folderName === activeOrder.folderName)) {
+            activeOrder = null;
+            activeDisk = null;
+            renderActiveOrder();
+          }
+        } catch (err) {
+          showToast(`一覧読込エラー: ${err.message}`);
+        }
+      }
+
+      async function selectOrder(folderName) {
+        try {
+          const data = await apiGet(`/api/order?baseDir=${encodeURIComponent(baseDirVal())}&folderName=${encodeURIComponent(folderName)}`);
+          activeOrder = data.order;
+          activeDisk = data.disk;
+          renderOrdersTable();
+          renderActiveOrder();
+        } catch (err) {
+          showToast(`案件読込エラー: ${err.message}`);
+        }
+      }
+
+      /* ---------- New Order Modal ---------- */
+      function populateNewOrderModalOptions() {
+        const wf = getWf(els.newWorkflow.value);
+        els.newCustomPjWrap.classList.toggle("is-hidden", !wf.allowCustomProjectId);
+        els.newChannel.innerHTML = (wf.channels || []).map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join("");
+        els.newPlan.innerHTML = (wf.plans || []).map((p) => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join("");
+        updateNewFolderPreview();
+      }
+
+      function updateNewFolderPreview() {
+        const wf = getWf(els.newWorkflow.value);
+        const pj = wf.allowCustomProjectId ? (els.newCustomPj.value.trim() || "PJ-XXX") : wf.id;
+        const slug = els.newCaseSlug.value.trim() || "<案件名>";
+        els.newFolderPreview.textContent = `作成されるフォルダ: ${baseDirVal()}\\${pj}_${slug}${wf.folderSuffix || ""}`;
+      }
+
+      function openNewOrderModal() {
+        els.newCaseSlug.value = "";
+        els.newSiteName.value = "";
+        els.newCustomPj.value = "";
+        setLog(els.logNewOrder, "", "");
+        populateNewOrderModalOptions();
+        els.newModal.classList.remove("is-hidden");
+        els.newCaseSlug.focus();
+      }
+
+      function closeNewOrderModal() {
+        els.newModal.classList.add("is-hidden");
+      }
+
+      async function submitNewOrder() {
+        const btn = els.btnCreateSubmit;
+        btn.disabled = true;
+        btn.textContent = "作成中...";
+        try {
+          const { httpOk, data } = await apiPost("/api/orders/create", {
+            baseDir: baseDirVal(),
+            workflowId: els.newWorkflow.value,
+            customProjectId: els.newCustomPj.value.trim(),
+            caseSlug: els.newCaseSlug.value.trim(),
+            channel: els.newChannel.value,
+            plan: els.newPlan.value,
+            siteName: els.newSiteName.value.trim(),
+            openFolder: els.newOpenFolder.checked
+          });
+          if (!httpOk || !data.ok) {
+            setLog(els.logNewOrder, `作成エラー: ${data.error || "失敗"}`, "fail");
+            return;
+          }
+          closeNewOrderModal();
+          await reloadOrders(data.order.folderName);
+          showToast(`作成しました: ${data.order.folderName}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "管理フォルダを作成して開始";
+        }
+      }
+
+      /* ---------- Cleanup Modal ---------- */
+      function openCleanupModal(folderName) {
+        cleanupTargetFolder = folderName;
+        els.cleanupTargetDir.textContent = `${baseDirVal()}\\${folderName}`;
+        els.cleanupExpectedName.textContent = folderName;
+        els.cleanupConfirmInput.value = "";
+        setLog(els.logCleanup, "", "");
+        els.cleanupModal.classList.remove("is-hidden");
+        els.cleanupConfirmInput.focus();
+      }
+
+      function closeCleanupModal() {
+        els.cleanupModal.classList.add("is-hidden");
+      }
+
+      async function submitCleanup() {
+        const { httpOk, data } = await apiPost("/api/order/cleanup", {
+          baseDir: baseDirVal(),
+          folderName: cleanupTargetFolder,
+          confirmName: els.cleanupConfirmInput.value.trim(),
+          deleteZips: els.cleanupDeleteZips.checked
+        });
+        if (!httpOk || !data.ok) {
+          setLog(els.logCleanup, `削除エラー: ${data.error || "失敗"}`, "fail");
+          return;
+        }
+        closeCleanupModal();
+        if (activeOrder && activeOrder.folderName === cleanupTargetFolder) {
+          activeOrder = null;
+          activeDisk = null;
+          renderActiveOrder();
+        }
+        await reloadOrders("");
+        showToast("フォルダとZIPを削除しました");
+      }
+
+      /* ---------- Heartbeat & Init ---------- */
+      function sendHeartbeat() {
+        if (!connected) return;
+        fetch("/api/heartbeat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ clientId: CLIENT_ID }),
+          keepalive: true
+        }).catch(() => {});
+      }
+
+      function sendDisconnectBeacon() {
+        if (!connected) return;
+        const body = JSON.stringify({ clientId: CLIENT_ID });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon("/api/disconnect", new Blob([body], { type: "text/plain" }));
+        }
+      }
+
+      async function init() {
+        if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+        let health;
+        try {
+          health = await apiGet("/api/health");
+          if (health.app !== "higash-runbook-hub") return;
+          connected = true;
+        } catch (_err) {
+          return;
+        }
+
+        els.statusPill.textContent = "ローカル実行モード (接続中)";
+        els.statusPill.className = "pill pill-ok";
+        els.shutdownBtn.classList.remove("is-hidden");
+        els.rootBar.classList.remove("is-hidden");
+        els.offlineNote.classList.add("is-hidden");
+        els.ordersSection.classList.remove("is-hidden");
+        const maintEl = document.getElementById("maint-section");
+        if (maintEl) maintEl.classList.remove("is-hidden");
+        if (health.defaultBaseDir) els.baseDir.value = health.defaultBaseDir;
+
+        const wfRes = await apiGet("/api/workflows");
+        workflows = wfRes.workflows || [];
+        wfById = Object.fromEntries(workflows.map((w) => [w.id, w]));
+        els.newWorkflow.innerHTML = workflows.map((w) => `<option value="${esc(w.id)}">${esc(w.id === "GENERIC" ? w.name : w.id + " — " + w.name)}</option>`).join("");
+
+        sendHeartbeat();
+        heartbeatTimer = window.setInterval(sendHeartbeat, 3000);
+        window.addEventListener("pagehide", sendDisconnectBeacon);
+        window.addEventListener("beforeunload", sendDisconnectBeacon);
+
+        await reloadOrders();
+      }
+
+      // Wire events
+      els.btnReload.addEventListener("click", () => reloadOrders());
+      els.btnNewOrder.addEventListener("click", openNewOrderModal);
+      els.newWorkflow.addEventListener("change", populateNewOrderModalOptions);
+      els.newCustomPj.addEventListener("input", updateNewFolderPreview);
+      els.newCaseSlug.addEventListener("input", updateNewFolderPreview);
+      els.newCancelX.addEventListener("click", closeNewOrderModal);
+      els.newCancelBtn.addEventListener("click", closeNewOrderModal);
+      els.btnCreateSubmit.addEventListener("click", submitNewOrder);
+
+      els.btnActiveOpenDir.addEventListener("click", () => {
+        if (activeOrder) openPathTarget(activeOrder.folderName, "workdir", null);
+      });
+
+      els.cleanupCancelX.addEventListener("click", closeCleanupModal);
+      els.cleanupCancelBtn.addEventListener("click", closeCleanupModal);
+      els.cleanupConfirmBtn.addEventListener("click", submitCleanup);
+
+      els.lightboxCloseBtn.addEventListener("click", () => {
+        els.lightboxModal.classList.add("is-hidden");
+        els.lightboxImg.removeAttribute("src");
+      });
+      els.lightboxModal.addEventListener("click", (e) => {
+        if (e.target === els.lightboxModal) {
+          els.lightboxModal.classList.add("is-hidden");
+          els.lightboxImg.removeAttribute("src");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeNewOrderModal();
+          closeCleanupModal();
+          els.lightboxModal.classList.add("is-hidden");
+        }
+      });
+
+      els.shutdownBtn.addEventListener("click", async () => {
+        window.clearInterval(heartbeatTimer);
+        await apiPost("/api/shutdown", {}).catch(() => {});
+        connected = false;
+        els.statusPill.textContent = "サーバー停止済み (ブラウザを閉じてください)";
+        els.statusPill.className = "pill pill-muted";
+        showToast("サーバーを終了しました");
+      });
+
+      for (const b of document.querySelectorAll("[data-copy-maint]")) {
+        b.addEventListener("click", () => {
+          const target = document.getElementById(b.dataset.copyMaint);
+          if (target) copyText(target.textContent || "");
+        });
+      }
+      for (const b of document.querySelectorAll("[data-maint-task]")) {
+        b.addEventListener("click", async () => {
+          const task = b.dataset.maintTask;
+          const logEl = document.getElementById("log-maint");
+          const prev = b.textContent;
+          b.disabled = true;
+          b.textContent = "実行中...";
+          setLog(logEl, `[${task}] 実行中です...`, "");
+          try {
+            const { httpOk, data } = await apiPost("/api/maintenance", { task });
+            setLog(logEl, data.output || data.error || "", httpOk && data.ok ? "ok" : "fail");
+            showToast(httpOk && data.ok ? `${task} が完了しました` : `${task} でエラーが発生しました`);
+          } finally {
+            b.disabled = false;
+            b.textContent = prev;
+          }
+        });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

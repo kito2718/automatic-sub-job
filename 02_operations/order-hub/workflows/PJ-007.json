@@ -1,0 +1,207 @@
+{
+  "order": 1,
+  "id": "PJ-007",
+  "name": "LPサイト制作プラン (HTML納品)",
+  "shortName": "LP制作 (HTML)",
+  "badgeColor": "#0f4c81",
+  "folderSuffix": "-lp",
+  "allowCustomProjectId": false,
+  "firstMessageMode": "pj007",
+  "channels": [
+    {
+      "id": "coconala",
+      "label": "ココナラ",
+      "mode": "pf",
+      "alertType": "warn",
+      "alertHtml": "<strong>ココナラ厳守ルール:</strong> 購入通知から <strong>48時間以内</strong> に手動送信。公開文・トークルーム・納品説明書すべてで <strong>外部URL・メールアドレス・ブログ名の記載厳禁</strong> (<code>配色見本.zip</code> を添付)。",
+      "fee": "22%",
+      "rule": "外部URL・メール誘導厳禁 / ZIP添付 100MB迄"
+    },
+    {
+      "id": "lancers",
+      "label": "ランサーズ",
+      "mode": "pf",
+      "alertType": "warn",
+      "alertHtml": "<strong>ランサーズ厳守ルール:</strong> <strong>「仮払い完了」確認までデータ受取・着工厳禁!</strong> 公開文への外部URL・メール記載厳禁 (仮払い完了後に <code>配色見本.zip</code> を添付)。",
+      "fee": "19.8%",
+      "rule": "仮払い完了まで着工厳禁 / 外部URL厳禁"
+    },
+    {
+      "id": "booth",
+      "label": "BOOTH",
+      "mode": "direct",
+      "alertType": "ok",
+      "alertHtml": "<strong>BOOTH運用ルール:</strong> メッセージはZIP添付不可のため、自動DLの <code>はじめに.pdf</code> に従い <code>higash2026@gmail.com</code> 宛メール1通で受領。配色確認用サイト (<code>https://higash-lp-palette.pages.dev</code>) の案内が可能です。",
+      "fee": "5.6% + 45円",
+      "rule": "はじめに.pdf → メール1通で受取"
+    },
+    {
+      "id": "own",
+      "label": "自社サイト (将来)",
+      "mode": "direct",
+      "alertType": "ok",
+      "alertHtml": "<strong>自社サイト運用ルール:</strong> 手数料0%の直販窓口。配色確認用サイト (<code>https://higash-lp-palette.pages.dev</code>) および Zenn / PJ-004 相互リンクの案内が可能です。",
+      "fee": "0%",
+      "rule": "手数料0%直販 (PJ-004 PBI-011 共用予定)"
+    }
+  ],
+  "plans": [
+    {
+      "id": "lp-only",
+      "label": "LP制作のみ (HTML納品)",
+      "bilingual": false,
+      "handoffPj004": false,
+      "prices": {
+        "coconala": { "price": "60,000円", "take": "46,800円", "lead": "7〜10日" },
+        "lancers": { "price": "58,000円", "take": "46,516円", "lead": "7日" },
+        "booth": { "price": "58,000円", "take": "54,707円", "lead": "7〜10営業日" },
+        "own": { "price": "58,000円", "take": "58,000円", "lead": "7〜10営業日" }
+      }
+    },
+    {
+      "id": "lp-bilingual",
+      "label": "LP制作＋日英2言語 (+20,000円)",
+      "bilingual": true,
+      "handoffPj004": false,
+      "prices": {
+        "coconala": { "price": "80,000円", "take": "62,400円", "lead": "10〜14日" },
+        "lancers": { "price": "78,000円 (個別相談)", "take": "62,556円", "lead": "10〜12日" },
+        "booth": { "price": "78,000円", "take": "73,587円", "lead": "10〜14営業日" },
+        "own": { "price": "78,000円", "take": "78,000円", "lead": "10〜14営業日" }
+      }
+    },
+    {
+      "id": "lancers-standard",
+      "label": "スタンダード (0円サイト構築込)",
+      "bilingual": false,
+      "handoffPj004": true,
+      "prices": {
+        "coconala": { "price": "120,000円 (PJ-004相当)", "take": "93,600円", "lead": "14日" },
+        "lancers": { "price": "118,000円", "take": "94,636円", "lead": "14日" },
+        "booth": { "price": "118,000円 (PJ-004)", "take": "111,347円", "lead": "10〜14営業日" },
+        "own": { "price": "118,000円 (PJ-004)", "take": "118,000円", "lead": "10〜14営業日" }
+      }
+    },
+    {
+      "id": "lancers-premium",
+      "label": "プレミアム (構築＋日英2言語)",
+      "bilingual": true,
+      "handoffPj004": true,
+      "prices": {
+        "coconala": { "price": "140,000円 (要個別見積)", "take": "109,200円", "lead": "18日" },
+        "lancers": { "price": "138,000円", "take": "110,676円", "lead": "18日" },
+        "booth": { "price": "138,000円 (要個別相談)", "take": "130,227円", "lead": "14〜18営業日" },
+        "own": { "price": "138,000円 (要個別相談)", "take": "138,000円", "lead": "14〜18営業日" }
+      }
+    }
+  ],
+  "extraFields": [
+    {
+      "key": "style",
+      "label": "希望スタイル (T01〜T12)",
+      "type": "select",
+      "options": [
+        "", "T01 ビジネス系", "T02 ナチュラル系", "T03 ミニマル系", "T04 モダン系",
+        "T05 スタイリッシュ系", "T06 エレガント系", "T07 カジュアル系", "T08 ポップ系",
+        "T09 キュート系", "T10 和モダン系", "T11 レトロ系", "T12 クリエイティブ系"
+      ]
+    },
+    { "key": "palette", "label": "希望配色 (P001〜P100)", "type": "text", "placeholder": "例: P071" },
+    { "key": "baseUrl", "label": "公開予定URL (任意)", "type": "text", "placeholder": "例: https://example.com" }
+  ],
+  "steps": [
+    {
+      "key": "1",
+      "short": "S1",
+      "title": "受注・初回受付 (フォルダ準備・初回送付)",
+      "showChannelAlert": true,
+      "showFirstMessage": true,
+      "description": "受注・仮払い確認後にフォルダが作成された状態です。チャネル規約を守ってヒアリング案内を送付します。",
+      "checks": [
+        { "id": "s1-1", "text": "取引窓口で購入通知 (ランサーズは仮払い完了) を確認した" },
+        { "id": "s1-2", "text": "初回案内メッセージ (PFは配色見本.zip添付) を送付した" }
+      ],
+      "actions": [
+        { "id": "open_workdir", "label": "管理フォルダを開く", "style": "default" }
+      ]
+    },
+    {
+      "key": "2",
+      "short": "S2",
+      "title": "ヒアリング回収 & 納期カウント開始宣言",
+      "description": "必須4項目と原稿・画像素材がすべて揃ったことを確認してから納期カウント開始日を返信します。",
+      "checks": [
+        { "id": "s2-1", "text": "① サイト名 / 屋号・キャッチコピーを受領" },
+        { "id": "s2-2", "text": "② 掲載原稿テキスト・写真 / ロゴ素材一式を src_photos/ へ保存" },
+        { "id": "s2-3", "text": "③ お問い合わせ・導線希望 (LINE / 予約 / 決済 / mailto: / tel: / フォーム枠[見た目のみ])" },
+        { "id": "s2-4", "text": "④ 定型ページ希望 (特商法 / プライバシー / 会社概要 から最大2P＋掲載情報)" }
+      ],
+      "actions": [
+        { "id": "open_src_photos", "label": "素材フォルダ (src_photos) を開く", "style": "default" }
+      ]
+    },
+    {
+      "key": "3",
+      "short": "S3",
+      "title": "LP制作 (構成整理・デザイン・SEO/画像生成)",
+      "showSiteJsonEditor": true,
+      "checks": [
+        { "id": "s3-1", "text": "支給原稿を CVにつなげるための7構成へ整理" },
+        { "id": "s3-2", "text": "12スタイル × 100配色を適用 (ライトモード固定・Google Fonts 1〜2種)" },
+        { "id": "s3-3", "text": "画像3層ルール適用 (支給写真WebP化 → SVG/SEO生成 → 文字なしAI画像)" },
+        { "id": "s3-4", "text": "全URLを .html 付き・相対パス統一し、functions/ を入れない" }
+      ],
+      "actions": [
+        { "id": "pj007_generate_seo", "label": "SEO・OGP・WebP一括生成を実行", "style": "primary" },
+        { "id": "open_public", "label": "public フォルダを開く", "style": "default" },
+        { "id": "copy_ai_prompt", "label": "AI制作指示文をコピー", "style": "default" }
+      ]
+    },
+    {
+      "key": "4",
+      "short": "S4",
+      "title": "仮プレビュー確認 & 修正対応 (標準2回まで)",
+      "showPreviewGallery": true,
+      "description": "PC (1440px) / タブレット (768px) / スマホ (390px) の全画面スクショ画像＋確認用ZIPを取引窓口で送付します。3回目以降の修正は別途見積。",
+      "checks": [
+        { "id": "s4-1", "text": "3サイズ全画面スクショと確認用ZIPを送付した" },
+        { "id": "s4-2", "text": "修正依頼 (標準2回まで) を反映し確認完了" }
+      ],
+      "actions": [
+        { "id": "pj007_verify_preview", "label": "3サイズ撮影 & 仮検証を実行", "style": "primary" },
+        { "id": "pj007_make_preview_zip", "label": "確認用ZIPを作成", "style": "default" },
+        { "id": "open_qa", "label": "スクショフォルダを開く", "style": "default" }
+      ]
+    },
+    {
+      "key": "5",
+      "short": "S5",
+      "title": "納品前自動チェック & 完成ZIP送付",
+      "showFinalQa": true,
+      "calloutType": "ok",
+      "calloutHtml": "<strong>README_DELIVERY.md = 全チャネル共通安全版:</strong> 外部URL・メールアドレスを含まないテンプレートが自動生成されるため、販売チャネルを意識せずそのまま納品できます。",
+      "checks": [
+        { "id": "s5-1", "text": "PC / タブレット / スマホの3画面でデザイン崩れ・文字切れがないことを目視確認した" },
+        { "id": "s5-2", "text": "完成ZIPを取引窓口へ送付し、検収・レビューを依頼した" }
+      ],
+      "actions": [
+        { "id": "pj007_make_delivery_zip", "label": "完成ZIPを作成", "style": "primary" },
+        { "id": "pj007_verify_delivery", "label": "納品前自動チェックを実行", "style": "ok" },
+        { "id": "open_delivery_zip", "label": "完成ZIPをフォルダで表示", "style": "default" }
+      ]
+    },
+    {
+      "key": "6",
+      "short": "S6",
+      "title": "検収・クローズ・後片付け (または PJ-004 へ引き継ぎ)",
+      "description": "0円サイト構築込みプランの場合は「PJ-004 公開案件へ引き継ぐ」で public/ を引き継げます。取引完了後は顧客データをPCから完全削除してください。",
+      "checks": [
+        { "id": "s6-1", "text": "検収完了・レビュー確認 (構築込みの場合は PJ-004 へ引き継ぎ完了)" }
+      ],
+      "actions": [
+        { "id": "handoff_pj004", "label": "PJ-004 公開案件へ引き継ぐ", "style": "primary" },
+        { "id": "cleanup", "label": "一時フォルダ & ZIPを削除 (後片付け)", "style": "danger" }
+      ]
+    }
+  ]
+}

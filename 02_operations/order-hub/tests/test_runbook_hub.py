@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""End-to-end, portability, and security tests for 02_operations/order-hub."""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+HUB_DIR = Path(__file__).resolve().parents[1]
+REPO_ROOT = HUB_DIR.parents[1]
+SERVER_SCRIPT = HUB_DIR / "RunBookHub_server.py"
+HUB_HTML = HUB_DIR / "RunBookHub.html"
+HUB_BAT = HUB_DIR / "RunBookHub.bat"
+WORKFLOWS_DIR = HUB_DIR / "workflows"
+DEMO_PUBLIC = REPO_ROOT / "01_projects" / "PJ-007_lp-creation-service" / "demo" / "bilingual-lp" / "public"
+ARTIFACT_SHOT = Path(
+    r"C:\Users\jun\.gemini\antigravity\brain\9fa72b12-fd89-4f65-b688-1ff21096f76e\scratch\runbook_hub_preview.png"
+)
+
+
+def _start_server(base_dir: Path, idle_timeout: float = 0.0, reload_grace: float = 1.0) -> tuple[subprocess.Popen[str], str]:
+    proc = subprocess.Popen(
+        [
+            sys.executable,
+            str(SERVER_SCRIPT),
+            "--port",
+            "0",
+            "--no-browser",
+            "--idle-timeout",
+            str(idle_timeout),
+            "--reload-grace",
+            str(reload_grace),
+            "--default-base-dir",
+            str(base_dir),
+        ],
+        cwd=str(HUB_DIR),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    assert proc.stdout is not None
+    deadline = time.time() + 10.0
+    url = ""
+    while time.time() < deadline:
+        line = proc.stdout.readline()
+        if not line:
+            if proc.poll() is not None:
+                raise RuntimeError(f"RunBookHub_server.py exited early: {proc.returncode}")
+            time.sleep(0.05)
+            continue
+        m = re.search(r"http://127\.0\.0\.1:\d+/", line)
+        if m:
+            url = m.group(0)
+            break
+    if not url:
+        proc.kill()
+        raise RuntimeError("Could not detect RunBookHub_server.py URL")
+    return proc, url
+
+
+def _http_json(method: str, url: str, payload: dict | None = None) -> tuple[int, dict]:
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    headers = {"Content-Type": "application/json"} if payload is not None else {}
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return resp.status, json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        try:
+            body = err.read().decode("utf-8", errors="replace")
+            return err.code, json.loads(body) if body.startswith("{") else {"raw": body}
+        finally:
+            err.close()
+
+
+def _copy_clean_demo_public(dst_public: Path) -> None:
+    dst_public.mkdir(parents=True, exist_ok=True)
+    for item in DEMO_PUBLIC.rglob("*"):
+        if not item.is_file():
+            continue
+        rel = item.relative_to(DEMO_PUBLIC)
+        out = dst_public / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if item.suffix.lower() in {".html", ".css", ".js", ".xml", ".txt", ".json", ".svg"}:
+            txt = item.read_text(encoding="utf-8")
+            txt = txt.replace("茶寮 季の葉", "田中整体院").replace("Saryo KINOHA", "Tanaka Clinic")
+            out.write_text(txt, encoding="utf-8")
+        else:
+            shutil.copy2(item, out)
+
+
+class TestRunBookHub(unittest.TestCase):
+    def test_portability_workflows_and_bat(self) -> None:
+        wf_files = sorted(WORKFLOWS_DIR.glob("*.json"))
+        self.assertGreaterEqual(len(wf_files), 4)
+        ids = set()
+        for wf_path in wf_files:
+            data = json.loads(wf_path.read_text(encoding="utf-8"))
+            self.assertIn("id", data)
+            self.assertIn("steps", data)
+            ids.add(data["id"])
+        self.assertTrue({"PJ-007", "PJ-004", "PJ-005", "GENERIC"}.issubset(ids))
+
+        # No hardcoded machine/user paths in order-hub files (excluding this test)
+        for p in HUB_DIR.rglob("*"):
+            if not p.is_file() or p.suffix.lower() not in {".py", ".html", ".json", ".bat", ".md"}:
+                continue
+            if "tests" in p.parts:
+                continue
+            text = p.read_text(encoding="utf-8", errors="ignore")
+            self.assertNotIn("BizOwn", text, f"Hardcoded local path found in {p}")
+
+        # Pure ASCII + CRLF check on RunBookHub.bat
+        raw_bat = HUB_BAT.read_bytes()
+        self.assertTrue(all(b < 128 for b in raw_bat), "RunBookHub.bat must be pure ASCII")
+        self.assertNotIn(b"\n", raw_bat.replace(b"\r\n", b""), "RunBookHub.bat must use CRLF")
+
+    def test_cross_project_e2e_pj007_pj004_handoff_and_cleanup(self) -> None:
+        ARTIFACT_SHOT.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="rbhub_e2e_") as td:
+            base_dir = Path(td).resolve()
+            proc, url = _start_server(base_dir, idle_timeout=0.0)
+            console_errors: list[str] = []
+            page_errors: list[str] = []
+            try:
+                with sync_playwright() as p:
+                    browser = p.chromium.launch(headless=True)
+                    page = browser.new_page(viewport={"width": 1440, "height": 900})
+                    page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+                    page.on("pageerror", lambda e: page_errors.append(str(e)))
+
+                    page.goto(url, wait_until="load")
+                    page.wait_for_function(
+                        "() => document.getElementById('server-status-pill').textContent.includes('ローカル実行モード')"
+                    )
+                    self.assertFalse(
+                        page.evaluate("document.documentElement.scrollWidth > window.innerWidth"),
+                        "PC (1440px) has horizontal overflow",
+                    )
+
+                    # 1. Create PJ-007 order via New Order modal (folder-first flow!)
+                    page.click("#btn-new-order")
+                    page.select_option("#new-workflow", "PJ-007")
+                    page.fill("#new-case-slug", "20261228-田中整体")
+                    page.select_option("#new-channel", "coconala")
+                    page.select_option("#new-plan", "lp-bilingual")
+                    page.fill("#new-site-name", "田中整体院")
+                    page.click("#btn-create-order-submit")
+
+                    folder_007 = "PJ-007_20261228-田中整体-lp"
+                    page.wait_for_function(f"() => document.getElementById('active-folder-heading').textContent === '{folder_007}'")
+                    ws_007 = base_dir / folder_007
+                    self.assertTrue((ws_007 / "runbook_state.json").exists())
+                    self.assertTrue((ws_007 / "site.json").exists())
+                    self.assertTrue((ws_007 / "README_DELIVERY.md").exists())
+
+                    # Toggle S1 checkbox -> top Order List checkpoint turns done & persists across reload
+                    page.click('#active-step-1 input[data-step="1"]')
+                    page.wait_for_function(
+                        f"() => document.querySelector('tr[data-folder=\"{folder_007}\"] .cp-pill.is-done') !== null"
+                    )
+                    page.reload(wait_until="load")
+                    page.wait_for_selector(f'tr[data-folder="{folder_007}"] .cp-pill.is-done')
+                    page.click(f'button[data-row-open="{folder_007}"]')
+                    page.wait_for_function(f"() => document.getElementById('active-folder-heading').textContent === '{folder_007}'")
+
+                    # Copy demo LP assets -> run PJ-007 SEO generation & 3-size screenshot preview
+                    _copy_clean_demo_public(ws_007 / "public")
+                    page.click('button[data-action-id="pj007_generate_seo"]')
+                    page.wait_for_function("() => document.getElementById('log-step-3').classList.contains('is-ok')", timeout=30000)
+
+                    page.click('button[data-action-id="pj007_verify_preview"]')
+                    page.wait_for_function(
+                        """() => {
+                            const imgs = [...document.querySelectorAll('#gal-step-4 img')];
+                            return imgs.length === 3 && imgs.every(img => img.complete && img.naturalWidth > 0);
+                        }""",
+                        timeout=60000,
+                    )
+
+                    page.click('button[data-action-id="pj007_make_delivery_zip"]')
+                    page.wait_for_function("() => document.getElementById('log-step-5').textContent.includes('完成ZIP作成')", timeout=30000)
+                    page.click('button[data-action-id="pj007_verify_delivery"]')
+                    page.wait_for_function("() => document.getElementById('qa-step-5').textContent.includes('PASS:')", timeout=60000)
+
+                    # 2. Create PJ-004 order via New Order modal
+                    page.click("#btn-new-order")
+                    page.select_option("#new-workflow", "PJ-004")
+                    page.fill("#new-case-slug", "20261228-鈴木商店")
+                    page.select_option("#new-channel", "lancers")
+                    page.select_option("#new-plan", "deploy-only")
+                    page.fill("#new-site-name", "鈴木商店")
+                    page.click("#btn-create-order-submit")
+
+                    folder_004 = "PJ-004_20261228-鈴木商店"
+                    page.wait_for_function(f"() => document.getElementById('active-folder-heading').textContent === '{folder_004}'")
+                    ws_004 = base_dir / folder_004
+                    self.assertTrue((ws_004 / "functions" / "api" / "contact.js").exists())
+                    self.assertTrue((ws_004 / "public" / "form.js").exists())
+
+                    # Capture cross-project Order List + PJ-004 active view screenshot
+                    page.evaluate("window.scrollTo(0, 0)")
+                    page.screenshot(path=str(ARTIFACT_SHOT), full_page=True)
+
+                    # Filter check
+                    page.click('button[data-filter="PJ-004"]')
+                    self.assertEqual(page.locator("tr.order-row").count(), 1)
+                    page.click('button[data-filter="ALL"]')
+                    self.assertEqual(page.locator("tr.order-row").count(), 2)
+
+                    # Run PJ-004 preflight & make delivery ZIP
+                    (ws_004 / "public" / "index.html").write_text(
+                        '<html lang="ja"><body><div data-sitekey="test-key">ok</div></body></html>',
+                        encoding="utf-8",
+                    )
+                    page.click('#active-step-3 button[data-action-id="pj004_preflight_check"]')
+                    page.wait_for_function("() => document.getElementById('qa-step-3').textContent.includes('PASS: 5 / 5')")
+                    page.click('button[data-action-id="pj004_make_delivery_zip"]')
+                    page.wait_for_function("() => document.getElementById('log-step-5').textContent.includes('PJ-004 納品ZIP作成')")
+                    self.assertTrue((base_dir / f"{folder_004}-delivery.zip").exists())
+
+                    # 3. Test 1-click PJ-007 -> PJ-004 handoff
+                    page.click(f'button[data-row-open="{folder_007}"]')
+                    page.wait_for_function(f"() => document.getElementById('active-folder-heading').textContent === '{folder_007}'")
+                    page.click('button[data-action-id="handoff_pj004"]')
+                    handoff_folder = "PJ-004_20261228-田中整体"
+                    page.wait_for_function(f"() => document.getElementById('active-folder-heading').textContent === '{handoff_folder}'")
+                    ws_handoff = base_dir / handoff_folder
+                    self.assertTrue((ws_handoff / "public" / "index.html").exists())
+                    self.assertTrue((ws_handoff / "functions" / "api" / "contact.js").exists())
+                    self.assertTrue((ws_handoff / "public" / "form.js").exists())
+
+                    # Mobile overflow check (with 3 cross-project orders visible!)
+                    mobile = browser.new_page(viewport={"width": 390, "height": 844})
+                    mobile.on("pageerror", lambda e: page_errors.append(str(e)))
+                    mobile.goto(url, wait_until="load")
+                    mobile.wait_for_function("() => document.querySelectorAll('tr.order-row').length === 3")
+                    self.assertFalse(
+                        mobile.evaluate("document.documentElement.scrollWidth > window.innerWidth"),
+                        "Mobile (390px) has horizontal overflow",
+                    )
+                    mobile.close()
+
+                    # 4. Verify consolidated maintenance section (collapsed by default, opens with 4 run buttons)
+                    self.assertFalse(page.is_hidden("#maint-section"))
+                    self.assertFalse(page.evaluate("document.getElementById('maint-section').open"))
+                    page.click("#maint-section summary")
+                    self.assertTrue(page.evaluate("document.getElementById('maint-section').open"))
+                    self.assertEqual(page.locator("#maint-section button[data-maint-task]").count(), 4)
+
+                    # 5. Cleanup modal removes order folder + ZIP and updates list
+                    page.click(f'button[data-row-del="{folder_004}"]')
+                    page.wait_for_selector("#cleanup-modal:not(.is-hidden)")
+                    page.fill("#cleanup-confirm-input", folder_004)
+                    page.click("#cleanup-confirm-btn")
+                    page.wait_for_function("() => document.querySelectorAll('tr.order-row').length === 2")
+                    self.assertFalse(ws_004.exists())
+                    self.assertFalse((base_dir / f"{folder_004}-delivery.zip").exists())
+
+                    browser.close()
+            finally:
+                try:
+                    _http_json("POST", f"{url}api/shutdown", {})
+                except Exception:
+                    pass
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                if proc.stdout is not None:
+                    proc.stdout.close()
+
+        self.assertEqual(console_errors, [], f"Console errors: {console_errors}")
+        self.assertEqual(page_errors, [], f"Page errors: {page_errors}")
+
+    def test_security_guards_and_auto_shutdown(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="rbhub_sec_") as td:
+            base_dir = Path(td).resolve()
+            proc, url = _start_server(base_dir, idle_timeout=2.0, reload_grace=1.0)
+            try:
+                st, _ = _http_json("POST", f"{url}api/heartbeat", {"clientId": "sec"})
+                self.assertEqual(st, 200)
+
+                # Path traversal blocked
+                st_bad, _ = _http_json(
+                    "POST",
+                    f"{url}api/orders/create",
+                    {"baseDir": str(base_dir), "workflowId": "PJ-007", "caseSlug": "../evil"},
+                )
+                self.assertEqual(st_bad, 400)
+
+                # Unmanaged folder cannot be deleted
+                unmanaged = base_dir / "personal-notes"
+                unmanaged.mkdir()
+                st_unm, _ = _http_json(
+                    "POST",
+                    f"{url}api/order/cleanup",
+                    {"baseDir": str(base_dir), "folderName": "personal-notes", "confirmName": "personal-notes"},
+                )
+                self.assertEqual(st_unm, 400)
+                self.assertTrue(unmanaged.exists())
+
+                # Mismatched confirmName rejected
+                st_cr, body_cr = _http_json(
+                    "POST",
+                    f"{url}api/orders/create",
+                    {"baseDir": str(base_dir), "workflowId": "GENERIC", "customProjectId": "PJ-003", "caseSlug": "sample"},
+                )
+                self.assertEqual(st_cr, 201)
+                fname = body_cr["order"]["folderName"]
+                self.assertEqual(fname, "PJ-003_sample")
+                st_mis, _ = _http_json(
+                    "POST",
+                    f"{url}api/order/cleanup",
+                    {"baseDir": str(base_dir), "folderName": fname, "confirmName": "wrong"},
+                )
+                self.assertEqual(st_mis, 400)
+                self.assertTrue((base_dir / fname).exists())
+
+                # Unknown maintenance task rejected
+                st_mt, _ = _http_json(
+                    "POST",
+                    f"{url}api/maintenance",
+                    {"task": "rm_rf_everything"},
+                )
+                self.assertEqual(st_mt, 400)
+
+                # Auto-shutdown on disconnect
+                st_dc, _ = _http_json("POST", f"{url}api/disconnect", {"clientId": "sec"})
+                self.assertEqual(st_dc, 200)
+                rc = proc.wait(timeout=6.0)
+                self.assertEqual(rc, 0)
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                if proc.stdout is not None:
+                    proc.stdout.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,91 @@
+{
+  "order": 99,
+  "id": "GENERIC",
+  "name": "汎用プロジェクト (他PJ用)",
+  "shortName": "汎用PJ",
+  "badgeColor": "#475569",
+  "folderSuffix": "",
+  "allowCustomProjectId": true,
+  "firstMessageMode": "generic",
+  "channels": [
+    { "id": "coconala", "label": "ココナラ", "mode": "pf", "alertType": "warn", "alertHtml": "<strong>ココナラ厳守ルール:</strong> 外部URL・メール誘導厳禁 / ZIP添付 100MB迄。", "fee": "22%", "rule": "外部URL厳禁" },
+    { "id": "lancers", "label": "ランサーズ", "mode": "pf", "alertType": "warn", "alertHtml": "<strong>ランサーズ厳守ルール:</strong> 仮払い完了まで着工厳禁。", "fee": "19.8%", "rule": "仮払い後着工" },
+    { "id": "booth", "label": "BOOTH", "mode": "direct", "alertType": "ok", "alertHtml": "<strong>BOOTH:</strong> メール経由で素材受領。", "fee": "5.6% + 45円", "rule": "メール1通完結" },
+    { "id": "own", "label": "自社サイト / 直販", "mode": "direct", "alertType": "ok", "alertHtml": "<strong>直販:</strong> 案件ルールに従って進行。", "fee": "0%", "rule": "個別対応" }
+  ],
+  "plans": [
+    {
+      "id": "standard",
+      "label": "標準プラン",
+      "prices": {
+        "coconala": { "price": "個別設定", "take": "-", "lead": "個別" },
+        "lancers": { "price": "個別設定", "take": "-", "lead": "個別" },
+        "booth": { "price": "個別設定", "take": "-", "lead": "個別" },
+        "own": { "price": "個別設定", "take": "-", "lead": "個別" }
+      }
+    }
+  ],
+  "extraFields": [
+    { "key": "customPrice", "label": "受注金額メモ (任意)", "type": "text", "placeholder": "例: 30,000円" },
+    { "key": "dueDate", "label": "納期予定 (任意)", "type": "text", "placeholder": "例: 2027-01-10" }
+  ],
+  "steps": [
+    {
+      "key": "1",
+      "short": "S1",
+      "title": "受注・要件確認",
+      "showChannelAlert": true,
+      "checks": [
+        { "id": "s1-1", "text": "依頼内容・納期・金額・禁止事項を確認した" }
+      ],
+      "actions": [
+        { "id": "open_workdir", "label": "管理フォルダを開く", "style": "default" }
+      ]
+    },
+    {
+      "key": "2",
+      "short": "S2",
+      "title": "素材・情報回収",
+      "checks": [
+        { "id": "s2-1", "text": "必要な資料・アカウント・素材を materials/ へ格納した" }
+      ],
+      "actions": [
+        { "id": "open_materials", "label": "materials フォルダを開く", "style": "default" }
+      ]
+    },
+    {
+      "key": "3",
+      "short": "S3",
+      "title": "制作・実装",
+      "checks": [
+        { "id": "s3-1", "text": "成果物を deliverables/ へ作成した" }
+      ],
+      "actions": [
+        { "id": "open_deliverables", "label": "deliverables フォルダを開く", "style": "default" }
+      ]
+    },
+    {
+      "key": "4",
+      "short": "S4",
+      "title": "確認・修正対応",
+      "checks": [
+        { "id": "s4-1", "text": "動作検証・依頼様確認・修正反映を完了した" }
+      ],
+      "actions": [
+        { "id": "generic_make_zip", "label": "納品ZIPを作成", "style": "primary" },
+        { "id": "open_delivery_zip", "label": "納品ZIPをフォルダで表示", "style": "default" }
+      ]
+    },
+    {
+      "key": "5",
+      "short": "S5",
+      "title": "納品・後片付け",
+      "checks": [
+        { "id": "s5-1", "text": "検収完了・顧客データ削除" }
+      ],
+      "actions": [
+        { "id": "cleanup", "label": "一時フォルダ & ZIPを削除 (後片付け)", "style": "danger" }
+      ]
+    }
+  ]
+}

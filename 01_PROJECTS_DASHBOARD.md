@@ -55,3 +55,4 @@
 - [収支・自律レベルトラッカー](02_operations/revenue-tracker.md)
 - [外部サービス・認証情報マップ (Bitwarden対応表)](02_operations/accounts-inventory.md)
 - [管理対象一覧 (公開URL・BOOTH・保守チェック)](02_operations/managed-assets.md)
+- [横断 受注・運用 RunBook Hub (PJ-007 / PJ-004 / PJ-005 / 汎用)](02_operations/order-hub/README.md)
