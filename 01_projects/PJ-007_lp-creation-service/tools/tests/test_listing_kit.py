@@ -66,7 +66,7 @@ class TestPJ007ListingKit(unittest.TestCase):
         # Extract backtick plan descriptions inside Section 4 table
         sec4 = re.search(r"## 4\. 3プラン設定(.*?)## 5\.", text, flags=re.S)
         self.assertIsNotNone(sec4)
-        descs = re.findall(r"\|\s*\*\*(?:ベーシック|スタンダード|プレミアム)\*\*\s*\|\s*`([^`]+)`", sec4.group(1))
+        descs = re.findall(r"\|\s*\*\*(?:ベーシック|スタンダード|プレミアム)\*\*\s*\|\s*(?:-\s*)?`([^`]+)`", sec4.group(1))
         self.assertEqual(len(descs), 3, f"Expected 3 plan descriptions, found {len(descs)}")
         for desc in descs:
             self.assertLessEqual(len(desc), 80, f"Lancers plan desc too long ({len(desc)}): {desc}")
@@ -110,6 +110,35 @@ class TestPJ007ListingKit(unittest.TestCase):
             "https://kito2718.booth.pm/items/9513779",
         ):
             self.assertIn(expected_uri, uris, f"Missing expected URI in PDF: {expected_uri}")
+
+    def test_no_internal_jargon_in_customer_facing_kit(self) -> None:
+        jargon_re = re.compile(r"\b(?:CV|FV|CTA)\b")
+        targets = [
+            KIT_DIR / "01_COCONALA_LISTING.md",
+            KIT_DIR / "02_LANCERS_PACKAGE.md",
+            KIT_DIR / "03_BOOTH_LISTING.md",
+            KIT_DIR / "booth_download" / "はじめに.html",
+            KIT_DIR / "generate_listing_thumbnails.py",
+        ]
+        for path in targets:
+            text = path.read_text(encoding="utf-8")
+            match = jargon_re.search(text)
+            self.assertIsNone(
+                match,
+                f"Internal jargon {match.group(0) if match else ''} found in {path.name}",
+            )
+
+    def test_rights_disclaimer_present(self) -> None:
+        targets = [
+            PROJECT_DIR / "CLIENT_HEARING_SHEET.md",
+            KIT_DIR / "01_COCONALA_LISTING.md",
+            KIT_DIR / "02_LANCERS_PACKAGE.md",
+            KIT_DIR / "03_BOOTH_LISTING.md",
+            KIT_DIR / "booth_download" / "はじめに.html",
+        ]
+        for path in targets:
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("著作権・肖像権", text, f"Missing rights disclaimer in {path.name}")
 
 
 if __name__ == "__main__":

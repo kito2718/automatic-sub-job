@@ -19,7 +19,10 @@ TOOLS_DIR = PJ_DIR / "tools"
 DEMO_QA_REPORT = PJ_DIR / "demo" / "bilingual-lp" / "qa_output" / "qa_report.json"
 
 sys.path.insert(0, str(DESIGN_DIR))
+sys.path.insert(0, str(TOOLS_DIR))
 import generate_palettes  # noqa: E402
+import init_case_workspace  # noqa: E402
+import verify_and_capture_lp  # noqa: E402
 
 
 class TestPJ007DesignSystem(unittest.TestCase):
@@ -131,6 +134,65 @@ class TestPJ007DemoQaReport(unittest.TestCase):
         report = json.loads(DEMO_QA_REPORT.read_text(encoding="utf-8"))
         self.assertTrue(report["summary"]["all_pass"], f"QA failures: {[c for c in report['checks'] if not c['ok']]}")
         self.assertEqual(len(report["screenshots"]), 3)
+
+
+class TestPJ007WorkspaceAndQaChecks(unittest.TestCase):
+    def test_init_workspace_pf_and_direct(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="pj007_ws_pf_") as td:
+            ws = Path(td)
+            init_case_workspace.init_workspace(ws, "pf", "テスト医院", "https://clinic.example.jp", "P001", False)
+            for rel in ("public", "public/assets", "src_photos", "qa_output", "site.json", "README_DELIVERY.md"):
+                self.assertTrue((ws / rel).exists(), f"Missing {rel}")
+            cfg = json.loads((ws / "site.json").read_text(encoding="utf-8"))
+            self.assertEqual(cfg["url_style"], "html")
+            self.assertEqual(cfg["site_name"], "テスト医院")
+            pf_readme = ws / "README_DELIVERY.md"
+            self.assertEqual(verify_and_capture_lp.check_readme_delivery(pf_readme, "pf"), [])
+            pf_text = pf_readme.read_text(encoding="utf-8")
+            for forbidden in ("zenn.dev", "booth.pm", "higash2026@gmail.com"):
+                self.assertNotIn(forbidden, pf_text)
+
+        with tempfile.TemporaryDirectory(prefix="pj007_ws_dir_") as td:
+            ws = Path(td)
+            init_case_workspace.init_workspace(ws, "direct", "直販テスト", "https://direct.example.jp", "P071", True)
+            dir_text = (ws / "README_DELIVERY.md").read_text(encoding="utf-8")
+            self.assertIn("https://zenn.dev/rg687076/articles/8f5eae87955745", dir_text)
+            self.assertIn("https://kito2718.booth.pm/items/9513779", dir_text)
+            self.assertTrue(json.loads((ws / "site.json").read_text(encoding="utf-8"))["bilingual"]["enabled"])
+
+    def test_static_page_limit(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="pj007_pages_") as td:
+            pub = Path(td)
+            (pub / "index.html").write_text("<html></html>", encoding="utf-8")
+            (pub / "404.html").write_text("<html></html>", encoding="utf-8")
+            (pub / "privacy.html").write_text("<html></html>", encoding="utf-8")
+            (pub / "tokushoho.html").write_text("<html></html>", encoding="utf-8")
+            ok, extras = verify_and_capture_lp.check_static_page_limit(pub, max_pages=2)
+            self.assertTrue(ok)
+            self.assertEqual(extras, ["privacy.html", "tokushoho.html"])
+
+            (pub / "company.html").write_text("<html></html>", encoding="utf-8")
+            ok2, extras2 = verify_and_capture_lp.check_static_page_limit(pub, max_pages=2)
+            self.assertFalse(ok2)
+            self.assertEqual(len(extras2), 3)
+
+    def test_utf8_no_bom(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="pj007_bom_") as td:
+            pub = Path(td)
+            (pub / "clean.html").write_text("ok", encoding="utf-8")
+            self.assertEqual(verify_and_capture_lp.check_utf8_no_bom(pub), [])
+            (pub / "bom.html").write_bytes(b"\xef\xbb\xbf<html></html>")
+            issues = verify_and_capture_lp.check_utf8_no_bom(pub)
+            self.assertEqual(len(issues), 1)
+            self.assertIn("bom.html", issues[0])
+
+    def test_readme_delivery_pf_guard(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="pj007_readme_") as td:
+            readme = Path(td) / "README_DELIVERY.md"
+            readme.write_text("参考: https://zenn.dev/rg687076/articles/8f5eae87955745", encoding="utf-8")
+            issues = verify_and_capture_lp.check_readme_delivery(readme, "pf")
+            self.assertTrue(any("zenn.dev" in i for i in issues))
+            self.assertEqual(verify_and_capture_lp.check_readme_delivery(readme, "direct"), [])
 
 
 if __name__ == "__main__":
