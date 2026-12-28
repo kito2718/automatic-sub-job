@@ -192,6 +192,67 @@
       color: var(--ok-text);
       break-inside: avoid;
     }
+    .warn-form-box {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 13px 15px;
+      border: 2px solid #dc2626;
+      border-left: 6px solid #dc2626;
+      border-radius: 10px;
+      background: #fef2f2;
+      color: #450a0a;
+      break-inside: avoid;
+    }
+    .warn-form-title {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #991b1b;
+      line-height: 1.38;
+    }
+    .warn-form-text p {
+      margin: 0 0 6px;
+      font-size: 12.1px;
+      line-height: 1.55;
+    }
+    .warn-form-text ul {
+      margin: 0 0 0 18px;
+      padding: 0;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .warn-form-text li {
+      margin-bottom: 3px;
+    }
+    .warn-form-text a {
+      color: #991b1b;
+    }
+    .warn-shot {
+      margin: 0;
+      background: #fff;
+      border: 1px solid #f5b5b5;
+      border-radius: 7px;
+      padding: 6px;
+      text-align: center;
+    }
+    .warn-shot img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 4px;
+      margin: 0 auto;
+    }
+    .warn-shot figcaption {
+      margin-top: 4px;
+      font-size: 10.6px;
+      font-weight: 700;
+      color: #991b1b;
+      line-height: 1.35;
+    }
     .mail-meta {
       margin: 0 0 8px;
       font-size: 12.8px;
@@ -279,16 +340,21 @@
       .thanks-main { font-size: 22px; }
       header { padding-bottom: 6px; margin-bottom: 9px; }
       header h1 { font-size: 16px; }
-      .summary { padding: 8px 12px; margin-bottom: 9px; }
-      section { padding: 9px 12px; margin-bottom: 9px; }
-      h2 { font-size: 13.8px; margin-bottom: 5px; }
+      .summary { padding: 7px 12px; margin-bottom: 8px; }
+      section { padding: 8px 11px; margin-bottom: 7px; }
+      h2 { font-size: 13.6px; margin-bottom: 4px; }
       .card { padding: 7px 10px; }
-      .mail-template { font-size: 10.2px; line-height: 1.48; padding: 8px 10px; }
-      .zip-tree { font-size: 10.2px; line-height: 1.42; padding: 6px 10px; margin-top: 6px; }
-      .flow-step { padding: 6px 8px; font-size: 10.6px; }
-      .notes-list { font-size: 10.8px; }
-      .notes-list li { margin-bottom: 2px; }
-      footer { padding-top: 6px; margin-top: 6px; font-size: 10px; }
+      .mail-template { font-size: 10px; line-height: 1.38; padding: 6px 10px; }
+      .zip-tree { font-size: 10px; line-height: 1.38; padding: 6px 10px; margin-top: 5px; }
+      .flow-step { padding: 6px 8px; font-size: 10.4px; }
+      .notes-list { font-size: 10.5px; line-height: 1.42; }
+      .notes-list li { margin-bottom: 1px; }
+      .warn-form-box { padding: 9px 11px; gap: 10px; margin-bottom: 8px; }
+      .warn-form-title { font-size: 12.6px; margin-bottom: 4px; }
+      .warn-form-text p, .warn-form-text ul { font-size: 10.3px; line-height: 1.45; }
+      .warn-shot img { max-height: 165px; }
+      .warn-shot figcaption { font-size: 9.5px; }
+      footer { padding-top: 4px; margin-top: 4px; font-size: 9.8px; }
     }
   </style>
 </head>
@@ -321,7 +387,7 @@
           <h3>必須項目 (1〜4)</h3>
           <ol>
             <li><strong>サイト名 / 屋号・キャッチコピー</strong></li>
-            <li><strong>お問い合わせ・導線要望</strong><span class="sub-note">公式LINE / 予約 / 決済 / mailto: / tel: / 静的フォームHTML見た目のみ</span></li>
+            <li><strong>お問い合わせ・導線要望</strong><span class="sub-note">公式LINE / 予約 / 決済 / mailto: / tel: / 問い合わせフォーム枠 (設置のみ・実装はお客様にて実施)</span></li>
             <li><strong>定型ページについて(最大2ページ)</strong><span class="sub-note">特商法表記 / プライバシーポリシー / 会社概要 / 不要 (+掲載情報) などから2点</span></li>
             <li><strong>デザインスタイル・配色</strong><span class="sub-note">12スタイル (T01〜T12) / 100配色 (P001〜P100)<br/>下記ページからお選びください。<br/>URL: <a href="https://higash-lp-palette.pages.dev" target="_blank" rel="noopener noreferrer">https://higash-lp-palette.pages.dev</a></span></li>
           </ol>
@@ -345,6 +411,21 @@
       </div>
     </section>
 
+    <div class="warn-form-box" role="alert">
+      <div class="warn-form-text">
+        <p class="warn-form-title">⚠ 重要: お問い合わせフォーム(赤枠部分) はそのままでは動作しません</p>
+        <p>本商品は、右図の赤枠の<strong>問い合わせフォームを配置してしますが、そのままでは送信ボタンを押してもメールは届きません</strong> (サーバー側の送信設定をしてないため)。</p>
+        <ul>
+          <li><strong>すぐにお問い合わせを受け付けたい場合:</strong> 公式LINE / 予約ツール / Googleフォーム等の外部フォーム / <code>mailto:</code> / <code>tel:</code> をご指定ください (リンクボタンとしてそのまま動作します)。</li>
+          <li><strong>ページ内フォームで受信・スパム対策まで動かしたい場合:</strong> 納品後にサーバー側設定をご自身で行うか、<a href="https://kito2718.booth.pm/items/9513779" target="_blank" rel="noopener noreferrer">構築代行プラン (BOOTH PJ-004)</a> をご利用ください。別途相談も承っております。</li>
+        </ul>
+      </div>
+      <figure class="warn-shot">
+        <img src="./images/static_form_notice.jpg" alt="赤枠で囲ったお問い合わせフォームの表示イメージ">
+        <figcaption>赤枠のフォーム枠は「見た目のみ」(送信処理は未実装)</figcaption>
+      </figure>
+    </div>
+
     <section class="sec-mail">
       <h2>Step 2. 窓口メールへの返信用テンプレート</h2>
       <p class="mail-meta">
@@ -363,7 +444,7 @@
    [ ] 決済ページリンク URL:
    [ ] mailto: (メールアドレス:                )
    [ ] tel: (電話番号:                         )
-   [ ] 静的フォームHTML見た目のみ (※送信バックエンド設定は含みません)
+   [ ] 問い合わせフォーム枠 (設置のみ・実装はお客様にて実施)
 3. 定型ページについて(最大2つ): [ ] 特商法表記 / [ ] プライバシーポリシー / [ ] 会社概要 / [ ] 不要
    ※掲載する運営者名・住所・連絡先等の情報:
 4. デザインスタイル (T01〜T12)・配色 (P001〜P100):
