@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
-  <title>[higash ai] 横断 受注・運用 RunBook Hub</title>
+  <title>[higash ai] 全体 受注・運用 手順書</title>
   <style>
     :root {
       --bg: #f3f5f8;
@@ -615,7 +615,7 @@
   <div class="container">
     <header class="app-header">
       <div>
-        <h1 class="app-title">[higash ai]総 受注・運用 手順書</h1>
+        <h1 class="app-title">[higash ai]全体 受注・運用 手順書</h1>
         <p class="app-sub">いろんなPJ(PJ-007 / PJ-004 / PJ-005) の受注管理・運用手順を一元管理</p>
       </div>
       <div class="header-actions">
@@ -759,9 +759,9 @@ npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=m
         <h4 style="margin:8px 0 4px;font-size:13px;">1. 前提ツールをインストール</h4>
         <ul style="margin:0 0 8px 18px;padding:0;font-size:12.5px;">
           <li><a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git for Windows</a></li>
-          <li><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">Python 3</a> *(インストール時に「Add python.exe to PATH」へチェック)*</li>
-          <li><a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js (LTS)</a> *(Cloudflareの <code>wrangler</code> 公開やテストで使用)*</li>
-          <li><a href="https://www.google.com/drive/download/" target="_blank" rel="noopener">パソコン版 Google ドライブ</a> *(進行中案件・完了履歴を別PCと同期する場合)*</li>
+          <li><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">Python 3</a> (インストール時に「Add python.exe to PATH」へチェック)</li>
+          <li><a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js (LTS)</a> (Cloudflareの <code>wrangler</code> 公開やテストで使用)</li>
+          <li><a href="https://www.google.com/drive/download/" target="_blank" rel="noopener">パソコン版 Google ドライブ</a> (進行中案件・完了履歴を別PCと同期する場合)</li>
         </ul>
 
         <h4 style="margin:10px 0 4px;font-size:13px;">2. GitHub からハブ・手順書・ツール一式を復元</h4>
@@ -773,7 +773,7 @@ npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=m
           <pre class="cmd-pre" id="restore-cmd-clone">git clone https://github.com/kito2718/automatic-sub-job.git</pre>
         </div>
 
-        <h4 style="margin:10px 0 4px;font-size:13px;">3. Python 追加パッケージを導入 (PJ-007 の OGP生成・自動スクショを使う場合)</h4>
+        <h4 style="margin:10px 0 4px;font-size:13px;">3. Python 追加パッケージを導入</h4>
         <div class="cmd-block">
           <div class="cmd-head">
             <span>PowerShell (※基本一覧・PJ-004・汎用PJだけなら不要)</span>
