@@ -296,10 +296,22 @@
       background: #edf0f4;
     }
     .step-card.is-done .step-title { color: #5b697a; }
-    .step-card.is-done > :not(.step-card-head) {
-      opacity: 0.48;
+    .step-card.is-done .step-card-body {
+      opacity: 0.5;
       filter: grayscale(75%);
       transition: opacity 0.18s ease, filter 0.18s ease;
+    }
+    .step-card.is-collapsed .step-card-body { display: none; }
+    .step-card.is-collapsed .step-card-head {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .step-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .check-item-wrap {
       display: flex;
@@ -383,7 +395,7 @@
       min-width: 0;
     }
     .checklist label > span { min-width: 0; overflow-wrap: anywhere; }
-    .checklist input { margin-top: 4px; width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
+    .checklist input[type="checkbox"] { margin-top: 4px; width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
 
     .callout {
       border-radius: 7px;
@@ -1074,7 +1086,9 @@ python -m playwright install chromium</pre>
 
       function resolveTemplateText(raw, wf, order) {
         const ch = getChannelObj(wf, order.channel);
-        return String(raw || "").replace(/\{channel\}/g, ch.label);
+        return String(raw || "")
+          .replace(/\{channel\}/g, ch.label)
+          .replace(/\{contactPlace\}/g, ch.contactPlace || ch.label);
       }
 
       function buildFirstMessage(wf, order) {
@@ -1083,26 +1097,52 @@ python -m playwright install chromium</pre>
         const isPf = ch.mode === "pf";
         const isBooth = ch.id === "booth";
         if (wf.firstMessageMode === "pj007") {
+          if (isBooth) {
+            return `【はじめに.pdfの内容と同じ】
+※BOOTH購入時に自動ダウンロードされる「はじめに.pdf」で同じ内容を案内済みのため、通常は再送不要です (未返信時やご質問時の参照用)。
+
+宛先: higash2026@gmail.com
+件名: 【BOOTH注文】LPサイト制作プラン (注文番号: ここに記入)
+
+【ご注文情報】
+・BOOTH 注文番号 (またはご購入者名):
+・ご購入プラン: [ ] LP制作のみ (58,000円) / [ ] 日英2言語 (78,000円 ※英語原稿支給)
+
+【必須項目 (1〜4)】
+1. サイト名 / 屋号・キャッチコピー:
+2. お問い合わせ・導線要望 (複数可):
+   [ ] 公式LINE URL:
+   [ ] 予約ツール / 外部フォーム URL:
+   [ ] 決済ページリンク URL:
+   [ ] mailto: (メールアドレス:                )
+   [ ] tel: (電話番号:                         )
+   [ ] 問い合わせフォーム枠 (設置のみ・実装はお客様にて実施)
+3. 定型ページについて(最大2つ): [ ] 特商法表記 / [ ] プライバシーポリシー / [ ] 会社概要 / [ ] 不要
+   ※掲載する運営者名・住所・連絡先等の情報:
+4. デザインスタイル (T01〜T12)・配色 (P001〜P100):
+   上記、配色確認用ページからお選びください。
+   (${PREVIEWER_URL})
+
+【任意項目 (5〜8 / ご要望時のみ)】
+5. 掲載原稿・写真 / ロゴ素材一式: [ ] 本メールにZIP添付 / [ ] クラウドURL記載
+6. 公開予定URL (SEOタグ・sitemap.xml 設定用):
+7. 埋め込み・リンク要望 (Googleマップ / YouTube・Vimeo / SNS URL):
+8. 追加UI要望 (追加料金なし): [ ] スマホ画面下の常時表示ボタン (予約・相談) / [ ] FAQ開閉 / [ ] カスタム404ページ`;
+          }
           const head = ch.id === "lancers"
             ? "ご注文・仮払いありがとうございます! 担当の higash ai です。"
             : "このたびはご購入ありがとうございます! 担当の higash ai です。";
-          const orderInfoBlock = isBooth
-            ? `\n【ご注文情報】
-・BOOTH 注文番号 (またはご購入者名): 
-・ご購入プラン: [${plan.bilingual ? " " : "x"}] LP制作のみ (58,000円) / [${plan.bilingual ? "x" : " "}] 日英2言語 (78,000円 ※英語原稿支給)\n`
-            : "";
           const biNote = plan.bilingual
             ? "\n※英語ページ作成のため、英語原稿もあわせてお送りください。"
             : "\n※日英2言語プランをご選択の場合は、英語原稿もあわせてお送りください。";
-          const attachLine = isBooth
-            ? "5. 掲載原稿・写真 / ロゴ素材一式: [ ] 本メールにZIP添付 / [ ] クラウドURL記載"
-            : `5. 掲載原稿・写真 / ロゴ素材一式: [ ] 本${ch.id === "coconala" ? "トークルーム" : ch.id === "lancers" ? "メッセージ" : "窓口"}にZIP添付`;
+          const attachLine = `5. 掲載原稿・写真 / ロゴ素材一式: [ ] 本${ch.id === "coconala" ? "トークルーム" : ch.id === "lancers" ? "メッセージ" : "窓口"}にZIP添付`;
           const colorLine = isPf
-            ? "7. 希望デザインスタイル・配色:\n・添付の「配色見本.zip」内 index.html から近い番号 (例: T10 和モダン系 / P071):"
+            ? "7. 希望デザインスタイル・配色:\n・添付の「配色見本HTML.zip」内 index.html から近い番号 (例: T10 和モダン系 / P071):"
             : `7. 希望デザインスタイル・配色:\n・以下のサイトで12スタイル×100配色をお試しいただき、希望番号をお知らせください:\n  配色確認用サイト: ${PREVIEWER_URL}`;
           return `${head}
 制作を進めるにあたり、以下の項目をご返信ください。
-(未定の項目は「お任せ」と記入頂いて大丈夫です)${orderInfoBlock}
+(未定の項目は「お任せ」と記入頂いて大丈夫です)
+
 【必須項目 (1〜4)】
 1. サイト名 / 屋号: ${order.siteName || ""}
 2. 掲載する原稿テキスト・写真 / ロゴ素材一式${biNote}
@@ -1155,9 +1195,36 @@ ${colorLine}
         return `このたびはご依頼ありがとうございます! 担当の higash ai です。\n案件「${order.siteName || order.caseSlug}」を進めるにあたり、必要な資料・ご要望をお送りください。`;
       }
 
-      function buildPreviewMessage(wf, order) {
+      function buildStartCountMessage(wf, order) {
         const ch = getChannelObj(wf, order.channel);
-        const siteLabel = order.siteName ? `「${order.siteName}」の` : "";
+        const pl = getPlanObj(wf, order.plan);
+        const pInfo = (pl.prices && pl.prices[ch.id]) || { lead: "7〜10営業日" };
+        const isPf = ch.mode === "pf";
+        const siteHonorific = order.siteName ? `「${order.siteName}」様` : "お客様";
+        const subjectSite = order.siteName ? `「${order.siteName}」様 ` : "";
+        const paletteCheck = isPf
+          ? `制作着手前の念のための最終確認として、先にお送りした「配色見本HTML.zip」のスタイル・配色番号に変更のご希望がないかご確認ください。変更がある場合は制作初期までにお知らせください。`
+          : `制作着手前の念のための最終確認として、以下のサイトでスタイル・配色をご確認いただき、変更のご希望があればお早めにお知らせください。\n配色確認用サイト: ${PREVIEWER_URL}`;
+        return `件名: 【着手・納期のご案内】${subjectSite}LPサイト制作 (${order.caseSlug})
+
+${siteHonorific}
+
+お世話になっております、higash ai です。
+必要な情報・原稿・画像素材の受領を確認いたしました。
+本メール (メッセージ) をもって制作に着手し、納期カウントを開始いたします。
+
+【スケジュール目安】
+・納期カウント開始日: <本日の日付を記入>
+・初稿確認のご提出予定: ${pInfo.lead}以内 (<完了予定日を記入>)
+
+【制作着手前の配色最終確認】
+${paletteCheck}
+
+引き続きよろしくお願いいたします。`;
+      }
+
+      function buildPreviewMessage(wf, order) {
+        const siteLabel = order.siteName ? `「${order.siteName}」様の` : "";
         return `お世話になっております、higash ai です。
 ${siteLabel}LPの初稿が仕上がりましたので、確認用資料をお送りします。
 
@@ -1178,7 +1245,7 @@ ${siteLabel}LPの初稿が仕上がりましたので、確認用資料をお送
       function buildDeliveryMessage(wf, order) {
         const ch = getChannelObj(wf, order.channel);
         const isPf = ch.mode === "pf";
-        const siteLabel = order.siteName ? `「${order.siteName}」の` : "";
+        const siteLabel = order.siteName ? `「${order.siteName}」様の` : "";
         const publishNote = isPf
           ? "※サーバー設置・SSL化・問い合わせフォーム開通までまとめてご希望の場合は、同一サイト内の別メニューにて承っております。お気軽にご相談ください。"
           : `※公開方法は同梱の README_DELIVERY.md をご覧ください。\n・ご自身で0円公開する手順: https://zenn.dev/rg687076/articles/8f5eae87955745\n・公開・問い合わせフォーム開通まで丸投げ: https://kito2718.booth.pm/items/9513779`;
@@ -1445,7 +1512,7 @@ ${publishNote}
       function buildStepCard(wf, step) {
         const isDone = Boolean(activeOrder.steps && activeOrder.steps[step.key]);
         const card = document.createElement("div");
-        card.className = "step-card" + (isDone ? " is-done" : "");
+        card.className = "step-card" + (isDone ? " is-done is-collapsed" : "");
         card.id = `active-step-${step.key}`;
 
         const head = document.createElement("div");
@@ -1453,6 +1520,19 @@ ${publishNote}
         const title = document.createElement("h3");
         title.className = "step-title";
         title.innerHTML = `<span class="step-badge">${esc(step.short)}</span>${esc(step.title)}`;
+
+        const headRight = document.createElement("div");
+        headRight.className = "step-head-right";
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "btn btn-sm";
+        toggleBtn.dataset.stepToggle = step.key;
+        toggleBtn.textContent = isDone ? "開く" : "折りたたむ";
+        toggleBtn.addEventListener("click", () => {
+          const collapsed = card.classList.toggle("is-collapsed");
+          toggleBtn.textContent = collapsed ? "開く" : "折りたたむ";
+        });
+
         const lblCheck = document.createElement("label");
         lblCheck.className = "step-check";
         const cb = document.createElement("input");
@@ -1463,6 +1543,8 @@ ${publishNote}
           activeOrder.steps = activeOrder.steps || {};
           activeOrder.steps[step.key] = cb.checked;
           card.classList.toggle("is-done", cb.checked);
+          card.classList.toggle("is-collapsed", cb.checked);
+          toggleBtn.textContent = cb.checked ? "開く" : "折りたたむ";
           updateActiveProgressBadge();
           // Sync top Order List immediately!
           const rowItem = orders.find((o) => o.folderName === activeOrder.folderName);
@@ -1472,29 +1554,36 @@ ${publishNote}
         });
         lblCheck.appendChild(cb);
         lblCheck.appendChild(document.createTextNode("完了"));
+        headRight.appendChild(toggleBtn);
+        headRight.appendChild(lblCheck);
         head.appendChild(title);
-        head.appendChild(lblCheck);
+        head.appendChild(headRight);
         card.appendChild(head);
+
+        const body = document.createElement("div");
+        body.className = "step-card-body";
+        card.appendChild(body);
 
         if (step.showChannelAlert) {
           const ch = getChannelObj(wf, activeOrder.channel);
           const al = document.createElement("div");
           al.className = "callout " + (ch.alertType === "ok" ? "callout-ok" : "callout-warn");
           al.innerHTML = ch.alertHtml || "";
-          card.appendChild(al);
+          body.appendChild(al);
         }
         if (step.calloutHtml) {
           const co = document.createElement("div");
           co.className = "callout " + (step.calloutType === "ok" ? "callout-ok" : step.calloutType === "warn" ? "callout-warn" : "callout-info");
           co.innerHTML = step.calloutHtml;
-          card.appendChild(co);
+          body.appendChild(co);
         }
-        if (step.description) {
+        const descRaw = (step.descriptionByChannel && step.descriptionByChannel[activeOrder.channel]) || step.description;
+        if (descRaw) {
           const p = document.createElement("p");
           p.style.margin = "4px 0 6px";
           p.style.fontSize = "12.8px";
-          p.textContent = resolveTemplateText(step.description, wf, activeOrder);
-          card.appendChild(p);
+          p.textContent = resolveTemplateText(descRaw, wf, activeOrder);
+          body.appendChild(p);
         }
 
         if (Array.isArray(step.checks) && step.checks.length) {
@@ -1536,16 +1625,31 @@ ${publishNote}
             }
             ul.appendChild(li);
           }
-          card.appendChild(ul);
+          body.appendChild(ul);
         }
 
         if (step.showFirstMessage) {
           const msg = buildFirstMessage(wf, activeOrder);
+          const chObj = getChannelObj(wf, activeOrder.channel);
+          const msgTitle = (wf.firstMessageMode === "pj007" && chObj.id === "booth")
+            ? "はじめに.pdfで送信済 初回メッセージ (BOOTH)"
+            : `初回案内メッセージ (${chObj.label})`;
           const box = document.createElement("div");
           box.className = "msg-box";
-          box.innerHTML = `<div class="msg-head"><span>初回案内メッセージ (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
+          box.dataset.msgKind = "first";
+          box.innerHTML = `<div class="msg-head"><span>${esc(msgTitle)}</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
           box.querySelector("button").addEventListener("click", () => copyText(msg));
-          card.appendChild(box);
+          body.appendChild(box);
+        }
+
+        if (step.showStartCountMessage) {
+          const msg = buildStartCountMessage(wf, activeOrder);
+          const box = document.createElement("div");
+          box.className = "msg-box";
+          box.dataset.msgKind = "start-count";
+          box.innerHTML = `<div class="msg-head"><span>納期カウント開始日の返信テンプレート (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
+          box.querySelector("button").addEventListener("click", () => copyText(msg));
+          body.appendChild(box);
         }
 
         if (step.showPreviewMessage) {
@@ -1555,7 +1659,7 @@ ${publishNote}
           box.dataset.msgKind = "preview";
           box.innerHTML = `<div class="msg-head"><span>仮プレビュー確認用メッセージ (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
           box.querySelector("button").addEventListener("click", () => copyText(msg));
-          card.appendChild(box);
+          body.appendChild(box);
         }
 
         if (step.showDeliveryMessage) {
@@ -1565,15 +1669,22 @@ ${publishNote}
           box.dataset.msgKind = "delivery";
           box.innerHTML = `<div class="msg-head"><span>納品メッセージ (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
           box.querySelector("button").addEventListener("click", () => copyText(msg));
-          card.appendChild(box);
+          body.appendChild(box);
         }
 
         if (step.showSiteJsonEditor) {
-          card.appendChild(buildSiteJsonEditorPanel(step.key));
+          body.appendChild(buildSiteJsonEditorPanel(step.key));
         }
 
         if (step.showPj004DeployPanel) {
-          card.appendChild(buildPj004DeployPanel());
+          body.appendChild(buildPj004DeployPanel());
+        }
+
+        if (step.qaFailureGuideHtml) {
+          const guide = document.createElement("div");
+          guide.className = "callout callout-info";
+          guide.innerHTML = step.qaFailureGuideHtml;
+          body.appendChild(guide);
         }
 
         const logEl = document.createElement("div");
@@ -1600,18 +1711,18 @@ ${publishNote}
             btn.addEventListener("click", () => handleStepAction(btn, wf, act.id, logEl, qaEl, galEl));
             bar.appendChild(btn);
           }
-          card.appendChild(bar);
+          body.appendChild(bar);
         }
 
-        card.appendChild(logEl);
+        body.appendChild(logEl);
         if (step.showPreviewGallery || step.showFinalQa || wf.id === "PJ-004") {
-          card.appendChild(qaEl);
+          body.appendChild(qaEl);
           if (activeDisk && activeDisk.qaReport && (step.showPreviewGallery || step.showFinalQa)) {
             renderQaReport(qaEl, activeDisk.qaReport);
           }
         }
         if (step.showPreviewGallery || step.showFinalQa) {
-          card.appendChild(galEl);
+          body.appendChild(galEl);
           if (activeDisk && Array.isArray(activeDisk.screenshots) && activeDisk.screenshots.length) {
             renderGallery(galEl, activeDisk.screenshots, activeOrder.folderName);
           }
@@ -1705,8 +1816,19 @@ ${publishNote}
         const ok = Boolean(report.summary.all_pass);
         const head = ok ? `PASS: ${report.summary.passed} / ${report.summary.total} 項目すべて合格` : `FAIL: ${report.summary.failed} 件不合格 (${report.summary.passed} / ${report.summary.total})`;
         const list = report.checks.map((c) => `<li class="qa-item"><span class="qa-tag ${c.ok ? "qa-tag-pass" : "qa-tag-fail"}">${c.ok ? "PASS" : "FAIL"}</span><span><strong>${esc(c.name)}</strong>${c.detail ? " — " + esc(c.detail) : ""}</span></li>`).join("");
+        const failCopyBtn = ok ? "" : `<button type="button" class="btn btn-sm" data-copy-fails="1">FAIL項目をコピー (AI修正依頼用)</button>`;
         container.className = "qa-box";
-        container.innerHTML = `<div class="qa-head ${ok ? "is-pass" : "is-fail"}">${esc(head)}</div><ul class="qa-list">${list}</ul>`;
+        container.innerHTML = `<div class="qa-head ${ok ? "is-pass" : "is-fail"}" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;"><span>${esc(head)}</span>${failCopyBtn}</div><ul class="qa-list">${list}</ul>`;
+        const btn = container.querySelector("[data-copy-fails]");
+        if (btn) {
+          btn.addEventListener("click", () => {
+            const folder = activeOrder ? `${baseDirVal()}\\${activeOrder.folderName}` : "";
+            const failLines = report.checks
+              .filter((c) => !c.ok)
+              .map((c) => `- [FAIL] ${c.name}${c.detail ? " — " + c.detail : ""}`);
+            copyText(`納品前チェックで以下の FAIL が出ました。修正してください。\n対象フォルダ: ${folder}\n\n${failLines.join("\n")}\n\n上記の FAIL 項目を修正してください。`);
+          });
+        }
       }
 
       function renderGallery(container, shots, folderName) {

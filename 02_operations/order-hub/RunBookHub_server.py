@@ -796,6 +796,11 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                     created_items = init_generic_workspace(order_dir, project_id, case_slug, site_name)
 
                 now = utc_now_iso()
+                auto_map = wf.get("autoCompleteStepsByChannel") if isinstance(wf.get("autoCompleteStepsByChannel"), dict) else {}
+                auto_keys = auto_map.get(channel) if isinstance(auto_map.get(channel), list) else []
+                init_steps = {str(k): True for k in auto_keys}
+                step_keys = [str(s["key"]) for s in wf.get("steps", [])]
+                init_done = sum(1 for k in step_keys if bool(init_steps.get(k)))
                 rec = {
                     "folderName": folder_name,
                     "workflowId": wf_id,
@@ -805,11 +810,11 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                     "plan": plan,
                     "siteName": site_name,
                     "vars": extra_vars,
-                    "steps": {},
+                    "steps": init_steps,
                     "checks": {},
                     "notes": str(body.get("notes") or ""),
-                    "totalSteps": len(wf.get("steps", [])),
-                    "doneCount": 0,
+                    "totalSteps": len(step_keys),
+                    "doneCount": init_done,
                     "createdAt": now,
                     "updatedAt": now,
                 }

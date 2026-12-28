@@ -175,44 +175,70 @@ class TestRunBookHub(unittest.TestCase):
                     for forbidden in ("pages.dev", "zenn.dev", "booth.pm", "higash2026@gmail.com"):
                         self.assertNotIn(forbidden, s1_text)
 
-                    # Verify Step 4 preview template & Step 5 delivery template exist and are PF-compliant
+                    # Verify Step 4 dynamic contactPlace + honorific + PF-compliant templates
+                    self.assertIn("ココナラのトークルームで送付します", page.inner_text("#active-step-4"))
                     s4_msg = page.inner_text('#active-step-4 [data-msg-kind="preview"] pre')
                     s5_msg = page.inner_text('#active-step-5 [data-msg-kind="delivery"] pre')
+                    self.assertIn("「田中整体院」様のLPの初稿が仕上がりましたので、", s4_msg)
                     self.assertIn("標準2回まで無料", s4_msg)
                     self.assertIn("完成データ一式 (ZIP)", s5_msg)
+                    self.assertIn("「田中整体院」様の完成データ一式", s5_msg)
                     for forbidden in ("pages.dev", "zenn.dev", "booth.pm", "higash2026@gmail.com"):
                         self.assertNotIn(forbidden, s4_msg)
                         self.assertNotIn(forbidden, s5_msg)
 
-                    # Verify Step 2 client answer inputs save & persist across reload
+                    # Verify Step 2 client answer inputs have full width (not 15px checkbox!) & persist across reload
+                    cr_width = page.locator('[data-check-input="contactRoute"]').evaluate("el => el.getBoundingClientRect().width")
+                    self.assertGreater(cr_width, 200, f"Expected full-width text input, got {cr_width}px")
                     page.fill('[data-check-input="contactRoute"]', "公式LINE https://lin.ee/example")
                     page.fill('[data-check-input="staticPagesInfo"]', "特商法表記・プライバシー")
                     page.wait_for_timeout(550)
 
-                    # Toggle S1 checkbox -> top Order List checkpoint turns done & persists across reload
+                    # Verify Step 2 start-count template exists and is PF-compliant on Coconala
+                    s2_start_cc = page.inner_text('#active-step-2 [data-msg-kind="start-count"] pre')
+                    self.assertIn("件名:", s2_start_cc)
+                    self.assertNotIn("pages.dev", s2_start_cc)
+
+                    # Toggle S1 checkbox -> collapses & grays out, top Order List turns done & persists across reload
                     page.click('#active-step-1 input[data-step="1"]')
                     page.wait_for_function(
                         f"() => document.querySelector('tr[data-folder=\"{folder_007}\"] .cp-pill.is-done') !== null"
                     )
                     self.assertTrue(page.locator("#active-step-1").evaluate("el => el.classList.contains('is-done')"))
+                    self.assertTrue(page.locator("#active-step-1").evaluate("el => el.classList.contains('is-collapsed')"))
                     page.reload(wait_until="load")
                     page.wait_for_selector(f'tr[data-folder="{folder_007}"] .cp-pill.is-done')
                     page.click(f'button[data-row-open="{folder_007}"]')
                     page.wait_for_function(f"() => document.getElementById('active-folder-heading').textContent === '{folder_007}'")
+                    self.assertTrue(page.locator("#active-step-1").evaluate("el => el.classList.contains('is-collapsed')"))
                     self.assertEqual(page.input_value('[data-check-input="contactRoute"]'), "公式LINE https://lin.ee/example")
                     self.assertEqual(page.input_value('[data-check-input="staticPagesInfo"]'), "特商法表記・プライバシー")
 
-                    # Briefly switch channel to BOOTH -> verify dynamic Step 1 + BOOTH checkbox template, then switch back
+                    # Briefly switch channel to BOOTH -> expand S1 -> verify exact はじめに.pdf box & start-count previewer URL
                     page.locator("#active-meta-card select").first.select_option("booth")
+                    page.click('#active-step-1 button[data-step-toggle="1"]')
+                    self.assertFalse(page.locator("#active-step-1").evaluate("el => el.classList.contains('is-collapsed')"))
                     s1_booth = page.inner_text("#active-step-1")
-                    self.assertIn("BOOTHの規約を守って", s1_booth)
-                    self.assertIn("BOOTHの注文通知", s1_booth)
+                    self.assertIn("現在は、新規登録が完了しフォルダが作成され、初回案内済みの状態です。", s1_booth)
+                    self.assertIn("はじめに.pdfの内容と同じ", s1_booth)
                     self.assertIn("【ご注文情報】", s1_booth)
                     self.assertIn("BOOTH 注文番号", s1_booth)
-                    self.assertIn("問い合わせフォームを設置するか(設置のみ・実装はお客様にて実施)", s1_booth)
-                    self.assertIn("よくある質問 (FAQ) 開閉表示", s1_booth)
-                    self.assertIn("ご返事を頂いて情報がそろってから、納期カウント開始となります。", s1_booth)
+                    s2_start_bt = page.inner_text('#active-step-2 [data-msg-kind="start-count"] pre')
+                    self.assertIn("件名:", s2_start_bt)
+                    self.assertIn("https://higash-lp-palette.pages.dev", s2_start_bt)
                     self.assertIn("zenn.dev/rg687076/articles/8f5eae87955745", page.inner_text('#active-step-5 [data-msg-kind="delivery"] pre'))
+
+                    # Verify new BOOTH PJ-007 order auto-completes S1 on creation
+                    st_bt, body_bt = _http_json(
+                        "POST",
+                        f"{url}api/orders/create",
+                        {"baseDir": str(base_dir), "workflowId": "PJ-007", "caseSlug": "booth-auto-s1", "channel": "booth", "plan": "lp-only"},
+                    )
+                    self.assertEqual(st_bt, 201)
+                    self.assertTrue(body_bt["order"]["steps"].get("1"))
+                    self.assertEqual(body_bt["order"]["doneCount"], 1)
+                    shutil.rmtree(base_dir / body_bt["order"]["folderName"])
+
                     page.locator("#active-meta-card select").first.select_option("coconala")
 
                     # Copy demo LP assets -> run PJ-007 SEO generation & 3-size screenshot preview
