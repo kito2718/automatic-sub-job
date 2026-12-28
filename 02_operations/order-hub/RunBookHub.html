@@ -615,11 +615,11 @@
   <div class="container">
     <header class="app-header">
       <div>
-        <h1 class="app-title">[higash ai] 横断 受注・運用 RunBook Hub</h1>
-        <p class="app-sub">PJ-007 / PJ-004 / PJ-005 / 他PJ の受注フォルダ作成〜進捗チェック〜納品〜後片付けを一元管理</p>
+        <h1 class="app-title">[higash ai]総 受注・運用 手順書</h1>
+        <p class="app-sub">いろんなPJ(PJ-007 / PJ-004 / PJ-005) の受注管理・運用手順を一元管理</p>
       </div>
       <div class="header-actions">
-        <span class="pill pill-muted" id="server-status-pill">閲覧モード (RunBookHub.bat から起動)</span>
+        <span class="pill pill-muted" id="server-status-pill">閲覧モード中(RunBookHub.bat から起動)</span>
         <button type="button" class="btn btn-sm btn-danger-outline is-hidden" id="btn-shutdown-server">サーバー終了</button>
       </div>
       <div class="root-bar is-hidden" id="root-bar">
@@ -633,8 +633,8 @@
     <!-- Offline fallback note -->
     <section class="card" id="offline-note">
       <div class="callout callout-info" style="margin:0;">
-        <strong>起動方法:</strong> <code>02_operations\order-hub\RunBookHub.bat</code> をダブルクリックして開いてください。ブラウザのタブを閉じるとローカルサーバーも自動で終了します。
-        <br>※本ツール本体 (<code>02_operations/order-hub/</code>) は GitHub 管理でどのPCでもそのまま動き、顧客案件フォルダは保存先 (<code>D:\temp\</code> 等) のみで安全に管理されます。
+        <strong>起動方法:</strong> <code>02_operations\order-hub\RunBookHub.bat</code> をダブルクリックして開始してください。
+        <br>※ツール本体 (<code>02_operations/order-hub/</code>) は GitHub 管理、顧客案件データは保存先 (<code>G:\マイドライブ\higash-orders</code> 等) で管理。
       </div>
     </section>
 
@@ -754,13 +754,13 @@ npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=m
         <span style="font-size:11.5px;color:#526277;">クリックで開閉</span>
       </summary>
       <div class="details-body">
-        <p style="margin:0 0 10px;font-size:12.6px;color:#526277;">このハブは <strong>「道具 = GitHub」</strong> と <strong>「進行中案件・完了履歴 = Googleドライブ (非公開フォルダ)」</strong> に分けています。新しいPCや初期化後でも、以下5ステップでそのまま復元できます。</p>
+        <p style="margin:0 0 10px;font-size:12.6px;color:#526277;">この管理ツールは <strong>「ソースコード(GitHub)」</strong> と <strong>「データ(Googleドライブ)」</strong> に分けています。新しいPCや初期化後でも、以下の手順で復元できます。</p>
 
         <h4 style="margin:8px 0 4px;font-size:13px;">1. 前提ツールをインストール</h4>
         <ul style="margin:0 0 8px 18px;padding:0;font-size:12.5px;">
           <li><a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git for Windows</a></li>
           <li><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">Python 3</a> *(インストール時に「Add python.exe to PATH」へチェック)*</li>
-          <li><a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js (LTS)</a> *(PJ-004 の <code>wrangler</code> 公開やテストで使用)*</li>
+          <li><a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js (LTS)</a> *(Cloudflareの <code>wrangler</code> 公開やテストで使用)*</li>
           <li><a href="https://www.google.com/drive/download/" target="_blank" rel="noopener">パソコン版 Google ドライブ</a> *(進行中案件・完了履歴を別PCと同期する場合)*</li>
         </ul>
 
