@@ -850,8 +850,8 @@
     const paletteText = palette
       ? `${palette.id} ${palette.name_ja} (${palette.name_en})`
       : "元の配色を維持";
-    const tasteText = taste ? `${taste.id} ${taste.name_ja}` : "元のテイストを維持";
-    els.selectionOutput.value = `希望配色: ${paletteText} / 希望テイスト: ${tasteText}`;
+    const tasteText = taste ? `${taste.id} ${taste.name_ja}` : "元のスタイルを維持";
+    els.selectionOutput.value = `希望配色: ${paletteText} / 希望スタイル: ${tasteText}`;
   }
 
   async function copySelectionText() {
