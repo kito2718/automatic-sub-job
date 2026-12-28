@@ -3,7 +3,7 @@
 > `00_PROJECT_CHARTER.md` の実現に向けたタスク一覧です。`PJ-004` `PBI-013` の「商材ローンチ完全セット (3フェーズ8ステップ)」をそのまま適用しています (優先順位順)。
 
 ## Phase 1: 設計・整備 (基盤づくり) *(Sprint 002 継続 / Ready / Next)*
-- [ ] PBI-002b: **[Step 2 拡張 / Sprint 002 優先] LP制作方法・品質基準・制作パイプラインの確立** — `58,000〜60,000円` 単体商品として通用する12デザインテイスト×100配色・3層画像調達・Google Fonts・CVにつなげるための7構成・自動スクショ品質確認の確定 *(仕様正本 → [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) / [DESIGN.md](./DESIGN.md) / [COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) / [sprint-002.md](./sprint-002.md))*
+- [ ] PBI-002b: **[Step 2 拡張 / Sprint 002 優先] LP制作方法・品質基準・制作パイプラインの確立** — `58,000〜60,000円` 単体商品として通用する12デザインスタイル×100配色・3層画像調達・Google Fonts・CVにつなげるための7構成・自動スクショ品質確認の確定 *(仕様正本 → [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) / [DESIGN.md](./DESIGN.md) / [COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) / [sprint-002.md](./sprint-002.md))*
 - [ ] PBI-002c-1: **[Step 2 拡張 / 受注毎オーダーメイド] 1ファイル完結 `配色見本index.html`** — Step 1 送付用の1ファイル完結 `配色見本index.html` (`配色見本.zip` 含む / 全チャネル共通)。基本は受注毎に顧客属性に合わせてオーダーメイド生成する方針 *(初回サンプル作成は任意)* *(仕様 → [DESIGN.md](./DESIGN.md) / [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md))*
 
 ## Phase 2: 公開・集客 (認知と流入づくり) *(Next)*
@@ -21,7 +21,7 @@
 - [ ] PBI-010: 拡張オプション検討 (構成・コピーライティング支援 / 多言語対応 / 特急納品 / 追加ページ)
 
 ## Done (完了済み)
-- [x] PBI-002c-2: **[Step 2 拡張 / Sprint 002] 配色確認用サイト (`palette-previewer/public/`)** *(2026-12-28 公開済: https://higash-lp-palette.pages.dev / `HTML一式.zip` を完全ブラウザ内処理で読み込み100配色・12テイストを着せ替え確認 / **BOOTH・自社サイト向けのみ、ココナラ・ランサーズは対象外** / ビルド不要・外部CDNなし・Cloudflare 0円公開・Playwright E2Eライブ検証済)*
+- [x] PBI-002c-2: **[Step 2 拡張 / Sprint 002] 配色確認用サイト (`palette-previewer/public/`)** *(2026-12-28 公開済: https://higash-lp-palette.pages.dev / `HTML一式.zip` を完全ブラウザ内処理で読み込み100配色・12スタイルを着せ替え確認 / **BOOTH・自社サイト向けのみ、ココナラ・ランサーズは対象外** / ビルド不要・外部CDNなし・Cloudflare 0円公開・Playwright E2Eライブ検証済)*
 - [x] PBI-002: **[Step 2] 商材開発 & 受注オペ整備** *(2026-12-27 完了: [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) / [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) / `PO-1` 案①確定)*
 - [x] PBI-001: **[Step 1] 市場・規約調査 & 導線設計** *(2026-12-27 完了: [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) へ統合済・旧メモファイルは重複解消のため削除 / `PO-2` 案B確定)*
 - [x] 起案・憲章・バックログ・初回スプリント立ち上げ (2026-12-26)
