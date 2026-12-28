@@ -7,39 +7,40 @@
 ---
 
 ## 1. 仮説 (Hypothesis)
-「12デザインテイスト × 100配色パレット × 3層画像調達 (支給 / SVG＋汎用SEO生成 / 文字なしAI画像) × 自動フルページスクショ&品質検証」の制作パイプラインを確立することで、制作スピード (AI活用) を維持しながら `58,000〜60,000円` 単体商材に相応しい見た目品質と再現性を両立でき、自信を持って3チャネル出品 (`PBI-003`) へ進めるはずだ。
+「12デザインスタイル × 100配色パレット × 3層画像調達 (支給 / SVG＋汎用SEO生成 / 文字なしAI画像) × 自動フルページスクショ&品質検証」の制作パイプラインを確立することで、制作スピード (AI活用) を維持しながら `58,000〜60,000円` 単体商材に相応しい見た目品質と再現性を両立でき、自信を持って3チャネル出品 (`PBI-003`) へ進めるはずだ。
 
 ---
 
 ## 2. Sprint Backlog (PO確認・決定チェックリスト & Devタスク)
 
 ### 🔴 PO確認・決定チェックリスト (あなたのアクション)
-- [x] **PO-1 (LP制作方法5論点の方針決定)**: **確定済** (`2026-12-27`: 12デザインテイスト×100配色 / 3層画像調達 / Google Fonts・ライト固定 / CVにつなげるための7構成整理・見出しリライト標準 / 自動フルページスクショ品質確認 / ランサーズ案B-2変形 → [DESIGN.md](./DESIGN.md)・[COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md)・[LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) へ反映済)
+- [x] **PO-1 (LP制作方法5論点の方針決定)**: **確定済** (`2026-12-27`: 12デザインスタイル×100配色 / 3層画像調達 / Google Fonts・ライト固定 / CVにつなげるための7構成整理・見出しリライト標準 / 自動フルページスクショ品質確認 / ランサーズ案B-2変形 → [DESIGN.md](./DESIGN.md)・[COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md)・[LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) へ反映済)
 - [x] **PO-1b (ランサーズ プレミアム最終金額確認 & 実装着手Go)**: **`138,000円` (税込) 確定** (`2026-12-27`: スタンダード `118,000円` ＋ 日英2言語 `+20,000円`)
 - [ ] **PO-2 (新制作パイプライン試作レビュー)**: [demo/bilingual-lp/](./demo/bilingual-lp/) の試作結果・自動スクショ (`qa_output/preview_*.png`)・[catalog.html](./design-system/catalog.html) を確認する
 - [ ] **PO-3 (3チャネル出品キット最終レビュー・公開)**: `PBI-003` の出品文・サムネイル・BOOTH自動DLパックを確認し、3チャネルへ公開する
 
 ### Devタスク (`PBI-002b`・`PBI-003`)
 - [x] [提案 / `PBI-002b`] LP制作方法の検討たたき台作成・確定仕様整理 ([DESIGN.md](./DESIGN.md) / [COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) へ統合済・旧メモ削除済) *(2026-12-27 完了)*
-- [x] [実装 / `PBI-002b-1`] 12デザインテイスト定義 ([tastes.json](./design-system/tastes.json) + [tastes.css](./design-system/tastes.css) + [base.css](./design-system/base.css)) & 100配色パレット ([palettes.json](./design-system/palettes.json) / WCAG AA `100/100 PASS` 最小 `5.24:1`) & カタログ ([catalog.html](./design-system/catalog.html)) の作成 *(2026-12-27 完了)*
+- [x] [実装 / `PBI-002b-1`] 12デザインスタイル定義 ([tastes.json](./design-system/tastes.json) + [tastes.css](./design-system/tastes.css) + [base.css](./design-system/base.css)) & 100配色パレット ([palettes.json](./design-system/palettes.json) / WCAG AA `100/100 PASS` 最小 `5.24:1`) & カタログ ([catalog.html](./design-system/catalog.html)) の作成 *(2026-12-27 完了)*
 - [x] [実装 / `PBI-002b-2`] 汎用版 [tools/generate_seo_assets.py](./tools/generate_seo_assets.py) の構築 (案件設定JSON/CLI引数対応・支給写真WebP最適化・OGP/ファビコン/`sitemap.xml` [`.html`有無切替・`hreflang`]/`robots.txt`) *(2026-12-27 完了)*
 - [x] [実装 / `PBI-002b-3`] 1コマンド自動フルページスクショ & 品質検証スクリプト ([tools/verify_and_capture_lp.py](./tools/verify_and_capture_lp.py): PC `1440px` / タブレット `768px` / スマホ `390px` 撮影＋品質自動チェック) の構築 *(2026-12-27 完了)*
 - [x] [試作 / `PBI-002b-4`] 新制作パイプラインでの日英2言語デモLP試作 ([demo/bilingual-lp/](./demo/bilingual-lp/) / 和モダン系 `T10` × 生成り×抹茶 `P071` / 自動QA **`39/39 PASS`** / 単体テスト **`6/6 OK`** / 目視確認済) と [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) 最終反映 *(2026-12-27 完了)*
 - [ ] [運用・都度生成 / `PBI-002c-1`] **1ファイル完結 `配色見本index.html`** (`配色見本.zip` 含む / 全チャネル共通) — 受注毎に顧客属性に合わせてオーダーメイド生成する方針 *(初回サンプル作成は任意)*
-- [x] [実装 / `PBI-002c-2`] **配色確認用サイト** ([palette-previewer/public/](./palette-previewer/public/) / `HTML一式.zip` を完全ブラウザ内処理で読み込み100配色・12テイストを着せ替え確認 / **BOOTH・自社サイト向けのみ、ココナラ・ランサーズは対象外** / ビルド不要・外部CDNなし・Cloudflare Pages 0円デプロイ準備済 / Playwright E2E検証済) *(2026-12-27 完了)*
+- [x] [実装 / `PBI-002c-2`] **配色確認用サイト** (公開済: https://higash-lp-palette.pages.dev / ソース: [palette-previewer/public/](./palette-previewer/public/) / `HTML一式.zip` を完全ブラウザ内処理で読み込み100配色・12スタイルを着せ替え確認 / **BOOTH・自社サイト向けのみ、ココナラ・ランサーズは対象外** / ビルド不要・外部CDNなし・Cloudflare Pages 0円公開・ライブE2E検証済) *(2026-12-28 公開完了)*
 - [x] [作成 / `PBI-003`] 3チャネル出品キット作成 ([listing_kit/](./listing_kit/): ココナラ `60,000円` / ランサーズ 案B-2変形 3プラン `58,000円`・`118,000円`・`138,000円` / BOOTH `58,000円` + 自動DL `はじめに.pdf` / サムネ画像3種 / `PJ-004` 出品文への相互導線追記 / 文字数・規約・寸法自動テスト済) *(2026-12-27 完了・PO公開待ち)*
 
 ---
 
 ## 3. 作業ログ・計測結果 (Progress & Measure)
 ### 進捗・調査メモ
+- 2026-12-28 (`PBI-002c-2` Cloudflare Pages `*.pages.dev` 切替公開・実URL反映): 配色確認用サイト (`100配色＋12スタイル切替`) を Workers (`*.workers.dev`) から削除し、従来の Cloudflare Pages (`--force`) へ切替公開: https://higash-lp-palette.pages.dev (月額0円 / 今後の更新は `npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=main`)。Playwright ライブ検証で `STATUS: 200`・デモLP読込・`P001` 切替・`T01` スタイル切替・コンソールエラー0件を確認。BOOTH出品文・`はじめに.pdf`・ヒアリングシート (PF差替注記維持)・運用手順書へ実URLを反映済み (ココナラ/ランサーズ公開文には非記載)。あわせて `LP_PRODUCTION_RUNBOOK.md` に `<案件名>` 決定タイミング (Step 2受領直後・Step 3着手時に作業者決定) を追記。
 - 2026-12-27 (`PBI-003` 3チャネル出品キット作成完了): [listing_kit/](./listing_kit/) にココナラ (`60,000円`)・ランサーズ 3プラン (`58,000円` / `118,000円` / `138,000円`)・BOOTH (`58,000円` + 自動DL `はじめに.pdf` A4 2P) の出品文一式、Trust Navy 配色のサムネイル3種 (`1220x1016`×2 / `1200x1200`×1)、PDF/サムネ生成スクリプトを作成。あわせて `PJ-004/listing_kit/` の3チャネル出品文へ `PJ-007` 相互導線を追記。文字数上限・外部URL禁止規約・サムネ寸法・PDFリンクの自動テスト (`test_listing_kit.py`) を追加し、POレビュー＆公開待ち (`PO-3`)。
-- 2026-12-27 (`PBI-002c-2` 配色確認用サイト実装・検証完了 / `PBI-002c-1` 方針更新): BOOTH・自社サイト向けの静的・完全ブラウザ内処理Webアプリ [palette-previewer/public/](./palette-previewer/public/) を構築 (`build_previewer_assets.py` で `catalog_data.js` と `demo_sample.zip` を生成)。純JS ZIP解凍 (`DecompressionStream("deflate-raw")` / Stored対応)、`HTML/CSS/画像` Blob URL書換、100配色リアルタイム切替、12テイスト切替、ページ切替 (`en/index.html` 等)、PC/タブレット/スマホ幅切替、汎用HTML強制適用トグル、希望内容コピー機能を実装。Playwright E2E (`tools/tests/test_palette_previewer.py`) と全テスト **`7/7 OK`**、目視スクショ確認で発見した未選択チップの空枠ドットも解消済み。あわせて `PBI-002c-1` (`配色見本index.html`) は「受注毎に顧客属性に合わせてオーダーメイド生成 (初回サンプルは任意)」の方針へ更新。
+- 2026-12-27 (`PBI-002c-2` 配色確認用サイト実装・検証完了 / `PBI-002c-1` 方針更新): BOOTH・自社サイト向けの静的・完全ブラウザ内処理Webアプリ [palette-previewer/public/](./palette-previewer/public/) を構築 (`build_previewer_assets.py` で `catalog_data.js` と `demo_sample.zip` を生成)。純JS ZIP解凍 (`DecompressionStream("deflate-raw")` / Stored対応)、`HTML/CSS/画像` Blob URL書換、100配色リアルタイム切替、12スタイル切替、ページ切替 (`en/index.html` 等)、PC/タブレット/スマホ幅切替、汎用HTML強制適用トグル、希望内容コピー機能を実装。Playwright E2E (`tools/tests/test_palette_previewer.py`) と全テスト **`7/7 OK`**、目視スクショ確認で発見した未選択チップの空枠ドットも解消済み。あわせて `PBI-002c-1` (`配色見本index.html`) は「受注毎に顧客属性に合わせてオーダーメイド生成 (初回サンプルは任意)」の方針へ更新。
 - 2026-12-27 (矛盾解消・計画確定): PO指摘を受け全7ファイルの整合性を修正。①サーバー環境ヒアリングを廃止し、全サーバーで動作する `.html` 付き・相対パス統一へ変更、②1ファイル完結 `配色見本index.html` (`配色見本.zip`) と BOOTH/自社サイト向け配色確認用サイト (ココナラ/ランサーズは対象外) を `PBI-002c-1`・`PBI-002c-2` として計画に正式組込、③フリー素材選定の古い記述を削除、④誤字修正 & 「CVにつなげるための7構成」統一、⑤不要な一般略語解説を削除、⑥憲章へランサーズ3プランを併記。POの実装着手Go待ち。
 - 2026-12-27 (構成再整理・重複削除): PO承認により `design-system/`・`tools/`・`demo/` は仮置き維持。旧メモ2ファイル (`01_MARKET_AND_FUNNEL_DESIGN.md` / `02_LP_PRODUCTION_METHOD_PROPOSAL.md`) の削除を受け、[DESIGN.md](./DESIGN.md)・[COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) を新規作成し、[LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) をシーケンス図・1stコンタクト見本添付・全略語フルスペル解説・定番7ブロック説明付きへ更新。PO発案の「配色確認用サイト (`HTML一式.zip` 着せ替え)」を `PBI-002c` として [01_BACKLOG.md](./01_BACKLOG.md) へ登録。
 - 2026-12-27 (運用マニュアル一本化): PO指摘 (「実装着手はまだ」「情報が散らばっていて分かりにくい」) を受け、確定仕様と受注〜制作〜納品の6ステップ運用フローを [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) 1冊へ再構成・一本化。先行作成した試作 (`design-system/`・`tools/`・`demo/`) は仮置き扱いとし、PO確認後に扱いを確定する。
 - 2026-12-27 (基盤実装・試作完了): POよりランサーズ プレミアム `138,000円` (税込) 確定。`PBI-002b-1`〜`4` を実装・検証完了。自動QA初回で検知した `tablet_768` ヘッダーはみ出し (`scrollWidth=876`) を `@media (max-width: 960px)` 切替へ修正し、目視確認で検知した `styles.css` 結合順バグ (パレット `:root` が `base.css` に上書き) と `scroll-behavior: smooth` によるスクショ途中撮影を解消。再実行で **`39/39 PASS`**・単体テスト **`6/6 OK`**・WCAG AA **`100/100 PASS` (最小 `5.24:1`)**。
-- 2026-12-27 (方針確定): POと LP制作方法5論点を確定 (12デザインテイスト×100配色パレット、3層画像調達、Google Fonts・ライト固定、定番7ブロック構成整理・見出しリライト標準、1コマンド自動フルページスクショ品質確認、ランサーズ案B-2変形: `58,000円` / `118,000円` / 日英2言語 `138,000円`[仮])。[LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md)・[DESIGN.md](./DESIGN.md) へ統合し、`PBI-002b-1`〜`4` に分解 *(旧メモ2ファイルは後続整理で削除済)*。
+- 2026-12-27 (方針確定): POと LP制作方法5論点を確定 (12デザインスタイル×100配色パレット、3層画像調達、Google Fonts・ライト固定、定番7ブロック構成整理・見出しリライト標準、1コマンド自動フルページスクショ品質確認、ランサーズ案B-2変形: `58,000円` / `118,000円` / 日英2言語 `138,000円`[仮])。[LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md)・[DESIGN.md](./DESIGN.md) へ統合し、`PBI-002b-1`〜`4` に分解 *(旧メモ2ファイルは後続整理で削除済)*。
 - 2026-12-27: [sprint-001.md](./sprint-001.md) クローズ (`PO-1` 案① / `PO-2` 案B / `PO-3` Go) に伴い起票。LP制作方法の5論点たたき台を作成 *(後に [DESIGN.md](./DESIGN.md) へ統合・旧メモ削除済)*。POとの方針協議待ち。
 
 ### 実験・計測結果
