@@ -54,7 +54,7 @@ sequenceDiagram
 
     Note over Client,Op: Step 2: ヒアリング回収
     Client->>Client: 配色確認
-    Client->>PF: 希望テイスト/配色番号 + 必須4項目 + 原稿・写真素材一式 (ZIP) 送付
+    Client->>PF: 希望スタイル/配色番号 + 必須4項目 + 原稿・写真素材一式 (ZIP) 送付
     Op->>Op: 不足確認 & 納期カウント開始宣言
 
     Note over Op: Step 3: LP制作
@@ -91,7 +91,7 @@ sequenceDiagram
 
 ### Step 1: 受注・初回受付 (1stコンタクト)
 - **全チャネル共通で最初に送るもの**: ① [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) の案内文、② **「配色見本index.html」 (外部ファイル不要の1ファイル完結 / 受注毎に顧客属性に合わせてオーダーメイド生成、初回サンプルは任意)**。白紙から好みを聞くより、番号で選んでもらう方がやり取りが圧倒的に早くなる。
-  - **BOOTH / 自社サイト向け**: `HTML一式.zip` をブラウザ内処理で読み込み100配色を着せ替え確認できる **配色確認用サイト** ([palette-previewer/public/](./palette-previewer/public/) / Cloudflare Pages 0円デプロイ対応・実装済) を案内する (**ココナラ / ランサーズは規約上対象外**)。
+  - **BOOTH / 自社サイト向け**: `HTML一式.zip` をブラウザ内処理で読み込み100配色・12スタイルを着せ替え確認できる **配色確認用サイト** (公開済: https://higash-lp-palette.pages.dev / ソース: [palette-previewer/public/](./palette-previewer/public/)) を案内する (**ココナラ / ランサーズは規約上対象外**)。
 - **チャネル別の違い**:
   - **ココナラ**: 購入通知から **48時間以内** にトークルームへ手動送信 (外部URL・メール誘導厳禁 / 拡張子制限回避のため `配色見本.zip` [中に `index.html`] を添付 / ZIP添付 `100MB` 迄)。
   - **ランサーズ (パッケージ)**: 見積回答 → **「仮払い完了」を必ず確認してから** メッセージボードで送信 (仮払い前のデータ受取・着工厳禁 / `配色見本.zip` [中に `index.html`] を添付 / ZIP添付 `100MB` 迄)。
@@ -107,7 +107,7 @@ sequenceDiagram
   4. 定型ページ希望 (特商法表記 / プライバシーポリシー / 会社概要 から最大2ページ＋掲載情報)
 - **任意4項目**:
   5. 公開予定URL (決まっている場合 / SEOタグ・サイトマップ設定に使用)
-  6. 希望デザインテイスト番号 (`T01`〜`T12`) ・配色番号 (`P001`〜`P100`) ・参考サイトURL
+  6. 希望デザインスタイル番号 (`T01`〜`T12`) ・配色番号 (`P001`〜`P100`) ・参考サイトURL
   7. 埋め込み希望 (Googleマップ / YouTube・Vimeo / SNSアカウントURL)
   8. 追加UI希望 (スマホ画面下の常時表示ボタン[予約・相談] / よくある質問アコーディオン / カスタム `404.html`)
 
@@ -115,7 +115,7 @@ sequenceDiagram
 
 #### (a) デザイン選定・画像調達・技術ルール
 - 詳細は **[DESIGN.md](./DESIGN.md)**、全100配色コード一覧は **[COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md)** に定義済み。
-  - **デザイン**: 12デザインテイスト (`T01` ビジネス系〜`T12` クリエイティブ系) × 100配色パレット (`WCAG AA` [コントラスト比 `4.5:1` 以上の読みやすさ国際基準])
+  - **デザイン**: 12デザインスタイル (`T01` ビジネス系〜`T12` クリエイティブ系) × 100配色パレット (`WCAG AA` [コントラスト比 `4.5:1` 以上の読みやすさ国際基準])
   - **画像3層ルール** (外部フリー素材サイト探索なし): ①クライアント支給写真 (WebP化) → ②インラインSVG ＋ 汎用SEO/画像生成 → ③文字なしAI画像生成 (文字は必ずHTML/CSS重ね)
   - **技術**: ビルド不要の素の HTML / CSS / 最小JS ＋ Google Fonts (1〜2種) ＋ 原則ライトモード固定
 
@@ -130,7 +130,7 @@ sequenceDiagram
 7. **最終 CTA (申し込み・問い合わせエリア) ＋ アクセス・運営者情報**: 最終行動導線と住所・地図・連絡先などの信頼情報を置く。
 
 #### (c) 3つの絶対事故防止ルール
-1. **顧客データはローカルPCのみ**: 作業フォルダは Git 管理外の `D:\temp\<案件名>-lp\` を使用し、GitHub へ絶対に入れない。以下の1コマンドで作業フォルダ一式 (`public/`・`src_photos/`・`qa_output/`・`site.json` 雛形・`README_DELIVERY.md` [PF版/直販版]) を生成する。
+1. **顧客データはローカルPCのみ**: 作業フォルダは Git 管理外の `D:\temp\<案件名>-lp\` を使用し、GitHub へ絶対に入れない。**<案件名> は Step 2 で必須項目① (サイト名 / 屋号) を受領した直後、Step 3 の着手時に作業者が英小文字ハイフンで決める** (例: `tanaka-seitai` / `20261228-tanaka`)。以下の1コマンドで作業フォルダ一式 (`public/`・`src_photos/`・`qa_output/`・`site.json` 雛形・`README_DELIVERY.md` [PF版/直販版]) を生成する。
    ```powershell
    tools\init_case_workspace.bat D:\temp\<案件名>-lp pf       # ココナラ / ランサーズ
    tools\init_case_workspace.bat D:\temp\<案件名>-lp direct   # BOOTH / 自社サイト
@@ -194,7 +194,7 @@ sequenceDiagram
 ---
 
 ## 付録: 関連ドキュメント
-- [DESIGN.md](./DESIGN.md) — 用語メモ・CVにつなげるための7構成・12デザインテイスト定義・画像3層ルール・技術仕様・配色確認用サイト仕様
+- [DESIGN.md](./DESIGN.md) — 用語メモ・CVにつなげるための7構成・12デザインスタイル定義・画像3層ルール・技術仕様・配色確認用サイト仕様
 - [COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) — 100配色パレット (`P001`〜`P100`) 一覧表
 - [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) — Step 1 で依頼様へそのままコピペ送付するテンプレート
 - *(仮置き試作: `design-system/`・`tools/`・`demo/` は PO承認により仮置き維持中)*
