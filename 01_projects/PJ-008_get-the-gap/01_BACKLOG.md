@@ -4,7 +4,7 @@
 > ※ 親プロジェクト `PJ-006_api-price-news-site` から `2026-12-26` に独立移管。
 
 ## Ready / Next (次に取り組むタスク)
-- [ ] PBI-002: **暗号資産アフィリエイトASP申請＆`guide.html`接続** (2026-12-26 アクセストレード登録申請済・承認待ち / 承認後に `guide.html`・`STEP 1〜4`・`EXCHANGE_LINKS` へ接続 / TCSアフィリエイト・A8.net・Ledger 等)
+- [ ] PBI-002 (**`Sprint 002` / 進行中**): **暗号資産アフィリエイトASP申請＆`guide.html`接続** (2026-12-28 アクセストレード承認済 → 暗号資産取引所・ネット銀行プログラム提携申請＆`guide.html`・`STEP 1〜4`・`EXCHANGE_LINKS`接続 / TCSアフィリエイト・A8.net・Ledger 等)
 - [ ] PBI-003: **集客・計測・SEO対策** (Zenn / note / DEV.to 記事連携、X等のSNS販促、Cloudflare Web Analytics / Google Search Console、検索クエリ改善)
 
 ## Backlog (今後の拡張候補)

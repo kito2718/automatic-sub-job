@@ -36,7 +36,7 @@
 | **GitHub Pages** (`localbox-tools`) | `PJ-002` | 公開Webツール (`https://kito2718.github.io/localbox-tools/`) / Repo: `https://github.com/kito2718/localbox-tools` | 公開済み | `[共通] GitHub (kito2718)` | - |
 | **BOOTH** (`kito2718 Lab`) | `PJ-002` (汎用) | ショップ (`https://kito2718.booth.pm/`) / 商品: LocalBox Batch Pack (`https://kito2718.booth.pm/items/9305439`, 500円) / 銀行振込・インボイス媒介者交付特例適用 | 公開済み | `[共通] BOOTH / pixiv (kito2718 Lab)` | - |
 | **もしもアフィリエイト** | `PJ-008` (汎用) | 物販「かんたんリンク」用 (`https://get-the-gap.pages.dev`) / 個人アカウント / ログイン: `https://af.moshimo.com/af/shop/login` / かんたんリンク: `https://af.moshimo.com/af/shop/promotion/easy-link` | 稼働中 (2026-12-26 承認・books.html 7枠本番開通済) | `[PJ-008] もしもアフィリエイト (旧PJ-006)` | - |
-| **アクセストレード (AccessTrade)** | `PJ-008` (汎用) | 暗号資産取引所・ネット銀行アフィリエイト用 (`https://get-the-gap.pages.dev`) / 公式: `https://www.accesstrade.ne.jp/` | パートナー登録審査中 (2026-12-26 申請済) | `[PJ-008] アクセストレード` | - |
+| **アクセストレード (AccessTrade)** | `PJ-008` (汎用) | 暗号資産取引所・ネット銀行アフィリエイト用 (`https://get-the-gap.pages.dev`) / 公式: `https://www.accesstrade.ne.jp/` / パートナーログイン: `https://member.accesstrade.net/` | パートナー承認済 (2026-12-28 / 個別プログラム提携申請中) | `[PJ-008] アクセストレード` | - |
 
 確認終了 (PJ-001 Archived により確認打ち切り)
 - 楽天WebService
