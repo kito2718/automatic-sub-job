@@ -292,8 +292,37 @@
       margin-bottom: 12px;
     }
     .step-card.is-done {
-      border-color: #a9d5ba;
-      background: #fbfefc;
+      border-color: #9ec8ae;
+      background: #edf0f4;
+    }
+    .step-card.is-done .step-title { color: #5b697a; }
+    .step-card.is-done > :not(.step-card-head) {
+      opacity: 0.48;
+      filter: grayscale(75%);
+      transition: opacity 0.18s ease, filter 0.18s ease;
+    }
+    .check-item-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .check-answer-input {
+      width: 100%;
+      margin-left: 23px;
+      max-width: calc(100% - 23px);
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12.2px;
+      color: var(--text);
+      background: #fff;
+    }
+    .check-answer-input:focus {
+      outline: 2px solid #7aa6d6;
+      outline-offset: 1px;
+      border-color: var(--navy);
     }
     .step-card-head {
       display: flex;
@@ -1043,36 +1072,67 @@ python -m playwright install chromium</pre>
         return (wf.plans || []).find((p) => p.id === planId) || (wf.plans || [])[0] || { id: planId, label: planId, prices: {} };
       }
 
+      function resolveTemplateText(raw, wf, order) {
+        const ch = getChannelObj(wf, order.channel);
+        return String(raw || "").replace(/\{channel\}/g, ch.label);
+      }
+
       function buildFirstMessage(wf, order) {
         const ch = getChannelObj(wf, order.channel);
         const plan = getPlanObj(wf, order.plan);
         const isPf = ch.mode === "pf";
+        const isBooth = ch.id === "booth";
         if (wf.firstMessageMode === "pj007") {
-          const colorLine = isPf
-            ? "・添付の「配色見本.zip」内 index.html から近い番号 (例: T10 和モダン系 / P071):"
-            : `・以下の「配色確認用サイト」で12スタイル×100配色をお試しいただき、希望番号をお知らせください:\n  ${PREVIEWER_URL}`;
-          const biNote = plan.bilingual ? "\n※英語ページ作成のため、英語原稿もあわせてお送りください。" : "";
           const head = ch.id === "lancers"
             ? "ご注文・仮払いありがとうございます! 担当の higash ai です。"
             : "このたびはご購入ありがとうございます! 担当の higash ai です。";
+          const orderInfoBlock = isBooth
+            ? `\n【ご注文情報】
+・BOOTH 注文番号 (またはご購入者名): 
+・ご購入プラン: [${plan.bilingual ? " " : "x"}] LP制作のみ (58,000円) / [${plan.bilingual ? "x" : " "}] 日英2言語 (78,000円 ※英語原稿支給)\n`
+            : "";
+          const biNote = plan.bilingual
+            ? "\n※英語ページ作成のため、英語原稿もあわせてお送りください。"
+            : "\n※日英2言語プランをご選択の場合は、英語原稿もあわせてお送りください。";
+          const attachLine = isBooth
+            ? "5. 掲載原稿・写真 / ロゴ素材一式: [ ] 本メールにZIP添付 / [ ] クラウドURL記載"
+            : `5. 掲載原稿・写真 / ロゴ素材一式: [ ] 本${ch.id === "coconala" ? "トークルーム" : ch.id === "lancers" ? "メッセージ" : "窓口"}にZIP添付`;
+          const colorLine = isPf
+            ? "7. 希望デザインスタイル・配色:\n・添付の「配色見本.zip」内 index.html から近い番号 (例: T10 和モダン系 / P071):"
+            : `7. 希望デザインスタイル・配色:\n・以下のサイトで12スタイル×100配色をお試しいただき、希望番号をお知らせください:\n  配色確認用サイト: ${PREVIEWER_URL}`;
           return `${head}
 制作を進めるにあたり、以下の項目をご返信ください。
-(未定の項目は「お任せ」「未定」で大丈夫です)
-
+(未定の項目は「お任せ」と記入頂いて大丈夫です)${orderInfoBlock}
 【必須項目 (1〜4)】
-1. サイト名 / 屋号・キャッチコピー: ${order.siteName || ""}
+1. サイト名 / 屋号: ${order.siteName || ""}
 2. 掲載する原稿テキスト・写真 / ロゴ素材一式${biNote}
-3. お問い合わせ・導線希望 (LINE / 予約 / 決済 / mailto: / tel: / 問い合わせフォーム枠[見た目のみ・送信機能なし])
-4. 定型ページ希望 (特商法表記 / プライバシー / 会社概要 から最大2P＋掲載情報)
+3. お問い合わせ等の返信をどうするか (複数可):
+ [ ] 公式LINE URL:
+ [ ] 予約ツール / 外部フォーム URL:
+ [ ] 決済ページリンク URL:
+ [ ] mailto: (メールアドレス: )
+ [ ] tel: (電話番号: )
+ [ ] 問い合わせフォームを設置するか(設置のみ・実装はお客様にて実施)
+4. 定型ページについて(最大2つ):
+ [ ] 特商法表記
+ [ ] プライバシーポリシー
+ [ ] 会社概要
+ [ ] 不要
+ ※上記不要以外を選択された場合は、掲載情報を返信ください
 
-【任意項目 (5〜8)】
-5. 公開予定URL (SEOタグ・サイトマップ設定用)
-6. 希望デザインスタイル・配色
+【任意項目 (5〜9 / ご要望時のみ)】
+${attachLine}
+6. 公開予定URL (SEOタグ・sitemapの設定用です):
 ${colorLine}
-7. 埋め込み希望 (Googleマップ / YouTube・Vimeo / SNS URL)
-8. 追加UI (スマホ画面下の常時表示ボタン[予約・相談] / FAQ開閉 / 404ページ)
+8. 埋め込み・リンクするか (Googleマップ / YouTube・Vimeo / SNS URL):
+ ※する場合は、URL情報を返信ください
+9. 追加UI要望 (追加料金なし):
+ [ ] スマホ画面下の常時表示ボタン (予約・相談)
+ [ ] よくある質問 (FAQ) 開閉表示 (※掲載するQ&A原稿もあわせてお送りください)
+ [ ] カスタム404ページ
 
-※ご支給いただく原稿・写真・ロゴ等の著作権・肖像権は、依頼様側で権利確認済みのものをご提供ください。`;
+※ご支給いただく原稿・写真・ロゴ等の著作権・肖像権は、依頼様側で権利確認済みのものをご提供ください。
+ご返事を頂いて情報がそろってから、納期カウント開始となります。`;
         }
         if (wf.firstMessageMode === "pj004") {
           const head = ch.id === "lancers"
@@ -1095,20 +1155,66 @@ ${colorLine}
         return `このたびはご依頼ありがとうございます! 担当の higash ai です。\n案件「${order.siteName || order.caseSlug}」を進めるにあたり、必要な資料・ご要望をお送りください。`;
       }
 
+      function buildPreviewMessage(wf, order) {
+        const ch = getChannelObj(wf, order.channel);
+        const siteLabel = order.siteName ? `「${order.siteName}」の` : "";
+        return `お世話になっております、higash ai です。
+${siteLabel}LPの初稿が仕上がりましたので、確認用資料をお送りします。
+
+【お送りする内容】
+・全画面スクリーンショット 3点 (PC / タブレット / スマホ)
+・確認用データ一式 (ZIP)
+
+【ご確認いただきたい点】
+1. 文章・屋号・料金・連絡先などの誤字脱字や記載内容
+2. ボタン・リンク先・地図・動画などの動作や設置位置
+3. 全体の配色・雰囲気・スマートフォンでの見やすさ
+
+修正は標準2回まで無料で対応いたします (3回目以降は別途お見積り)。
+気になる箇所があれば、「どこを・どう変更したいか」を箇条書きでお知らせください。
+問題なければ「OK」とご返信いただければ、最終仕上げのうえ完成データ一式を納品いたします。`;
+      }
+
+      function buildDeliveryMessage(wf, order) {
+        const ch = getChannelObj(wf, order.channel);
+        const isPf = ch.mode === "pf";
+        const siteLabel = order.siteName ? `「${order.siteName}」の` : "";
+        const publishNote = isPf
+          ? "※サーバー設置・SSL化・問い合わせフォーム開通までまとめてご希望の場合は、同一サイト内の別メニューにて承っております。お気軽にご相談ください。"
+          : `※公開方法は同梱の README_DELIVERY.md をご覧ください。\n・ご自身で0円公開する手順: https://zenn.dev/rg687076/articles/8f5eae87955745\n・公開・問い合わせフォーム開通まで丸投げ: https://kito2718.booth.pm/items/9513779`;
+        return `お世話になっております、higash ai です。
+ご確認いただいた${siteLabel}完成データ一式 (ZIP) を納品いたします。
+
+【納品ZIPの内容】
+・public/ フォルダ (サーバー公開ディレクトリへそのままアップロード可能な HTML / CSS / JS / 画像一式)
+・README_DELIVERY.md (公開手順・ご注意点の説明書)
+
+【ご確認のお願い】
+1. 圧縮ファイルを展開し、表示およびリンク先をご確認ください。
+2. 問い合わせフォーム枠 (見た目のみ) を含む場合は、ご利用環境のフォーム送信先へ差し替えてご利用ください。
+3. 問題なければ、${ch.label}上で検収 (受け取り完了) とレビュー評価をお願いいたします。
+
+${publishNote}
+
+このたびはご依頼いただきありがとうございました!`;
+      }
+
       function buildAiPrompt(wf, order) {
         const v = order.vars || {};
         const orderDir = `${baseDirVal()}\\${order.folderName}`;
+        const contactLine = v.contactRoute ? `\n- お問い合わせ・導線希望: ${v.contactRoute}` : "";
+        const staticLine = v.staticPagesInfo ? `\n- 定型ページ希望: ${v.staticPagesInfo}` : "";
         return `${order.projectId} 案件のLP制作をお願いします。
 - 作業フォルダ (ローカルのみ): ${orderDir}
 - 公開先フォルダ: ${orderDir}\\public\\
 - サイト名: ${order.siteName || "(ヒアリング内容参照)"}
 - デザインスタイル: ${v.style || "(属性に合わせて選定)"}
 - 配色パレット: ${v.palette || "P001"}
-- 公開予定URL: ${v.baseUrl || "https://example.com"}
+- 公開予定URL: ${v.baseUrl || "https://example.com"}${contactLine}${staticLine}
 
 厳守ルール:
 1. 素の HTML / CSS / 最小JS (ライトモード固定・Google Fonts 1〜2種)
-2. 01_projects/PJ-007_lp-creation-service/DESIGN.md の CVにつなげるための7構成で整理
+2. 01_projects/PJ-007_lp-creation-service/DESIGN.md の CVにつなげるための7構成で整理し、public/index.html へ出力
 3. 全URLは .html 付き・相対パスで統一 (functions/ 非同梱)
 4. verify_and_capture_lp.py で全項目 PASS を確認`;
       }
@@ -1387,7 +1493,7 @@ ${colorLine}
           const p = document.createElement("p");
           p.style.margin = "4px 0 6px";
           p.style.fontSize = "12.8px";
-          p.textContent = step.description;
+          p.textContent = resolveTemplateText(step.description, wf, activeOrder);
           card.appendChild(p);
         }
 
@@ -1396,6 +1502,7 @@ ${colorLine}
           ul.className = "checklist";
           for (const ck of step.checks) {
             const li = document.createElement("li");
+            li.className = "check-item-wrap";
             const l = document.createElement("label");
             const c = document.createElement("input");
             c.type = "checkbox";
@@ -1407,10 +1514,26 @@ ${colorLine}
               scheduleSaveActive();
             });
             const sp = document.createElement("span");
-            sp.textContent = ck.text;
+            const rawText = (ck.textByChannel && ck.textByChannel[activeOrder.channel]) || ck.text;
+            sp.textContent = resolveTemplateText(rawText, wf, activeOrder);
             l.appendChild(c);
             l.appendChild(sp);
             li.appendChild(l);
+            if (ck.input && ck.input.key) {
+              const inp = document.createElement(ck.input.multiline ? "textarea" : "input");
+              if (!ck.input.multiline) inp.type = "text";
+              else inp.rows = 2;
+              inp.className = "check-answer-input";
+              inp.dataset.checkInput = ck.input.key;
+              inp.placeholder = ck.input.placeholder || "";
+              inp.value = (activeOrder.vars && activeOrder.vars[ck.input.key]) || "";
+              inp.addEventListener("input", () => {
+                activeOrder.vars = activeOrder.vars || {};
+                activeOrder.vars[ck.input.key] = inp.value;
+                scheduleSaveActive();
+              });
+              li.appendChild(inp);
+            }
             ul.appendChild(li);
           }
           card.appendChild(ul);
@@ -1421,6 +1544,26 @@ ${colorLine}
           const box = document.createElement("div");
           box.className = "msg-box";
           box.innerHTML = `<div class="msg-head"><span>初回案内メッセージ (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
+          box.querySelector("button").addEventListener("click", () => copyText(msg));
+          card.appendChild(box);
+        }
+
+        if (step.showPreviewMessage) {
+          const msg = buildPreviewMessage(wf, activeOrder);
+          const box = document.createElement("div");
+          box.className = "msg-box";
+          box.dataset.msgKind = "preview";
+          box.innerHTML = `<div class="msg-head"><span>仮プレビュー確認用メッセージ (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
+          box.querySelector("button").addEventListener("click", () => copyText(msg));
+          card.appendChild(box);
+        }
+
+        if (step.showDeliveryMessage) {
+          const msg = buildDeliveryMessage(wf, activeOrder);
+          const box = document.createElement("div");
+          box.className = "msg-box";
+          box.dataset.msgKind = "delivery";
+          box.innerHTML = `<div class="msg-head"><span>納品メッセージ (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
           box.querySelector("button").addEventListener("click", () => copyText(msg));
           card.appendChild(box);
         }
