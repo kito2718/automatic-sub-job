@@ -21,7 +21,7 @@
 - [ ] PBI-010: 拡張オプション検討 (構成・コピーライティング支援 / 多言語対応 / 特急納品 / 追加ページ)
 
 ## Done (完了済み)
-- [x] PBI-002c-2: **[Step 2 拡張 / Sprint 002] 配色確認用サイト (`palette-previewer/public/`)** *(2026-12-27 完了: `HTML一式.zip` を完全ブラウザ内処理で読み込み100配色・12テイストを着せ替え確認 / **BOOTH・自社サイト向けのみ、ココナラ・ランサーズは対象外** / ビルド不要・外部CDNなし・Cloudflare Pages 0円デプロイ対応 / Playwright E2E＋単体テスト `7/7 OK`・目視確認済)*
+- [x] PBI-002c-2: **[Step 2 拡張 / Sprint 002] 配色確認用サイト (`palette-previewer/public/`)** *(2026-12-28 公開済: https://higash-lp-palette.pages.dev / `HTML一式.zip` を完全ブラウザ内処理で読み込み100配色・12テイストを着せ替え確認 / **BOOTH・自社サイト向けのみ、ココナラ・ランサーズは対象外** / ビルド不要・外部CDNなし・Cloudflare 0円公開・Playwright E2Eライブ検証済)*
 - [x] PBI-002: **[Step 2] 商材開発 & 受注オペ整備** *(2026-12-27 完了: [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) / [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) / `PO-1` 案①確定)*
 - [x] PBI-001: **[Step 1] 市場・規約調査 & 導線設計** *(2026-12-27 完了: [LP_PRODUCTION_RUNBOOK.md](./LP_PRODUCTION_RUNBOOK.md) へ統合済・旧メモファイルは重複解消のため削除 / `PO-2` 案B確定)*
 - [x] 起案・憲章・バックログ・初回スプリント立ち上げ (2026-12-26)
