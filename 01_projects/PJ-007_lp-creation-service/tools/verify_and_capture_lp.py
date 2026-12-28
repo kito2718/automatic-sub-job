@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlsplit
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 VIEWPORTS = [
@@ -42,9 +43,26 @@ VIEWPORTS = [
     ("mobile_390", 390, 844),
 ]
 
-DEFAULT_FORBIDDEN = ["こもれび整体", "Komorebi", "pj004-lp-trial"]
+DEFAULT_FORBIDDEN = ["こもれび整体", "Komorebi", "pj004-lp-trial", "茶寮 季の葉", "Saryo KINOHA"]
 FORBIDDEN_DIRS = {".git", ".wrangler", "functions", "node_modules"}
 TEXT_EXTS = {".html", ".htm", ".css", ".js", ".xml", ".txt", ".json", ".svg"}
+PF_FORBIDDEN_PATTERNS = (
+    (r"zenn\.dev", "zenn.dev"),
+    (r"note\.com", "note.com"),
+    (r"booth\.pm", "booth.pm"),
+    (r"higash2026@gmail\.com", "higash2026@gmail.com"),
+    (r"(?<!\*\.)pages\.dev", "non-wildcard pages.dev"),
+)
+TEST_FILE_PATTERNS = (
+    re.compile(r"^test_.*\.py$", re.I),
+    re.compile(r"\.test\.[a-z0-9]+$", re.I),
+    re.compile(r"\.spec\.[a-z0-9]+$", re.I),
+)
+ASSET_EXTS = (
+    ".css", ".js", ".mjs", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp",
+    ".avif", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".xml", ".txt", ".json",
+    ".pdf", ".zip", ".mp4", ".webm",
+)
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -106,6 +124,146 @@ def check_forbidden_dirs(public_dir: Path) -> list[str]:
     return issues
 
 
+def check_forbidden_files(public_dir: Path) -> list[str]:
+    issues = check_forbidden_dirs(public_dir)
+    for p in sorted(public_dir.rglob("*")):
+        if not p.is_file():
+            continue
+        if any(pat.search(p.name) for pat in TEST_FILE_PATTERNS):
+            issues.append(f"Test file inside public-dir: {p.relative_to(public_dir).as_posix()}")
+    return issues
+
+
+def check_static_page_limit(public_dir: Path, max_pages: int = 2) -> tuple[bool, list[str]]:
+    extras = sorted(
+        p.name
+        for p in public_dir.iterdir()
+        if p.is_file()
+        and p.suffix.lower() == ".html"
+        and p.name.lower() not in ("index.html", "404.html")
+    )
+    return len(extras) <= max_pages, extras
+
+
+def check_utf8_no_bom(public_dir: Path) -> list[str]:
+    issues: list[str] = []
+    for p in sorted(public_dir.rglob("*")):
+        if not p.is_file() or p.suffix.lower() not in TEXT_EXTS:
+            continue
+        raw = p.read_bytes()
+        rel = p.relative_to(public_dir).as_posix()
+        if raw.startswith(b"\xef\xbb\xbf"):
+            issues.append(f"UTF-8 BOM detected: {rel}")
+            continue
+        try:
+            raw.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            issues.append(f"Invalid UTF-8 ({exc}): {rel}")
+    return issues
+
+
+def check_html_relative_links(public_dir: Path) -> list[str]:
+    issues: list[str] = []
+    href_re = re.compile(r'<a\b[^>]*\bhref\s*=\s*["\']([^"\']+)["\']', re.I)
+    for html_file in sorted(public_dir.rglob("*.html")):
+        text = html_file.read_text(encoding="utf-8", errors="ignore")
+        rel_src = html_file.relative_to(public_dir).as_posix()
+        for m in href_re.finditer(text):
+            raw = m.group(1).strip()
+            if not raw or raw.startswith(("#", "http://", "https://", "mailto:", "tel:", "javascript:", "data:")):
+                continue
+            path_part = unquote(urlsplit(raw).path)
+            if not path_part or path_part in ("/", "./", "../", "/en/", "en/", "./en/"):
+                continue
+            lower = path_part.lower()
+            if lower.endswith((".html", ".htm", "/index.html")) or lower.endswith(ASSET_EXTS):
+                continue
+            if lower.endswith("/"):
+                continue
+            issues.append(f"{rel_src}: non-.html link '{raw}'")
+    return issues
+
+
+def check_favicon_and_ogp(public_dir: Path) -> list[str]:
+    issues: list[str] = []
+    for name in ("favicon.svg", "favicon.ico", "apple-touch-icon.png"):
+        if not (public_dir / name).exists():
+            issues.append(f"Missing {name}")
+    ogp_path = public_dir / "assets" / "ogp.png"
+    if not ogp_path.exists():
+        issues.append("Missing assets/ogp.png")
+    else:
+        with Image.open(ogp_path) as im:
+            if im.size != (1200, 630):
+                issues.append(f"assets/ogp.png size is {im.size}, expected (1200, 630)")
+    return issues
+
+
+def check_static_form_notice(public_dir: Path, readme_path: Path | None = None) -> list[str]:
+    has_form = False
+    has_endpoint_marker = False
+    for html_file in sorted(public_dir.rglob("*.html")):
+        text = html_file.read_text(encoding="utf-8", errors="ignore")
+        if re.search(r"<form\b", text, re.I):
+            has_form = True
+            if "YOUR_FORM_ENDPOINT" in text or "フォーム送信先" in text:
+                has_endpoint_marker = True
+    if not has_form:
+        return []
+    if has_endpoint_marker:
+        return []
+    if readme_path and readme_path.exists():
+        rtext = readme_path.read_text(encoding="utf-8", errors="ignore")
+        if "YOUR_FORM_ENDPOINT" in rtext or "送信先" in rtext:
+            return []
+    return ["Static <form> found without YOUR_FORM_ENDPOINT or endpoint note"]
+
+
+def check_readme_delivery(readme_path: Path | None, channel: str | None) -> list[str]:
+    if not channel:
+        return []
+    if readme_path is None or not readme_path.exists():
+        return [f"Missing README_DELIVERY.md for channel={channel}"]
+    text = readme_path.read_text(encoding="utf-8", errors="ignore")
+    issues: list[str] = []
+    if channel == "pf":
+        for pattern, desc in PF_FORBIDDEN_PATTERNS:
+            if re.search(pattern, text):
+                issues.append(f"Forbidden PF external token '{desc}' in README_DELIVERY.md")
+    return issues
+
+
+def check_bilingual_sitemap(public_dir: Path) -> list[str]:
+    if not (public_dir / "en" / "index.html").exists():
+        return []
+    sitemap_path = public_dir / "sitemap.xml"
+    if not sitemap_path.exists():
+        return ["Missing sitemap.xml for bilingual site"]
+    text = sitemap_path.read_text(encoding="utf-8", errors="ignore")
+    issues: list[str] = []
+    if "xhtml:link" not in text:
+        issues.append("sitemap.xml missing xhtml:link")
+    if 'hreflang="ja"' not in text:
+        issues.append('sitemap.xml missing hreflang="ja"')
+    if 'hreflang="en"' not in text:
+        issues.append('sitemap.xml missing hreflang="en"')
+    return issues
+
+
+def check_zip_size(zip_path: Path | None) -> tuple[bool, str]:
+    if zip_path is None:
+        return True, "not specified"
+    if not zip_path.exists():
+        return False, f"ZIP not found: {zip_path}"
+    size = zip_path.stat().st_size
+    mb = size / (1024 * 1024)
+    if mb > 100:
+        return False, f"{mb:.2f} MB (exceeds 100 MB limit)"
+    if mb > 10:
+        return True, f"{mb:.2f} MB (WARN: exceeds 10 MB target, within 100 MB limit)"
+    return True, f"{mb:.2f} MB (within 10 MB target)"
+
+
 def check_forbidden_strings(public_dir: Path, forbidden: list[str]) -> list[str]:
     issues: list[str] = []
     for p in sorted(public_dir.rglob("*")):
@@ -120,15 +278,28 @@ def check_forbidden_strings(public_dir: Path, forbidden: list[str]) -> list[str]
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Capture full-page LP screenshots and run automated QA.")
-    parser.add_argument("--public-dir", required=True, help="Path to public/ folder")
-    parser.add_argument("--out-dir", required=True, help="Output directory for screenshots and qa_report.json")
+    parser.add_argument("--case-dir", help=r"Case workspace directory (e.g. D:\temp\tanaka-lp)")
+    parser.add_argument("--public-dir", help="Path to public/ folder (defaults to <case-dir>/public)")
+    parser.add_argument("--out-dir", help="Output directory for screenshots and qa_report.json (defaults to <case-dir>/qa_output)")
+    parser.add_argument("--channel", choices=("pf", "direct"), help="Validate README_DELIVERY.md for pf or direct channel")
+    parser.add_argument("--readme", help="Explicit path to README_DELIVERY.md (defaults to <case-dir>/README_DELIVERY.md)")
+    parser.add_argument("--max-static-pages", type=int, default=2, help="Max extra root HTML pages excluding index.html and 404.html")
+    parser.add_argument("--zip-path", help="Optional delivery ZIP path for size validation (<=100MB)")
     parser.add_argument("--pages", help="Comma-separated page paths (default: auto-detect)")
-    parser.add_argument("--forbidden", help="Comma-separated forbidden strings (default: PJ-004 demo terms)")
+    parser.add_argument("--forbidden", help="Comma-separated forbidden strings (default: PJ-004/PJ-007 demo terms)")
     parser.add_argument("--capture-all-pages", action="store_true", help="Capture screenshots for every page")
     args = parser.parse_args()
 
-    public_dir = Path(args.public_dir).resolve()
-    out_dir = Path(args.out_dir).resolve()
+    case_dir = Path(args.case_dir).resolve() if args.case_dir else None
+    public_raw = args.public_dir or (str(case_dir / "public") if case_dir else None)
+    out_raw = args.out_dir or (str(case_dir / "qa_output") if case_dir else None)
+    if not public_raw or not out_raw:
+        parser.error("Specify either --case-dir or both --public-dir and --out-dir.")
+
+    public_dir = Path(public_raw).resolve()
+    out_dir = Path(out_raw).resolve()
+    readme_path = Path(args.readme).resolve() if args.readme else (case_dir / "README_DELIVERY.md" if case_dir else None)
+    zip_path = Path(args.zip_path).resolve() if args.zip_path else None
     out_dir.mkdir(parents=True, exist_ok=True)
     if not public_dir.exists():
         raise FileNotFoundError(f"public-dir does not exist: {public_dir}")
@@ -149,14 +320,41 @@ def main() -> int:
         print(f"[{status}] {name}" + (f" -- {detail}" if detail else ""))
 
     # Static file checks
-    dir_issues = check_forbidden_dirs(public_dir)
-    record("no_forbidden_dirs", len(dir_issues) == 0, "; ".join(dir_issues))
+    dir_issues = check_forbidden_files(public_dir)
+    record("no_forbidden_dirs_or_tests", len(dir_issues) == 0, "; ".join(dir_issues))
 
     token_issues = check_forbidden_strings(public_dir, forbidden)
     record("no_forbidden_demo_strings", len(token_issues) == 0, "; ".join(token_issues))
 
+    static_ok, extra_pages = check_static_page_limit(public_dir, args.max_static_pages)
+    record("static_page_limit", static_ok, f"count={len(extra_pages)}/{args.max_static_pages}, pages={extra_pages}")
+
+    bom_issues = check_utf8_no_bom(public_dir)
+    record("utf8_no_bom", len(bom_issues) == 0, "; ".join(bom_issues))
+
+    rel_link_issues = check_html_relative_links(public_dir)
+    record("html_relative_links", len(rel_link_issues) == 0, "; ".join(rel_link_issues))
+
+    asset_issues = check_favicon_and_ogp(public_dir)
+    record("favicons_and_ogp_1200x630", len(asset_issues) == 0, "; ".join(asset_issues))
+
+    form_issues = check_static_form_notice(public_dir, readme_path)
+    record("static_form_endpoint_notice", len(form_issues) == 0, "; ".join(form_issues))
+
+    if args.channel:
+        readme_issues = check_readme_delivery(readme_path, args.channel)
+        record(f"readme_delivery_{args.channel}", len(readme_issues) == 0, "; ".join(readme_issues))
+
+    if zip_path is not None:
+        zip_ok, zip_detail = check_zip_size(zip_path)
+        record("delivery_zip_size", zip_ok, zip_detail)
+
     record("sitemap_xml_exists", (public_dir / "sitemap.xml").exists(), "sitemap.xml")
     record("robots_txt_exists", (public_dir / "robots.txt").exists(), "robots.txt")
+
+    bi_sitemap_issues = check_bilingual_sitemap(public_dir)
+    if (public_dir / "en" / "index.html").exists():
+        record("bilingual_sitemap_xhtml_link", len(bi_sitemap_issues) == 0, "; ".join(bi_sitemap_issues))
 
     server, base_url = start_local_server(public_dir)
     bilingual_info: dict[str, dict[str, Any]] = {}
@@ -206,6 +404,7 @@ def main() -> int:
                                 src: img.getAttribute('src') || '',
                                 complete: img.complete,
                                 naturalWidth: img.naturalWidth,
+                                hasAlt: img.hasAttribute('alt'),
                             }));
                             const refs = [
                                 ...[...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href') || ''),
@@ -238,6 +437,8 @@ def main() -> int:
                     record(f"no_console_errors:{page_path}:{vp_name}", len(console_errors) == 0 and len(page_errors) == 0, "; ".join(console_errors + page_errors))
 
                     if vp_name == "pc_1440":
+                        missing_alt = [i["src"] for i in metrics["imgs"] if not i["hasAlt"]]
+                        record(f"images_have_alt:{page_path}", len(missing_alt) == 0, f"missing={missing_alt}" if missing_alt else f"count={len(metrics['imgs'])}")
                         missing_refs: list[str] = []
                         for ref in sorted(set(metrics["refs"])):
                             target = resolve_local_ref(public_dir, page_path, ref)

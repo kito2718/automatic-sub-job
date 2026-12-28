@@ -160,6 +160,24 @@ class TestPJ007WorkspaceAndQaChecks(unittest.TestCase):
             self.assertIn("https://kito2718.booth.pm/items/9513779", dir_text)
             self.assertTrue(json.loads((ws / "site.json").read_text(encoding="utf-8"))["bilingual"]["enabled"])
 
+    def test_init_workspace_single_arg_fullwidth_japanese(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="pj007_ws_jp_") as td:
+            ws = Path(td) / "20261228-田中整体-lp"
+            res = subprocess.run(
+                [sys.executable, str(TOOLS_DIR / "init_case_workspace.py"), str(ws)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stderr + res.stdout)
+            for rel in ("public", "public/assets", "src_photos", "qa_output", "site.json", "README_DELIVERY.md"):
+                self.assertTrue((ws / rel).exists(), f"Missing {rel}")
+            readme = ws / "README_DELIVERY.md"
+            self.assertEqual(verify_and_capture_lp.check_readme_delivery(readme, "pf"), [])
+            text = readme.read_text(encoding="utf-8")
+            for forbidden in ("zenn.dev", "booth.pm", "higash2026@gmail.com"):
+                self.assertNotIn(forbidden, text)
+
     def test_static_page_limit(self) -> None:
         with tempfile.TemporaryDirectory(prefix="pj007_pages_") as td:
             pub = Path(td)

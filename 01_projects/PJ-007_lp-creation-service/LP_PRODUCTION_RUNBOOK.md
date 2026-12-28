@@ -50,6 +50,7 @@ sequenceDiagram
 
     Note over Client,Op: Step 1: 受注・初回受付 (1stコンタクト)
     Client->>PF: 購入 (ランサーズは見積回答→仮払い完了確認まで着工NG)
+    Op->>Op: init_case_workspace.bat で作業フォルダ作成 (D:\temp\<案件名>-lp\)
     Op->>PF: ヒアリングシート + 配色見本index.html を同時送付
     Note right of Op: ※BOOTHは自動DLの はじめに.pdf で案内
 
@@ -79,7 +80,7 @@ sequenceDiagram
 
 | Step | 依頼様[管理者]のやること | 作業者[弊社] (`PO` + AI) のやること | 厳守ルール |
 | :---: | :--- | :--- | :--- |
-| **Step 1** | 購入 (ランサーズは仮払い) | ヒアリングシート＋**配色見本index.html** を同時送付 | ランサーズ仮払い前着工NG / ココナラ外部URL NG |
+| **Step 1** | 購入 (ランサーズは仮払い) | **作業フォルダ作成** → ヒアリングシート＋**配色見本index.html** を同時送付 | ランサーズ仮払い前着工NG / ココナラ外部URL NG |
 | **Step 2** | 見本番号・必須4項目・原稿/写真送付 | 不足確認・納期カウント開始宣言 | 素材が揃うまで納期カウントを始めない |
 | **Step 3** | *(待ち)* | 構成整理・デザイン選定・画像整備・HTML制作 | ローカル作業のみ (`D:\temp\`) / `functions/` 非同梱 |
 | **Step 4** | プレビュー確認・修正指示 (最大2回) | 3サイズ全画面スクショ＋確認用ZIP送付・修正反映 | 3回目以降の修正は別途見積 |
@@ -91,7 +92,18 @@ sequenceDiagram
 ## 3. Step別・実務手順
 
 ### Step 1: 受注・初回受付 (1stコンタクト)
-- **全チャネル共通で最初に送るもの**: ① [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) の案内文、② **「配色見本index.html」 (外部ファイル不要の1ファイル完結 / 受注毎に顧客属性に合わせてオーダーメイド生成、初回サンプルは任意)**。白紙から好みを聞くより、番号で選んでもらう方がやり取りが圧倒的に早くなる。
+- **0. 最初に作業フォルダを作成 (1コマンド)**:
+  受注・最初のアプローチ時点で、お客様情報から、管理フォルダを生成する。**日付＋依頼様名/注文番号等**
+  - ココナラ: 購入通知・トークルームに表示される 購入者のアカウント名 (ニックネーム) と トークルームID
+  - ランサーズ: 注文通知・メッセージボードに表示される クライアントアカウント名 と 案件ID
+  - BOOTH: 注文通知・管理画面に表示される 注文番号 と 購入者名
+
+  ```powershell
+  tools\init_case_workspace.bat "D:\temp\<案件名>-lp"
+  ```
+  - **全角 (日本語) も使用可能** (例: `20261228-田中整体` / `20261228-cc-01`)。*※納品ZIP名や `PJ-004` の Cloudflare 公開名に流用する場合は半角英数字ハイフンが無難。*
+  - **販売チャネルの指定は不要** (`README_DELIVERY.md` は外部URLなしの全チャネル共通安全版が自動生成されるため、取り違え事故が起きない)。
+- **1. 全チャネル共通で最初に送るもの**: ① [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) の案内文、② **「配色見本index.html」 (外部ファイル不要の1ファイル完結 / 受注毎に顧客属性に合わせてオーダーメイド生成、初回サンプルは任意)**。白紙から好みを聞くより、番号で選んでもらう方がやり取りが圧倒的に早くなる。
   - **BOOTH / 自社サイト向け**: `HTML一式.zip` をブラウザ内処理で読み込み100配色・12スタイルを着せ替え確認できる **配色確認用サイト** (公開済: https://higash-lp-palette.pages.dev / ソース: [palette-previewer/public/](./palette-previewer/public/)) を案内する (**ココナラ / ランサーズは規約上対象外**)。
 - **チャネル別の違い**:
   - **ココナラ**: 購入通知から **48時間以内** にトークルームへ手動送信 (外部URL・メール誘導厳禁 / 拡張子制限回避のため `配色見本.zip` [中に `index.html`] を添付 / ZIP添付 `100MB` 迄)。
@@ -131,11 +143,7 @@ sequenceDiagram
 7. **最終 CTA (申し込み・問い合わせエリア) ＋ アクセス・運営者情報**: 最終行動導線と住所・地図・連絡先などの信頼情報を置く。
 
 #### (c) 3つの絶対事故防止ルール
-1. **顧客データはローカルPCのみ**: 作業フォルダは Git 管理外の `D:\temp\<案件名>-lp\` を使用し、GitHub へ絶対に入れない。**<案件名> は Step 2 で必須項目① (サイト名 / 屋号) を受領した直後、Step 3 の着手時に作業者が英小文字ハイフンで決める** (例: `tanaka-seitai` / `20261228-tanaka`)。以下の1コマンドで作業フォルダ一式 (`public/`・`src_photos/`・`qa_output/`・`site.json` 雛形・`README_DELIVERY.md` [PF版/直販版]) を生成する。
-   ```powershell
-   tools\init_case_workspace.bat D:\temp\<案件名>-lp pf       # ココナラ / ランサーズ
-   tools\init_case_workspace.bat D:\temp\<案件名>-lp direct   # BOOTH / 自社サイト
-   ```
+1. **顧客データはローカルPCのみ**: Step 1 で作成した Git 管理外の `D:\temp\<案件名>-lp\` のみを使用し、GitHub へ絶対に入れない *(まだ未作成の場合は Step 1 の `tools\init_case_workspace.bat` を先に実行する)*。
 2. **`functions/` は単体納品に入れない**: 一般レンタルサーバーで `/api/contact` が `404` エラーになるため、`PJ-007` 単体ZIPには Cloudflare Pages 専用の `functions/api/contact.js` や Turnstile 前提の `form.js` を含めない (静的フォームHTMLは `action="YOUR_FORM_ENDPOINT"` 注記付きで渡す)。
 3. **URL拡張子とパスはどのサーバーでも動く形式に統一**: レンタルサーバー・自社サーバー・Cloudflare Pages 問わず動作するよう、**`.html` 付き・相対パス** (`/privacy.html` 等) で `canonical`・`sitemap.xml`・内部リンクを統一する。
 
@@ -161,20 +169,16 @@ sequenceDiagram
     └── assets/             (ogp.png / hero.webp 等)
 ```
 
-#### (b) `README_DELIVERY.md` 使い分け表 (厳守)
-
-| バージョン | 使用チャネル | 記載してよい内容 | 絶対に含めないもの |
-| :--- | :--- | :--- | :--- |
-| **PF版** | ココナラ / ランサーズ | フォルダ構成・サーバーアップロード時の注意・`form` 差し替え注記・同一PF内の `PJ-004` 案内 | Zenn / note URL、`higash2026@gmail.com`、BOOTH / 自社サイトURL |
-| **直販版** | BOOTH / 自社サイト | 上記一式 ＋ Zenn自力0円公開ガイド URL ＋ `PJ-004` 構築代行案内 | - |
+#### (b) `README_DELIVERY.md` (全チャネル共通安全版に統一)
+- 取り違え事故を防ぐため、`init_case_workspace.bat` が生成する `README_DELIVERY.md` は **外部URL・メールアドレスを含まない全チャネル共通安全版** に統一しています。
+- BOOTH / 自社サイト購入者への Zenn 自力0円公開ガイド・`PJ-004` 構築代行案内は、自動DLの `はじめに.pdf` および納品メール本文に記載して届けます *(※直販専用の別テンプレートが必要な時だけ `--channel direct` を付けて生成可能)*。
 
 #### (c) 納品前品質チェック (1コマンド自動検証 ＋ 目視1点)
 - **自動チェック (1コマンド実行)**:
   ```powershell
-  tools\verify_delivery.bat D:\temp\<案件名>-lp pf       # ココナラ / ランサーズ
-  tools\verify_delivery.bat D:\temp\<案件名>-lp direct   # BOOTH / 自社サイト
+  tools\verify_delivery.bat "D:\temp\<案件名>-lp"
   # 完成ZIPのサイズ確認まで含める場合:
-  tools\verify_delivery.bat D:\temp\<案件名>-lp pf --zip-path D:\temp\<案件名>-lp-delivery.zip
+  tools\verify_delivery.bat "D:\temp\<案件名>-lp" --zip-path "D:\temp\<案件名>-lp-delivery.zip"
   ```
   - 上記1コマンドで以下をすべて自動判定 (`FAIL` が出たら納品前に修正):
     - HTTP 200・リンク切れなし・PC (`1440px`) / タブレット (`768px`) / スマホ (`390px`) 横スクロールなし・全画像読込 & `alt` 属性あり・コンソールエラーなし
@@ -191,6 +195,39 @@ sequenceDiagram
 1. 取引窓口で完成ZIPを納品連絡し、検収・レビューを依頼する。
 2. *(ランサーズ スタンダード `118,000円` / プレミアム `138,000円` で0円サイト構築込みの場合)* そのまま [PJ-004 作業手順書](../PJ-004_zero-cost-lp-service/SERVICE_OPERATIONS_RUNBOOK.md) の公開手順 (Cloudflare / Turnstile / Resend) へ引き継ぐ。
 3. 取引完了後、ローカル一時フォルダ (`D:\temp\<案件名>-lp\`) を削除して完了。
+
+---
+
+## 4. メンテナンス手順 (価格改定・文言修正・ツール更新時)
+
+普段の受注〜納品では使いません。価格・出品文言・ツール・配色確認用サイトを更新した時だけ実行します。
+
+### 4-1. 出品サムネイル画像の再生成 (`listing_kit/generate_listing_thumbnails.py`)
+価格や訴求文言を変更した際に実行すると、`listing_kit/images/thumb_{coconala,lancers,booth}.{svg,png}` を一括再生成します (`1220x1016`×2 / `1200x1200`×1)。
+```powershell
+python listing_kit\generate_listing_thumbnails.py
+```
+
+### 4-2. BOOTH自動DL PDF の再生成 (`listing_kit/build_pdfs.py`)
+`listing_kit/booth_download/はじめに.html` や添付画像を修正した際に実行すると、`はじめに.pdf` を再出力します。
+```powershell
+python listing_kit\build_pdfs.py
+```
+
+### 4-3. 配色確認用サイトの更新・再公開 (`palette-previewer/`)
+`design-system/` の12スタイル・100配色や `demo/bilingual-lp/`、UI を更新した際に実行します。
+```powershell
+python palette-previewer\build_previewer_assets.py
+cd palette-previewer
+npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=main
+```
+*(※`wrangler 4.177+` で新規 `*.pages.dev` プロジェクトを作成する初回のみ `npx.cmd wrangler pages project create <プロジェクト名> --production-branch=main --force` を実行する。)*
+
+### 4-4. 変更後の自動チェック (`tools/tests/`)
+出品文・PDF・サムネ・ツールを更新した後、文字数上限・PF外部URL禁止規約・サムネ寸法・ツール動作に問題がないか一括チェックします。
+```powershell
+python -m unittest discover -s tools\tests -v
+```
 
 ---
 
