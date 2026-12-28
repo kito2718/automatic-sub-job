@@ -143,8 +143,8 @@
           "id": "s1-2",
           "text": "初回案内メッセージを送付した",
           "textByChannel": {
-            "coconala": "ココナラのトークルームへ初回案内メッセージと「配色見本.zip」を送付した",
-            "lancers": "ランサーズのメッセージボードへ初回案内メッセージと「配色見本.zip」を送付した",
+            "coconala": "ココナラのトークルームへ初回案内メッセージと「配色見本HTML.zip」を送付した",
+            "lancers": "ランサーズのメッセージボードへ初回案内メッセージと「配色見本HTML.zip」を送付した",
             "booth": "BOOTH自動DLの はじめに.pdf の案内を確認 (未返信時や質問時に初回案内を送付)",
             "own": "お客様へ初回案内メッセージ (配色確認用サイトURL入り) を送付した"
           }
@@ -209,6 +209,7 @@
       "showPreviewGallery": true,
       "showPreviewMessage": true,
       "description": "PC (1440px) / タブレット (768px) / スマホ (390px) の全画面スクショ画像＋確認用ZIPを{contactPlace}で送付します。3回目以降の修正は別途見積。",
+      "qaFailureGuideHtml": "<strong>エラー (FAIL) が出た時の対処手順:</strong><ol style=\"margin:4px 0 0 18px;padding:0;font-size:12.2px;\"><li>下の結果一覧で赤い <code>FAIL</code> の項目名と理由を確認します。</li><li><strong>「FAIL項目をコピー (AI修正依頼用)」</strong> ボタンを押して AI へ修正依頼するか、対象ファイルを修正します (OGP・ファビコン不足なら Step 3「SEO・OGP・WebP一括生成を実行」を再実行)。</li><li>修正後に <strong>「3サイズ撮影 &amp; 仮検証を実行」</strong> をもう一度押し、すべて緑の <code>PASS</code> になってから <strong>「確認用ZIPを作成」</strong> して送付します。</li></ol>",
       "checks": [
         { "id": "s4-1", "text": "3サイズ全画面スクショと確認用ZIPを送付した" },
         { "id": "s4-2", "text": "修正依頼 (標準2回まで) を反映し確認完了" }

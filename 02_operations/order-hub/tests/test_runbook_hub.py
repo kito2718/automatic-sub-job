@@ -128,6 +128,20 @@ class TestRunBookHub(unittest.TestCase):
         self.assertTrue(all(b < 128 for b in raw_bat), "RunBookHub.bat must be pure ASCII")
         self.assertNotIn(b"\n", raw_bat.replace(b"\r\n", b""), "RunBookHub.bat must use CRLF")
 
+        # Ensure deprecated archive name 配色見本.zip is fully unified to 配色見本HTML.zip
+        pj007_dir = REPO_ROOT / "01_projects" / "PJ-007_lp-creation-service"
+        for root in (HUB_DIR, pj007_dir):
+            for p in root.rglob("*"):
+                if not p.is_file() or p.suffix.lower() not in {".py", ".html", ".json", ".bat", ".md", ".css", ".js", ".svg"}:
+                    continue
+                if "tests" in p.parts:
+                    continue
+                self.assertNotIn(
+                    "配色見本.zip",
+                    p.read_text(encoding="utf-8", errors="ignore"),
+                    f"Deprecated 配色見本.zip found in {p}",
+                )
+
     def test_cross_project_e2e_pj007_pj004_handoff_and_cleanup(self) -> None:
         ARTIFACT_SHOT.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="rbhub_e2e_") as td:
@@ -175,8 +189,11 @@ class TestRunBookHub(unittest.TestCase):
                     for forbidden in ("pages.dev", "zenn.dev", "booth.pm", "higash2026@gmail.com"):
                         self.assertNotIn(forbidden, s1_text)
 
-                    # Verify Step 4 dynamic contactPlace + honorific + PF-compliant templates
-                    self.assertIn("ココナラのトークルームで送付します", page.inner_text("#active-step-4"))
+                    # Verify Step 4 dynamic contactPlace + honorific + FAIL guide + PF-compliant templates
+                    s4_text = page.inner_text("#active-step-4")
+                    self.assertIn("ココナラのトークルームで送付します", s4_text)
+                    self.assertIn("エラー (FAIL) が出た時の対処手順", s4_text)
+                    self.assertIn("3サイズ撮影 & 仮検証を実行", s4_text)
                     s4_msg = page.inner_text('#active-step-4 [data-msg-kind="preview"] pre')
                     s5_msg = page.inner_text('#active-step-5 [data-msg-kind="delivery"] pre')
                     self.assertIn("「田中整体院」様のLPの初稿が仕上がりましたので、", s4_msg)
@@ -194,10 +211,18 @@ class TestRunBookHub(unittest.TestCase):
                     page.fill('[data-check-input="staticPagesInfo"]', "特商法表記・プライバシー")
                     page.wait_for_timeout(550)
 
-                    # Verify Step 2 start-count template exists and is PF-compliant on Coconala
+                    # Verify Step 2 start-count template exists, uses real dates (no placeholders!), and updates live
                     s2_start_cc = page.inner_text('#active-step-2 [data-msg-kind="start-count"] pre')
                     self.assertIn("件名:", s2_start_cc)
                     self.assertNotIn("pages.dev", s2_start_cc)
+                    self.assertNotIn("<本日の日付を記入>", s2_start_cc)
+                    self.assertNotIn("<完了予定日を記入>", s2_start_cc)
+                    self.assertRegex(s2_start_cc, r"納期カウント開始日: \d{4}年\d{1,2}月\d{1,2}日\(")
+                    self.assertRegex(s2_start_cc, r"\(\d{4}年\d{1,2}月\d{1,2}日\(")
+                    page.fill('[data-due-date="1"]', "2027-01-15")
+                    page.dispatch_event('[data-due-date="1"]', "change")
+                    self.assertIn("2027年1月15日(金)", page.inner_text('#active-step-2 [data-msg-kind="start-count"] pre'))
+                    page.wait_for_timeout(550)
 
                     # Toggle S1 checkbox -> collapses & grays out, top Order List turns done & persists across reload
                     page.click('#active-step-1 input[data-step="1"]')
@@ -213,6 +238,8 @@ class TestRunBookHub(unittest.TestCase):
                     self.assertTrue(page.locator("#active-step-1").evaluate("el => el.classList.contains('is-collapsed')"))
                     self.assertEqual(page.input_value('[data-check-input="contactRoute"]'), "公式LINE https://lin.ee/example")
                     self.assertEqual(page.input_value('[data-check-input="staticPagesInfo"]'), "特商法表記・プライバシー")
+                    self.assertEqual(page.input_value('[data-due-date="1"]'), "2027-01-15")
+                    self.assertIn("2027年1月15日(金)", page.inner_text('#active-step-2 [data-msg-kind="start-count"] pre'))
 
                     # Briefly switch channel to BOOTH -> expand S1 -> verify exact はじめに.pdf box & start-count previewer URL
                     page.locator("#active-meta-card select").first.select_option("booth")

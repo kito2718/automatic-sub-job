@@ -465,6 +465,30 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
+    .date-inline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: flex-end;
+      margin: 8px 0 6px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid #d7e0ea;
+      border-radius: 8px;
+    }
+    .date-inline-row .field {
+      flex: 1 1 160px;
+      min-width: 140px;
+      margin: 0;
+    }
+    .date-inline-row input[type="date"] {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12.6px;
+      background: #fff;
+    }
     .msg-box {
       margin: 8px 0;
       border: 1px solid var(--border-strong);
@@ -1195,10 +1219,69 @@ ${colorLine}
         return `このたびはご依頼ありがとうございます! 担当の higash ai です。\n案件「${order.siteName || order.caseSlug}」を進めるにあたり、必要な資料・ご要望をお送りください。`;
       }
 
-      function buildStartCountMessage(wf, order) {
+      function toIsoDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseIsoDate(iso) {
+        if (typeof iso !== "string") return null;
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+        if (!m) return null;
+        const y = Number(m[1]);
+        const mo = Number(m[2]);
+        const day = Number(m[3]);
+        const d = new Date(y, mo - 1, day);
+        if (d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== day) return null;
+        return d;
+      }
+
+      function addCalendarDays(iso, days) {
+        const d = parseIsoDate(iso) || new Date();
+        d.setDate(d.getDate() + Math.max(0, Number(days) || 0));
+        return toIsoDate(d);
+      }
+
+      function addBusinessDays(iso, days) {
+        const d = parseIsoDate(iso) || new Date();
+        let remaining = Math.max(0, Number(days) || 0);
+        while (remaining > 0) {
+          d.setDate(d.getDate() + 1);
+          const wd = d.getDay();
+          if (wd !== 0 && wd !== 6) remaining -= 1;
+        }
+        return toIsoDate(d);
+      }
+
+      function calcDefaultDueDate(startIso, leadStr) {
+        const s = String(leadStr || "");
+        const nums = [...s.matchAll(/\d+/g)].map((m) => Number(m[0])).filter((n) => n > 0);
+        const days = nums.length ? Math.max(...nums) : 10;
+        return s.includes("営業日") ? addBusinessDays(startIso, days) : addCalendarDays(startIso, days);
+      }
+
+      function formatJpDate(iso) {
+        const d = parseIsoDate(iso);
+        if (!d) return String(iso || "");
+        const wdays = ["日", "月", "火", "水", "木", "金", "土"];
+        return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日(${wdays[d.getDay()]})`;
+      }
+
+      function getEffectiveStartCountDates(wf, order) {
         const ch = getChannelObj(wf, order.channel);
         const pl = getPlanObj(wf, order.plan);
         const pInfo = (pl.prices && pl.prices[ch.id]) || { lead: "7〜10営業日" };
+        const v = order.vars || {};
+        const startDate = parseIsoDate(v.startCountDate) ? v.startCountDate : toIsoDate(new Date());
+        const dueDate = parseIsoDate(v.dueDate) ? v.dueDate : calcDefaultDueDate(startDate, pInfo.lead);
+        return { startDate, dueDate, lead: pInfo.lead || "7〜10営業日" };
+      }
+
+      function buildStartCountMessage(wf, order) {
+        const ch = getChannelObj(wf, order.channel);
+        const { startDate, dueDate, lead } = getEffectiveStartCountDates(wf, order);
         const isPf = ch.mode === "pf";
         const siteHonorific = order.siteName ? `「${order.siteName}」様` : "お客様";
         const subjectSite = order.siteName ? `「${order.siteName}」様 ` : "";
@@ -1214,13 +1297,27 @@ ${siteHonorific}
 本メール (メッセージ) をもって制作に着手し、納期カウントを開始いたします。
 
 【スケジュール目安】
-・納期カウント開始日: <本日の日付を記入>
-・初稿確認のご提出予定: ${pInfo.lead}以内 (<完了予定日を記入>)
+・納期カウント開始日: ${formatJpDate(startDate)}
+・初稿確認のご提出予定: ${lead}以内 (${formatJpDate(dueDate)})
 
 【制作着手前の配色最終確認】
 ${paletteCheck}
 
 引き続きよろしくお願いいたします。`;
+      }
+
+      function refreshLiveMessageBoxes(wf) {
+        if (!activeOrder) return;
+        const map = {
+          "first": () => buildFirstMessage(wf, activeOrder),
+          "start-count": () => buildStartCountMessage(wf, activeOrder),
+          "preview": () => buildPreviewMessage(wf, activeOrder),
+          "delivery": () => buildDeliveryMessage(wf, activeOrder),
+        };
+        for (const [kind, fn] of Object.entries(map)) {
+          const pre = els.activeStepsContainer.querySelector(`[data-msg-kind="${kind}"] .msg-pre`);
+          if (pre) pre.textContent = fn();
+        }
       }
 
       function buildPreviewMessage(wf, order) {
@@ -1436,6 +1533,7 @@ ${publishNote}
           activeOrder.siteName = siteInput.value;
           scheduleSaveActive();
           renderOrdersTable();
+          refreshLiveMessageBoxes(wf);
         });
         addField("依頼様名 / サイト名", siteInput, false);
 
@@ -1638,17 +1736,71 @@ ${publishNote}
           box.className = "msg-box";
           box.dataset.msgKind = "first";
           box.innerHTML = `<div class="msg-head"><span>${esc(msgTitle)}</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
-          box.querySelector("button").addEventListener("click", () => copyText(msg));
+          box.querySelector("button").addEventListener("click", () => copyText(buildFirstMessage(wf, activeOrder)));
           body.appendChild(box);
         }
 
         if (step.showStartCountMessage) {
-          const msg = buildStartCountMessage(wf, activeOrder);
+          const dates = getEffectiveStartCountDates(wf, activeOrder);
+          const dateRow = document.createElement("div");
+          dateRow.className = "date-inline-row";
+          dateRow.innerHTML = `
+            <div class="field">
+              <label>納期カウント開始日</label>
+              <input type="date" data-start-date="1" value="${esc(dates.startDate)}">
+            </div>
+            <div class="field">
+              <label>初稿ご提出予定日 (${esc(dates.lead)}目安)</label>
+              <input type="date" data-due-date="1" value="${esc(dates.dueDate)}">
+            </div>
+            <button type="button" class="btn btn-sm" data-recalc-due="1">予定日を再計算</button>
+          `;
+          const startInp = dateRow.querySelector('[data-start-date="1"]');
+          const dueInp = dateRow.querySelector('[data-due-date="1"]');
+          const recalcBtn = dateRow.querySelector('[data-recalc-due="1"]');
+
           const box = document.createElement("div");
           box.className = "msg-box";
           box.dataset.msgKind = "start-count";
-          box.innerHTML = `<div class="msg-head"><span>納期カウント開始日の返信テンプレート (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
-          box.querySelector("button").addEventListener("click", () => copyText(msg));
+          box.innerHTML = `<div class="msg-head"><span>納期カウント開始日の返信テンプレート (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(buildStartCountMessage(wf, activeOrder))}</pre>`;
+          const preEl = box.querySelector(".msg-pre");
+          const updateStartMsg = () => { preEl.textContent = buildStartCountMessage(wf, activeOrder); };
+
+          const onStartChange = () => {
+            if (!parseIsoDate(startInp.value)) return;
+            activeOrder.vars = activeOrder.vars || {};
+            activeOrder.vars.startCountDate = startInp.value;
+            const nextDue = calcDefaultDueDate(startInp.value, dates.lead);
+            dueInp.value = nextDue;
+            activeOrder.vars.dueDate = nextDue;
+            scheduleSaveActive();
+            updateStartMsg();
+          };
+          const onDueChange = () => {
+            if (!parseIsoDate(dueInp.value)) return;
+            activeOrder.vars = activeOrder.vars || {};
+            activeOrder.vars.dueDate = dueInp.value;
+            scheduleSaveActive();
+            updateStartMsg();
+          };
+          startInp.addEventListener("input", onStartChange);
+          startInp.addEventListener("change", onStartChange);
+          dueInp.addEventListener("input", onDueChange);
+          dueInp.addEventListener("change", onDueChange);
+          recalcBtn.addEventListener("click", () => {
+            const baseIso = parseIsoDate(startInp.value) ? startInp.value : toIsoDate(new Date());
+            const nextDue = calcDefaultDueDate(baseIso, dates.lead);
+            startInp.value = baseIso;
+            dueInp.value = nextDue;
+            activeOrder.vars = activeOrder.vars || {};
+            activeOrder.vars.startCountDate = baseIso;
+            activeOrder.vars.dueDate = nextDue;
+            scheduleSaveActive();
+            updateStartMsg();
+          });
+
+          box.querySelector("button").addEventListener("click", () => copyText(buildStartCountMessage(wf, activeOrder)));
+          body.appendChild(dateRow);
           body.appendChild(box);
         }
 
@@ -1658,7 +1810,7 @@ ${publishNote}
           box.className = "msg-box";
           box.dataset.msgKind = "preview";
           box.innerHTML = `<div class="msg-head"><span>仮プレビュー確認用メッセージ (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
-          box.querySelector("button").addEventListener("click", () => copyText(msg));
+          box.querySelector("button").addEventListener("click", () => copyText(buildPreviewMessage(wf, activeOrder)));
           body.appendChild(box);
         }
 
@@ -1668,7 +1820,7 @@ ${publishNote}
           box.className = "msg-box";
           box.dataset.msgKind = "delivery";
           box.innerHTML = `<div class="msg-head"><span>納品メッセージ (${esc(getChannelObj(wf, activeOrder.channel).label)})</span><button type="button" class="btn btn-sm">コピー</button></div><pre class="msg-pre">${esc(msg)}</pre>`;
-          box.querySelector("button").addEventListener("click", () => copyText(msg));
+          box.querySelector("button").addEventListener("click", () => copyText(buildDeliveryMessage(wf, activeOrder)));
           body.appendChild(box);
         }
 
