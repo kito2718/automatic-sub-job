@@ -13,7 +13,7 @@
       "label": "ココナラ",
       "mode": "pf",
       "alertType": "warn",
-      "alertHtml": "<strong>まずは初回の案内を送付してください。</strong><br><strong>ココナラ厳守ルール:</strong> 購入通知から <strong>48時間以内</strong> に手動送信。公開文・トークルーム・納品説明書すべてで <strong>外部URL・メールアドレス・ブログ名の記載厳禁</strong> (<code>配色見本.zip</code> を添付)。",
+      "alertHtml": "<strong>まずは初回の案内を送付してください。</strong><br><strong>ココナラ厳守ルール:</strong> 購入通知から <strong>48時間以内</strong> に手動送信。公開文・トークルーム・納品説明書すべてで <strong>外部URL・メールアドレス・ブログ名の記載厳禁</strong> (<code>配色見本HTML.zip</code> を添付)。",
       "fee": "22%",
       "rule": "外部URL・メール誘導厳禁 / ZIP添付 100MB迄"
     },
@@ -22,7 +22,7 @@
       "label": "ランサーズ",
       "mode": "pf",
       "alertType": "warn",
-      "alertHtml": "<strong>「仮払い完了」を確認後、初回の案内を送付してください。</strong><br><strong>ランサーズ厳守ルール:</strong> <strong>「仮払い完了」確認までデータ受取・着工厳禁!</strong> 公開文への外部URL・メール記載厳禁 (仮払い完了後に <code>配色見本.zip</code> を添付)。",
+      "alertHtml": "<strong>「仮払い完了」を確認後、初回の案内を送付してください。</strong><br><strong>ランサーズ厳守ルール:</strong> <strong>「仮払い完了」確認までデータ受取・着工厳禁!</strong> 公開文への外部URL・メール記載厳禁 (仮払い完了後に <code>配色見本HTML.zip</code> を添付)。",
       "fee": "19.8%",
       "rule": "仮払い完了まで着工厳禁 / 外部URL厳禁"
     },
@@ -31,16 +31,16 @@
       "label": "BOOTH",
       "mode": "direct",
       "alertType": "ok",
-      "alertHtml": "<strong>初回の案内を送付してください (※購入時自動DLの <code>はじめに.pdf</code> で初回案内済み・メール受領後に受付返信を送付)。</strong><br><strong>BOOTH運用ルール:</strong> メッセージはZIP添付不可のため、自動DLの <code>はじめに.pdf</code> に従い <code>higash2026@gmail.com</code> 宛メール1通で受領。配色確認用サイト (<code>https://higash-lp-palette.pages.dev</code>) の案内が可能です。",
+      "alertHtml": "<strong>購入時、自動DLの <code>はじめに.pdf</code> で初回案内済み・メール受領はヒアリング回収になる。</strong><br/><strong>BOOTH運用ルール:</strong><br/>メッセージはZIP添付不可。配色確認用サイト (<code>https://higash-lp-palette.pages.dev</code>) の案内も済。",
       "fee": "5.6% + 45円",
-      "rule": "はじめに.pdf → メール1通で受取"
+      "rule": "はじめに.pdf → メールで受取"
     },
     {
       "id": "own",
       "label": "自社サイト (将来)",
       "mode": "direct",
       "alertType": "ok",
-      "alertHtml": "<strong>まずは初回の案内を送付してください。</strong><br><strong>自社サイト運用ルール:</strong> 手数料0%の直販窓口。配色確認用サイト (<code>https://higash-lp-palette.pages.dev</code>) および Zenn / PJ-004 相互リンクの案内が可能です。",
+      "alertHtml": "<strong>まずは初回の案内を送付してください。</strong><br><strong>自社サイト運用ルール:</strong> 手数料0%の直販窓口。配色確認用サイト (<code>https://higash-lp-palette.pages.dev</code>) および Zenn / PJ-004 相互リンクの案内が可能。",
       "fee": "0%",
       "rule": "手数料0%直販 (PJ-004 PBI-011 共用予定)"
     }
