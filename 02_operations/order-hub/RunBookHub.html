@@ -730,6 +730,73 @@ npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=m
         <div class="action-log is-hidden" id="log-maint"></div>
       </div>
     </details>
+
+    <!-- Completed Order History (CSV) -->
+    <details class="panel-details is-hidden" id="history-section" style="margin-top:12px;">
+      <summary>
+        <span>📜 完了済み受注履歴 (_order_history.csv / Excel・Googleスプレッドシート対応) <span class="pill pill-muted" id="history-count-pill">0件</span></span>
+        <span style="font-size:11.5px;color:#526277;">クリックで開閉</span>
+      </summary>
+      <div class="details-body">
+        <div class="action-bar" style="margin-top:0;">
+          <button type="button" class="btn btn-sm" id="btn-open-history-csv">CSVファイルを開く</button>
+          <button type="button" class="btn btn-sm" id="btn-reload-history">履歴を再読込</button>
+          <span style="font-size:11.8px;color:#526277;" id="history-path-label"></span>
+        </div>
+        <div id="history-container"></div>
+      </div>
+    </details>
+
+    <!-- PC Migration & Restore Procedure (Visible in both server & offline modes) -->
+    <details class="panel-details" id="restore-section" style="margin-top:12px;">
+      <summary>
+        <span>🔄 別PCへの移行・復元手順 (GitHub ＋ Googleドライブ)</span>
+        <span style="font-size:11.5px;color:#526277;">クリックで開閉</span>
+      </summary>
+      <div class="details-body">
+        <p style="margin:0 0 10px;font-size:12.6px;color:#526277;">このハブは <strong>「道具 = GitHub」</strong> と <strong>「進行中案件・完了履歴 = Googleドライブ (非公開フォルダ)」</strong> に分けています。新しいPCや初期化後でも、以下5ステップでそのまま復元できます。</p>
+
+        <h4 style="margin:8px 0 4px;font-size:13px;">1. 前提ツールをインストール</h4>
+        <ul style="margin:0 0 8px 18px;padding:0;font-size:12.5px;">
+          <li><a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git for Windows</a></li>
+          <li><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">Python 3</a> *(インストール時に「Add python.exe to PATH」へチェック)*</li>
+          <li><a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js (LTS)</a> *(PJ-004 の <code>wrangler</code> 公開やテストで使用)*</li>
+          <li><a href="https://www.google.com/drive/download/" target="_blank" rel="noopener">パソコン版 Google ドライブ</a> *(進行中案件・完了履歴を別PCと同期する場合)*</li>
+        </ul>
+
+        <h4 style="margin:10px 0 4px;font-size:13px;">2. GitHub からハブ・手順書・ツール一式を復元</h4>
+        <div class="cmd-block">
+          <div class="cmd-head">
+            <span>PowerShell</span>
+            <button type="button" class="cmd-copy" data-copy-restore="restore-cmd-clone">コピー</button>
+          </div>
+          <pre class="cmd-pre" id="restore-cmd-clone">git clone https://github.com/kito2718/automatic-sub-job.git</pre>
+        </div>
+
+        <h4 style="margin:10px 0 4px;font-size:13px;">3. Python 追加パッケージを導入 (PJ-007 の OGP生成・自動スクショを使う場合)</h4>
+        <div class="cmd-block">
+          <div class="cmd-head">
+            <span>PowerShell (※基本一覧・PJ-004・汎用PJだけなら不要)</span>
+            <button type="button" class="cmd-copy" data-copy-restore="restore-cmd-pip">コピー</button>
+          </div>
+          <pre class="cmd-pre" id="restore-cmd-pip">python -m pip install pillow playwright
+python -m playwright install chromium</pre>
+        </div>
+
+        <h4 style="margin:10px 0 4px;font-size:13px;">4. Google ドライブの同期フォルダを指定して起動</h4>
+        <ol style="margin:0 0 8px 18px;padding:0;font-size:12.5px;">
+          <li>復元したフォルダ内の <code>02_operations\order-hub\RunBookHub.bat</code> をダブルクリックして起動します。</li>
+          <li>画面上部の「案件フォルダ保存先」に Google ドライブの非公開フォルダ (例: <code>G:\マイドライブ\higash-orders</code>) を入力し、「再読込」を押します。</li>
+          <li>これで <strong>進行中案件一覧・チェックポイント・完了履歴 (<code>_order_history.csv</code>)</strong> がそのまま復元され、次回起動時も保存先が記憶されます。</li>
+        </ol>
+
+        <h4 style="margin:10px 0 4px;font-size:13px;">5. 認証情報を復元 (必要時のみ)</h4>
+        <ul style="margin:0 0 4px 18px;padding:0;font-size:12.5px;">
+          <li><a href="https://vault.bitwarden.com/" target="_blank" rel="noopener">Bitwarden</a> にログイン (仮パスワード・APIキーは GitHub / Google ドライブに置かず Bitwarden のみで管理)。</li>
+          <li>Cloudflare 公開作業 (<code>PJ-004</code> 等) を行う PC では PowerShell で <code>npx.cmd wrangler login</code> を実行。</li>
+        </ul>
+      </div>
+    </details>
   </div>
 
   <!-- New Order Modal -->
@@ -790,6 +857,7 @@ npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=m
         <p style="margin:0 0 8px;">以下のフォルダ・ファイルを PC から完全削除します。取引完了・検収済みであることを確認してください。</p>
         <div class="mono-path" id="cleanup-target-dir"></div>
         <label class="inline-check" style="margin:6px 0;"><input type="checkbox" id="cleanup-delete-zips" checked>確認用・納品用ZIPもあわせて削除する</label>
+        <label class="inline-check" style="margin:4px 0 6px;"><input type="checkbox" id="cleanup-record-history" checked>完了履歴 (<code>_order_history.csv</code>) に実績1行を記録してから削除する</label>
         <div class="field" style="margin-top:8px;">
           <label for="cleanup-confirm-input">誤削除防止のためフォルダ名 (<strong id="cleanup-expected-name"></strong>) を入力してください</label>
           <input type="text" id="cleanup-confirm-input" autocomplete="off">
@@ -821,6 +889,7 @@ npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=m
       "use strict";
 
       const CLIENT_ID = "hub_" + Math.random().toString(36).slice(2) + "_" + Date.now().toString(36);
+      const BASE_DIR_STORAGE_KEY = "higash_runbook_hub_basedir_v1";
       const PREVIEWER_URL = "https://higash-lp-palette.pages.dev";
       const SHOT_LABELS = {
         "preview_pc_1440.png": "PC (1440px)",
@@ -880,6 +949,7 @@ npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=m
         cleanupModal: document.getElementById("cleanup-modal"),
         cleanupTargetDir: document.getElementById("cleanup-target-dir"),
         cleanupDeleteZips: document.getElementById("cleanup-delete-zips"),
+        cleanupRecordHistory: document.getElementById("cleanup-record-history"),
         cleanupExpectedName: document.getElementById("cleanup-expected-name"),
         cleanupConfirmInput: document.getElementById("cleanup-confirm-input"),
         logCleanup: document.getElementById("log-cleanup"),
@@ -1715,7 +1785,8 @@ ${colorLine}
           baseDir: baseDirVal(),
           folderName: cleanupTargetFolder,
           confirmName: els.cleanupConfirmInput.value.trim(),
-          deleteZips: els.cleanupDeleteZips.checked
+          deleteZips: els.cleanupDeleteZips.checked,
+          recordHistory: els.cleanupRecordHistory ? els.cleanupRecordHistory.checked : true
         });
         if (!httpOk || !data.ok) {
           setLog(els.logCleanup, `削除エラー: ${data.error || "失敗"}`, "fail");
@@ -1728,7 +1799,8 @@ ${colorLine}
           renderActiveOrder();
         }
         await reloadOrders("");
-        showToast("フォルダとZIPを削除しました");
+        await reloadHistory();
+        showToast(data.historyRecorded ? "完了履歴に記録し、フォルダとZIPを削除しました" : "フォルダとZIPを削除しました");
       }
 
       /* ---------- Heartbeat & Init ---------- */
@@ -1769,7 +1841,15 @@ ${colorLine}
         els.ordersSection.classList.remove("is-hidden");
         const maintEl = document.getElementById("maint-section");
         if (maintEl) maintEl.classList.remove("is-hidden");
-        if (health.defaultBaseDir) els.baseDir.value = health.defaultBaseDir;
+        const histEl = document.getElementById("history-section");
+        if (histEl) histEl.classList.remove("is-hidden");
+        let savedBaseDir = "";
+        try { savedBaseDir = (localStorage.getItem(BASE_DIR_STORAGE_KEY) || "").trim(); } catch (_err) {}
+        if (!health.explicitBaseDir && savedBaseDir) {
+          els.baseDir.value = savedBaseDir;
+        } else if (health.defaultBaseDir) {
+          els.baseDir.value = health.defaultBaseDir;
+        }
 
         const wfRes = await apiGet("/api/workflows");
         workflows = wfRes.workflows || [];
@@ -1782,10 +1862,76 @@ ${colorLine}
         window.addEventListener("beforeunload", sendDisconnectBeacon);
 
         await reloadOrders();
+        await reloadHistory();
+      }
+
+      function saveBaseDirPreference() {
+        try {
+          const val = baseDirVal();
+          if (val) localStorage.setItem(BASE_DIR_STORAGE_KEY, val);
+        } catch (_err) {}
+      }
+
+      async function reloadHistory() {
+        if (!connected) return;
+        const container = document.getElementById("history-container");
+        const countPill = document.getElementById("history-count-pill");
+        const pathLabel = document.getElementById("history-path-label");
+        if (!container) return;
+        try {
+          const data = await apiGet(`/api/history?baseDir=${encodeURIComponent(baseDirVal())}`);
+          const rows = data.rows || [];
+          if (countPill) countPill.textContent = `${rows.length}件`;
+          if (pathLabel) pathLabel.textContent = data.historyPath || "";
+          if (rows.length === 0) {
+            container.innerHTML = `<div class="empty-box">完了履歴はまだありません。Step 6 の削除時に1行ずつ自動記録されます。</div>`;
+            return;
+          }
+          const bodyHtml = rows.map((r) => `<tr>
+            <td style="white-space:nowrap;">${esc((r.completed_at || "").slice(0, 10))}</td>
+            <td><strong>${esc(r.project_id)}</strong></td>
+            <td>${esc(r.folder_name)}${r.site_name ? `<div style="font-size:11.4px;color:#526277;">${esc(r.site_name)}</div>` : ""}</td>
+            <td>${esc(r.channel)}<div style="font-size:11.2px;color:#526277;">${esc(r.plan)}</div></td>
+            <td style="white-space:nowrap;">${esc(r.price)}<div style="font-size:11px;color:#526277;">手取り ${esc(r.take_home)}</div></td>
+            <td>${esc(r.notes || "")}</td>
+          </tr>`).join("");
+          container.innerHTML = `<div class="table-wrap"><table>
+            <thead><tr><th>完了日</th><th>PJ</th><th>フォルダ / 依頼様</th><th>窓口 / プラン</th><th>金額</th><th>メモ</th></tr></thead>
+            <tbody>${bodyHtml}</tbody>
+          </table></div>`;
+        } catch (err) {
+          container.innerHTML = `<div class="empty-box">履歴読込エラー: ${esc(err.message)}</div>`;
+        }
       }
 
       // Wire events
-      els.btnReload.addEventListener("click", () => reloadOrders());
+      els.btnReload.addEventListener("click", async () => {
+        saveBaseDirPreference();
+        await reloadOrders();
+        await reloadHistory();
+      });
+      els.baseDir.addEventListener("keydown", async (e) => {
+        if (e.key === "Enter") {
+          saveBaseDirPreference();
+          await reloadOrders();
+          await reloadHistory();
+        }
+      });
+      const btnOpenHistory = document.getElementById("btn-open-history-csv");
+      if (btnOpenHistory) {
+        btnOpenHistory.addEventListener("click", async () => {
+          const { httpOk, data } = await apiPost("/api/open-history", { baseDir: baseDirVal() });
+          showToast(httpOk && data.ok ? (data.dryRun ? `確認OK: ${data.path}` : "履歴CSVを開きました") : (data.error || "まだ履歴がありません"));
+        });
+      }
+      const btnReloadHistory = document.getElementById("btn-reload-history");
+      if (btnReloadHistory) btnReloadHistory.addEventListener("click", reloadHistory);
+      for (const b of document.querySelectorAll("[data-copy-restore]")) {
+        b.addEventListener("click", () => {
+          const target = document.getElementById(b.dataset.copyRestore);
+          if (target) copyText(target.textContent || "");
+        });
+      }
       els.btnNewOrder.addEventListener("click", openNewOrderModal);
       els.newWorkflow.addEventListener("change", populateNewOrderModalOptions);
       els.newCustomPj.addEventListener("input", updateNewFolderPreview);

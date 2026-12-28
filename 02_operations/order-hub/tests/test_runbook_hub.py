@@ -254,21 +254,42 @@ class TestRunBookHub(unittest.TestCase):
                     )
                     mobile.close()
 
-                    # 4. Verify consolidated maintenance section (collapsed by default, opens with 4 run buttons)
+                    # 4. Verify consolidated maintenance section & PC restore procedure section
                     self.assertFalse(page.is_hidden("#maint-section"))
                     self.assertFalse(page.evaluate("document.getElementById('maint-section').open"))
                     page.click("#maint-section summary")
                     self.assertTrue(page.evaluate("document.getElementById('maint-section').open"))
                     self.assertEqual(page.locator("#maint-section button[data-maint-task]").count(), 4)
 
-                    # 5. Cleanup modal removes order folder + ZIP and updates list
+                    self.assertFalse(page.is_hidden("#restore-section"))
+                    self.assertFalse(page.evaluate("document.getElementById('restore-section').open"))
+                    page.click("#restore-section summary")
+                    restore_text = page.inner_text("#restore-section")
+                    self.assertIn("https://github.com/kito2718/automatic-sub-job.git", restore_text)
+                    self.assertIn("playwright install chromium", restore_text)
+
+                    # 5. Cleanup modal records completed history CSV, removes order folder + ZIP, updates list
                     page.click(f'button[data-row-del="{folder_004}"]')
                     page.wait_for_selector("#cleanup-modal:not(.is-hidden)")
+                    self.assertTrue(page.is_checked("#cleanup-record-history"))
                     page.fill("#cleanup-confirm-input", folder_004)
                     page.click("#cleanup-confirm-btn")
                     page.wait_for_function("() => document.querySelectorAll('tr.order-row').length === 2")
                     self.assertFalse(ws_004.exists())
                     self.assertFalse((base_dir / f"{folder_004}-delivery.zip").exists())
+
+                    hist_csv = base_dir / "_order_history.csv"
+                    self.assertTrue(hist_csv.exists(), "_order_history.csv must be created on cleanup")
+                    raw_hist = hist_csv.read_bytes()
+                    self.assertTrue(raw_hist.startswith(b"\xef\xbb\xbf"), "_order_history.csv must use UTF-8 BOM for Excel")
+                    hist_text = raw_hist.decode("utf-8-sig")
+                    self.assertIn(folder_004, hist_text)
+                    self.assertIn("鈴木商店", hist_text)
+                    self.assertIn("88,000円", hist_text)
+
+                    page.wait_for_function("() => document.getElementById('history-count-pill').textContent === '1件'")
+                    page.click("#history-section summary")
+                    self.assertIn(folder_004, page.inner_text("#history-container"))
 
                     browser.close()
             finally:

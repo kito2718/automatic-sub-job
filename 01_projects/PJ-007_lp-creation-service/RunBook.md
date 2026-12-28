@@ -233,6 +233,21 @@ npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=m
 python -m unittest discover -s tools\tests -v
 ```
 
+### 4-5. 別PCへの移行・復元手順 (GitHub ＋ Googleドライブ)
+道具は GitHub、進行中案件・完了履歴 (`_order_history.csv`) は Google ドライブの非公開フォルダに分けて管理します *(詳細・HTML画面版は [02_operations/order-hub/README.md](../../02_operations/order-hub/README.md) と [RunBookHub.html](../../02_operations/order-hub/RunBookHub.html) 下部を参照)*。
+1. 前提ツールを導入: [Git for Windows](https://git-scm.com/downloads/win) / [Python 3](https://www.python.org/downloads/windows/) (`Add python.exe to PATH` にチェック) / [Node.js (LTS)](https://nodejs.org/) / [パソコン版 Google ドライブ](https://www.google.com/drive/download/)
+2. GitHub から復元:
+   ```powershell
+   git clone https://github.com/kito2718/automatic-sub-job.git
+   ```
+3. `PJ-007` の OGP生成・自動スクショを使う場合は追加パッケージを導入:
+   ```powershell
+   python -m pip install pillow playwright
+   python -m playwright install chromium
+   ```
+4. `02_operations\order-hub\RunBookHub.bat` を起動し、画面上部の「案件フォルダ保存先」に Google ドライブの非公開フォルダ (例: `G:\マイドライブ\higash-orders`) を指定して **「再読込」** を押す (次回以降は自動記憶)。
+5. [Bitwarden](https://vault.bitwarden.com/) にログイン (Cloudflare 公開作業時は `npx.cmd wrangler login`)。
+
 ---
 
 ## 付録: 関連ドキュメント

@@ -15,6 +15,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import http.server
 import json
@@ -44,6 +45,19 @@ PJ004_POC_DIR = PJ004_DIR / "poc"
 
 APP_ID = "higash-runbook-hub"
 CASE_STATE_NAME = "runbook_state.json"
+HISTORY_CSV_NAME = "_order_history.csv"
+HISTORY_CSV_COLUMNS = [
+    "completed_at",
+    "created_at",
+    "project_id",
+    "folder_name",
+    "site_name",
+    "channel",
+    "plan",
+    "price",
+    "take_home",
+    "notes",
+]
 
 SCREENSHOT_WHITELIST = (
     "preview_pc_1440.png",
@@ -423,9 +437,58 @@ def init_generic_workspace(order_dir: Path, project_id: str, case_slug: str, sit
     return created
 
 
+def append_order_history(base_dir: Path, rec: dict[str, Any], wfs: dict[str, dict[str, Any]]) -> Path:
+    wf_id = str(rec.get("workflowId") or rec.get("projectId") or "GENERIC")
+    wf = wfs.get(wf_id) or wfs.get("GENERIC") or {}
+    ch_id = str(rec.get("channel") or "")
+    pl_id = str(rec.get("plan") or "")
+    ch_obj = next((c for c in wf.get("channels", []) if c.get("id") == ch_id), {})
+    pl_obj = next((p for p in wf.get("plans", []) if p.get("id") == pl_id), {})
+    p_info = (pl_obj.get("prices") or {}).get(ch_id) or {}
+    row = {
+        "completed_at": utc_now_iso(),
+        "created_at": str(rec.get("createdAt") or ""),
+        "project_id": str(rec.get("projectId") or wf_id),
+        "folder_name": str(rec.get("folderName") or ""),
+        "site_name": str(rec.get("siteName") or ""),
+        "channel": str(ch_obj.get("label") or ch_id),
+        "plan": str(pl_obj.get("label") or pl_id),
+        "price": str(p_info.get("price") or (rec.get("vars") or {}).get("customPrice") or "-"),
+        "take_home": str(p_info.get("take") or "-"),
+        "notes": str(rec.get("notes") or "").replace("\r\n", " / ").replace("\n", " / ").strip(),
+    }
+    base_dir.mkdir(parents=True, exist_ok=True)
+    csv_path = base_dir / HISTORY_CSV_NAME
+    exists = csv_path.exists() and csv_path.stat().st_size > 0
+    with csv_path.open("a", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=HISTORY_CSV_COLUMNS)
+        if not exists:
+            writer.writeheader()
+        writer.writerow(row)
+    return csv_path
+
+
+def read_order_history(base_dir: Path) -> list[dict[str, str]]:
+    csv_path = base_dir / HISTORY_CSV_NAME
+    if not csv_path.exists():
+        return []
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
+        rows = [dict(r) for r in csv.DictReader(f)]
+    rows.reverse()
+    return rows
+
+
 class HubState:
-    def __init__(self, default_base_dir: Path, no_browser: bool, idle_timeout: float, reload_grace: float) -> None:
+    def __init__(
+        self,
+        default_base_dir: Path,
+        explicit_base_dir: bool,
+        no_browser: bool,
+        idle_timeout: float,
+        reload_grace: float,
+    ) -> None:
         self.default_base_dir = default_base_dir.resolve()
+        self.explicit_base_dir = explicit_base_dir
         self.no_browser = no_browser
         self.idle_timeout = idle_timeout
         self.reload_grace = reload_grace
@@ -563,7 +626,21 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                         "app": APP_ID,
                         "port": state.port,
                         "defaultBaseDir": str(state.default_base_dir),
+                        "explicitBaseDir": state.explicit_base_dir,
                         "repoRoot": str(REPO_ROOT),
+                    }
+                )
+                return
+
+            if path == "/api/history":
+                base_dir = resolve_base_dir((qs.get("baseDir") or [None])[0], state.default_base_dir)
+                rows = read_order_history(base_dir)
+                self._send_json(
+                    {
+                        "ok": True,
+                        "baseDir": str(base_dir),
+                        "historyPath": str(base_dir / HISTORY_CSV_NAME),
+                        "rows": rows,
                     }
                 )
                 return
@@ -966,6 +1043,14 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 if not is_managed_order_folder(order_dir):
                     raise BadRequestError("管理対象外フォルダ (runbook_state.json なし) は安全のため削除できません")
 
+                history_recorded = False
+                if bool(body.get("recordHistory", True)):
+                    wfs = workflow_map()
+                    rec = read_order_state(order_dir, wfs)
+                    if rec is not None:
+                        append_order_history(base_dir, rec, wfs)
+                        history_recorded = True
+
                 deleted: list[str] = []
                 shutil.rmtree(order_dir)
                 deleted.append(str(order_dir))
@@ -974,7 +1059,16 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                         if z.exists():
                             z.unlink()
                             deleted.append(str(z))
-                self._send_json({"ok": True, "deleted": deleted})
+                self._send_json({"ok": True, "deleted": deleted, "historyRecorded": history_recorded})
+                return
+
+            if path == "/api/open-history":
+                base_dir = resolve_base_dir(body.get("baseDir"), state.default_base_dir)
+                csv_path = base_dir / HISTORY_CSV_NAME
+                if not csv_path.exists():
+                    raise BadRequestError("まだ完了履歴 (_order_history.csv) が作成されていません")
+                info = self._open_local_path(csv_path, select=False)
+                self._send_json({"ok": True, **info})
                 return
 
             if path == "/api/maintenance":
@@ -1018,7 +1112,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--console", action="store_true", help="Keep console window attached (used by .bat launcher)")
     args = parser.parse_args(argv)
 
-    base_dir = Path(args.default_base_dir) if args.default_base_dir else detect_default_base_dir()
+    explicit_base_dir = args.default_base_dir is not None
+    base_dir = Path(args.default_base_dir) if explicit_base_dir else detect_default_base_dir()
 
     if args.port != 0 and not args.no_browser and check_existing_server(args.port):
         url = f"http://127.0.0.1:{args.port}/"
@@ -1028,6 +1123,7 @@ def main(argv: list[str] | None = None) -> int:
 
     hub_state = HubState(
         default_base_dir=base_dir,
+        explicit_base_dir=explicit_base_dir,
         no_browser=args.no_browser,
         idle_timeout=args.idle_timeout,
         reload_grace=args.reload_grace,
