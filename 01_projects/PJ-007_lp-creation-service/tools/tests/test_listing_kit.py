@@ -149,14 +149,36 @@ class TestPJ007ListingKit(unittest.TestCase):
 
         zenn_md = (PROJECT_DIR / "article_zenn" / "lp-production-pipeline.md").read_text(encoding="utf-8")
         self.assertTrue(zenn_md.startswith("---\n"), "Zenn article must start with Front Matter")
-        for required in ("series:", "tags:", "![アイキャッチ画像](./images/eyecatch.png)", "## Abstract", "## 概要", "```mermaid", "## まとめ"):
+        for required in (
+            "series:",
+            "tags:",
+            "![アイキャッチ画像](./images/eyecatch.png)",
+            "./images/palette_previewer_guide.png",
+            "./images/style_palette_comparison.png",
+            "## Abstract",
+            "## 概要",
+            "```mermaid",
+            "## まとめ",
+        ):
             self.assertIn(required, zenn_md, f"Missing {required!r} in Zenn article")
         self.assertTrue(zenn_md.rstrip().endswith("お役に立てれば。"), "Zenn article must close with お役に立てれば。")
         self.assertNotIn("（", zenn_md, "Full-width （ forbidden in Zenn article")
         self.assertNotIn("）", zenn_md, "Full-width ） forbidden in Zenn article")
 
+        for img_name in ("palette_previewer_guide.svg", "palette_previewer_guide.png", "style_palette_comparison.png"):
+            img_path = PROJECT_DIR / "article_zenn" / "images" / img_name
+            self.assertTrue(img_path.exists(), f"Missing article image: {img_path}")
+            if img_path.suffix == ".png":
+                with Image.open(img_path) as im:
+                    self.assertEqual(im.format, "PNG", f"Expected PNG for {img_name}, got {im.format}")
+                    self.assertGreater(im.width, 800, f"Unexpectedly narrow image: {img_name}")
+
         note_md = (PROJECT_DIR / "article_note" / "lp-creation-essay.md").read_text(encoding="utf-8")
-        for required in ("https://higash-lp-palette.pages.dev", "https://zenn.dev/rg687076/articles/8f5eae87955745"):
+        for required in (
+            "https://higash-lp-palette.pages.dev",
+            "https://zenn.dev/rg687076/articles/8f5eae87955745",
+            "../article_zenn/images/palette_previewer_guide.png",
+        ):
             self.assertIn(required, note_md, f"Missing {required!r} in note article")
         self.assertNotIn("（", note_md, "Full-width （ forbidden in note article")
         self.assertNotIn("）", note_md, "Full-width ） forbidden in note article")
