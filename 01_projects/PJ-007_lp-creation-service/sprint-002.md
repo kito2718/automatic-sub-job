@@ -1,7 +1,7 @@
 # Sprint 002: [PJ-007] LP制作方法・品質基準の確立 (`PBI-002b`) → 3チャネル出品キット作成・公開 (`PBI-003`)
 
 - **期間**: 2026-12-27 〜 2027-01-05
-- **ステータス**: 3チャネル出品キット (`PBI-003`) 作成・検証済 *(POレビュー＆3チャネル公開待ち: `PO-3`)*
+- **ステータス**: 3チャネル出品キット (`PBI-003`) ＋ Zenn/note 告知記事・相互リンク文案 (`PBI-004`) 作成済 *(PO公開待ち: `PO-3`・`PO-4`)*
 - **Sprint Goal (このスプリントで達成する目的)**: 単体 `58,000円` (ココナラ `60,000円`) の商材として胸を張って納品できる **LP制作方法・ビジュアル品質基準・自動検証/スクショパイプライン (`PBI-002b`)** とランサーズ案Bの3プラン設計を確定したうえで、3チャネル出品キット作成・公開 (`PBI-003` / Step 3) へ進む。
 
 ---
@@ -18,6 +18,7 @@
 - [x] **PO-1b (ランサーズ プレミアム最終金額確認 & 実装着手Go)**: **`138,000円` (税込) 確定** (`2026-12-27`: スタンダード `118,000円` ＋ 日英2言語 `+20,000円`)
 - [ ] **PO-2 (新制作パイプライン試作レビュー)**: [demo/bilingual-lp/](./demo/bilingual-lp/) の試作結果・自動スクショ (`qa_output/preview_*.png`)・[catalog.html](./design-system/catalog.html) を確認する
 - [ ] **PO-3 (3チャネル出品キット最終レビュー・公開)**: `PBI-003` の出品文・サムネイル・BOOTH自動DLパックを確認し、3チャネルへ公開する
+- [ ] **PO-4 (Zenn / note 記事公開 & URL差し替え)**: `PBI-004` の `PJ-007` Zenn/note 記事を公開し、`PJ-004` 既存 Zenn/note 記事の `[PJ-007公開後にURL記入]` 枠へ実URLを反映する
 
 ### Devタスク (`PBI-002b`・`PBI-003`)
 - [x] [提案 / `PBI-002b`] LP制作方法の検討たたき台作成・確定仕様整理 ([DESIGN.md](./DESIGN.md) / [COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) へ統合済・旧メモ削除済) *(2026-12-27 完了)*
@@ -28,11 +29,13 @@
 - [ ] [運用・都度生成 / `PBI-002c-1`] **1ファイル完結 `配色見本index.html`** (`配色見本HTML.zip` 含む / 全チャネル共通) — 受注毎に顧客属性に合わせてオーダーメイド生成する方針 *(初回サンプル作成は任意)*
 - [x] [実装 / `PBI-002c-2`] **配色確認用サイト** (公開済: https://higash-lp-palette.pages.dev / ソース: [palette-previewer/public/](./palette-previewer/public/) / `HTML一式.zip` を完全ブラウザ内処理で読み込み100配色・12スタイルを着せ替え確認 / **BOOTH・自社サイト向けのみ、ココナラ・ランサーズは対象外** / ビルド不要・外部CDNなし・Cloudflare Pages 0円公開・ライブE2E検証済) *(2026-12-28 公開完了)*
 - [x] [作成 / `PBI-003`] 3チャネル出品キット作成 ([listing_kit/](./listing_kit/): ココナラ `60,000円` / ランサーズ 案B-2変形 3プラン `58,000円`・`118,000円`・`138,000円` / BOOTH `58,000円` + 自動DL `はじめに.pdf` / サムネ画像3種 / `PJ-004` 出品文への相互導線追記 / 文字数・規約・寸法自動テスト済) *(2026-12-27 完了・PO公開待ち)*
+- [x] [作成 / `PBI-004`] Zenn/note 告知記事・`1200x630px` PNGアイキャッチ・`PJ-004` 既存記事相互リンク文案作成 ([article_zenn/lp-production-pipeline.md](./article_zenn/lp-production-pipeline.md) / [article_note/lp-creation-essay.md](./article_note/lp-creation-essay.md) / `PJ-004` の `zero-cost-lp-guide.md`・`zero-cost-lp-essay.md` 更新済) *(2026-12-29 作成完了・PO公開待ち)*
 
 ---
 
 ## 3. 作業ログ・計測結果 (Progress & Measure)
 ### 進捗・調査メモ
+- 2026-12-29 (`PBI-004` Zenn/note 記事・アイキャッチ・相互リンク文案作成完了): [article_zenn/lp-production-pipeline.md](./article_zenn/lp-production-pipeline.md)・`1200x630px` PNG アイキャッチ ([eyecatch.png](./article_zenn/images/eyecatch.png))・[article_note/lp-creation-essay.md](./article_note/lp-creation-essay.md) を作成し、`PJ-004` の既存 Zenn/note 記事へ `58,000円` メニュー・`PJ-007` 導線枠・配色確認用サイト URL を追記。POによる3チャネル出品 (`PO-3`) と記事公開 (`PO-4`) 待ち。
 - 2026-12-28 (`PBI-002c-2` Cloudflare Pages `*.pages.dev` 切替公開・実URL反映): 配色確認用サイト (`100配色＋12スタイル切替`) を Workers (`*.workers.dev`) から削除し、従来の Cloudflare Pages (`--force`) へ切替公開: https://higash-lp-palette.pages.dev (月額0円 / 今後の更新は `npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=main`)。Playwright ライブ検証で `STATUS: 200`・デモLP読込・`P001` 切替・`T01` スタイル切替・コンソールエラー0件を確認。BOOTH出品文・`はじめに.pdf`・ヒアリングシート (PF差替注記維持)・運用手順書へ実URLを反映済み (ココナラ/ランサーズ公開文には非記載)。あわせて `RunBook.md` に `<案件名>` 決定タイミング (Step 2受領直後・Step 3着手時に作業者決定) を追記。
 - 2026-12-27 (`PBI-003` 3チャネル出品キット作成完了): [listing_kit/](./listing_kit/) にココナラ (`60,000円`)・ランサーズ 3プラン (`58,000円` / `118,000円` / `138,000円`)・BOOTH (`58,000円` + 自動DL `はじめに.pdf` A4 2P) の出品文一式、Trust Navy 配色のサムネイル3種 (`1220x1016`×2 / `1200x1200`×1)、PDF/サムネ生成スクリプトを作成。あわせて `PJ-004/listing_kit/` の3チャネル出品文へ `PJ-007` 相互導線を追記。文字数上限・外部URL禁止規約・サムネ寸法・PDFリンクの自動テスト (`test_listing_kit.py`) を追加し、POレビュー＆公開待ち (`PO-3`)。
 - 2026-12-27 (`PBI-002c-2` 配色確認用サイト実装・検証完了 / `PBI-002c-1` 方針更新): BOOTH・自社サイト向けの静的・完全ブラウザ内処理Webアプリ [palette-previewer/public/](./palette-previewer/public/) を構築 (`build_previewer_assets.py` で `catalog_data.js` と `demo_sample.zip` を生成)。純JS ZIP解凍 (`DecompressionStream("deflate-raw")` / Stored対応)、`HTML/CSS/画像` Blob URL書換、100配色リアルタイム切替、12スタイル切替、ページ切替 (`en/index.html` 等)、PC/タブレット/スマホ幅切替、汎用HTML強制適用トグル、希望内容コピー機能を実装。Playwright E2E (`tools/tests/test_palette_previewer.py`) と全テスト **`7/7 OK`**、目視スクショ確認で発見した未選択チップの空枠ドットも解消済み。あわせて `PBI-002c-1` (`配色見本index.html`) は「受注毎に顧客属性に合わせてオーダーメイド生成 (初回サンプルは任意)」の方針へ更新。

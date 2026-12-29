@@ -8,7 +8,7 @@
 
 ## Phase 2: 公開・集客 (認知と流入づくり) *(Next)*
 - [ ] PBI-003: **[Step 3] チャネル公開 (3チャネル出品キット作成・公開)** — **出品キット作成済・PO公開待ち** ([01_COCONALA_LISTING.md](./listing_kit/01_COCONALA_LISTING.md) `60,000円` / [02_LANCERS_PACKAGE.md](./listing_kit/02_LANCERS_PACKAGE.md) 3プラン `58,000円`・`118,000円`・`138,000円` / [03_BOOTH_LISTING.md](./listing_kit/03_BOOTH_LISTING.md) `58,000円` + 自動DL [はじめに.pdf](./listing_kit/booth_download/はじめに.pdf) / サムネ3種 / `PJ-004` 出品文への相互導線追記済)
-- [ ] PBI-004: **[Step 4] ブログ連携 (Zenn / note)** — LP制作・AI活用/SEO実装に関する発信記事の公開、`PJ-004` の既存 Zenn / note 記事との相互リンク・メニュー表アップデート
+- [ ] PBI-004: **[Step 4] ブログ連携 (Zenn / note)** — **原稿・アイキャッチ・`PJ-004` 相互リンク文案作成済・PO公開待ち** ([Zenn記事](./article_zenn/lp-production-pipeline.md) / [アイキャッチ](./article_zenn/images/eyecatch.png) / [note記事](./article_note/lp-creation-essay.md) / `PJ-004` 既存 Zenn・note 記事へのメニュー表・相互リンク枠追記済)
 - [ ] PBI-005: **[Step 5] SNS販促 (X / Facebook 等)** — `PJ-004` / `PJ-007` の比較図解・ターゲット別告知投稿の展開
 - [ ] PBI-006: **[Step 6] SEO対策 & 自社サイト連携** — 検索キーワード設計、自社サイト (`PJ-004 PBI-011` と共用) への直販窓口 (`58,000円`) 統合、Google Search Console 登録とリライト
 
