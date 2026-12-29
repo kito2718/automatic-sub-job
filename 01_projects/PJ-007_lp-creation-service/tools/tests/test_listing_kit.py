@@ -140,6 +140,35 @@ class TestPJ007ListingKit(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             self.assertIn("著作権・肖像権", text, f"Missing rights disclaimer in {path.name}")
 
+    def test_pbi004_zenn_and_note_articles_and_eyecatch(self) -> None:
+        eyecatch = PROJECT_DIR / "article_zenn" / "images" / "eyecatch.png"
+        self.assertTrue(eyecatch.exists(), f"Missing eyecatch image: {eyecatch}")
+        with Image.open(eyecatch) as im:
+            self.assertEqual(im.format, "PNG", f"Expected PNG eyecatch, got {im.format}")
+            self.assertEqual(im.size, (1200, 630), f"Eyecatch size mismatch: {im.size}")
+
+        zenn_md = (PROJECT_DIR / "article_zenn" / "lp-production-pipeline.md").read_text(encoding="utf-8")
+        self.assertTrue(zenn_md.startswith("---\n"), "Zenn article must start with Front Matter")
+        for required in ("series:", "tags:", "![アイキャッチ画像](./images/eyecatch.png)", "## Abstract", "## 概要", "```mermaid", "## まとめ"):
+            self.assertIn(required, zenn_md, f"Missing {required!r} in Zenn article")
+        self.assertTrue(zenn_md.rstrip().endswith("お役に立てれば。"), "Zenn article must close with お役に立てれば。")
+        self.assertNotIn("（", zenn_md, "Full-width （ forbidden in Zenn article")
+        self.assertNotIn("）", zenn_md, "Full-width ） forbidden in Zenn article")
+
+        note_md = (PROJECT_DIR / "article_note" / "lp-creation-essay.md").read_text(encoding="utf-8")
+        for required in ("https://higash-lp-palette.pages.dev", "https://zenn.dev/rg687076/articles/8f5eae87955745"):
+            self.assertIn(required, note_md, f"Missing {required!r} in note article")
+        self.assertNotIn("（", note_md, "Full-width （ forbidden in note article")
+        self.assertNotIn("）", note_md, "Full-width ） forbidden in note article")
+
+        for pj004_article in (
+            PJ004_DIR / "article_zenn" / "zero-cost-lp-guide.md",
+            PJ004_DIR / "article_note" / "zero-cost-lp-essay.md",
+        ):
+            txt = pj004_article.read_text(encoding="utf-8")
+            self.assertIn("58,000円", txt, f"Missing 58,000円 in {pj004_article.name}")
+            self.assertIn("https://higash-lp-palette.pages.dev", txt, f"Missing previewer URL in {pj004_article.name}")
+
 
 if __name__ == "__main__":
     unittest.main()
