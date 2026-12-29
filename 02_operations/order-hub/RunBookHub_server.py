@@ -853,9 +853,10 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 existing_vars = existing.get("vars") if isinstance(existing.get("vars"), dict) else {}
                 incoming_vars = body.get("vars") if isinstance(body.get("vars"), dict) else existing_vars
                 merged_vars = dict(incoming_vars)
-                # Preserve AI-owned read-only structureMemo on disk so browser saves never clobber AI output
-                if "structureMemo" in existing_vars:
-                    merged_vars["structureMemo"] = existing_vars["structureMemo"]
+                # Preserve AI-owned read-only structureMemo and its undo backup on disk so browser saves never clobber them
+                for ai_key in ("structureMemo", "structureMemoBackup"):
+                    if ai_key in existing_vars:
+                        merged_vars[ai_key] = existing_vars[ai_key]
                 rec = {
                     "folderName": folder_name,
                     "workflowId": wf_id,
@@ -874,7 +875,46 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                     "updatedAt": utc_now_iso(),
                 }
                 write_json_file(order_dir / CASE_STATE_NAME, rec)
+                # Auto-sync Step 2 palette (P001-P100) into site.json palette_id for PJ-007
+                if wf_id == "PJ-007":
+                    site_json_path = order_dir / "site.json"
+                    raw_pal = str(merged_vars.get("palette") or "").strip().upper()
+                    pal_match = re.fullmatch(r"P(\d{3})", raw_pal)
+                    if site_json_path.exists() and pal_match and 1 <= int(pal_match.group(1)) <= 100:
+                        site_cfg = read_json_file(site_json_path, None)
+                        if isinstance(site_cfg, dict) and str(site_cfg.get("palette_id") or "").upper() != raw_pal:
+                            site_cfg["palette_id"] = raw_pal
+                            write_json_file(site_json_path, site_cfg)
                 self._send_json({"ok": True, "order": rec, "disk": build_disk_status(base_dir, folder_name, order_dir)})
+                return
+
+            if path == "/api/order/structure-memo-action":
+                base_dir, folder_name, order_dir = resolve_order_dir(
+                    body.get("baseDir"), str(body.get("folderName") or ""), state.default_base_dir
+                )
+                if not order_dir.exists():
+                    raise BadRequestError("案件フォルダが存在しません")
+                action = str(body.get("action") or "").strip()
+                if action not in ("clear", "restore"):
+                    raise BadRequestError(f"不正な操作です: {action}")
+                wfs = workflow_map()
+                existing = read_order_state(order_dir, wfs) or {}
+                existing_vars = dict(existing.get("vars")) if isinstance(existing.get("vars"), dict) else {}
+                cur_memo = str(existing_vars.get("structureMemo") or "")
+                bak_memo = str(existing_vars.get("structureMemoBackup") or "")
+                if action == "clear":
+                    if cur_memo.strip():
+                        existing_vars["structureMemoBackup"] = cur_memo
+                    existing_vars["structureMemo"] = ""
+                else:
+                    if not bak_memo.strip():
+                        raise BadRequestError("戻せる履歴がありません")
+                    existing_vars["structureMemo"] = bak_memo
+                    existing_vars["structureMemoBackup"] = ""
+                existing["vars"] = existing_vars
+                existing["updatedAt"] = utc_now_iso()
+                write_json_file(order_dir / CASE_STATE_NAME, existing)
+                self._send_json({"ok": True, "order": existing, "disk": build_disk_status(base_dir, folder_name, order_dir)})
                 return
 
             if path == "/api/order/open-path":

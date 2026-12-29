@@ -1386,7 +1386,7 @@ ${savedMemo}
 1. runbook_state.json は vars.structureMemo のみ更新し、他の項目は変更しないこと
 2. 上記の「現在の1〜7構成の整理・想定内容」を前提に public/index.html を制作・修正し、構成を変更した場合は runbook_state.json 内 vars.structureMemo も最新化すること (DESIGN.md の7構成・6レイアウト配置 L01〜L06 準拠)
 3. 素の HTML / CSS / 最小JS (ライトモード固定・Google Fonts 1〜2種) / 全URLは .html 付き・相対パス統一 (functions/ 非同梱)
-4. generate_seo_assets.py で SEO / OGP / WebP を一括生成し、verify_and_capture_lp.py で全項目 PASS を確認`;
+4. 画像3層ルール (支給写真WebP化 → SVG/SEO生成 → 文字なしAI画像) を適用し、generate_seo_assets.py で SEO / OGP / WebP を一括生成、verify_and_capture_lp.py で全項目 PASS を確認`;
         }
         return `${header}
 
@@ -1394,7 +1394,7 @@ ${savedMemo}
 1. runbook_state.json は vars.structureMemo のみ更新し、他の項目は変更しないこと
 2. まず runbook_state.json 内 vars.structureMemo (RunBookHub 読み取り専用領域) に「1〜7構成の整理・想定内容 (支給原稿にない部分は仮案として補完し、仮案箇所を明記)」を追記し、それを元に public/index.html を制作 (DESIGN.md の7構成・6レイアウト配置 L01〜L06 準拠)
 3. 素の HTML / CSS / 最小JS (ライトモード固定・Google Fonts 1〜2種) / 全URLは .html 付き・相対パス統一 (functions/ 非同梱)
-4. generate_seo_assets.py で SEO / OGP / WebP を一括生成し、verify_and_capture_lp.py で全項目 PASS を確認`;
+4. 画像3層ルール (支給写真WebP化 → SVG/SEO生成 → 文字なしAI画像) を適用し、generate_seo_assets.py で SEO / OGP / WebP を一括生成、verify_and_capture_lp.py で全項目 PASS を確認`;
       }
 
       /* ---------- Render Filters & Orders Table ---------- */
@@ -1568,6 +1568,7 @@ ${savedMemo}
               activeOrder.vars[ef.key] = inp.value;
               const mirror = document.querySelector(`[data-s2-design="${ef.key}"]`);
               if (mirror && mirror.value !== inp.value) mirror.value = inp.value;
+              if (ef.key === "palette") syncPaletteToSiteJsonInput(inp.value);
               scheduleSaveActive();
             });
           } else {
@@ -1581,6 +1582,7 @@ ${savedMemo}
               activeOrder.vars[ef.key] = inp.value;
               const mirror = document.querySelector(`[data-s2-design="${ef.key}"]`);
               if (mirror && mirror.value !== inp.value) mirror.value = inp.value;
+              if (ef.key === "palette") syncPaletteToSiteJsonInput(inp.value);
               scheduleSaveActive();
               if (ef.key === "cfProjectName" || ef.key === "cfAccountId") {
                 updatePj004DeployCmds();
@@ -1682,32 +1684,22 @@ ${savedMemo}
         body.className = "step-card-body";
         card.appendChild(body);
 
-        if (step.showChannelAlert) {
-          const ch = getChannelObj(wf, activeOrder.channel);
-          const al = document.createElement("div");
-          al.className = "callout " + (ch.alertType === "ok" ? "callout-ok" : "callout-warn");
-          al.innerHTML = ch.alertHtml || "";
-          body.appendChild(al);
-        }
-        if (step.calloutHtml) {
-          const co = document.createElement("div");
-          co.className = "callout " + (step.calloutType === "ok" ? "callout-ok" : step.calloutType === "warn" ? "callout-warn" : "callout-info");
-          co.innerHTML = step.calloutHtml;
-          body.appendChild(co);
-        }
-        const descRaw = (step.descriptionByChannel && step.descriptionByChannel[activeOrder.channel]) || step.description;
-        if (descRaw) {
-          const p = document.createElement("p");
-          p.style.margin = "4px 0 6px";
-          p.style.fontSize = "12.8px";
-          p.textContent = resolveTemplateText(descRaw, wf, activeOrder);
-          body.appendChild(p);
-        }
+        const logEl = document.createElement("div");
+        logEl.className = "action-log is-hidden";
+        logEl.id = `log-step-${step.key}`;
 
-        if (Array.isArray(step.checks) && step.checks.length) {
+        const qaEl = document.createElement("div");
+        qaEl.className = "is-hidden";
+        qaEl.id = `qa-step-${step.key}`;
+
+        const galEl = document.createElement("div");
+        galEl.className = "shot-grid is-hidden";
+        galEl.id = `gal-step-${step.key}`;
+
+        const buildChecklistEl = (checks) => {
           const ul = document.createElement("ul");
           ul.className = "checklist";
-          for (const ck of step.checks) {
+          for (const ck of checks) {
             const li = document.createElement("li");
             li.className = "check-item-wrap";
             const l = document.createElement("label");
@@ -1743,7 +1735,109 @@ ${savedMemo}
             }
             ul.appendChild(li);
           }
-          body.appendChild(ul);
+          return ul;
+        };
+
+        const makeActionButton = (act) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-sm" + (act.style === "primary" ? " btn-primary" : act.style === "ok" ? " btn-ok" : act.style === "danger" ? " btn-danger" : "");
+          btn.dataset.actionId = act.id;
+          btn.textContent = act.label;
+          btn.addEventListener("click", () => handleStepAction(btn, wf, act.id, logEl, qaEl, galEl));
+          return btn;
+        };
+
+        if (step.layoutMode === "pj007_step3") {
+          const acts = Array.isArray(step.actions) ? step.actions : [];
+          const findAct = (id) => acts.find((a) => a.id === id);
+          const aiAct = findAct("copy_ai_prompt");
+          const pubAct = findAct("open_public");
+          const seoAct = findAct("pj007_generate_seo");
+          const extraActs = acts.filter((a) => !["copy_ai_prompt", "open_public", "pj007_generate_seo"].includes(a.id));
+
+          // 1. AI制作指示文をコピー
+          if (aiAct) {
+            const topBar = document.createElement("div");
+            topBar.className = "action-bar";
+            topBar.style.marginTop = "2px";
+            topBar.style.marginBottom = "10px";
+            topBar.appendChild(makeActionButton(aiAct));
+            body.appendChild(topBar);
+          }
+          // 2. 7構成の整理・AI想定メモ
+          if (step.showStructureMemoPanel) {
+            body.appendChild(buildStructureMemoPanel());
+          }
+          // 3. public フォルダを開く
+          if (pubAct) {
+            const pubBar = document.createElement("div");
+            pubBar.className = "action-bar";
+            pubBar.style.marginTop = "8px";
+            pubBar.style.marginBottom = "8px";
+            pubBar.appendChild(makeActionButton(pubAct));
+            body.appendChild(pubBar);
+          }
+          // 4. 確認チェック (s3-1 のみ)
+          if (Array.isArray(step.checks) && step.checks.length) {
+            body.appendChild(buildChecklistEl(step.checks));
+          }
+          // 5. 手動修正エリア: site.json 編集 → 手動修正ボタン → logEl → 使う場面の説明
+          const manualWrap = document.createElement("div");
+          manualWrap.style.cssText = "border-top:1px dashed var(--border);margin-top:12px;padding-top:10px;";
+          if (step.showSiteJsonEditor) {
+            manualWrap.appendChild(buildSiteJsonEditorPanel(step.key));
+          }
+          if (seoAct) {
+            const seoBar = document.createElement("div");
+            seoBar.className = "action-bar";
+            seoBar.style.marginTop = "8px";
+            seoBar.appendChild(makeActionButton(seoAct));
+            manualWrap.appendChild(seoBar);
+          }
+          manualWrap.appendChild(logEl);
+          if (step.calloutHtml) {
+            const co = document.createElement("div");
+            co.className = "callout callout-info";
+            co.style.marginTop = "8px";
+            co.innerHTML = step.calloutHtml;
+            manualWrap.appendChild(co);
+          }
+          if (extraActs.length) {
+            const extraBar = document.createElement("div");
+            extraBar.className = "action-bar";
+            extraBar.style.marginTop = "8px";
+            for (const act of extraActs) extraBar.appendChild(makeActionButton(act));
+            manualWrap.appendChild(extraBar);
+          }
+          body.appendChild(manualWrap);
+          return card;
+        }
+
+        if (step.showChannelAlert) {
+          const ch = getChannelObj(wf, activeOrder.channel);
+          const al = document.createElement("div");
+          al.className = "callout " + (ch.alertType === "ok" ? "callout-ok" : "callout-warn");
+          al.innerHTML = ch.alertHtml || "";
+          body.appendChild(al);
+        }
+        if (step.calloutHtml) {
+          const co = document.createElement("div");
+          co.className = "callout " + (step.calloutType === "ok" ? "callout-ok" : step.calloutType === "warn" ? "callout-warn" : "callout-info");
+          co.innerHTML = step.calloutHtml;
+          body.appendChild(co);
+        }
+        const descRaw = (step.descriptionByChannel && step.descriptionByChannel[activeOrder.channel]) || step.description;
+        if (descRaw) {
+          const p = document.createElement("p");
+          p.style.margin = "4px 0 6px";
+          p.style.fontSize = "12.8px";
+          p.textContent = resolveTemplateText(descRaw, wf, activeOrder);
+          body.appendChild(p);
+        }
+
+        if (Array.isArray(step.checks) && step.checks.length) {
+          body.appendChild(buildChecklistEl(step.checks));
         }
 
         if (step.showDesignChoicePanel) {
@@ -1867,29 +1961,11 @@ ${savedMemo}
           body.appendChild(guide);
         }
 
-        const logEl = document.createElement("div");
-        logEl.className = "action-log is-hidden";
-        logEl.id = `log-step-${step.key}`;
-
-        const qaEl = document.createElement("div");
-        qaEl.className = "is-hidden";
-        qaEl.id = `qa-step-${step.key}`;
-
-        const galEl = document.createElement("div");
-        galEl.className = "shot-grid is-hidden";
-        galEl.id = `gal-step-${step.key}`;
-
         if (Array.isArray(step.actions) && step.actions.length) {
           const bar = document.createElement("div");
           bar.className = "action-bar";
           for (const act of step.actions) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "btn btn-sm" + (act.style === "primary" ? " btn-primary" : act.style === "ok" ? " btn-ok" : act.style === "danger" ? " btn-danger" : "");
-            btn.dataset.actionId = act.id;
-            btn.textContent = act.label;
-            btn.addEventListener("click", () => handleStepAction(btn, wf, act.id, logEl, qaEl, galEl));
-            bar.appendChild(btn);
+            bar.appendChild(makeActionButton(act));
           }
           body.appendChild(bar);
         }
@@ -1908,6 +1984,16 @@ ${savedMemo}
           }
         }
         return card;
+      }
+
+      function syncPaletteToSiteJsonInput(rawVal) {
+        const norm = String(rawVal || "").trim().toUpperCase();
+        const m = norm.match(/^P(\d{3})$/);
+        if (!m) return;
+        const num = Number(m[1]);
+        if (num < 1 || num > 100) return;
+        const sjPal = document.querySelector('[data-sj="palette_id"]');
+        if (sjPal && sjPal.value !== norm) sjPal.value = norm;
       }
 
       function buildDesignChoicePanel(wf) {
@@ -1957,6 +2043,7 @@ ${savedMemo}
           activeOrder.vars.palette = palInp.value;
           const top = document.querySelector('[data-extra-field="palette"]');
           if (top && top.value !== palInp.value) top.value = palInp.value;
+          syncPaletteToSiteJsonInput(palInp.value);
           scheduleSaveActive();
         });
         palWrap.appendChild(palLbl);
@@ -1964,7 +2051,7 @@ ${savedMemo}
 
         const note = document.createElement("div");
         note.style.cssText = "flex:1 1 100%;font-size:11.6px;color:#526277;margin-top:2px;";
-        note.textContent = "※配置・スタイル・配色は上部欄と自動連動します。空欄 (未定) のままでも AI が属性に合わせて選定して制作します。";
+        note.textContent = "※配置・スタイル・配色は上部欄と自動連動します。希望配色 (P001〜P100) は Step 3 の site.json (palette_id) にも自動反映されます。空欄 (未定) のままでも AI が属性に合わせて選定して制作します。";
         box.appendChild(mkSelectField("layout", "希望レイアウト配置 (L01〜L06)"));
         box.appendChild(mkSelectField("style", "希望デザインスタイル (T01〜T12)"));
         box.appendChild(palWrap);
@@ -1972,32 +2059,95 @@ ${savedMemo}
         return box;
       }
 
+      function refreshStructureMemoControls() {
+        const cur = (activeOrder && activeOrder.vars && typeof activeOrder.vars.structureMemo === "string")
+          ? activeOrder.vars.structureMemo
+          : "";
+        const bak = (activeOrder && activeOrder.vars && typeof activeOrder.vars.structureMemoBackup === "string")
+          ? activeOrder.vars.structureMemoBackup
+          : "";
+        const clearBtn = document.querySelector('[data-sm-clear="1"]');
+        const restoreBtn = document.querySelector('[data-sm-restore="1"]');
+        if (clearBtn) clearBtn.disabled = !connected || !cur.trim();
+        if (restoreBtn) restoreBtn.disabled = !connected || !bak.trim();
+      }
+
       function buildStructureMemoPanel() {
         const currentMemo = (activeOrder.vars && typeof activeOrder.vars.structureMemo === "string")
           ? activeOrder.vars.structureMemo
           : "";
+        const backupMemo = (activeOrder.vars && typeof activeOrder.vars.structureMemoBackup === "string")
+          ? activeOrder.vars.structureMemoBackup
+          : "";
         const det = document.createElement("details");
         det.className = "panel-details";
         det.open = true;
-        det.innerHTML = `<summary><span>7構成の整理・AI想定メモ (AI出力・読み取り専用)</span><span data-sm-status="1" style="font-size:11px;color:#526277;">${currentMemo.trim() ? "出力済 (指示文へ自動同梱)" : "読み取り専用・AI追記を自動反映"}</span></summary>
+        det.innerHTML = `<summary><span>7構成の整理・AI想定メモ (AI出力・読み取り専用)</span><span data-sm-status="1" style="font-size:11px;color:#526277;">${currentMemo.trim() ? "出力済 (指示文へ自動同梱)" : (backupMemo.trim() ? "削除済 (「元に戻す」で復元可能)" : "読み取り専用・AI追記を自動反映")}</span></summary>
           <div class="details-body">
             <p style="margin:0 0 6px;font-size:12px;color:#475569;">AI が1〜7構成で「こう想定した内容・仮案補完した箇所」を自動表示します (修正したい場合は AI へ指示してください / 納品ZIP非同梱)。値が入っている状態で「AI制作指示文をコピー」すると、その内容も自動で指示文に含まれます。</p>
             <textarea data-structure-memo="1" readonly rows="10" placeholder="まだAIからの出力はありません。「AI制作指示文をコピー」から制作を依頼すると、ここに1〜7構成の整理・想定内容が自動表示されます。" style="width:100%;font-family:Consolas,Meiryo,monospace;font-size:12.2px;line-height:1.5;padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;color:#1e293b;cursor:default;"></textarea>
+            <div class="action-bar" style="margin-top:8px;">
+              <button type="button" class="btn btn-sm btn-danger-outline" data-sm-clear="1" ${(!connected || !currentMemo.trim()) ? "disabled" : ""}>全削除</button>
+              <button type="button" class="btn btn-sm" data-sm-restore="1" ${(!connected || !backupMemo.trim()) ? "disabled" : ""}>元に戻す</button>
+            </div>
           </div>`;
         const ta = det.querySelector('[data-structure-memo="1"]');
         ta.value = currentMemo;
+        const stEl = det.querySelector('[data-sm-status="1"]');
+        const runMemoAction = async (action) => {
+          if (!connected || !activeOrder) return;
+          const clearBtn = det.querySelector('[data-sm-clear="1"]');
+          const restoreBtn = det.querySelector('[data-sm-restore="1"]');
+          clearBtn.disabled = true;
+          restoreBtn.disabled = true;
+          try {
+            const { httpOk, data } = await apiPost("/api/order/structure-memo-action", {
+              baseDir: baseDirVal(),
+              folderName: activeOrder.folderName,
+              action
+            });
+            if (!httpOk || !data.ok) {
+              showToast(data.error || "操作に失敗しました");
+              return;
+            }
+            activeOrder.vars = activeOrder.vars || {};
+            const nextVars = (data.order && data.order.vars) || {};
+            activeOrder.vars.structureMemo = typeof nextVars.structureMemo === "string" ? nextVars.structureMemo : "";
+            activeOrder.vars.structureMemoBackup = typeof nextVars.structureMemoBackup === "string" ? nextVars.structureMemoBackup : "";
+            if (data.disk) activeDisk = data.disk;
+            ta.value = activeOrder.vars.structureMemo;
+            if (stEl) {
+              if (action === "clear") {
+                stEl.textContent = "削除済 (「元に戻す」で復元可能)";
+                stEl.style.color = "#526277";
+              } else {
+                stEl.textContent = "元に戻しました (指示文へ自動同梱)";
+                stEl.style.color = "#1d5732";
+              }
+            }
+            showToast(action === "clear" ? "7構成メモを全削除しました" : "7構成メモを元に戻しました");
+          } finally {
+            refreshStructureMemoControls();
+          }
+        };
+        det.querySelector('[data-sm-clear="1"]').addEventListener("click", () => runMemoAction("clear"));
+        det.querySelector('[data-sm-restore="1"]').addEventListener("click", () => runMemoAction("restore"));
         return det;
       }
 
       let memoSyncTimer = null;
       let memoSyncInFlight = false;
-      function applyExternalStructureMemoIfChanged(latest) {
+      function applyExternalStructureMemoIfChanged(latest, latestBackup) {
         if (typeof latest !== "string" || !activeOrder) return;
-        const cur = (activeOrder.vars && typeof activeOrder.vars.structureMemo === "string")
-          ? activeOrder.vars.structureMemo
-          : "";
-        if (!latest || latest === cur) return;
         activeOrder.vars = activeOrder.vars || {};
+        if (typeof latestBackup === "string") {
+          activeOrder.vars.structureMemoBackup = latestBackup;
+        }
+        const cur = typeof activeOrder.vars.structureMemo === "string" ? activeOrder.vars.structureMemo : "";
+        if (!latest || latest === cur) {
+          refreshStructureMemoControls();
+          return;
+        }
         activeOrder.vars.structureMemo = latest;
         const ta = document.querySelector('[data-structure-memo="1"]');
         if (ta) ta.value = latest;
@@ -2010,6 +2160,7 @@ ${savedMemo}
           stEl.textContent = `AI追記を自動反映 (${hh}:${mm}:${ss})`;
           stEl.style.color = "#1d5732";
         }
+        refreshStructureMemoControls();
         showToast("AIの7構成メモ追記を自動反映しました");
       }
 
@@ -2023,10 +2174,10 @@ ${savedMemo}
           const qs = new URLSearchParams({ baseDir: baseDirVal(), folderName: folderAtStart });
           const data = await apiGet(`/api/order?${qs.toString()}`);
           if (!connected || !activeOrder || activeOrder.folderName !== folderAtStart) return;
-          const latest = (data && data.order && data.order.vars && typeof data.order.vars.structureMemo === "string")
-            ? data.order.vars.structureMemo
-            : "";
-          applyExternalStructureMemoIfChanged(latest);
+          const vars = (data && data.order && data.order.vars) || {};
+          const latest = typeof vars.structureMemo === "string" ? vars.structureMemo : "";
+          const latestBackup = typeof vars.structureMemoBackup === "string" ? vars.structureMemoBackup : "";
+          applyExternalStructureMemoIfChanged(latest, latestBackup);
         } catch (_err) {
           // Silent skip while server restarts or order deleted
         } finally {
@@ -2040,13 +2191,14 @@ ${savedMemo}
         det.className = "panel-details";
         det.innerHTML = `<summary><span>site.json を画面上で編集</span><span style="font-size:11px;color:#526277;">クリックで開閉</span></summary>
           <div class="details-body">
+            <p style="margin:0 0 8px;font-size:12px;color:#475569;">SNSシェア画像 (ogp.png)・ファビコン・サイトマップ生成用の設定です。</p>
             <div class="editor-grid">
-              <div class="field"><label>site_name</label><input type="text" data-sj="site_name" value="${esc(cfg.site_name || activeOrder.siteName || "")}"></div>
-              <div class="field"><label>base_url</label><input type="text" data-sj="base_url" value="${esc(cfg.base_url || "https://example.com")}"></div>
-              <div class="field"><label>tagline</label><input type="text" data-sj="tagline" value="${esc(cfg.tagline || "")}"></div>
-              <div class="field"><label>badge</label><input type="text" data-sj="badge" value="${esc(cfg.badge || "")}"></div>
-              <div class="field"><label>pills (カンマ区切り)</label><input type="text" data-sj="pills" value="${esc(Array.isArray(cfg.pills) ? cfg.pills.join(", ") : "")}"></div>
-              <div class="field"><label>palette_id</label><input type="text" data-sj="palette_id" value="${esc(cfg.palette_id || "P001")}"></div>
+              <div class="field"><label>サイト名 (site_name)</label><input type="text" data-sj="site_name" placeholder="例: 田中整体院" value="${esc(cfg.site_name || activeOrder.siteName || "")}"></div>
+              <div class="field"><label>公開予定URL (base_url)</label><input type="text" data-sj="base_url" placeholder="例: https://example.com" value="${esc(cfg.base_url || "https://example.com")}"></div>
+              <div class="field"><label>キャッチコピー / OGPサブタイトル (tagline)</label><input type="text" data-sj="tagline" placeholder="例: 駅徒歩3分・落ち着いた空間のオーダーメイド整体" value="${esc(cfg.tagline || "")}"></div>
+              <div class="field"><label>OGP上部ラベル (badge)</label><input type="text" data-sj="badge" placeholder="例: 完全予約制・初回相談受付中" value="${esc(cfg.badge || "")}"></div>
+              <div class="field"><label>OGP下部の特徴タグ・カンマ区切り (pills)</label><input type="text" data-sj="pills" placeholder="例: 駅徒歩3分, 夜20時まで, 手ぶらOK" value="${esc(Array.isArray(cfg.pills) ? cfg.pills.join(", ") : "")}"></div>
+              <div class="field"><label>配色ID (palette_id / Step 2と自動連動)</label><input type="text" data-sj="palette_id" placeholder="例: P071" value="${esc(cfg.palette_id || "P001")}"></div>
             </div>
             <div class="action-bar" style="margin-top:8px;">
               <button type="button" class="btn btn-sm btn-primary" data-sj-save="1">site.json を保存</button>
@@ -2055,8 +2207,9 @@ ${savedMemo}
           </div>`;
         det.querySelector("[data-sj-save]").addEventListener("click", async () => {
           const logEl = document.getElementById(`log-step-${stepKey}`);
+          const baseCfg = (activeDisk && activeDisk.siteJson) || cfg || {};
           const next = {
-            ...(cfg || {}),
+            ...baseCfg,
             out_dir: "public",
             photo_src_dir: "src_photos",
             site_name: det.querySelector('[data-sj="site_name"]').value.trim(),
@@ -2240,8 +2393,15 @@ ${savedMemo}
           ...activeOrder
         });
         if (httpOk && data.ok) {
-          if (data.order && data.order.vars && typeof data.order.vars.structureMemo === "string") {
-            applyExternalStructureMemoIfChanged(data.order.vars.structureMemo);
+          if (data.disk) activeDisk = data.disk;
+          if (data.order && data.order.vars) {
+            const v = data.order.vars;
+            if (typeof v.structureMemo === "string") {
+              applyExternalStructureMemoIfChanged(
+                v.structureMemo,
+                typeof v.structureMemoBackup === "string" ? v.structureMemoBackup : ""
+              );
+            }
           }
           els.saveIndicator.classList.remove("is-hidden");
           window.clearTimeout(saveActiveNow._t);

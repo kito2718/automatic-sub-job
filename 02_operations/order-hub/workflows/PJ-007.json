@@ -199,15 +199,13 @@
       "key": "3",
       "short": "S3",
       "title": "LP制作 (構成整理・デザイン・SEO/画像生成)",
+      "layoutMode": "pj007_step3",
       "showStructureMemoPanel": true,
       "showSiteJsonEditor": true,
       "calloutType": "info",
-      "calloutHtml": "<strong>「手動修正用(SEO・OGP・WebP一括修正)」について:</strong> 初回は AI が自動で実行するため押す必要はありません。後から <strong>写真追加・<code>site.json</code> 変更 (サイト名/tagline/badge/pills/配色)・公開URL/ページ構成変更</strong> を手動で行ったときだけ押してください。",
+      "calloutHtml": "<strong>「手動修正用(SEO・OGP・WebP一括修正)」を使う場面:</strong><br>初回は AI が自動で実行するため押す必要はありません。後から AI を呼ばず手動で以下を変更したときだけ押してください。<ul style=\"margin:4px 0 0 18px;padding:0;font-size:12.2px;\"><li><code>src_photos/</code> に写真を追加・差し替えした (WebP・OGP背景を再生成)</li><li><code>site.json</code> の <code>site_name</code> / <code>tagline</code> / <code>badge</code> / <code>pills</code> / <code>palette_id</code> を変えた (<code>ogp.png</code>・ファビコン3種を再生成)</li><li><code>base_url</code> やページ構成・日英2言語設定を変えた (<code>sitemap.xml</code>・<code>robots.txt</code> を再生成)</li></ul>",
       "checks": [
-        { "id": "s3-1", "text": "AI が「7構成の整理・AI想定メモ」欄へ出力した内容を確認し、それを元に public/index.html が出力されていることを確認した" },
-        { "id": "s3-2", "text": "6レイアウト配置 × 12スタイル × 100配色を適用 (ライトモード固定・Google Fonts 1〜2種)" },
-        { "id": "s3-3", "text": "画像3層ルール適用 (支給写真WebP化 → SVG/SEO生成 → 文字なしAI画像)" },
-        { "id": "s3-4", "text": "全URLを .html 付き・相対パス統一し、functions/ を入れない" }
+        { "id": "s3-1", "text": "AI が「7構成の整理・AI想定メモ」欄へ出力した内容を確認し、それを元に public/index.html が出力されていることを確認した" }
       ],
       "actions": [
         { "id": "copy_ai_prompt", "label": "AI制作指示文をコピー", "style": "primary" },

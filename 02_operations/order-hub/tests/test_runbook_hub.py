@@ -270,23 +270,62 @@ class TestRunBookHub(unittest.TestCase):
 
                     page.locator("#active-meta-card select").first.select_option("coconala")
 
-                    # Verify Step 2 design 3-axis inputs sync bidirectionally with top meta fields
+                    # Verify Step 2 design 3-axis inputs sync bidirectionally with top meta fields & site.json palette_id
                     page.select_option('[data-s2-design="layout"]', "L02 ジグザグ・リズム")
                     page.select_option('[data-s2-design="style"]', "T08 ポップ系")
                     page.fill('[data-s2-design="palette"]', "P051")
                     self.assertEqual(page.input_value('[data-extra-field="layout"]'), "L02 ジグザグ・リズム")
                     self.assertEqual(page.input_value('[data-extra-field="style"]'), "T08 ポップ系")
                     self.assertEqual(page.input_value('[data-extra-field="palette"]'), "P051")
+                    self.assertEqual(page.input_value('[data-sj="palette_id"]'), "P051")
+                    page.wait_for_timeout(600)
+                    site_cfg_disk = json.loads((ws_007 / "site.json").read_text(encoding="utf-8"))
+                    self.assertEqual(site_cfg_disk["palette_id"], "P051")
 
-                    # Verify Step 3 button label, empty readonly structureMemo, and dynamic AI prompt (empty vs populated)
+                    # Verify Step 3 button label, 3-bullet explanation, site.json placeholders, single check, strict UI order, empty readonly structureMemo, and dynamic AI prompt
+                    s3_text = page.inner_text("#active-step-3")
                     self.assertIn("手動修正用(SEO・OGP・WebP一括修正)", page.inner_text('button[data-action-id="pj007_generate_seo"]'))
+                    self.assertIn("src_photos/ に写真を追加・差し替えした", s3_text)
+                    self.assertIn("site.json の site_name / tagline / badge / pills / palette_id を変えた", s3_text)
+                    self.assertIn("base_url やページ構成・日英2言語設定を変えた", s3_text)
+                    self.assertIn("例:", page.locator('[data-sj="badge"]').get_attribute("placeholder") or "")
+                    self.assertIn("例:", page.locator('[data-sj="pills"]').get_attribute("placeholder") or "")
+                    self.assertEqual(page.locator('#active-step-3 input[data-check]').count(), 1)
+                    self.assertEqual(page.locator('#active-step-3 input[data-check="s3-1"]').count(), 1)
+                    for removed_ck in ("s3-2", "s3-3", "s3-4"):
+                        self.assertEqual(page.locator(f'#active-step-3 input[data-check="{removed_ck}"]').count(), 0)
+                    s3_order_ok = page.evaluate("""() => {
+                        const root = document.getElementById('active-step-3');
+                        const sels = [
+                            'button[data-action-id="copy_ai_prompt"]',
+                            'textarea[data-structure-memo="1"]',
+                            'button[data-action-id="open_public"]',
+                            'input[data-check="s3-1"]',
+                            'input[data-sj="site_name"]',
+                            'button[data-action-id="pj007_generate_seo"]',
+                            '.callout',
+                        ];
+                        const els = sels.map((s) => root.querySelector(s));
+                        if (els.some((e) => !e)) return { ok: false, missing: sels.filter((_, i) => !els[i]) };
+                        for (let i = 0; i < els.length - 1; i++) {
+                            const pos = els[i].compareDocumentPosition(els[i + 1]);
+                            if (!(pos & Node.DOCUMENT_POSITION_FOLLOWING)) {
+                                return { ok: false, badPair: [sels[i], sels[i + 1]] };
+                            }
+                        }
+                        return { ok: true };
+                    }""")
+                    self.assertTrue(s3_order_ok.get("ok"), f"Step 3 DOM order mismatch: {s3_order_ok}")
                     self.assertIsNotNone(page.locator('[data-structure-memo="1"]').get_attribute("readonly"))
                     self.assertEqual(page.input_value('[data-structure-memo="1"]'), "")
+                    self.assertTrue(page.is_disabled('[data-sm-clear="1"]'))
+                    self.assertTrue(page.is_disabled('[data-sm-restore="1"]'))
                     page.evaluate("() => { window.__copied = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { window.__copied = t; } } }); }")
                     page.click('button[data-action-id="copy_ai_prompt"]')
                     prompt_empty = page.evaluate("() => window.__copied")
                     self.assertIn("レイアウト配置: L02 ジグザグ・リズム", prompt_empty)
                     self.assertIn("vars.structureMemo", prompt_empty)
+                    self.assertIn("画像3層ルール", prompt_empty)
                     self.assertNotIn("【現在の1〜7構成の整理・想定内容", prompt_empty)
 
                     # Simulate AI writing vars.structureMemo directly to runbook_state.json
@@ -304,12 +343,43 @@ class TestRunBookHub(unittest.TestCase):
                         timeout=8000,
                     )
                     self.assertIn("自動反映", page.inner_text('[data-sm-status="1"]'))
+                    self.assertFalse(page.is_disabled('[data-sm-clear="1"]'))
+                    self.assertTrue(page.is_disabled('[data-sm-restore="1"]'))
 
                     # Now copy AI prompt again -> must include populated structureMemo!
                     page.click('button[data-action-id="copy_ai_prompt"]')
                     prompt_filled = page.evaluate("() => window.__copied")
                     self.assertIn("【現在の1〜7構成の整理・想定内容", prompt_filled)
                     self.assertIn("駅徒歩3分の整体院", prompt_filled)
+
+                    # Verify 全削除 -> clears textarea & disk, enables 元に戻す, updates AI prompt back to empty mode
+                    page.click('[data-sm-clear="1"]')
+                    page.wait_for_function(
+                        "() => document.querySelector('[data-structure-memo=\"1\"]').value === ''"
+                    )
+                    self.assertTrue(page.is_disabled('[data-sm-clear="1"]'))
+                    self.assertFalse(page.is_disabled('[data-sm-restore="1"]'))
+                    state_cleared = json.loads((ws_007 / "runbook_state.json").read_text(encoding="utf-8"))
+                    self.assertEqual(state_cleared["vars"]["structureMemo"], "")
+                    self.assertIn("駅徒歩3分の整体院", state_cleared["vars"]["structureMemoBackup"])
+                    page.click('button[data-action-id="copy_ai_prompt"]')
+                    prompt_cleared = page.evaluate("() => window.__copied")
+                    self.assertNotIn("【現在の1〜7構成の整理・想定内容", prompt_cleared)
+
+                    # Verify 元に戻す -> restores exact text & disk, disables 元に戻す, re-enables 全削除, re-embeds in AI prompt
+                    page.click('[data-sm-restore="1"]')
+                    page.wait_for_function(
+                        "() => document.querySelector('[data-structure-memo=\"1\"]').value.includes('駅徒歩3分の整体院')"
+                    )
+                    self.assertFalse(page.is_disabled('[data-sm-clear="1"]'))
+                    self.assertTrue(page.is_disabled('[data-sm-restore="1"]'))
+                    state_restored = json.loads((ws_007 / "runbook_state.json").read_text(encoding="utf-8"))
+                    self.assertIn("駅徒歩3分の整体院", state_restored["vars"]["structureMemo"])
+                    self.assertEqual(state_restored["vars"]["structureMemoBackup"], "")
+                    page.click('button[data-action-id="copy_ai_prompt"]')
+                    prompt_restored = page.evaluate("() => window.__copied")
+                    self.assertIn("【現在の1〜7構成の整理・想定内容", prompt_restored)
+                    self.assertIn("駅徒歩3分の整体院", prompt_restored)
 
                     # Copy demo LP assets -> run PJ-007 SEO generation & 3-size screenshot preview
                     _copy_clean_demo_public(ws_007 / "public")
