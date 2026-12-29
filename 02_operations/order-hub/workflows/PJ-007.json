@@ -102,6 +102,15 @@
   ],
   "extraFields": [
     {
+      "key": "layout",
+      "label": "希望レイアウト配置 (L01〜L06)",
+      "type": "select",
+      "options": [
+        "", "L01 スタンダード", "L02 ジグザグ・リズム", "L03 センターフォーカス",
+        "L04 エディトリアル・スプリット", "L05 ベントー・アシンメトリ", "L06 ダイナミック・ポップ"
+      ]
+    },
+    {
       "key": "style",
       "label": "希望スタイル (T01〜T12)",
       "type": "select",
@@ -158,11 +167,12 @@
       "key": "2",
       "short": "S2",
       "title": "ヒアリング回収 & 納期カウント開始宣言",
+      "showDesignChoicePanel": true,
       "showStartCountMessage": true,
       "description": "必須4項目と原稿・画像素材がすべて揃ったことを確認してから納期カウント開始日を返信します。",
       "checks": [
-        { "id": "s2-1", "text": "① サイト名 / 屋号を受領" },
-        { "id": "s2-2", "text": "② 掲載原稿テキスト・写真 / ロゴ素材一式を src_photos/ へ保存" },
+        { "id": "s2-1", "text": "① サイト名 / 屋号・キャッチコピー(任意)を受領" },
+        { "id": "s2-2", "text": "② 掲載原稿テキスト(必須)・写真 / ロゴ素材(任意)を src_photos/ へ保存" },
         {
           "id": "s2-3",
           "text": "③ お問い合わせ・導線希望 (LINE / 予約 / 決済 / mailto: / tel: / フォーム枠[設置のみ・実装はお客様にて実施])",
@@ -189,17 +199,20 @@
       "key": "3",
       "short": "S3",
       "title": "LP制作 (構成整理・デザイン・SEO/画像生成)",
+      "showStructureMemoPanel": true,
       "showSiteJsonEditor": true,
+      "calloutType": "info",
+      "calloutHtml": "<strong>「手動修正用(SEO・OGP・WebP一括修正)」について:</strong> 初回は AI が自動で実行するため押す必要はありません。後から <strong>写真追加・<code>site.json</code> 変更 (サイト名/tagline/badge/pills/配色)・公開URL/ページ構成変更</strong> を手動で行ったときだけ押してください。",
       "checks": [
-        { "id": "s3-1", "text": "支給原稿を CVにつなげるための7構成へ整理し、public/index.html として出力した" },
-        { "id": "s3-2", "text": "12スタイル × 100配色を適用 (ライトモード固定・Google Fonts 1〜2種)" },
+        { "id": "s3-1", "text": "AI が「7構成の整理・AI想定メモ」欄へ出力した内容を確認し、それを元に public/index.html が出力されていることを確認した" },
+        { "id": "s3-2", "text": "6レイアウト配置 × 12スタイル × 100配色を適用 (ライトモード固定・Google Fonts 1〜2種)" },
         { "id": "s3-3", "text": "画像3層ルール適用 (支給写真WebP化 → SVG/SEO生成 → 文字なしAI画像)" },
         { "id": "s3-4", "text": "全URLを .html 付き・相対パス統一し、functions/ を入れない" }
       ],
       "actions": [
-        { "id": "pj007_generate_seo", "label": "SEO・OGP・WebP一括生成を実行", "style": "primary" },
-        { "id": "open_public", "label": "public フォルダを開く", "style": "default" },
-        { "id": "copy_ai_prompt", "label": "AI制作指示文をコピー", "style": "default" }
+        { "id": "copy_ai_prompt", "label": "AI制作指示文をコピー", "style": "primary" },
+        { "id": "pj007_generate_seo", "label": "手動修正用(SEO・OGP・WebP一括修正)", "style": "default" },
+        { "id": "open_public", "label": "public フォルダを開く", "style": "default" }
       ]
     },
     {
@@ -209,7 +222,7 @@
       "showPreviewGallery": true,
       "showPreviewMessage": true,
       "description": "PC (1440px) / タブレット (768px) / スマホ (390px) の全画面スクショ画像＋確認用ZIPを{contactPlace}で送付します。3回目以降の修正は別途見積。",
-      "qaFailureGuideHtml": "<strong>エラー (FAIL) が出た時の対処手順:</strong><ol style=\"margin:4px 0 0 18px;padding:0;font-size:12.2px;\"><li>下の結果一覧で赤い <code>FAIL</code> の項目名と理由を確認します。</li><li><strong>「FAIL項目をコピー (AI修正依頼用)」</strong> ボタンを押して AI へ修正依頼するか、対象ファイルを修正します (OGP・ファビコン不足なら Step 3「SEO・OGP・WebP一括生成を実行」を再実行)。</li><li>修正後に <strong>「3サイズ撮影 &amp; 仮検証を実行」</strong> をもう一度押し、すべて緑の <code>PASS</code> になってから <strong>「確認用ZIPを作成」</strong> して送付します。</li></ol>",
+      "qaFailureGuideHtml": "<strong>エラー (FAIL) が出た時の対処手順:</strong><ol style=\"margin:4px 0 0 18px;padding:0;font-size:12.2px;\"><li>下の結果一覧で赤い <code>FAIL</code> の項目名と理由を確認します。</li><li><strong>「FAIL項目をコピー (AI修正依頼用)」</strong> ボタンを押して AI へ修正依頼するか、対象ファイルを修正します (OGP・ファビコン不足なら Step 3「手動修正用(SEO・OGP・WebP一括修正)」を再実行)。</li><li>修正後に <strong>「3サイズ撮影 &amp; 仮検証を実行」</strong> をもう一度押し、すべて緑の <code>PASS</code> になってから <strong>「確認用ZIPを作成」</strong> して送付します。</li></ol>",
       "checks": [
         { "id": "s4-1", "text": "3サイズ全画面スクショと確認用ZIPを送付した" },
         { "id": "s4-2", "text": "修正依頼 (標準2回まで) を反映し確認完了" }
@@ -228,7 +241,7 @@
       "showDeliveryMessage": true,
       "calloutType": "ok",
       "calloutHtml": "<strong>完成ZIPに同梱する納品説明書 (<code>README_DELIVERY.md</code>):</strong> お客様向けの公開手順・注意点メモとして <code>public/</code> と一緒にZIPへ自動同梱されます。外部URL・メールアドレスを含まない共通版のため、どの販売チャネルでもそのまま納品できます。",
-      "qaFailureGuideHtml": "<strong>エラー (FAIL) が出た時の対処手順:</strong><ol style=\"margin:4px 0 0 18px;padding:0;font-size:12.2px;\"><li>下の結果一覧で赤い <code>FAIL</code> の項目名と理由を確認します。</li><li><strong>「FAIL項目をコピー (AI修正依頼用)」</strong> ボタンを押して AI へ修正依頼するか、対象ファイルを修正します (OGP・ファビコン不足なら Step 3「SEO・OGP・WebP一括生成を実行」を再実行)。</li><li>修正後に <strong>「完成ZIPを作成」→「納品前自動チェックを実行」</strong> をもう一度押し、すべて緑の <code>PASS</code> になったら送付します。</li></ol>",
+      "qaFailureGuideHtml": "<strong>エラー (FAIL) が出た時の対処手順:</strong><ol style=\"margin:4px 0 0 18px;padding:0;font-size:12.2px;\"><li>下の結果一覧で赤い <code>FAIL</code> の項目名と理由を確認します。</li><li><strong>「FAIL項目をコピー (AI修正依頼用)」</strong> ボタンを押して AI へ修正依頼するか、対象ファイルを修正します (OGP・ファビコン不足なら Step 3「手動修正用(SEO・OGP・WebP一括修正)」を再実行)。</li><li>修正後に <strong>「完成ZIPを作成」→「納品前自動チェックを実行」</strong> をもう一度押し、すべて緑の <code>PASS</code> になったら送付します。</li></ol>",
       "checks": [
         { "id": "s5-1", "text": "PC / タブレット / スマホの3画面でデザイン崩れ・文字切れがないことを目視確認した" },
         { "id": "s5-2", "text": "完成ZIPを{contactPlace}へ送付し、検収・レビューを依頼した" }

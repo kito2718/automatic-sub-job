@@ -180,6 +180,7 @@ class TestRunBookHub(unittest.TestCase):
                     self.assertTrue((ws_007 / "runbook_state.json").exists())
                     self.assertTrue((ws_007 / "site.json").exists())
                     self.assertTrue((ws_007 / "README_DELIVERY.md").exists())
+                    self.assertFalse((ws_007 / "structure_memo.md").exists())
 
                     # Verify dynamic Coconala Step 1 wording, alert prompt, and PF compliance (zero external URLs!)
                     s1_text = page.inner_text("#active-step-1")
@@ -198,6 +199,7 @@ class TestRunBookHub(unittest.TestCase):
                     s5_msg = page.inner_text('#active-step-5 [data-msg-kind="delivery"] pre')
                     self.assertIn("「田中整体院」様のLPの初稿が仕上がりましたので、", s4_msg)
                     self.assertIn("標準2回まで無料", s4_msg)
+                    self.assertIn("仮案として補完した", s4_msg)
                     self.assertIn("完成データ一式 (ZIP)", s5_msg)
                     self.assertIn("「田中整体院」様の完成データ一式", s5_msg)
                     for forbidden in ("pages.dev", "zenn.dev", "booth.pm", "higash2026@gmail.com"):
@@ -267,6 +269,47 @@ class TestRunBookHub(unittest.TestCase):
                     shutil.rmtree(base_dir / body_bt["order"]["folderName"])
 
                     page.locator("#active-meta-card select").first.select_option("coconala")
+
+                    # Verify Step 2 design 3-axis inputs sync bidirectionally with top meta fields
+                    page.select_option('[data-s2-design="layout"]', "L02 ジグザグ・リズム")
+                    page.select_option('[data-s2-design="style"]', "T08 ポップ系")
+                    page.fill('[data-s2-design="palette"]', "P051")
+                    self.assertEqual(page.input_value('[data-extra-field="layout"]'), "L02 ジグザグ・リズム")
+                    self.assertEqual(page.input_value('[data-extra-field="style"]'), "T08 ポップ系")
+                    self.assertEqual(page.input_value('[data-extra-field="palette"]'), "P051")
+
+                    # Verify Step 3 button label, empty readonly structureMemo, and dynamic AI prompt (empty vs populated)
+                    self.assertIn("手動修正用(SEO・OGP・WebP一括修正)", page.inner_text('button[data-action-id="pj007_generate_seo"]'))
+                    self.assertIsNotNone(page.locator('[data-structure-memo="1"]').get_attribute("readonly"))
+                    self.assertEqual(page.input_value('[data-structure-memo="1"]'), "")
+                    page.evaluate("() => { window.__copied = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { window.__copied = t; } } }); }")
+                    page.click('button[data-action-id="copy_ai_prompt"]')
+                    prompt_empty = page.evaluate("() => window.__copied")
+                    self.assertIn("レイアウト配置: L02 ジグザグ・リズム", prompt_empty)
+                    self.assertIn("vars.structureMemo", prompt_empty)
+                    self.assertNotIn("【現在の1〜7構成の整理・想定内容", prompt_empty)
+
+                    # Simulate AI writing vars.structureMemo directly to runbook_state.json
+                    state_disk = json.loads((ws_007 / "runbook_state.json").read_text(encoding="utf-8"))
+                    state_disk["vars"]["structureMemo"] = "## 1. FV\n- AI想定: 駅徒歩3分の整体院"
+                    (ws_007 / "runbook_state.json").write_text(json.dumps(state_disk, ensure_ascii=False, indent=2), encoding="utf-8")
+                    # Operator edits notes concurrently -> server merge guard must preserve AI's structureMemo!
+                    page.fill("#active-notes", "同時編集テスト")
+                    page.wait_for_timeout(600)
+                    state_after = json.loads((ws_007 / "runbook_state.json").read_text(encoding="utf-8"))
+                    self.assertEqual(state_after["notes"], "同時編集テスト")
+                    self.assertIn("駅徒歩3分の整体院", state_after["vars"]["structureMemo"])
+                    page.wait_for_function(
+                        "() => document.querySelector('[data-structure-memo=\"1\"]').value.includes('駅徒歩3分の整体院')",
+                        timeout=8000,
+                    )
+                    self.assertIn("自動反映", page.inner_text('[data-sm-status="1"]'))
+
+                    # Now copy AI prompt again -> must include populated structureMemo!
+                    page.click('button[data-action-id="copy_ai_prompt"]')
+                    prompt_filled = page.evaluate("() => window.__copied")
+                    self.assertIn("【現在の1〜7構成の整理・想定内容", prompt_filled)
+                    self.assertIn("駅徒歩3分の整体院", prompt_filled)
 
                     # Copy demo LP assets -> run PJ-007 SEO generation & 3-size screenshot preview
                     _copy_clean_demo_public(ws_007 / "public")

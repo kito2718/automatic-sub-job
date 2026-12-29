@@ -850,6 +850,12 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                 wf = wfs[wf_id]
                 steps = body.get("steps") if isinstance(body.get("steps"), dict) else existing.get("steps", {})
                 step_keys = [str(s["key"]) for s in wf.get("steps", [])]
+                existing_vars = existing.get("vars") if isinstance(existing.get("vars"), dict) else {}
+                incoming_vars = body.get("vars") if isinstance(body.get("vars"), dict) else existing_vars
+                merged_vars = dict(incoming_vars)
+                # Preserve AI-owned read-only structureMemo on disk so browser saves never clobber AI output
+                if "structureMemo" in existing_vars:
+                    merged_vars["structureMemo"] = existing_vars["structureMemo"]
                 rec = {
                     "folderName": folder_name,
                     "workflowId": wf_id,
@@ -858,7 +864,7 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                     "channel": str(body.get("channel") or existing.get("channel") or "coconala"),
                     "plan": str(body.get("plan") or existing.get("plan") or "standard"),
                     "siteName": str(body.get("siteName") if body.get("siteName") is not None else existing.get("siteName", "")),
-                    "vars": body.get("vars") if isinstance(body.get("vars"), dict) else existing.get("vars", {}),
+                    "vars": merged_vars,
                     "steps": steps,
                     "checks": body.get("checks") if isinstance(body.get("checks"), dict) else existing.get("checks", {}),
                     "notes": str(body.get("notes") if body.get("notes") is not None else existing.get("notes", "")),

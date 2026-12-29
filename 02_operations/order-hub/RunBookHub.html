@@ -1143,8 +1143,8 @@ python -m playwright install chromium</pre>
    [ ] 問い合わせフォーム枠 (設置のみ・実装はお客様にて実施)
 3. 定型ページについて(最大2つ): [ ] 特商法表記 / [ ] プライバシーポリシー / [ ] 会社概要 / [ ] 不要
    ※掲載する運営者名・住所・連絡先等の情報:
-4. デザインスタイル (T01〜T12)・配色 (P001〜P100):
-   上記、配色確認用ページからお選びください。
+4. デザインスタイル (T01〜T12)・配色 (P001〜P100)・レイアウト配置 (L01〜L06):
+   上記、配色確認用ページからお選びください (未定なら「お任せ」でOK)。
    (${PREVIEWER_URL})
 
 【任意項目 (5〜8 / ご要望時のみ)】
@@ -1159,17 +1159,16 @@ python -m playwright install chromium</pre>
           const biNote = plan.bilingual
             ? "\n※英語ページ作成のため、英語原稿もあわせてお送りください。"
             : "\n※日英2言語プランをご選択の場合は、英語原稿もあわせてお送りください。";
-          const attachLine = `5. 掲載原稿・写真 / ロゴ素材一式: [ ] 本${ch.id === "coconala" ? "トークルーム" : ch.id === "lancers" ? "メッセージ" : "窓口"}にZIP添付`;
           const colorLine = isPf
-            ? "7. 希望デザインスタイル・配色:\n・添付の「配色見本HTML.zip」内 index.html から近い番号 (例: T10 和モダン系 / P071):"
-            : `7. 希望デザインスタイル・配色:\n・以下のサイトで12スタイル×100配色をお試しいただき、希望番号をお知らせください:\n  配色確認用サイト: ${PREVIEWER_URL}`;
+            ? "6. 希望デザインスタイル・配色・レイアウト配置 (未定なら「お任せ」でOK):\n・添付の「配色見本HTML.zip」内 index.html から近い番号 (例: T10 和モダン系 / P071 / L02 ジグザグ):"
+            : `6. 希望デザインスタイル・配色・レイアウト配置 (未定なら「お任せ」でOK):\n・以下のサイトで6配置×12スタイル×100配色をお試しいただき、希望番号をお知らせください:\n  配色確認用サイト: ${PREVIEWER_URL}`;
           return `${head}
 制作を進めるにあたり、以下の項目をご返信ください。
 (未定の項目は「お任せ」と記入頂いて大丈夫です)
 
 【必須項目 (1〜4)】
-1. サイト名 / 屋号: ${order.siteName || ""}
-2. 掲載する原稿テキスト・写真 / ロゴ素材一式${biNote}
+1. サイト名 / 屋号・キャッチコピー(未定なら空欄でOK): ${order.siteName || ""}
+2. 掲載する原稿テキスト(必須)・写真 / ロゴ素材一式(任意・お持ちの場合 / 本${ch.id === "coconala" ? "トークルーム" : ch.id === "lancers" ? "メッセージ" : "窓口"}にZIP添付可)${biNote}
 3. お問い合わせ等の返信をどうするか (複数可):
  [ ] 公式LINE URL:
  [ ] 予約ツール / 外部フォーム URL:
@@ -1184,13 +1183,12 @@ python -m playwright install chromium</pre>
  [ ] 不要
  ※上記不要以外を選択された場合は、掲載情報を返信ください
 
-【任意項目 (5〜9 / ご要望時のみ)】
-${attachLine}
-6. 公開予定URL (SEOタグ・sitemapの設定用です):
+【任意項目 (5〜8 / ご要望時のみ)】
+5. 公開予定URL (SEOタグ・sitemapの設定用です):
 ${colorLine}
-8. 埋め込み・リンクするか (Googleマップ / YouTube・Vimeo / SNS URL):
+7. 埋め込み・リンクするか (Googleマップ / YouTube・Vimeo / SNS URL):
  ※する場合は、URL情報を返信ください
-9. 追加UI要望 (追加料金なし):
+8. 追加UI要望 (追加料金なし):
  [ ] スマホ画面下の常時表示ボタン (予約・相談)
  [ ] よくある質問 (FAQ) 開閉表示 (※掲載するQ&A原稿もあわせてお送りください)
  [ ] カスタム404ページ
@@ -1286,8 +1284,8 @@ ${colorLine}
         const siteHonorific = order.siteName ? `「${order.siteName}」様` : "お客様";
         const subjectSite = order.siteName ? `「${order.siteName}」様 ` : "";
         const paletteCheck = isPf
-          ? `制作着手前の念のための最終確認として、先にお送りした「配色見本HTML.zip」のスタイル・配色番号に変更のご希望がないかご確認ください。変更がある場合は制作初期までにお知らせください。`
-          : `制作着手前の念のための最終確認として、以下のサイトでスタイル・配色をご確認いただき、変更のご希望があればお早めにお知らせください。\n配色確認用サイト: ${PREVIEWER_URL}`;
+          ? `制作着手前の念のための最終確認として、先にお送りした「配色見本HTML.zip」のスタイル・配色・レイアウト配置に変更のご希望がないかご確認ください。変更がある場合は制作初期までにお知らせください。`
+          : `制作着手前の念のための最終確認として、以下のサイトでスタイル・配色・レイアウト配置をご確認いただき、変更のご希望があればお早めにお知らせください。\n配色確認用サイト: ${PREVIEWER_URL}`;
         return `件名: 【着手・納期のご案内】${subjectSite}LPサイト制作 (${order.caseSlug})
 
 ${siteHonorific}
@@ -1333,6 +1331,7 @@ ${siteLabel}LPの初稿が仕上がりましたので、確認用資料をお送
 1. 文章・屋号・料金・連絡先などの誤字脱字や記載内容
 2. ボタン・リンク先・地図・動画などの動作や設置位置
 3. 全体の配色・雰囲気・スマートフォンでの見やすさ
+4. 支給原稿にない部分を仮案として補完した見出し・補足文言のニュアンス (変更希望があれば修正いたします)
 
 修正は標準2回まで無料で対応いたします (3回目以降は別途お見積り)。
 気になる箇所があれば、「どこを・どう変更したいか」を箇条書きでお知らせください。
@@ -1368,19 +1367,34 @@ ${publishNote}
         const orderDir = `${baseDirVal()}\\${order.folderName}`;
         const contactLine = v.contactRoute ? `\n- お問い合わせ・導線希望: ${v.contactRoute}` : "";
         const staticLine = v.staticPagesInfo ? `\n- 定型ページ希望: ${v.staticPagesInfo}` : "";
-        return `${order.projectId} 案件のLP制作をお願いします。
+        const savedMemo = typeof v.structureMemo === "string" ? v.structureMemo.trim() : "";
+        const header = `${order.projectId} 案件のLP制作をお願いします。
 - 作業フォルダ (ローカルのみ): ${orderDir}
 - 公開先フォルダ: ${orderDir}\\public\\
 - サイト名: ${order.siteName || "(ヒアリング内容参照)"}
+- レイアウト配置: ${v.layout || "(属性に合わせて選定)"}
 - デザインスタイル: ${v.style || "(属性に合わせて選定)"}
 - 配色パレット: ${v.palette || "P001"}
-- 公開予定URL: ${v.baseUrl || "https://example.com"}${contactLine}${staticLine}
+- 公開予定URL: ${v.baseUrl || "https://example.com"}${contactLine}${staticLine}`;
+        if (savedMemo) {
+          return `${header}
+
+【現在の1〜7構成の整理・想定内容 (RunBookHub 読み取り専用領域より)】
+${savedMemo}
 
 厳守ルール:
-1. 素の HTML / CSS / 最小JS (ライトモード固定・Google Fonts 1〜2種)
-2. 01_projects/PJ-007_lp-creation-service/DESIGN.md の CVにつなげるための7構成で整理し、public/index.html へ出力
-3. 全URLは .html 付き・相対パスで統一 (functions/ 非同梱)
-4. verify_and_capture_lp.py で全項目 PASS を確認`;
+1. runbook_state.json は vars.structureMemo のみ更新し、他の項目は変更しないこと
+2. 上記の「現在の1〜7構成の整理・想定内容」を前提に public/index.html を制作・修正し、構成を変更した場合は runbook_state.json 内 vars.structureMemo も最新化すること (DESIGN.md の7構成・6レイアウト配置 L01〜L06 準拠)
+3. 素の HTML / CSS / 最小JS (ライトモード固定・Google Fonts 1〜2種) / 全URLは .html 付き・相対パス統一 (functions/ 非同梱)
+4. generate_seo_assets.py で SEO / OGP / WebP を一括生成し、verify_and_capture_lp.py で全項目 PASS を確認`;
+        }
+        return `${header}
+
+厳守ルール:
+1. runbook_state.json は vars.structureMemo のみ更新し、他の項目は変更しないこと
+2. まず runbook_state.json 内 vars.structureMemo (RunBookHub 読み取り専用領域) に「1〜7構成の整理・想定内容 (支給原稿にない部分は仮案として補完し、仮案箇所を明記)」を追記し、それを元に public/index.html を制作 (DESIGN.md の7構成・6レイアウト配置 L01〜L06 準拠)
+3. 素の HTML / CSS / 最小JS (ライトモード固定・Google Fonts 1〜2種) / 全URLは .html 付き・相対パス統一 (functions/ 非同梱)
+4. generate_seo_assets.py で SEO / OGP / WebP を一括生成し、verify_and_capture_lp.py で全項目 PASS を確認`;
       }
 
       /* ---------- Render Filters & Orders Table ---------- */
@@ -1541,6 +1555,7 @@ ${publishNote}
           let inp;
           if (ef.type === "select") {
             inp = document.createElement("select");
+            inp.dataset.extraField = ef.key;
             for (const optVal of ef.options || []) {
               const o = document.createElement("option");
               o.value = optVal;
@@ -1551,16 +1566,21 @@ ${publishNote}
             inp.addEventListener("change", () => {
               activeOrder.vars = activeOrder.vars || {};
               activeOrder.vars[ef.key] = inp.value;
+              const mirror = document.querySelector(`[data-s2-design="${ef.key}"]`);
+              if (mirror && mirror.value !== inp.value) mirror.value = inp.value;
               scheduleSaveActive();
             });
           } else {
             inp = document.createElement("input");
             inp.type = "text";
+            inp.dataset.extraField = ef.key;
             inp.placeholder = ef.placeholder || "";
             inp.value = (activeOrder.vars && activeOrder.vars[ef.key]) || "";
             inp.addEventListener("input", () => {
               activeOrder.vars = activeOrder.vars || {};
               activeOrder.vars[ef.key] = inp.value;
+              const mirror = document.querySelector(`[data-s2-design="${ef.key}"]`);
+              if (mirror && mirror.value !== inp.value) mirror.value = inp.value;
               scheduleSaveActive();
               if (ef.key === "cfProjectName" || ef.key === "cfAccountId") {
                 updatePj004DeployCmds();
@@ -1726,6 +1746,10 @@ ${publishNote}
           body.appendChild(ul);
         }
 
+        if (step.showDesignChoicePanel) {
+          body.appendChild(buildDesignChoicePanel(wf));
+        }
+
         if (step.showFirstMessage) {
           const msg = buildFirstMessage(wf, activeOrder);
           const chObj = getChannelObj(wf, activeOrder.channel);
@@ -1824,6 +1848,10 @@ ${publishNote}
           body.appendChild(box);
         }
 
+        if (step.showStructureMemoPanel) {
+          body.appendChild(buildStructureMemoPanel());
+        }
+
         if (step.showSiteJsonEditor) {
           body.appendChild(buildSiteJsonEditorPanel(step.key));
         }
@@ -1880,6 +1908,130 @@ ${publishNote}
           }
         }
         return card;
+      }
+
+      function buildDesignChoicePanel(wf) {
+        const box = document.createElement("div");
+        box.className = "date-inline-row";
+        box.style.marginTop = "6px";
+        const findExtra = (key) => (wf.extraFields || []).find((ef) => ef.key === key);
+        const mkSelectField = (key, labelText) => {
+          const ef = findExtra(key) || { options: [""] };
+          const wrap = document.createElement("div");
+          wrap.className = "field";
+          const lbl = document.createElement("label");
+          lbl.textContent = labelText;
+          const sel = document.createElement("select");
+          sel.dataset.s2Design = key;
+          sel.style.cssText = "width:100%;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12.6px;background:#fff;";
+          for (const optVal of ef.options || [""]) {
+            const o = document.createElement("option");
+            o.value = optVal;
+            o.textContent = optVal || "未定 (AIにお任せ)";
+            sel.appendChild(o);
+          }
+          sel.value = (activeOrder.vars && activeOrder.vars[key]) || "";
+          sel.addEventListener("change", () => {
+            activeOrder.vars = activeOrder.vars || {};
+            activeOrder.vars[key] = sel.value;
+            const top = document.querySelector(`[data-extra-field="${key}"]`);
+            if (top && top.value !== sel.value) top.value = sel.value;
+            scheduleSaveActive();
+          });
+          wrap.appendChild(lbl);
+          wrap.appendChild(sel);
+          return wrap;
+        };
+        const palWrap = document.createElement("div");
+        palWrap.className = "field";
+        const palLbl = document.createElement("label");
+        palLbl.textContent = "希望配色 (P001〜P100)";
+        const palInp = document.createElement("input");
+        palInp.type = "text";
+        palInp.dataset.s2Design = "palette";
+        palInp.placeholder = "例: P071 (未定なら空欄)";
+        palInp.style.cssText = "width:100%;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12.6px;background:#fff;";
+        palInp.value = (activeOrder.vars && activeOrder.vars.palette) || "";
+        palInp.addEventListener("input", () => {
+          activeOrder.vars = activeOrder.vars || {};
+          activeOrder.vars.palette = palInp.value;
+          const top = document.querySelector('[data-extra-field="palette"]');
+          if (top && top.value !== palInp.value) top.value = palInp.value;
+          scheduleSaveActive();
+        });
+        palWrap.appendChild(palLbl);
+        palWrap.appendChild(palInp);
+
+        const note = document.createElement("div");
+        note.style.cssText = "flex:1 1 100%;font-size:11.6px;color:#526277;margin-top:2px;";
+        note.textContent = "※配置・スタイル・配色は上部欄と自動連動します。空欄 (未定) のままでも AI が属性に合わせて選定して制作します。";
+        box.appendChild(mkSelectField("layout", "希望レイアウト配置 (L01〜L06)"));
+        box.appendChild(mkSelectField("style", "希望デザインスタイル (T01〜T12)"));
+        box.appendChild(palWrap);
+        box.appendChild(note);
+        return box;
+      }
+
+      function buildStructureMemoPanel() {
+        const currentMemo = (activeOrder.vars && typeof activeOrder.vars.structureMemo === "string")
+          ? activeOrder.vars.structureMemo
+          : "";
+        const det = document.createElement("details");
+        det.className = "panel-details";
+        det.open = true;
+        det.innerHTML = `<summary><span>7構成の整理・AI想定メモ (AI出力・読み取り専用)</span><span data-sm-status="1" style="font-size:11px;color:#526277;">${currentMemo.trim() ? "出力済 (指示文へ自動同梱)" : "読み取り専用・AI追記を自動反映"}</span></summary>
+          <div class="details-body">
+            <p style="margin:0 0 6px;font-size:12px;color:#475569;">AI が1〜7構成で「こう想定した内容・仮案補完した箇所」を自動表示します (修正したい場合は AI へ指示してください / 納品ZIP非同梱)。値が入っている状態で「AI制作指示文をコピー」すると、その内容も自動で指示文に含まれます。</p>
+            <textarea data-structure-memo="1" readonly rows="10" placeholder="まだAIからの出力はありません。「AI制作指示文をコピー」から制作を依頼すると、ここに1〜7構成の整理・想定内容が自動表示されます。" style="width:100%;font-family:Consolas,Meiryo,monospace;font-size:12.2px;line-height:1.5;padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;color:#1e293b;cursor:default;"></textarea>
+          </div>`;
+        const ta = det.querySelector('[data-structure-memo="1"]');
+        ta.value = currentMemo;
+        return det;
+      }
+
+      let memoSyncTimer = null;
+      let memoSyncInFlight = false;
+      function applyExternalStructureMemoIfChanged(latest) {
+        if (typeof latest !== "string" || !activeOrder) return;
+        const cur = (activeOrder.vars && typeof activeOrder.vars.structureMemo === "string")
+          ? activeOrder.vars.structureMemo
+          : "";
+        if (!latest || latest === cur) return;
+        activeOrder.vars = activeOrder.vars || {};
+        activeOrder.vars.structureMemo = latest;
+        const ta = document.querySelector('[data-structure-memo="1"]');
+        if (ta) ta.value = latest;
+        const stEl = document.querySelector('[data-sm-status="1"]');
+        if (stEl) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          const ss = String(now.getSeconds()).padStart(2, "0");
+          stEl.textContent = `AI追記を自動反映 (${hh}:${mm}:${ss})`;
+          stEl.style.color = "#1d5732";
+        }
+        showToast("AIの7構成メモ追記を自動反映しました");
+      }
+
+      async function syncExternalStructureMemo() {
+        if (!connected || !activeOrder || memoSyncInFlight) return;
+        const ta = document.querySelector('[data-structure-memo="1"]');
+        if (!ta) return;
+        memoSyncInFlight = true;
+        const folderAtStart = activeOrder.folderName;
+        try {
+          const qs = new URLSearchParams({ baseDir: baseDirVal(), folderName: folderAtStart });
+          const data = await apiGet(`/api/order?${qs.toString()}`);
+          if (!connected || !activeOrder || activeOrder.folderName !== folderAtStart) return;
+          const latest = (data && data.order && data.order.vars && typeof data.order.vars.structureMemo === "string")
+            ? data.order.vars.structureMemo
+            : "";
+          applyExternalStructureMemoIfChanged(latest);
+        } catch (_err) {
+          // Silent skip while server restarts or order deleted
+        } finally {
+          memoSyncInFlight = false;
+        }
       }
 
       function buildSiteJsonEditorPanel(stepKey) {
@@ -2075,7 +2227,10 @@ ${publishNote}
 
       function scheduleSaveActive() {
         window.clearTimeout(saveTimer);
-        saveTimer = window.setTimeout(() => saveActiveNow(true), 350);
+        saveTimer = window.setTimeout(() => {
+          saveTimer = null;
+          saveActiveNow(true);
+        }, 350);
       }
 
       async function saveActiveNow(silent) {
@@ -2085,6 +2240,9 @@ ${publishNote}
           ...activeOrder
         });
         if (httpOk && data.ok) {
+          if (data.order && data.order.vars && typeof data.order.vars.structureMemo === "string") {
+            applyExternalStructureMemoIfChanged(data.order.vars.structureMemo);
+          }
           els.saveIndicator.classList.remove("is-hidden");
           window.clearTimeout(saveActiveNow._t);
           saveActiveNow._t = window.setTimeout(() => els.saveIndicator.classList.add("is-hidden"), 1800);
@@ -2275,6 +2433,11 @@ ${publishNote}
 
         sendHeartbeat();
         heartbeatTimer = window.setInterval(sendHeartbeat, 3000);
+        memoSyncTimer = window.setInterval(syncExternalStructureMemo, 3000);
+        window.addEventListener("focus", syncExternalStructureMemo);
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) syncExternalStructureMemo();
+        });
         window.addEventListener("pagehide", sendDisconnectBeacon);
         window.addEventListener("beforeunload", sendDisconnectBeacon);
 
@@ -2385,6 +2548,7 @@ ${publishNote}
 
       els.shutdownBtn.addEventListener("click", async () => {
         window.clearInterval(heartbeatTimer);
+        window.clearInterval(memoSyncTimer);
         await apiPost("/api/shutdown", {}).catch(() => {});
         connected = false;
         els.statusPill.textContent = "サーバー停止済み (ブラウザを閉じてください)";
