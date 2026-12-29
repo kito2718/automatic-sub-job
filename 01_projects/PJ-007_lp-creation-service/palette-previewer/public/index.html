@@ -80,9 +80,19 @@
         <p class="meta-caption">※角丸・余白・見出しフォントを切り替えて比較できます。</p>
       </section>
 
-      <!-- 5. 希望内容コピー -->
+      <!-- 5. レイアウト配置 (6種) -->
       <section class="panel-section">
-        <h2 class="section-heading">5. 選択内容をコピーして返信</h2>
+        <h2 class="section-heading">5. レイアウト配置 (6種)</h2>
+        <label for="layout-select" class="sr-only">レイアウト配置を選択</label>
+        <select id="layout-select" class="control-select">
+          <option value="">元の配置を維持</option>
+        </select>
+        <p class="meta-caption">※カードのジグザグ段差や非対称グリッドなど配置構造を切り替えて比較できます。</p>
+      </section>
+
+      <!-- 6. 希望内容コピー -->
+      <section class="panel-section">
+        <h2 class="section-heading">6. 選択内容をコピーして返信</h2>
         <label for="selection-output" class="sr-only">希望配色とスタイルのテキスト</label>
         <textarea id="selection-output" class="copy-textarea" rows="3" readonly></textarea>
         <button type="button" id="copy-btn" class="btn btn-primary btn-full">選択内容をコピー</button>
@@ -116,8 +126,9 @@
           <div class="empty-card">
             <p class="empty-title">HTML一式ZIPを読み込んで配色を確認できます</p>
             <p class="empty-desc">
-              お送りした <code>HTML一式.zip</code> を左のパネルへドロップすると、100種類の配色パレットと12種類のデザインスタイルをリアルタイムに試せます。<br>
-              処理はすべてお使いのブラウザ内で完結し、ファイルは外部サーバーに送信されません。
+              お送りした <code>HTML一式.zip</code> を左のパネルへドロップすると、100種類の配色パレット・12種類のデザインスタイル・6種類のレイアウト配置をリアルタイムに試せます。<br>
+              処理はすべてお使いのブラウザ内で完結し、ファイルは外部サーバーに送信されません。<br>
+              <span style="font-size:12px;">※スタイル・配置の完全切替はデモLPおよび当サービス制作HTML向けです (一般HTMLは右上の「汎用HTML強制適用」で簡易配色確認のみ可)。</span>
             </p>
             <button type="button" id="empty-demo-btn" class="btn btn-primary">
               デモLP (茶寮 季の葉) を開く

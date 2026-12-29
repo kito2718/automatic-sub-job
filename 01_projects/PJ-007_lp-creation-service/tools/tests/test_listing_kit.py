@@ -155,6 +155,8 @@ class TestPJ007ListingKit(unittest.TestCase):
             "![アイキャッチ画像](./images/eyecatch.png)",
             "./images/palette_previewer_guide.png",
             "./images/style_palette_comparison.png",
+            "ジグザグ",
+            "L02",
             "## Abstract",
             "## 概要",
             "```mermaid",
@@ -178,6 +180,8 @@ class TestPJ007ListingKit(unittest.TestCase):
             "https://higash-lp-palette.pages.dev",
             "https://zenn.dev/rg687076/articles/8f5eae87955745",
             "../article_zenn/images/palette_previewer_guide.png",
+            "OGP画像とは",
+            "完全対応にはできませんでした",
         ):
             self.assertIn(required, note_md, f"Missing {required!r} in note article")
         self.assertNotIn("（", note_md, "Full-width （ forbidden in note article")

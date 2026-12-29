@@ -64,6 +64,20 @@ class TestPJ007DesignSystem(unittest.TestCase):
         text = catalog_js.read_text(encoding="utf-8")
         self.assertTrue(text.startswith("window.PJ007_CATALOG = "))
 
+    def test_layouts_has_6_entries_and_css(self) -> None:
+        layouts = json.loads((DESIGN_DIR / "layouts.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(layouts), 6)
+        slugs = [l["slug"] for l in layouts]
+        self.assertEqual(
+            slugs,
+            ["standard", "zigzag", "centered-hero", "editorial-split", "bento-asymmetric", "dynamic-pop"],
+        )
+        css_text = (DESIGN_DIR / "layouts.css").read_text(encoding="utf-8")
+        for slug in slugs:
+            self.assertIn(f'data-layout="{slug}"', css_text)
+        previewer_data = (PJ_DIR / "palette-previewer" / "public" / "catalog_data.js").read_text(encoding="utf-8")
+        self.assertIn('"layouts":', previewer_data)
+
 
 class TestPJ007SeoGenerator(unittest.TestCase):
     def _run_gen(self, cfg: dict) -> Path:

@@ -38,10 +38,12 @@
     ".txt": "text/plain; charset=utf-8"
   };
 
-  const data = window.PJ007_PREVIEWER_DATA || { tastes: [], palettes: [], tastesCss: "" };
+  const data = window.PJ007_PREVIEWER_DATA || { tastes: [], palettes: [], layouts: [], tastesCss: "", layoutsCss: "" };
   const TASTES = Array.isArray(data.tastes) ? data.tastes : [];
   const PALETTES = Array.isArray(data.palettes) ? data.palettes : [];
+  const LAYOUTS = Array.isArray(data.layouts) ? data.layouts : [];
   const TASTES_CSS = typeof data.tastesCss === "string" ? data.tastesCss : "";
+  const LAYOUTS_CSS = typeof data.layoutsCss === "string" ? data.layoutsCss : "";
 
   const state = {
     files: new Map(),           // normalized relative path (from detected root) -> Uint8Array
@@ -49,6 +51,7 @@
     currentPage: "",
     activePaletteId: null,      // null = original palette
     activeTasteSlug: "",        // "" = keep original taste
+    activeLayoutSlug: "",       // "" = keep original layout
     forceMode: false,
     viewportWidth: "100%",
     blobUrls: [],               // URLs to revoke on reload
@@ -71,6 +74,7 @@
     paletteList: document.getElementById("palette-list"),
     resetPaletteBtn: document.getElementById("reset-palette-btn"),
     tasteSelect: document.getElementById("taste-select"),
+    layoutSelect: document.getElementById("layout-select"),
     selectionOutput: document.getElementById("selection-output"),
     copyBtn: document.getElementById("copy-btn"),
     copyFeedback: document.getElementById("copy-feedback"),
@@ -385,6 +389,11 @@
     return TASTES.find((t) => t.slug === state.activeTasteSlug) || null;
   }
 
+  function getActiveLayout() {
+    if (!state.activeLayoutSlug) return null;
+    return LAYOUTS.find((l) => l.slug === state.activeLayoutSlug) || null;
+  }
+
   function buildPaletteOverrideCss(palette) {
     if (!palette) return "";
     return [
@@ -486,16 +495,22 @@
       }
     }
 
-    // 5. Mark original taste so reset can restore cleanly
-    const origTaste = doc.documentElement.getAttribute("data-taste") || "";
-    doc.documentElement.setAttribute("data-pj007-orig-taste", origTaste);
+    // 5. Mark original taste & layout so reset can restore cleanly
+    const origTaste = doc.documentElement.getAttribute("data-pj007-orig-taste") || "";
+    const origLayout = doc.documentElement.getAttribute("data-layout") || "";
+    doc.documentElement.setAttribute("data-pj007-orig-taste", origTaste || doc.documentElement.getAttribute("data-taste") || "");
+    doc.documentElement.setAttribute("data-pj007-orig-layout", origLayout);
 
     const activeTaste = getActiveTaste();
     if (activeTaste) {
       doc.documentElement.setAttribute("data-taste", activeTaste.slug);
     }
+    const activeLayout = getActiveLayout();
+    if (activeLayout) {
+      doc.documentElement.setAttribute("data-layout", activeLayout.slug);
+    }
 
-    // 6. Inject preview helper, taste CSS, Google Fonts (only when overriding taste), palette & force CSS
+    // 6. Inject preview helper, taste CSS, layout CSS, Google Fonts (only when overriding taste), palette & force CSS
     const head = doc.head || doc.documentElement;
 
     const helperStyle = doc.createElement("style");
@@ -515,6 +530,11 @@
     tasteStyle.id = "pj007-taste-override";
     tasteStyle.textContent = activeTaste ? TASTES_CSS : "";
     head.appendChild(tasteStyle);
+
+    const layoutStyle = doc.createElement("style");
+    layoutStyle.id = "pj007-layout-override";
+    layoutStyle.textContent = activeLayout ? LAYOUTS_CSS : "";
+    head.appendChild(layoutStyle);
 
     const palette = getActivePalette();
     const paletteStyle = doc.createElement("style");
@@ -541,6 +561,7 @@
 
     const palette = getActivePalette();
     const taste = getActiveTaste();
+    const layout = getActiveLayout();
 
     // Update taste attribute
     const origTaste = doc.documentElement.getAttribute("data-pj007-orig-taste") || "";
@@ -550,6 +571,16 @@
       doc.documentElement.setAttribute("data-taste", origTaste);
     } else {
       doc.documentElement.removeAttribute("data-taste");
+    }
+
+    // Update layout attribute
+    const origLayout = doc.documentElement.getAttribute("data-pj007-orig-layout") || "";
+    if (layout) {
+      doc.documentElement.setAttribute("data-layout", layout.slug);
+    } else if (origLayout) {
+      doc.documentElement.setAttribute("data-layout", origLayout);
+    } else {
+      doc.documentElement.removeAttribute("data-layout");
     }
 
     // Update taste Google Fonts link
@@ -576,6 +607,15 @@
       doc.head.appendChild(tasteStyle);
     }
     tasteStyle.textContent = taste ? TASTES_CSS : "";
+
+    // Update layout CSS
+    let layoutStyle = doc.getElementById("pj007-layout-override");
+    if (!layoutStyle) {
+      layoutStyle = doc.createElement("style");
+      layoutStyle.id = "pj007-layout-override";
+      doc.head.appendChild(layoutStyle);
+    }
+    layoutStyle.textContent = layout ? LAYOUTS_CSS : "";
 
     // Update palette override CSS (keep at end of <head> for cascade priority)
     let paletteStyle = doc.getElementById("pj007-palette-override");
@@ -740,6 +780,16 @@
     }
   }
 
+  function populateLayoutSelect() {
+    if (!els.layoutSelect) return;
+    for (const l of LAYOUTS) {
+      const opt = document.createElement("option");
+      opt.value = l.slug;
+      opt.textContent = `${l.id} ${l.name_ja} (${l.name_en})`;
+      els.layoutSelect.appendChild(opt);
+    }
+  }
+
   function renderPaletteList() {
     const group = els.groupFilter.value;
     const query = (els.paletteSearch.value || "").trim().toLowerCase();
@@ -824,6 +874,7 @@
   function updateSelectionUi() {
     const palette = getActivePalette();
     const taste = getActiveTaste();
+    const layout = getActiveLayout();
 
     // Highlight active item inside list
     for (const item of els.paletteList.querySelectorAll(".palette-item")) {
@@ -851,7 +902,8 @@
       ? `${palette.id} ${palette.name_ja} (${palette.name_en})`
       : "元の配色を維持";
     const tasteText = taste ? `${taste.id} ${taste.name_ja}` : "元のスタイルを維持";
-    els.selectionOutput.value = `希望配色: ${paletteText} / 希望スタイル: ${tasteText}`;
+    const layoutText = layout ? `${layout.id} ${layout.name_ja}` : "元の配置を維持";
+    els.selectionOutput.value = `希望配色: ${paletteText} / 希望スタイル: ${tasteText} / 希望配置: ${layoutText}`;
   }
 
   async function copySelectionText() {
@@ -941,6 +993,18 @@
       }
     });
 
+    if (els.layoutSelect) {
+      els.layoutSelect.addEventListener("change", () => {
+        state.activeLayoutSlug = els.layoutSelect.value;
+        updateSelectionUi();
+        if (state.currentPage) {
+          if (!applyOverridesLive()) {
+            renderCurrentPage();
+          }
+        }
+      });
+    }
+
     els.forceModeToggle.addEventListener("change", () => {
       state.forceMode = els.forceModeToggle.checked;
       if (state.currentPage) {
@@ -973,6 +1037,7 @@
 
   populateGroupFilter();
   populateTasteSelect();
+  populateLayoutSelect();
   renderPaletteList();
   updateSelectionUi();
   bindEvents();

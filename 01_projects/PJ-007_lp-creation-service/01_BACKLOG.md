@@ -19,9 +19,9 @@
 ## Backlog (将来拡張・Lv4自律化候補)
 - [ ] PBI-009: 業種別LPスターターテンプレートの BOOTH `Lv4` デジタル商品販売化検討
 - [ ] PBI-010: 拡張オプション検討 (構成・コピーライティング支援 / 多言語対応 / 特急納品 / 追加ページ)
-- [ ] PBI-011: **デザインスタイル別の大胆なレイアウト差別化 (`section` / `div` 配置の自由度向上)** — 現状の色・フォント・装飾切替にとどまらず、POP系 (`T08`) やクリエイティブ系 (`T12`) などで型破り・非対称・自由度の高い配置へ大胆にレイアウト構造自体を変化させ、12デザインスタイルそれぞれの特徴・個性を際立たせる
 
 ## Done (完了済み)
+- [x] PBI-011: **デザインスタイル別の大胆なレイアウト差別化 (`L01`〜`L06` / 6レイアウト配置)** *(2026-12-29 前倒し完了: [layouts.json](./design-system/layouts.json)・[layouts.css](./design-system/layouts.css) でジグザグ段差・ベントー非対称・斜めポップ帯等6種を実装し、配色確認用サイト https://higash-lp-palette.pages.dev へ反映＆再公開、Zenn/note記事・比較図解も更新済)*
 - [x] PBI-002c-2: **[Step 2 拡張 / Sprint 002] 配色確認用サイト (`palette-previewer/public/`)** *(2026-12-28 公開済: https://higash-lp-palette.pages.dev / `HTML一式.zip` を完全ブラウザ内処理で読み込み100配色・12スタイルを着せ替え確認 / **BOOTH・自社サイト向けのみ、ココナラ・ランサーズは対象外** / ビルド不要・外部CDNなし・Cloudflare 0円公開・Playwright E2Eライブ検証済)*
 - [x] PBI-002: **[Step 2] 商材開発 & 受注オペ整備** *(2026-12-27 完了: [RunBook.md](./RunBook.md) / [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) / `PO-1` 案①確定)*
 - [x] PBI-001: **[Step 1] 市場・規約調査 & 導線設計** *(2026-12-27 完了: [RunBook.md](./RunBook.md) へ統合済・旧メモファイルは重複解消のため削除 / `PO-2` 案B確定)*

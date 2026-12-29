@@ -123,6 +123,45 @@ class TestPalettePreviewerE2E(unittest.TestCase):
             self.assertEqual(primary_p051, "#c43b2b")
             copy_text = page.input_value("#selection-output")
             self.assertIn("P051", copy_text)
+            self.assertIn("希望配置:", copy_text)
+
+            # Verify all 6 bold layouts switch cleanly with zero horizontal overflow, and zigzag actually staggers cards
+            for slug in ("standard", "zigzag", "centered-hero", "editorial-split", "bento-asymmetric", "dynamic-pop"):
+                page.select_option("#layout-select", slug)
+                page.wait_for_timeout(150)
+                active_layout = page.evaluate(
+                    "() => document.getElementById('preview-frame').contentDocument.documentElement.getAttribute('data-layout')"
+                )
+                self.assertEqual(active_layout, slug)
+                inner_overflow = page.evaluate(
+                    """() => {
+                        const doc = document.getElementById('preview-frame').contentDocument;
+                        return doc.documentElement.scrollWidth > doc.defaultView.innerWidth;
+                    }"""
+                )
+                self.assertFalse(inner_overflow, f"Layout {slug} caused horizontal overflow on PC iframe")
+                if slug == "zigzag":
+                    stagger_delta = page.evaluate(
+                        """() => {
+                            const cards = document.getElementById('preview-frame').contentDocument.querySelectorAll('#concerns .grid-3 > .card');
+                            return cards[1].getBoundingClientRect().top - cards[0].getBoundingClientRect().top;
+                        }"""
+                    )
+                    self.assertGreater(stagger_delta, 20, f"Expected zigzag stagger on card 2, got delta={stagger_delta}")
+            self.assertIn("L06 ダイナミック・ポップ", page.input_value("#selection-output"))
+
+            # Reset to zigzag & verify mobile (390px) iframe has zero horizontal overflow
+            page.select_option("#layout-select", "dynamic-pop")
+            page.click('button.vp-btn[data-width="390px"]')
+            page.wait_for_timeout(200)
+            mob_inner_overflow = page.evaluate(
+                """() => {
+                    const doc = document.getElementById('preview-frame').contentDocument;
+                    return doc.documentElement.scrollWidth > doc.defaultView.innerWidth;
+                }"""
+            )
+            self.assertFalse(mob_inner_overflow, "dynamic-pop caused horizontal overflow on mobile (390px) iframe")
+            page.click('button.vp-btn[data-width="100%"]')
 
             # Switch page selector to en/index.html and verify P051 persists
             page.select_option("#page-select", "en/index.html")

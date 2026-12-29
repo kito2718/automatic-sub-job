@@ -1,0 +1,44 @@
+[
+  {
+    "id": "L01",
+    "slug": "standard",
+    "name_ja": "スタンダード",
+    "name_en": "Standard",
+    "description": "左テキスト・右写真の王道ヒーローと、均等3列カードの見やすい基本配置。"
+  },
+  {
+    "id": "L02",
+    "slug": "zigzag",
+    "name_ja": "ジグザグ・リズム",
+    "name_en": "Zigzag Rhythm",
+    "description": "偶数カードを下げて段差をつける互い違い配置(①高→②低→③高)で視線にリズムを生む配置。"
+  },
+  {
+    "id": "L03",
+    "slug": "centered-hero",
+    "name_ja": "センターフォーカス",
+    "name_en": "Centered Focus",
+    "description": "中央寄せの大判ビジュアルヒーローと、1枚目横長強調＋2列カードのすっきりした配置。"
+  },
+  {
+    "id": "L04",
+    "slug": "editorial-split",
+    "name_ja": "エディトリアル・スプリット",
+    "name_en": "Editorial Split",
+    "description": "ヒーロー写真左配置＋各セクション左に見出し固定・右にカード縦積みの雑誌風2カラム配置。"
+  },
+  {
+    "id": "L05",
+    "slug": "bento-asymmetric",
+    "name_ja": "ベントー・アシンメトリ",
+    "name_en": "Bento Asymmetric",
+    "description": "1枚目を縦2行スパンの強調カードにする大小非対称グリッドと、左右交互ステップのモダン配置。"
+  },
+  {
+    "id": "L06",
+    "slug": "dynamic-pop",
+    "name_ja": "ダイナミック・ポップ",
+    "name_en": "Dynamic Pop",
+    "description": "斜め区切りセクション帯＋ジグザグ段差＋わずかな傾きと太オフセット影の型破りな遊び心配置。"
+  }
+]
