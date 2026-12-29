@@ -282,6 +282,27 @@ class TestRunBookHub(unittest.TestCase):
                     site_cfg_disk = json.loads((ws_007 / "site.json").read_text(encoding="utf-8"))
                     self.assertEqual(site_cfg_disk["palette_id"], "P051")
 
+                    # Verify reverse sync: Step 3 site.json palette_id -> Step 2 palette & top meta & runbook_state.json
+                    page.locator('#active-step-3 details.panel-details').nth(1).locator('summary').click()
+                    page.fill('[data-sj="palette_id"]', "P071")
+                    self.assertEqual(page.input_value('[data-s2-design="palette"]'), "P071")
+                    self.assertEqual(page.input_value('[data-extra-field="palette"]'), "P071")
+                    page.wait_for_timeout(600)
+                    state_pal = json.loads((ws_007 / "runbook_state.json").read_text(encoding="utf-8"))
+                    site_pal = json.loads((ws_007 / "site.json").read_text(encoding="utf-8"))
+                    self.assertEqual(state_pal["vars"]["palette"], "P071")
+                    self.assertEqual(site_pal["palette_id"], "P071")
+                    # Save via site.json save button with P088 -> both stay synced
+                    page.fill('[data-sj="palette_id"]', "P088")
+                    page.click('[data-sj-save="1"]')
+                    page.wait_for_function("() => document.getElementById('log-step-3').classList.contains('is-ok')")
+                    self.assertEqual(page.input_value('[data-s2-design="palette"]'), "P088")
+                    self.assertEqual(page.input_value('[data-extra-field="palette"]'), "P088")
+                    state_pal2 = json.loads((ws_007 / "runbook_state.json").read_text(encoding="utf-8"))
+                    site_pal2 = json.loads((ws_007 / "site.json").read_text(encoding="utf-8"))
+                    self.assertEqual(state_pal2["vars"]["palette"], "P088")
+                    self.assertEqual(site_pal2["palette_id"], "P088")
+
                     # Verify Step 3 button label, 3-bullet explanation, site.json placeholders, single check, strict UI order, empty readonly structureMemo, and dynamic AI prompt
                     s3_text = page.inner_text("#active-step-3")
                     self.assertIn("手動修正用(SEO・OGP・WebP一括修正)", page.inner_text('button[data-action-id="pj007_generate_seo"]'))

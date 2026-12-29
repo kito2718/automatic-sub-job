@@ -2205,6 +2205,25 @@ ${savedMemo}
               <button type="button" class="btn btn-sm" data-sj-open="1">エディタで開く</button>
             </div>
           </div>`;
+        const applySjPaletteToOrder = (rawVal) => {
+          const norm = String(rawVal || "").trim().toUpperCase();
+          const m = norm.match(/^P(\d{3})$/);
+          if (!m) return false;
+          const num = Number(m[1]);
+          if (num < 1 || num > 100) return false;
+          activeOrder.vars = activeOrder.vars || {};
+          activeOrder.vars.palette = norm;
+          const s2Pal = document.querySelector('[data-s2-design="palette"]');
+          if (s2Pal && s2Pal.value !== norm) s2Pal.value = norm;
+          const topPal = document.querySelector('[data-extra-field="palette"]');
+          if (topPal && topPal.value !== norm) topPal.value = norm;
+          return true;
+        };
+        det.querySelector('[data-sj="palette_id"]').addEventListener("input", (ev) => {
+          if (applySjPaletteToOrder(ev.target.value)) {
+            scheduleSaveActive();
+          }
+        });
         det.querySelector("[data-sj-save]").addEventListener("click", async () => {
           const logEl = document.getElementById(`log-step-${stepKey}`);
           const baseCfg = (activeDisk && activeDisk.siteJson) || cfg || {};
@@ -2220,6 +2239,7 @@ ${savedMemo}
             palette_id: det.querySelector('[data-sj="palette_id"]').value.trim().toUpperCase() || "P001",
             url_style: "html"
           };
+          applySjPaletteToOrder(next.palette_id);
           const { httpOk, data } = await apiPost("/api/order/site-json", { baseDir: baseDirVal(), folderName: activeOrder.folderName, siteJson: next });
           setLog(logEl, httpOk && data.ok ? `[OK] site.json を保存しました` : `エラー: ${data.error}`, httpOk && data.ok ? "ok" : "fail");
           if (data.disk) activeDisk = data.disk;

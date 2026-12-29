@@ -952,6 +952,20 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
                     raise BadRequestError("案件フォルダが見つかりません")
                 sp = order_dir / "site.json"
                 write_json_file(sp, site_cfg)
+                # Auto-sync palette_id (P001-P100) back into runbook_state.json vars.palette
+                raw_pal = str(site_cfg.get("palette_id") or "").strip().upper()
+                pal_match = re.fullmatch(r"P(\d{3})", raw_pal)
+                state_path = order_dir / CASE_STATE_NAME
+                if pal_match and 1 <= int(pal_match.group(1)) <= 100 and state_path.exists():
+                    wfs = workflow_map()
+                    existing = read_order_state(order_dir, wfs)
+                    if isinstance(existing, dict):
+                        existing_vars = dict(existing.get("vars")) if isinstance(existing.get("vars"), dict) else {}
+                        if str(existing_vars.get("palette") or "").strip().upper() != raw_pal:
+                            existing_vars["palette"] = raw_pal
+                            existing["vars"] = existing_vars
+                            existing["updatedAt"] = utc_now_iso()
+                            write_json_file(state_path, existing)
                 self._send_json({"ok": True, "path": str(sp), "disk": build_disk_status(base_dir, folder_name, order_dir)})
                 return
 
