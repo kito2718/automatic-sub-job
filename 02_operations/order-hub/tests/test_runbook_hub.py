@@ -436,6 +436,46 @@ class TestRunBookHub(unittest.TestCase):
                     self.assertTrue((ws_004 / "functions" / "api" / "contact.js").exists())
                     self.assertTrue((ws_004 / "public" / "form.js").exists())
 
+                    # Verify PJ-004 Lancers improvements (1-7): dynamic S1, S2 start-count, S3/S4 FAIL guides, S4 links, S5 delivery template, S6 wording, own price (-20,000)
+                    s1_004 = page.inner_text("#active-step-1")
+                    self.assertIn("仮払い完了", s1_004)
+                    self.assertIn("メッセージボード", s1_004)
+                    s2_004_msg = page.inner_text('#active-step-2 [data-msg-kind="start-count"] pre')
+                    self.assertIn("ランニングコスト0円サイト構築", s2_004_msg)
+                    self.assertRegex(s2_004_msg, r"納期カウント開始日: \d{4}年\d{1,2}月\d{1,2}日\(")
+                    self.assertIn("エラー (FAIL) が出た時の対処手順", page.inner_text("#active-step-3"))
+                    self.assertIn("エラー (FAIL) が出た時の対処手順", page.inner_text("#active-step-4"))
+                    s4_hrefs = page.locator("#pj004-deploy-panel a[href]").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+                    self.assertIn("https://dash.cloudflare.com/", s4_hrefs)
+                    self.assertIn("https://resend.com/overview", s4_hrefs)
+                    self.assertIn("https://vault.bitwarden.com/", s4_hrefs)
+                    page.fill('[data-extra-field="cfProjectName"]', "suzuki-shop-lp")
+                    page.fill('[data-extra-field="notifyEmail"]', "info@suzuki.example")
+                    s5_004_msg = page.inner_text('#active-step-5 [data-msg-kind="delivery"] pre')
+                    self.assertIn("https://suzuki-shop-lp.pages.dev", s5_004_msg)
+                    self.assertIn("info@suzuki.example", s5_004_msg)
+                    self.assertIn("メンバーを削除してください", s5_004_msg)
+                    self.assertIn("仮パスワードを必ず本パスワードへ変更", s5_004_msg)
+                    self.assertIn("今まで作業していたフォルダを削除します", page.inner_text("#active-step-6"))
+                    # Verify own-site pricing (-20,000円基準: 68,000円 / 98,000円)
+                    pricing_text_004 = page.locator("#active-pricing-body").evaluate("el => el.textContent")
+                    self.assertIn("68,000円", pricing_text_004)
+                    self.assertIn("98,000円", pricing_text_004)
+                    # Verify new BOOTH PJ-004 order auto-completes S1 and shows はじめに.pdf content
+                    st_bt4, body_bt4 = _http_json(
+                        "POST",
+                        f"{url}api/orders/create",
+                        {"baseDir": str(base_dir), "workflowId": "PJ-004", "caseSlug": "booth-auto-s1-004", "channel": "booth", "plan": "deploy-only"},
+                    )
+                    self.assertEqual(st_bt4, 201)
+                    self.assertTrue(body_bt4["order"]["steps"].get("1"))
+                    self.assertEqual(body_bt4["order"]["doneCount"], 1)
+                    shutil.rmtree(base_dir / body_bt4["order"]["folderName"])
+                    page.locator("#active-meta-card select").first.select_option("booth")
+                    self.assertIn("はじめに.pdfの内容と同じ", page.inner_text("#active-step-1"))
+                    page.locator("#active-meta-card select").first.select_option("lancers")
+                    page.wait_for_timeout(450)
+
                     # Capture cross-project Order List + PJ-004 active view screenshot
                     page.evaluate("window.scrollTo(0, 0)")
                     page.screenshot(path=str(ARTIFACT_SHOT), full_page=True)

@@ -1197,6 +1197,38 @@ ${colorLine}
 ご返事を頂いて情報がそろってから、納期カウント開始となります。`;
         }
         if (wf.firstMessageMode === "pj004") {
+          if (ch.id === "booth") {
+            return `はじめに.pdfの内容と同じ
+===== ここから =====
+ご購入ありがとうございます! (higash ai / ランニングコスト0円サイト構築します)
+送付先メールアドレス: higash2026@gmail.com
+
+Step 1. Cloudflare 無料登録 + メンバー招待
+・https://dash.cloudflare.com/sign-up で無料登録 (Googleログイン可)
+・「アカウントを管理 → 設定 → Access management → Account members → + メンバーを招待」から
+  higash2026@gmail.com を Administrator のみ ON で招待 (Super Administrator はNG)
+
+Step 2. Resend 無料登録 + メンバー招待
+・https://resend.com/signup で無料登録 (Googleログイン可)
+・「Settings → Team → Invite」から higash2026@gmail.com を Admin / Member で招待
+※独自ドメインなし (*.pages.dev) の場合は、お問い合わせを受信したいメールアドレスで Resend 登録してください。
+
+Step 3. 弊社へメールで必要情報・データを送付
+件名: 【BOOTH注文】ランニングコスト0円サイト構築 (注文番号: ここに記入 もしくは氏名)
+1. BOOTH 注文番号 もしくは氏名:
+2. ご購入プラン: [ ] HTML持込 (88,000円) / [ ] ゼロからLP制作 (118,000円)
+3. お問合せ通知先メールアドレス (独自ドメインなし時は Resend 登録メールアドレス):
+4. 独自ドメイン利用のご希望:
+   [ ] なし (*.pages.dev で完全0円)
+   [ ] あり (ドメイン名 / 管理会社名 / ログインID / パスワード ※納品後に必ず変更してください)
+5. (4が「なし」の場合のみ) ご希望のサイト名(英語) (例: tanaka-salon-lp):
+6. 添付データ:
+   - HTML持込の方: HTML / CSS / 画像一式を ZIP にして添付
+   - ゼロからLP制作の方: 掲載したい原稿テキスト・画像・参考サイトURLを添付/記載
+
+※作業完了後は Cloudflare・Resend のメンバーから higash2026@gmail.com を削除してください (独自ドメイン利用時は仮PW変更)。
+===== ここまで =====`;
+          }
           const head = ch.id === "lancers"
             ? "ご注文・仮払いありがとうございます! 担当の higash ai です。"
             : "このたびはご購入ありがとうございます! 担当の higash ai です。";
@@ -1283,6 +1315,22 @@ ${colorLine}
         const isPf = ch.mode === "pf";
         const siteHonorific = order.siteName ? `「${order.siteName}」様` : "お客様";
         const subjectSite = order.siteName ? `「${order.siteName}」様 ` : "";
+        if (wf.id === "PJ-004") {
+          return `件名: 【着手・納期のご案内】${subjectSite}ランニングコスト0円サイト構築 (${order.caseSlug})
+
+${siteHonorific}
+
+お世話になっております、higash ai です。
+Cloudflare / Resend のメンバー招待承認、および必要情報・データの受領を確認いたしました。
+本メール (メッセージ) をもって構築作業に着手し、納期カウントを開始いたします。
+
+【スケジュール目安】
+・納期カウント開始日: ${formatJpDate(startDate)}
+・公開・通電確認完了のご提出予定: ${lead}以内 (${formatJpDate(dueDate)})
+
+公開・フォームテスト送信完了後に、完成URL・納品ZIP・メンバー解除手順をご案内いたします。
+引き続きよろしくお願いいたします。`;
+        }
         const paletteCheck = isPf
           ? `制作着手前の念のための最終確認として、先にお送りした「配色見本HTML.zip」のスタイル・配色・レイアウト配置に変更のご希望がないかご確認ください。変更がある場合は制作初期までにお知らせください。`
           : `制作着手前の念のための最終確認として、以下のサイトでスタイル・配色・レイアウト配置をご確認いただき、変更のご希望があればお早めにお知らせください。\n配色確認用サイト: ${PREVIEWER_URL}`;
@@ -1342,6 +1390,27 @@ ${siteLabel}LPの初稿が仕上がりましたので、確認用資料をお送
         const ch = getChannelObj(wf, order.channel);
         const isPf = ch.mode === "pf";
         const siteLabel = order.siteName ? `「${order.siteName}」様の` : "";
+        if (wf.id === "PJ-004") {
+          const v = order.vars || {};
+          const rawDomain = String(v.customDomain || "").trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+          const liveUrl = rawDomain
+            ? `https://${rawDomain}`
+            : `https://${v.cfProjectName || "<プロジェクト名>"}.pages.dev`;
+          const notifyLine = v.notifyEmail ? `・お問い合わせ通知先 (テスト送信済): ${v.notifyEmail}\n` : "";
+          return `お世話になっております、higash ai です。
+${siteLabel}ランニングコスト0円サイトの公開・問い合わせフォーム通電確認が完了いたしましたので、納品いたします。
+
+【納品内容】
+・公開URL: ${liveUrl}
+${notifyLine}・納品ソース一式 (ZIP): public/ + functions/
+
+【完了後のお願い (必ず実施してください)】
+1. Cloudflare (Account members) と Resend (Settings → Team) から「higash2026@gmail.com」のメンバーを削除してください。
+2. 独自ドメイン利用時は、ドメイン管理会社へ一時共有いただいた仮パスワードを必ず本パスワードへ変更してください。
+
+表示およびフォーム受信をご確認のうえ、問題なければ ${ch.label} 上で検収 (受け取り完了) とレビュー評価をお願いいたします。
+このたびはご依頼いただきありがとうございました!`;
+        }
         const publishNote = isPf
           ? "※サーバー設置・SSL化・問い合わせフォーム開通までまとめてご希望の場合は、同一サイト内の別メニューにて承っております。お気軽にご相談ください。"
           : `※公開方法は同梱の README_DELIVERY.md をご覧ください。\n・ご自身で0円公開する手順: https://zenn.dev/rg687076/articles/8f5eae87955745\n・公開・問い合わせフォーム開通まで丸投げ: https://kito2718.booth.pm/items/9513779`;
@@ -1584,8 +1653,9 @@ ${savedMemo}
               if (mirror && mirror.value !== inp.value) mirror.value = inp.value;
               if (ef.key === "palette") syncPaletteToSiteJsonInput(inp.value);
               scheduleSaveActive();
-              if (ef.key === "cfProjectName" || ef.key === "cfAccountId") {
+              if (ef.key === "cfProjectName" || ef.key === "cfAccountId" || ef.key === "customDomain" || ef.key === "notifyEmail") {
                 updatePj004DeployCmds();
+                refreshLiveMessageBoxes(wf);
               }
             });
           }
@@ -1847,7 +1917,7 @@ ${savedMemo}
         if (step.showFirstMessage) {
           const msg = buildFirstMessage(wf, activeOrder);
           const chObj = getChannelObj(wf, activeOrder.channel);
-          const msgTitle = (wf.firstMessageMode === "pj007" && chObj.id === "booth")
+          const msgTitle = ((wf.firstMessageMode === "pj007" || wf.firstMessageMode === "pj004") && chObj.id === "booth")
             ? "はじめに.pdfで送信済 初回メッセージ (BOOTH)"
             : `初回案内メッセージ (${chObj.label})`;
           const box = document.createElement("div");
@@ -1868,7 +1938,7 @@ ${savedMemo}
               <input type="date" data-start-date="1" value="${esc(dates.startDate)}">
             </div>
             <div class="field">
-              <label>初稿ご提出予定日 (${esc(dates.lead)}目安)</label>
+              <label>${wf.id === "PJ-004" ? "公開完了予定日" : "初稿ご提出予定日"} (${esc(dates.lead)}目安)</label>
               <input type="date" data-due-date="1" value="${esc(dates.dueDate)}">
             </div>
             <button type="button" class="btn btn-sm" data-recalc-due="1">予定日を再計算</button>
@@ -2253,7 +2323,12 @@ ${savedMemo}
       function buildPj004DeployPanel() {
         const wrap = document.createElement("div");
         wrap.id = "pj004-deploy-panel";
-        wrap.innerHTML = `<div class="cmd-block"><div class="cmd-head"><span>Cloudflare Pages 初回・再デプロイ (PowerShell)</span><button type="button" class="cmd-copy" data-copy-pj004="deploy">コピー</button></div><pre class="cmd-pre" id="pj004-cmd-deploy"></pre></div>
+        wrap.innerHTML = `<div class="action-bar" style="margin:4px 0 8px;">
+            <a class="btn btn-sm" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare ダッシュボードを開く ↗</a>
+            <a class="btn btn-sm" href="https://resend.com/overview" target="_blank" rel="noopener noreferrer">Resend ダッシュボードを開く ↗</a>
+            <a class="btn btn-sm" href="https://vault.bitwarden.com/" target="_blank" rel="noopener noreferrer">Bitwarden Web Vault を開く ↗</a>
+          </div>
+          <div class="cmd-block"><div class="cmd-head"><span>Cloudflare Pages 初回・再デプロイ (PowerShell)</span><button type="button" class="cmd-copy" data-copy-pj004="deploy">コピー</button></div><pre class="cmd-pre" id="pj004-cmd-deploy"></pre></div>
           <div class="cmd-block"><div class="cmd-head"><span>Turnstile ウィジェット作成 (CLI版)</span><button type="button" class="cmd-copy" data-copy-pj004="turnstile">コピー</button></div><pre class="cmd-pre" id="pj004-cmd-turnstile"></pre></div>
           <div class="table-wrap" style="margin-top:6px;"><table>
             <thead><tr><th>環境変数名</th><th>タイプ</th><th>設定値メモ</th></tr></thead>

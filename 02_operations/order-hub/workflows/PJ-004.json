@@ -7,40 +7,45 @@
   "folderSuffix": "",
   "allowCustomProjectId": false,
   "firstMessageMode": "pj004",
+  "autoCompleteStepsByChannel": { "booth": ["1"] },
   "channels": [
     {
       "id": "coconala",
       "label": "ココナラ",
+      "contactPlace": "ココナラのトークルーム",
       "mode": "pf",
       "alertType": "warn",
-      "alertHtml": "<strong>ココナラ厳守ルール:</strong> 48時間以内に初回案内と <code>04_CLIENT_QUICK_GUIDE.pdf</code> を送付。外部URL・Googleフォーム・メール誘導厳禁。",
+      "alertHtml": "<strong>まずは初回の案内を送付してください。</strong><br><strong>ココナラ厳守ルール:</strong> 購入通知から <strong>48時間以内</strong> に初回案内と <code>04_CLIENT_QUICK_GUIDE.pdf</code> を手動送信。外部URL・Googleフォーム・メール誘導厳禁。",
       "fee": "22%",
       "rule": "トークルーム完結 / 外部URL厳禁 / ZIP 100MB迄"
     },
     {
       "id": "lancers",
       "label": "ランサーズ",
+      "contactPlace": "ランサーズのメッセージボード",
       "mode": "pf",
       "alertType": "warn",
-      "alertHtml": "<strong>ランサーズ厳守ルール:</strong> <strong>「仮払い完了」確認までパスワード受取・着工厳禁!</strong> 法人顧客は必要に応じて NDA マークを活用。",
+      "alertHtml": "<strong>「仮払い完了」を確認後、初回の案内を送付してください。</strong><br><strong>ランサーズ厳守ルール:</strong> <strong>「仮払い完了」確認までパスワード受取・着工厳禁!</strong> 法人顧客は必要に応じて NDA マークを活用。",
       "fee": "19.8%",
       "rule": "仮払い完了まで着工厳禁 / ZIP 100MB迄"
     },
     {
       "id": "booth",
       "label": "BOOTH",
+      "contactPlace": "窓口メール (higash2026@gmail.com)",
       "mode": "direct",
       "alertType": "ok",
-      "alertHtml": "<strong>BOOTH運用ルール:</strong> 自動DLの <code>はじめに.pdf</code> に従い、<code>higash2026@gmail.com</code> 宛メール1通で「BOOTH注文番号 + 必須4項目 + HTML ZIP」を受領。",
+      "alertHtml": "<strong>購入時、自動DLの <code>はじめに.pdf</code> で初回案内済み・メール受領はヒアリング回収になります。</strong><br/><strong>BOOTH運用ルール:</strong> <code>higash2026@gmail.com</code> 宛メール1通で「BOOTH注文番号 + 必須4項目 + HTML ZIP」を受領。",
       "fee": "5.6% + 45円",
       "rule": "はじめに.pdf → メール1通で受取"
     },
     {
       "id": "own",
       "label": "自社サイト (未開設)",
+      "contactPlace": "お客様との連絡メール",
       "mode": "direct",
       "alertType": "ok",
-      "alertHtml": "<strong>自社サイト:</strong> 手数料0%の直販窓口 (今後開設予定)。",
+      "alertHtml": "<strong>まずは初回の案内を送付してください。</strong><br><strong>自社サイト:</strong> 手数料0%の直販窓口 (今後開設予定 / 他チャネルより -20,000円)。",
       "fee": "0%",
       "rule": "手数料0%直販"
     }
@@ -53,7 +58,7 @@
         "coconala": { "price": "90,000円", "take": "70,200円", "lead": "7〜10日" },
         "lancers": { "price": "88,000円", "take": "70,576円", "lead": "7〜10日" },
         "booth": { "price": "88,000円", "take": "83,027円", "lead": "7〜10営業日" },
-        "own": { "price": "58,000円", "take": "58,000円", "lead": "7〜10営業日" }
+        "own": { "price": "68,000円", "take": "68,000円", "lead": "7〜10営業日" }
       }
     },
     {
@@ -63,7 +68,7 @@
         "coconala": { "price": "120,000円", "take": "93,600円", "lead": "14日" },
         "lancers": { "price": "118,000円", "take": "94,636円", "lead": "14日" },
         "booth": { "price": "118,000円", "take": "111,347円", "lead": "10〜14営業日" },
-        "own": { "price": "88,000円", "take": "88,000円", "lead": "10〜14営業日" }
+        "own": { "price": "98,000円", "take": "98,000円", "lead": "10〜14営業日" }
       }
     }
   ],
@@ -81,8 +86,23 @@
       "showChannelAlert": true,
       "showFirstMessage": true,
       "description": "Cloudflare と Resend の新規登録＋ higash2026@gmail.com へのメンバー招待を依頼し、Bitwarden に案件フォルダを作成します。",
+      "descriptionByChannel": {
+        "coconala": "現在は、新規登録が完了しフォルダが作成された状態です。ココナラの規約を守ってトークルームへ初回案内と 04_CLIENT_QUICK_GUIDE.pdf を送付します。",
+        "lancers": "現在は、新規登録が完了しフォルダが作成された状態です。「仮払い完了」確認後、メッセージボードへ初回案内と 04_CLIENT_QUICK_GUIDE.pdf を送付します。",
+        "booth": "現在は、新規登録が完了しフォルダが作成され、初回案内済み (はじめに.pdf 自動DL済) の状態です。",
+        "own": "現在は、新規登録が完了しフォルダが作成された状態です。お客様へ初回案内を送付します。"
+      },
       "checks": [
-        { "id": "s1-1", "text": "Cloudflare / Resend への招待案内＋必須4項目の回収依頼を送付" },
+        {
+          "id": "s1-1",
+          "text": "Cloudflare / Resend への招待案内＋必須4項目の回収依頼を送付",
+          "textByChannel": {
+            "coconala": "ココナラのトークルームへ初回案内・04_CLIENT_QUICK_GUIDE.pdf を送付した (48時間以内)",
+            "lancers": "ランサーズで「仮払い完了」確認後、初回案内・04_CLIENT_QUICK_GUIDE.pdf を送付した",
+            "booth": "BOOTH自動DLの はじめに.pdf の案内を確認 (未返信・質問時に再案内)",
+            "own": "お客様へ初回案内 (CF/Resend招待・必須4項目) を送付した"
+          }
+        },
         { "id": "s1-2", "text": "Bitwarden に案件フォルダを作成した" }
       ],
       "actions": [
@@ -93,6 +113,8 @@
       "key": "2",
       "short": "S2",
       "title": "招待承認 & 必須4項目・HTML ZIP回収",
+      "showStartCountMessage": true,
+      "description": "Cloudflare / Resend の招待承認と必須4項目・HTML ZIPの受領を確認してから、納期カウント開始日を返信します。",
       "checks": [
         { "id": "s2-1", "text": "Cloudflare の Administrator 招待を承認した" },
         { "id": "s2-2", "text": "Resend のメンバー招待を承認した (独自ドメインなし時は通知先=登録アドレス確認)" },
@@ -107,6 +129,7 @@
       "short": "S3",
       "title": "ローカル準備 (public/ + functions/) & Resend APIキー発行",
       "description": "PJ-004/poc/ から contact.js と form.js を同期し、public/ にHTML一式を配置します。独自ドメインあり時は Resend Domains 認証も実施。",
+      "qaFailureGuideHtml": "<strong>エラー (FAIL) が出た時の対処手順:</strong><ol style=\"margin:4px 0 0 18px;padding:0;font-size:12.2px;\"><li><code>public/index.html</code> が未配置なら、受領HTML一式を <code>public/</code> へ展開します。</li><li><code>public/form.js</code>・<code>functions/api/contact.js</code> が不足している場合は <strong>「PoC API/form.js を同期」</strong> を押します。</li><li><code>YOUR_SITEKEY</code>・<code>YOUR_FORM_ENDPOINT</code> が残っている場合は差し替えます (または <strong>「FAIL項目をコピー (AI修正依頼用)」</strong> で修正)。</li><li>修正後に <strong>「構成チェックを実行」</strong> を再実行し、すべて緑の <code>PASS: 5 / 5</code> になることを確認します。</li></ol>",
       "checks": [
         { "id": "s3-1", "text": "public/ に持ち込みHTML一式と form.js、functions/api/contact.js を配置した" },
         { "id": "s3-2", "text": "Resend で Sending access の APIキーを発行し Bitwarden 案件フォルダへ保管した" },
@@ -125,6 +148,7 @@
       "showPj004DeployPanel": true,
       "calloutType": "warn",
       "calloutHtml": "<strong>絶対NGトラップ:</strong> ダッシュボードの「デプロイを作成する」手動アップロードは <code>functions/</code> が無効化されるため厳禁! 必ず <code>wrangler pages deploy</code> を使用。Turnstile は「ウィジェットを手動で追加」(Spin でセットアップは押さない)。<code>RESEND_API_KEY</code> と <code>TURNSTILE_SECRET_KEY</code> は必ず <strong>シークレット</strong> で登録。",
+      "qaFailureGuideHtml": "<strong>エラー (FAIL) が出た時の対処手順:</strong><ol style=\"margin:4px 0 0 18px;padding:0;font-size:12.2px;\"><li>下の結果一覧で赤い <code>FAIL</code> の項目名と理由を確認します。</li><li><code>data-sitekey</code> 未設定や仮文字列 (<code>YOUR_SITEKEY</code> / <code>YOUR_FORM_ENDPOINT</code>) が残っていれば、Turnstile 発行値へ差し替えます。</li><li><code>public/form.js</code> / <code>functions/api/contact.js</code> 不足時は Step 3 の <strong>「PoC API/form.js を同期」</strong> を再実行します (または <strong>「FAIL項目をコピー (AI修正依頼用)」</strong> を活用)。</li><li>修正後に <strong>「公開前チェックを実行」</strong> をもう一度押し、すべて緑の <code>PASS: 5 / 5</code> になってから本番デプロイします。</li></ol>",
       "checks": [
         { "id": "s4-1", "text": "wrangler pages deploy で初回公開し URL が開くことを確認" },
         { "id": "s4-2", "text": "Turnstile 作成 → Site Key を public/index.html に設定・再デプロイ" },
@@ -139,6 +163,8 @@
       "key": "5",
       "short": "S5",
       "title": "完成URL & 納品ZIP送付・完了後お願い案内",
+      "showDeliveryMessage": true,
+      "description": "納品ZIP (public/ + functions/) と完成URLを{contactPlace}で送付し、完了後お願い2点 (CF/Resendメンバー削除・独自ドメイン仮PW変更) を案内します。",
       "checks": [
         { "id": "s5-1", "text": "納品ZIP (public/ + functions/) を作成・送付し完成URLを共有" },
         { "id": "s5-2", "text": "完了後お願い2点 (CF/Resendメンバー削除・独自ドメイン仮PW変更) を案内" }
@@ -152,7 +178,7 @@
       "key": "6",
       "short": "S6",
       "title": "メンバー解除確認・Bitwarden & 一時フォルダ削除",
-      "description": "依頼様の確認・メンバー解除が完了したら、Bitwarden 案件フォルダとローカル一時フォルダを完全削除します。",
+      "description": "依頼様の確認・メンバー解除が完了したら、Bitwarden 案件フォルダと今まで作業していたフォルダを削除します。",
       "checks": [
         { "id": "s6-1", "text": "CF/Resend の作業者メンバー削除を確認 (または案内完了)" },
         { "id": "s6-2", "text": "Bitwarden 案件フォルダを削除した" }
