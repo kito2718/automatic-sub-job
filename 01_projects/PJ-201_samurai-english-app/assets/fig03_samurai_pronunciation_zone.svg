@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif">
+  <rect width="820" height="380" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#0F172A">断片 03 図: 発音判定のスイートスポット(侍イングリッシュ公認ゾーン)</text>
+  <text x="28" y="54" font-size="11.5" fill="#64748B">「甘すぎて見逃す」と「厳しすぎて折れる」のちょうど真ん中が、まだ空いている</text>
+
+  <!-- Spectrum Bar at top -->
+  <defs>
+    <linearGradient id="specGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="35%" stop-color="#0D9488"/>
+      <stop offset="65%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <rect x="44" y="78" width="732" height="12" rx="6" fill="url(#specGrad)"/>
+  <text x="44" y="108" font-size="11" font-weight="600" fill="#64748B">ゆるい(全部察する)</text>
+  <text x="410" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">ちょうどいい基準</text>
+  <text x="776" y="108" text-anchor="end" font-size="11" font-weight="600" fill="#C2410C">厳しい(ネイティブ基準)</text>
+
+  <!-- Left Zone: Generic AI -->
+  <rect x="28" y="128" width="234" height="202" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8"/>
+  <rect x="28" y="128" width="234" height="38" rx="12" fill="#E2E8F0"/>
+  <rect x="28" y="150" width="234" height="16" fill="#E2E8F0"/>
+  <text x="145" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">汎用AI(ChatGPT等)</text>
+
+  <text x="44" y="192" font-size="11.5" font-weight="700" fill="#475569">挙動:</text>
+  <text x="44" y="211" font-size="11.5" fill="#475569">・文脈で全部察してくれる</text>
+  <text x="44" y="230" font-size="11.5" fill="#475569">・とりあえず褒めて流す</text>
+
+  <line x1="44" y1="246" x2="246" y2="246" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="44" y="268" font-size="11.5" font-weight="700" fill="#B91C1C">落とし穴:</text>
+  <text x="44" y="287" font-size="11" fill="#475569">・実は通じない致命的な発音に</text>
+  <text x="54" y="303" font-size="11" fill="#475569">気づけない</text>
+  <text x="44" y="320" font-size="11" fill="#475569">・言いっぱなしで翌日には忘れる</text>
+
+  <!-- Center Zone: Sweet Spot (Highlighted) -->
+  <rect x="282" y="120" width="256" height="220" rx="14" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <rect x="282" y="120" width="256" height="44" rx="11" fill="#0F766E"/>
+  <rect x="282" y="148" width="256" height="16" fill="#0F766E"/>
+  <text x="410" y="141" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">★ 狙うスイートスポット</text>
+  <text x="410" y="158" text-anchor="middle" font-size="10.5" fill="#CCFBF1">侍イングリッシュ公認ゾーン</text>
+
+  <text x="298" y="188" font-size="11.8" font-weight="700" fill="#0F766E">ここだけ守ればOK:</text>
+  <text x="298" y="210" font-size="11.5" fill="#134E4A">✓ 日本語なまりは100%スルー</text>
+  <text x="298" y="231" font-size="11.5" fill="#134E4A">✓ 意味が取り違えられる</text>
+  <text x="310" y="248" font-size="11.5" fill="#134E4A">致命傷(L/R等)だけ優しく指摘</text>
+  <text x="298" y="269" font-size="11.5" fill="#134E4A">✓ 日英ミックスで会話が止まらない</text>
+
+  <rect x="298" y="284" width="224" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="410" y="302" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">＋ 詰まった表現を自動メモ</text>
+  <text x="410" y="318" text-anchor="middle" font-size="10.5" fill="#78350F">数日後にAIがわざと再登場させる!</text>
+
+  <!-- Right Zone: Strict Pronunciation Apps -->
+  <rect x="558" y="128" width="234" height="202" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>
+  <rect x="558" y="128" width="234" height="38" rx="12" fill="#FFEDD5"/>
+  <rect x="558" y="150" width="234" height="16" fill="#FFEDD5"/>
+  <text x="675" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#9A3412">発音矯正アプリ(ELSA等)</text>
+
+  <text x="574" y="192" font-size="11.5" font-weight="700" fill="#9A3412">挙動:</text>
+  <text x="574" y="211" font-size="11.5" fill="#7C2D12">・音素単位で細かく採点</text>
+  <text x="574" y="230" font-size="11.5" fill="#7C2D12">・ネイティブの口の形を要求</text>
+
+  <line x1="574" y1="246" x2="776" y2="246" stroke="#FDBA74" stroke-width="1"/>
+  <text x="574" y="268" font-size="11.5" font-weight="700" fill="#B91C1C">落とし穴:</text>
+  <text x="574" y="287" font-size="11" fill="#7C2D12">・初心者は赤点続きになりがち</text>
+  <text x="574" y="307" font-size="11" fill="#7C2D12">・通じるのに直されて心が折れる</text>
+  <text x="574" y="324" font-size="11" fill="#7C2D12">・「もういいや」で離脱</text>
+
+  <!-- Footer idea note -->
+  <text x="28" y="362" font-size="10.8" fill="#64748B">思いつきの種: 英語音声認識(STT)にそのまま通して「意図した単語と違う単語に化けたら致命傷」と判定できないか？</text>
+</svg>

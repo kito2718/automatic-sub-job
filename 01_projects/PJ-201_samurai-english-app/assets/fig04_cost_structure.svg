@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif">
+  <rect width="820" height="360" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#0F172A">断片 04 図: 商用AI英会話と自作アプリのコスト構造比較</text>
+  <text x="28" y="54" font-size="11.5" fill="#64748B">「なぜ月3,000円もするのか？」の中身を割ると、AIの原価自体はほんの一部だった</text>
+
+  <!-- Top Bar Label: Commercial -->
+  <text x="36" y="102" font-size="13.5" font-weight="700" fill="#1E293B">商用AI英会話アプリ</text>
+  <text x="36" y="121" font-size="11.5" fill="#64748B">月 2,000〜4,000円(目安)</text>
+
+  <!-- Stacked Horizontal Bar: Commercial (total width = 620, x from 160 to 780) -->
+  <!-- Wait, put bar below label for spacious text -->
+  <rect x="36" y="132" width="160" height="50" rx="4" fill="#EF4444"/>
+  <rect x="198" y="132" width="146" height="50" rx="4" fill="#F97316"/>
+  <rect x="346" y="132" width="180" height="50" rx="4" fill="#EAB308"/>
+  <rect x="528" y="132" width="168" height="50" rx="4" fill="#94A3B8"/>
+  <rect x="698" y="132" width="84" height="50" rx="4" fill="#0F766E"/>
+
+  <!-- Labels inside commercial bar -->
+  <text x="116" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">広告・マーケ費</text>
+  <text x="116" y="170" text-anchor="middle" font-size="10" fill="#FEE2E2">(獲得コスト)</text>
+
+  <text x="271" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">運営・開発人件費</text>
+  <text x="271" y="170" text-anchor="middle" font-size="10" fill="#FFEDD5">(体制維持)</text>
+
+  <text x="436" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#422006">ストア手数料</text>
+  <text x="436" y="170" text-anchor="middle" font-size="10" fill="#713F12">(約30%)</text>
+
+  <text x="612" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">ヘビーユーザー対策</text>
+  <text x="612" y="170" text-anchor="middle" font-size="10" fill="#F1F5F9">赤字防止マージン</text>
+
+  <text x="740" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">API原価</text>
+  <text x="740" y="170" text-anchor="middle" font-size="9.5" fill="#CCFBF1">(一部のみ)</text>
+
+  <!-- Note below commercial -->
+  <text x="36" y="200" font-size="10.5" fill="#64748B">※概念的な構成イメージ(比率はアプリにより異なる)</text>
+
+  <!-- Bottom Bar Label: DIY -->
+  <text x="36" y="242" font-size="13.5" font-weight="700" fill="#0F766E">自作アプリ(自分のAPIキー運用)</text>
+  <text x="36" y="261" font-size="11.5" fill="#115E59">月 50〜300円目安(1日5〜10分 × 30日)</text>
+
+  <!-- Comparison scale track (light gray ghost bar showing commercial length) -->
+  <rect x="36" y="272" width="746" height="44" rx="6" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="456" y="299" text-anchor="middle" font-size="11" fill="#94A3B8">← 広告・人件費・ストア手数料・他人の分がごっそり不要 →</text>
+
+  <!-- Actual DIY bar (matching roughly 1/10 scale visually) -->
+  <rect x="36" y="272" width="84" height="44" rx="6" fill="#0F766E"/>
+  <text x="78" y="291" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">API実費</text>
+  <text x="78" y="306" text-anchor="middle" font-size="9.5" fill="#CCFBF1">軽量AI+音声</text>
+
+  <!-- Callout box on right bottom / full strip -->
+  <rect x="36" y="328" width="746" height="24" rx="6" fill="#FEF3C7"/>
+  <text x="409" y="344" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">気づき: 「安いから作れない」のではなく、商売では割に合わない『月300円領域』こそ個人開発の勝機!</text>
+</svg>

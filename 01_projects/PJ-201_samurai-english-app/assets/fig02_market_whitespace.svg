@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" width="820" height="460" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif">
+  <rect width="820" height="460" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-size="16" font-weight="700" fill="#0F172A">断片 02 図: 既存英会話サービスの2軸マップと空白地帯</text>
+  <text x="28" y="54" font-size="11.5" fill="#64748B">高単価×本格市場は激戦区。「安い×侍イングリッシュ×続く設計」がすっぽり空いている</text>
+
+  <!-- Plot Area Background -->
+  <rect x="110" y="84" width="640" height="316" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Quadrant subtle shading -->
+  <rect x="110" y="242" width="320" height="158" rx="0" fill="#ECFDF5" opacity="0.65"/>
+
+  <!-- Center Axes -->
+  <line x1="430" y1="84" x2="430" y2="400" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,5"/>
+  <line x1="110" y1="242" x2="750" y2="242" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+  <!-- Axis Labels -->
+  <!-- Y axis top -->
+  <text x="98" y="96" text-anchor="end" font-size="12" font-weight="700" fill="#334155">高い</text>
+  <text x="98" y="113" text-anchor="end" font-size="10.5" fill="#64748B">月2,000〜</text>
+  <text x="98" y="128" text-anchor="end" font-size="10.5" fill="#64748B">4,000円</text>
+
+  <!-- Y axis bottom -->
+  <text x="98" y="376" text-anchor="end" font-size="12" font-weight="700" fill="#0F766E">安い</text>
+  <text x="98" y="393" text-anchor="end" font-size="10.5" fill="#0F766E">無料〜月300円</text>
+
+  <!-- Y axis arrow indicator -->
+  <line x1="78" y1="145" x2="78" y2="345" stroke="#94A3B8" stroke-width="1.5"/>
+  <polygon points="78,138 73,148 83,148" fill="#94A3B8"/>
+  <polygon points="78,352 73,342 83,342" fill="#94A3B8"/>
+  <text x="64" y="246" text-anchor="middle" font-size="11" fill="#475569" transform="rotate(-90 64 246)">月額コスト感</text>
+
+  <!-- X axis labels -->
+  <text x="115" y="424" text-anchor="start" font-size="12" font-weight="700" fill="#0F766E">← 侍イングリッシュOK・気楽・日英ミックス</text>
+  <text x="745" y="424" text-anchor="end" font-size="12" font-weight="700" fill="#334155">ネイティブ厳格・本格カリキュラム →</text>
+
+  <!-- White space highlight box (Bottom-left) -->
+  <rect x="128" y="270" width="218" height="114" rx="14" fill="#CCFBF1" fill-opacity="0.65" stroke="#0F766E" stroke-width="2.5" stroke-dasharray="7,5"/>
+  <text x="237" y="298" text-anchor="middle" font-size="13" font-weight="800" fill="#0F766E">ここが空白地帯!</text>
+  <text x="237" y="320" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115E59">POが本当に欲しいアプリ</text>
+  <text x="237" y="340" text-anchor="middle" font-size="10.5" fill="#134E4A">月300円以下 × 侍イングリッシュ</text>
+  <text x="237" y="357" text-anchor="middle" font-size="10.5" fill="#134E4A">× 日英ミックス × 続く仕組み</text>
+  <text x="237" y="374" text-anchor="middle" font-size="10" font-weight="700" fill="#0D9488">★ PJ-201 が狙う場所</text>
+
+  <!-- Plot: Speak / SpeakBuddy / Talkful (Top-right) -->
+  <rect x="466" y="102" width="260" height="68" rx="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"/>
+  <circle cx="484" cy="122" r="6" fill="#E11D48"/>
+  <text x="498" y="126" font-size="12.5" font-weight="700" fill="#9F1239">Speak / スピークバディ / Talkful</text>
+  <text x="480" y="146" font-size="10.8" fill="#475569">月1,650〜3,980円(予算の5〜10倍)</text>
+  <text x="480" y="161" font-size="10.5" fill="#64748B">既定コース中心で自由な日英雑談がしにくい</text>
+
+  <!-- Plot: ELSA Speak (Mid-right / Upper-right) -->
+  <rect x="502" y="188" width="228" height="68" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+  <circle cx="520" cy="208" r="6" fill="#EA580C"/>
+  <text x="534" y="212" font-size="12.5" font-weight="700" fill="#9A3412">ELSA Speak</text>
+  <text x="516" y="232" font-size="10.8" fill="#475569">月2,300円〜(買切セールあり)</text>
+  <text x="516" y="247" font-size="10.5" fill="#64748B">ネイティブ基準の発音判定 → 心が折れやすい</text>
+
+  <!-- Plot: Duolingo (Lower-middle) -->
+  <rect x="366" y="300" width="224" height="66" rx="10" fill="#FFFFFF" stroke="#65A30D" stroke-width="1.8"/>
+  <circle cx="384" cy="320" r="6" fill="#65A30D"/>
+  <text x="398" y="324" font-size="12.5" font-weight="700" fill="#3F6212">Duolingo</text>
+  <text x="380" y="344" font-size="10.8" fill="#475569">無料〜月1,000円前後 / 継続仕組み◎</text>
+  <text x="380" y="359" font-size="10.5" fill="#64748B">クイズ型中心 → 自分の言葉で話す場ではない</text>
+
+  <!-- Plot: ChatGPT / Gemini standard (Upper-left edge of cheap zone) -->
+  <rect x="130" y="176" width="266" height="72" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <circle cx="148" cy="196" r="6" fill="#2563EB"/>
+  <text x="162" y="200" font-size="12.5" font-weight="700" fill="#1E40AF">ChatGPT / Gemini 標準アプリ</text>
+  <text x="144" y="220" font-size="10.8" fill="#475569">無料〜(最強の対抗馬!)・日英質問OK</text>
+  <text x="144" y="236" font-size="10.5" fill="#64748B">でも学習設計・定着・発音基準の穴がある</text>
+
+  <!-- Small label pointing from ChatGPT down to whitespace -->
+  <text x="237" y="264" text-anchor="middle" font-size="10" fill="#2563EB">↓ ここに「学習の仕掛け」を足せたら最強</text>
+
+  <!-- Footer note -->
+  <text x="28" y="446" font-size="10.5" fill="#64748B">※各サービスの料金・位置は2026年時点の目安(時期・契約経路により変動)。このマップはブレスト用の思考整理図。</text>
+</svg>
