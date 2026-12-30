@@ -45,7 +45,9 @@ class TestPJ007ListingKit(unittest.TestCase):
         body = _extract_code_block_after(text, r"## 3\. サービス内容")
         req = _extract_code_block_after(text, r"## 4\. 購入にあたってのお願い")
         estimate = _extract_code_block_after(text, r"## 7\. 見積りにあたってのお願い")
-        post_msg = _extract_code_block_after(text, r"## 8\. 購入後初回メッセージ")
+        talk_buyer = _extract_code_block_after(text, r"購入者側")
+        talk_seller = _extract_code_block_after(text, r"出品者側")
+        post_msg = _extract_code_block_after(text, r"## 9\. 購入後初回メッセージ")
 
         def _crlf_len(s: str) -> int:
             return len(s.replace("\r\n", "\n").replace("\n", "\r\n"))
@@ -56,8 +58,11 @@ class TestPJ007ListingKit(unittest.TestCase):
         self.assertLessEqual(_crlf_len(body), 1500, f"Body too long CRLF={_crlf_len(body)} LF={len(body)}")
         self.assertLessEqual(_crlf_len(req), 1000, f"Req too long CRLF={_crlf_len(req)} LF={len(req)}")
         self.assertLessEqual(_crlf_len(estimate), 200, f"Estimate too long CRLF={_crlf_len(estimate)}")
+        self.assertLessEqual(_crlf_len(talk_buyer), 300, f"Talk buyer too long CRLF={_crlf_len(talk_buyer)}")
+        self.assertLessEqual(_crlf_len(talk_seller), 300, f"Talk seller too long CRLF={_crlf_len(talk_seller)}")
+        self.assertLessEqual(_crlf_len(post_msg), 300, f"Post msg too long CRLF={_crlf_len(post_msg)}")
 
-        for block in (title, subtitle, opt_name, body, req, estimate, post_msg):
+        for block in (title, subtitle, opt_name, body, req, estimate, talk_buyer, talk_seller, post_msg):
             _assert_no_forbidden(self, block, "Coconala copy")
 
         # Also verify PJ-004 Coconala body stayed within 1,500 chars after cross-link edit
@@ -81,7 +86,9 @@ class TestPJ007ListingKit(unittest.TestCase):
         title = _extract_code_block_after(text, r"パッケージタイトル")
         subtitle = _extract_code_block_after(text, r"サブタイトル")
         body = _extract_code_block_after(text, r"## 5\. パッケージ説明文")
-        quote = _extract_code_block_after(text, r"## 6\. 見積もり・カスタマイズ相談")
+        order_note = _extract_code_block_after(text, r"## 6\. 注文時のお願い")
+        quote = _extract_code_block_after(text, r"## 7\. 見積もり・カスタマイズ相談")
+        sales_msg = _extract_code_block_after(text, r"## 9\. 営業自動メッセージ")
 
         def _crlf_len(s: str) -> int:
             return len(s.replace("\r\n", "\n").replace("\n", "\r\n"))
@@ -89,8 +96,10 @@ class TestPJ007ListingKit(unittest.TestCase):
         self.assertLessEqual(len(title), 35, f"Lancers title too long ({len(title)}): {title}")
         self.assertLessEqual(len(subtitle), 40, f"Lancers subtitle too long ({len(subtitle)}): {subtitle}")
         self.assertLessEqual(_crlf_len(body), 2000, f"Lancers body too long CRLF={_crlf_len(body)} LF={len(body)}")
+        self.assertLessEqual(_crlf_len(order_note), 1000, f"Lancers order note too long CRLF={_crlf_len(order_note)} LF={len(order_note)}")
+        self.assertLessEqual(_crlf_len(sales_msg), 500, f"Lancers sales msg too long CRLF={_crlf_len(sales_msg)} LF={len(sales_msg)}")
 
-        for block in (title, subtitle, body, quote, *descs):
+        for block in (title, subtitle, body, order_note, quote, sales_msg, *descs):
             _assert_no_forbidden(self, block, "Lancers public copy")
 
         # PJ-004 Lancers cross-link compliance

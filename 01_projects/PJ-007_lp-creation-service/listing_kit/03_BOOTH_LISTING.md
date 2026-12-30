@@ -2,7 +2,7 @@
 
 - **ブランド名義**: `higash ai` (`https://kito2718.booth.pm/`)
 - **新規出品URL**: https://manage.booth.pm/items/new
-- **公開URL**: `[公開後にURL記入]`
+- **公開URL**: https://kito2718.booth.pm/items/9570008 (公開済)
 - **サムネイル画像**: `images/thumb_booth.png` (`1200x1200px` / 正方形 / SVG原本: `images/thumb_booth.svg`)
 - **販売形式 / 推奨カテゴリ**: `ダウンロード販売` / `ソフトウェア・ハードウェア` ＞ `ソフトウェア`
 - **登録ファイル (自動DL商品ファイル)**: `booth_download/はじめに.pdf` *(購入直後に自動ダウンロードされる案内ファイル)*

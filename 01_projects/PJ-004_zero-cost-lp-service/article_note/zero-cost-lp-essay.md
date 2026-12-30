@@ -73,14 +73,14 @@ Zenn記事もあることですし、自分で構築すれば0円です。自分
 - **自社サイト**: 準備中
 
 【LP制作だけ(HTMLデータ納品)】
-- **BOOTH**(ブログ経由の直販窓口): `[PJ-007公開後にURL記入]`
-- **ココナラ**: `[PJ-007公開後にURL記入]`
-- **ランサーズ(パッケージ)**: `[PJ-007公開後にURL記入]`
+- **BOOTH**(ブログ経由の直販窓口): https://kito2718.booth.pm/items/9570008
+- **ココナラ**: https://coconala.com/services/4626542
+- **ランサーズ(パッケージ)**: https://www.lancers.jp/menu/detail/1366760
 - **自社サイト**: 準備中
 
 【無料ツール・関連記事】
 - **配色確認用サイト**(6配置×12スタイル×100配色・無料・ブラウザ完結): https://higash-lp-palette.pages.dev
-- **LPの色選びとページ作りで止まっていた話(note/Zenn)**: `[PJ-007 note/Zenn公開後にURL記入]`
+- **LPの色選びとページ作りで止まっていた話**: [note](https://note.com/kito2718/n/n0f702cd54052) / [Zenn](https://zenn.dev/rg687076/articles/b0f687eddae969)
 
 無料でできることが増えた時代だからこそ、
 何に自分の時間を使うのかが大切なのかもしれませんね。

@@ -17,8 +17,8 @@
 - [x] **PO-1 (LP制作方法5論点の方針決定)**: **確定済** (`2026-12-27`: 12デザインスタイル×100配色 / 3層画像調達 / Google Fonts・ライト固定 / CVにつなげるための7構成整理・見出しリライト標準 / 自動フルページスクショ品質確認 / ランサーズ案B-2変形 → [DESIGN.md](./DESIGN.md)・[COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md)・[RunBook.md](./RunBook.md) へ反映済)
 - [x] **PO-1b (ランサーズ プレミアム最終金額確認 & 実装着手Go)**: **`138,000円` (税込) 確定** (`2026-12-27`: スタンダード `118,000円` ＋ 日英2言語 `+20,000円`)
 - [ ] **PO-2 (新制作パイプライン試作レビュー)**: [demo/bilingual-lp/](./demo/bilingual-lp/) の試作結果・自動スクショ (`qa_output/preview_*.png`)・[catalog.html](./design-system/catalog.html) を確認する
-- [ ] **PO-3 (3チャネル出品キット最終レビュー・公開)**: `PBI-003` の出品文・サムネイル・BOOTH自動DLパックを確認し、3チャネルへ公開する
-- [ ] **PO-4 (Zenn / note 記事公開 & URL差し替え)**: `PBI-004` の `PJ-007` Zenn/note 記事を公開し、`PJ-004` 既存 Zenn/note 記事の `[PJ-007公開後にURL記入]` 枠へ実URLを反映する
+- [x] **PO-3 (3チャネル出品キット最終レビュー・公開)**: **3チャネル全公開完了** (`2026-12-30`: ココナラ https://coconala.com/services/4626542 / ランサーズ https://www.lancers.jp/menu/detail/1366760 / BOOTH https://kito2718.booth.pm/items/9570008)
+- [x] **PO-4 (Zenn / note 記事公開 & 記事URL差し替え)**: **公開・相互リンク反映完了** (`2026-12-30`: Zenn https://zenn.dev/rg687076/articles/b0f687eddae969 / note https://note.com/kito2718/n/n0f702cd54052)
 
 ### Devタスク (`PBI-002b`・`PBI-003`)
 - [x] [提案 / `PBI-002b`] LP制作方法の検討たたき台作成・確定仕様整理 ([DESIGN.md](./DESIGN.md) / [COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) へ統合済・旧メモ削除済) *(2026-12-27 完了)*
@@ -28,13 +28,15 @@
 - [x] [試作 / `PBI-002b-4`] 新制作パイプラインでの日英2言語デモLP試作 ([demo/bilingual-lp/](./demo/bilingual-lp/) / 和モダン系 `T10` × 生成り×抹茶 `P071` / 自動QA **`39/39 PASS`** / 単体テスト **`6/6 OK`** / 目視確認済) と [RunBook.md](./RunBook.md) 最終反映 *(2026-12-27 完了)*
 - [ ] [運用・都度生成 / `PBI-002c-1`] **1ファイル完結 `配色見本index.html`** (`配色見本HTML.zip` 含む / 全チャネル共通) — 受注毎に顧客属性に合わせてオーダーメイド生成する方針 *(初回サンプル作成は任意)*
 - [x] [実装 / `PBI-002c-2`] **配色確認用サイト** (公開済: https://higash-lp-palette.pages.dev / ソース: [palette-previewer/public/](./palette-previewer/public/) / `HTML一式.zip` を完全ブラウザ内処理で読み込み100配色・12スタイルを着せ替え確認 / **BOOTH・自社サイト向けのみ、ココナラ・ランサーズは対象外** / ビルド不要・外部CDNなし・Cloudflare Pages 0円公開・ライブE2E検証済) *(2026-12-28 公開完了)*
-- [x] [作成 / `PBI-003`] 3チャネル出品キット作成 ([listing_kit/](./listing_kit/): ココナラ `60,000円` / ランサーズ 案B-2変形 3プラン `58,000円`・`118,000円`・`138,000円` / BOOTH `58,000円` + 自動DL `はじめに.pdf` / サムネ画像3種 / `PJ-004` 出品文への相互導線追記 / 文字数・規約・寸法自動テスト済) *(2026-12-27 完了・PO公開待ち)*
-- [x] [作成 / `PBI-004`] Zenn/note 告知記事・`1200x630px` PNGアイキャッチ・`PJ-004` 既存記事相互リンク文案作成 ([article_zenn/lp-production-pipeline.md](./article_zenn/lp-production-pipeline.md) / [article_note/lp-creation-essay.md](./article_note/lp-creation-essay.md) / `PJ-004` の `zero-cost-lp-guide.md`・`zero-cost-lp-essay.md` 更新済) *(2026-12-29 作成完了・PO公開待ち)*
+- [x] [公開 / `PBI-003`] 3チャネル出品キット作成・公開完了 ([listing_kit/](./listing_kit/): ココナラ https://coconala.com/services/4626542 / ランサーズ https://www.lancers.jp/menu/detail/1366760 / BOOTH https://kito2718.booth.pm/items/9570008 / サムネ画像3種・自動DL `はじめに.pdf`・`PJ-004` 出品文&記事への相互導線URL全反映済) *(2026-12-30 公開完了)*
+- [x] [公開 / `PBI-004`] Zenn/note 告知記事公開・相互リンク反映完了 (Zenn https://zenn.dev/rg687076/articles/b0f687eddae969 / note https://note.com/kito2718/n/n0f702cd54052 / `PJ-004` 既存記事・出品キットへ全URL反映済) *(2026-12-30 公開完了)*
 
 ---
 
 ## 3. 作業ログ・計測結果 (Progress & Measure)
 ### 進捗・調査メモ
+- 2026-12-30 (`PBI-004` / `PO-4` Zenn・note 公開完了・全相互リンク反映): Zenn (https://zenn.dev/rg687076/articles/b0f687eddae969)・note (https://note.com/kito2718/n/n0f702cd54052) を公開。`PJ-007`・`PJ-004` の記事・出品キット全ファイルの URL プレースホルダーを実URLへ差し替え完了 (残数 0件)。
+- 2026-12-30 (`PBI-003` / `PO-3` 3チャネル全公開完了・全URL一括反映): ココナラ (https://coconala.com/services/4626542)・ランサーズ (https://www.lancers.jp/menu/detail/1366760)・BOOTH (https://kito2718.booth.pm/items/9570008) の3チャネル全公開を完了。文字数調整 (CRLF換算)・3チャネル共通ブロック統一・ココナラ「トークルーム回答例」・ランサーズ「注文時のお願い」「営業自動メッセージ」を追加し、`PJ-007` Zenn/note記事および `PJ-004` 既存出品キット・記事の相互リンク枠へ全3URLを反映済。残りは `PO-4` (Zenn → note 公開＆記事URL差し替え)。
 - 2026-12-29 (`PBI-011` 前倒し実装完了・本番再公開・記事刷新): [layouts.json](./design-system/layouts.json)・[layouts.css](./design-system/layouts.css) で6レイアウト配置 (`L01` スタンダード〜`L06` ダイナミック・ポップ / ジグザグ段差配置含む) を実装し、配色確認用サイト (`https://higash-lp-palette.pages.dev`) へ「5. レイアウト配置 (6種)」を追加・本番再公開済。Zenn/note 記事へ3軸説明・赤枠3点ガイド画像・配置比較画像・他社HTML制限の3点明記・`※OGP画像とは` 説明を反映済。
 - 2026-12-29 (`PBI-004` Zenn/note 記事・アイキャッチ・相互リンク文案作成完了): [article_zenn/lp-production-pipeline.md](./article_zenn/lp-production-pipeline.md)・`1200x630px` PNG アイキャッチ ([eyecatch.png](./article_zenn/images/eyecatch.png))・[article_note/lp-creation-essay.md](./article_note/lp-creation-essay.md) を作成し、`PJ-004` の既存 Zenn/note 記事へ `58,000円` メニュー・`PJ-007` 導線枠・配色確認用サイト URL を追記。POによる3チャネル出品 (`PO-3`) と記事公開 (`PO-4`) 待ち。
 - 2026-12-28 (`PBI-002c-2` Cloudflare Pages `*.pages.dev` 切替公開・実URL反映): 配色確認用サイト (`100配色＋12スタイル切替`) を Workers (`*.workers.dev`) から削除し、従来の Cloudflare Pages (`--force`) へ切替公開: https://higash-lp-palette.pages.dev (月額0円 / 今後の更新は `npx.cmd wrangler pages deploy public --project-name=higash-lp-palette --branch=main`)。Playwright ライブ検証で `STATUS: 200`・デモLP読込・`P001` 切替・`T01` スタイル切替・コンソールエラー0件を確認。BOOTH出品文・`はじめに.pdf`・ヒアリングシート (PF差替注記維持)・運用手順書へ実URLを反映済み (ココナラ/ランサーズ公開文には非記載)。あわせて `RunBook.md` に `<案件名>` 決定タイミング (Step 2受領直後・Step 3着手時に作業者決定) を追記。

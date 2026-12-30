@@ -7,8 +7,6 @@
 - [ ] PBI-002c-1: **[Step 2 拡張 / 受注毎オーダーメイド] 1ファイル完結 `配色見本HTML.zip`** — Step 1 送付用の1ファイル完結 `配色見本HTML.zip` (`配色見本HTML.zip` 含む / 全チャネル共通)。基本は受注毎に顧客属性に合わせてオーダーメイド生成する方針 *(初回サンプル作成は任意)* *(仕様 → [DESIGN.md](./DESIGN.md) / [RunBook.md](./RunBook.md))*
 
 ## Phase 2: 公開・集客 (認知と流入づくり) *(Next)*
-- [ ] PBI-003: **[Step 3] チャネル公開 (3チャネル出品キット作成・公開)** — **出品キット作成済・PO公開待ち** ([01_COCONALA_LISTING.md](./listing_kit/01_COCONALA_LISTING.md) `60,000円` / [02_LANCERS_PACKAGE.md](./listing_kit/02_LANCERS_PACKAGE.md) 3プラン `58,000円`・`118,000円`・`138,000円` / [03_BOOTH_LISTING.md](./listing_kit/03_BOOTH_LISTING.md) `58,000円` + 自動DL [はじめに.pdf](./listing_kit/booth_download/はじめに.pdf) / サムネ3種 / `PJ-004` 出品文への相互導線追記済)
-- [ ] PBI-004: **[Step 4] ブログ連携 (Zenn / note)** — **原稿・アイキャッチ・`PJ-004` 相互リンク文案作成済・PO公開待ち** ([Zenn記事](./article_zenn/lp-production-pipeline.md) / [アイキャッチ](./article_zenn/images/eyecatch.png) / [note記事](./article_note/lp-creation-essay.md) / `PJ-004` 既存 Zenn・note 記事へのメニュー表・相互リンク枠追記済)
 - [ ] PBI-005: **[Step 5] SNS販促 (X / Facebook 等)** — `PJ-004` / `PJ-007` の比較図解・ターゲット別告知投稿の展開
 - [ ] PBI-006: **[Step 6] SEO対策 & 自社サイト連携** — 検索キーワード設計、自社サイト (`PJ-004 PBI-011` と共用) への直販窓口 (`58,000円`) 統合、Google Search Console 登録とリライト
 
@@ -21,6 +19,8 @@
 - [ ] PBI-010: 拡張オプション検討 (構成・コピーライティング支援 / 多言語対応 / 特急納品 / 追加ページ)
 
 ## Done (完了済み)
+- [x] PBI-004: **[Step 4] ブログ連携 (Zenn / note 公開済)** *(2026-12-30 完了: Zenn https://zenn.dev/rg687076/articles/b0f687eddae969 / note https://note.com/kito2718/n/n0f702cd54052 / `PJ-004` 既存 Zenn・note・出品キットの相互リンクURL全反映済)*
+- [x] PBI-003: **[Step 3] チャネル公開 (3チャネル全公開済)** *(2026-12-30 完了: ココナラ https://coconala.com/services/4626542 / ランサーズ https://www.lancers.jp/menu/detail/1366760 / BOOTH https://kito2718.booth.pm/items/9570008 / 記事・`PJ-004` 相互リンクへ全URL反映済)*
 - [x] PBI-011: **デザインスタイル別の大胆なレイアウト差別化 (`L01`〜`L06` / 6レイアウト配置)** *(2026-12-29 前倒し完了: [layouts.json](./design-system/layouts.json)・[layouts.css](./design-system/layouts.css) でジグザグ段差・ベントー非対称・斜めポップ帯等6種を実装し、配色確認用サイト https://higash-lp-palette.pages.dev へ反映＆再公開、Zenn/note記事・比較図解も更新済)*
 - [x] PBI-002c-2: **[Step 2 拡張 / Sprint 002] 配色確認用サイト (`palette-previewer/public/`)** *(2026-12-28 公開済: https://higash-lp-palette.pages.dev / `HTML一式.zip` を完全ブラウザ内処理で読み込み100配色・12スタイルを着せ替え確認 / **BOOTH・自社サイト向けのみ、ココナラ・ランサーズは対象外** / ビルド不要・外部CDNなし・Cloudflare 0円公開・Playwright E2Eライブ検証済)*
 - [x] PBI-002: **[Step 2] 商材開発 & 受注オペ整備** *(2026-12-27 完了: [RunBook.md](./RunBook.md) / [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) / `PO-1` 案①確定)*

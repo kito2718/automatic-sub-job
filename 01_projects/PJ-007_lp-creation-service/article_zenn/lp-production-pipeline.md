@@ -3,7 +3,7 @@ title: "LP制作で一番めんどい「配色・配置・デザイン提案」�
 emoji: "🎨"
 type: "tech"
 topics: ["html", "css", "design", "playwright", "ai"]
-published: false
+published: true
 series: ""
 tags: []
 ---
@@ -134,7 +134,7 @@ sequenceDiagram
 **「公開や問い合わせフォーム開通まで全部丸投げしたい」**
 という方向けに、LPサイト作成を始めました。
 
-LP制作のみ ... [BOOTH]([公開後にURL記入]) / [ココナラ]([公開後にURL記入]) / [ランサーズ(パッケージ)]([公開後にURL記入]) / [自社サイト(準備中)]()
+LP制作のみ ... [BOOTH](https://kito2718.booth.pm/items/9570008) / [ココナラ](https://coconala.com/services/4626542) / [ランサーズ(パッケージ)](https://www.lancers.jp/menu/detail/1366760) / [自社サイト(準備中)]()
 設置も同時プランの丸投げプラン ... [BOOTH](https://kito2718.booth.pm/items/9513779) / [ココナラ](https://coconala.com/services/4615547) / [ランサーズ(パッケージ)](https://www.lancers.jp/menu/detail/1365553) / [自社サイト(準備中)]()
 
 LP制作は、私どもに任せてください。

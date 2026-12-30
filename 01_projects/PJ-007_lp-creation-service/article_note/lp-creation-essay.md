@@ -39,7 +39,7 @@
 
 技術的な中身は下記のZennの記事にまとめています。
 
-- [静的LPの制作(Zenn記事)]([公開後にPJ-007 Zenn記事URL記入])
+- [静的LPの制作(Zenn記事)](https://zenn.dev/rg687076/articles/b0f687eddae969)
 
 無料にしたのでお試しぐらいには役に立つかと。
 
@@ -67,7 +67,7 @@
 
 ※ココナラだけ高くした理由なんですが、ココナラの値段設定はキリのいい値段しか設定できなくってですね(118,000円みたいのができない)。なのでやむなく。
 
-【LP制作だけ(HTMLデータ納品)】... [BOOTH](https://kito2718.booth.pm/items/xxxxx)、[ココナラ](https://coconala.com/services/xxxxx)、[ランサーズ(パッケージ)](https://www.lancers.jp/menu/detail/xxxx)、自社サイト(準備中)
+【LP制作だけ(HTMLデータ納品)】... [BOOTH](https://kito2718.booth.pm/items/9570008)、[ココナラ](https://coconala.com/services/4626542)、[ランサーズ(パッケージ)](https://www.lancers.jp/menu/detail/1366760)、自社サイト(準備中)
 【0円サイト構築・丸投げプラン】 ... [BOOTH](https://kito2718.booth.pm/items/9513779)、[ココナラ](https://coconala.com/services/4615547)、[ランサーズ(パッケージ)](https://www.lancers.jp/menu/detail/1365553)、自社サイト(準備中)
 
 まずは無料の[配色確認用サイト](https://higash-lp-palette.pages.dev)で、自分のサービスに合いそうな色や雰囲気を眺めてみるだけでも楽しいですよ。
