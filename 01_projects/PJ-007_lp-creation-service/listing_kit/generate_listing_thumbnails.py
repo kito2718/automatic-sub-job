@@ -101,7 +101,7 @@ def build_single_plan_svg(w: int, h: int, price: str, footer_note: str, brand: s
 
   <text x="{cx:.1f}" y="{headline_y}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="78" font-weight="800" fill="#0f4c81" letter-spacing="-1">スマホ対応LP制作</text>
   <text x="{cx:.1f}" y="{sub_headline_y}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="52" font-weight="800" fill="#13233b">HTML一式ZIP納品</text>
-  <text x="{cx:.1f}" y="{subline_y}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="30" font-weight="700" fill="#465c78">12スタイル × 100配色から番号で選べる</text>
+  <text x="{cx:.1f}" y="{subline_y}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="28" font-weight="700" fill="#465c78">6配置 × 12スタイル × 100配色から番号で選べる</text>
 
   <!-- Left Price Card -->
   <rect x="{left_x:.1f}" y="{box_y}" width="{left_w:.1f}" height="{box_h}" rx="22" ry="22" fill="#0f4c81" />
@@ -113,8 +113,8 @@ def build_single_plan_svg(w: int, h: int, price: str, footer_note: str, brand: s
   <!-- Right Deliverables Card -->
   <rect x="{right_x:.1f}" y="{box_y}" width="{right_w:.1f}" height="{box_h}" rx="22" ry="22" fill="#f3f7fc" stroke="#b9d0ea" stroke-width="3" />
   <text x="{right_x + 32:.1f}" y="{box_y + (56 if tall else 48)}" font-family="{FONT_FAMILY}" font-size="24" font-weight="800" fill="#0f4c81">標準で含まれる内容</text>
-  <g font-family="{FONT_FAMILY}" font-size="{24 if tall else 22}" font-weight="700" fill="#1b304c">
-    <text x="{right_x + 32:.1f}" y="{box_y + (108 if tall else 92)}">✓ 12スタイル × 100配色 (WCAG AA)</text>
+  <g font-family="{FONT_FAMILY}" font-size="{22 if tall else 21}" font-weight="700" fill="#1b304c">
+    <text x="{right_x + 32:.1f}" y="{box_y + (108 if tall else 92)}">✓ 6配置 × 12スタイル × 100配色 (7,200通り)</text>
     <text x="{right_x + 32:.1f}" y="{box_y + (154 if tall else 132)}">✓ 支給原稿のレイアウト整理・見出し調整</text>
     <text x="{right_x + 32:.1f}" y="{box_y + (200 if tall else 172)}">✓ 定型ページ最大2P・SEO / OGP</text>
     <text x="{right_x + 32:.1f}" y="{box_y + (246 if tall else 212)}">✓ 3サイズ全画面スクショ事前確認</text>
@@ -136,7 +136,7 @@ def build_lancers_3plan_svg(w: int = 1220, h: int = 1016, brand: str = "higash a
 
     pill_y = my + 60
     pill_h = 54
-    pill_w = 600
+    pill_w = 660
     pill_x = cx - pill_w / 2
 
     headline_y = pill_y + pill_h + 106
@@ -185,7 +185,7 @@ def build_lancers_3plan_svg(w: int = 1220, h: int = 1016, brand: str = "higash a
   </g>
 
   <rect x="{pill_x:.1f}" y="{pill_y}" width="{pill_w}" height="{pill_h}" rx="27" ry="27" fill="#e6f0fb" />
-  <text x="{cx:.1f}" y="{pill_y + 36}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="24" font-weight="700" fill="#0f4c81">12スタイル × 100配色 ｜ 基本SEO / OGP込</text>
+  <text x="{cx:.1f}" y="{pill_y + 36}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="24" font-weight="700" fill="#0f4c81">6配置 × 12スタイル × 100配色 ｜ SEO / OGP込</text>
 
   <text x="{cx:.1f}" y="{headline_y}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="72" font-weight="800" fill="#0f4c81" letter-spacing="-1">スマホ対応LP制作</text>
   <text x="{cx:.1f}" y="{sub_headline_y}" text-anchor="middle" font-family="{FONT_FAMILY}" font-size="40" font-weight="800" fill="#13233b">HTML納品 ／ 0円公開丸投げ ／ 日英2言語</text>

@@ -128,6 +128,17 @@ class TestPJ007ListingKit(unittest.TestCase):
                 f"Internal jargon {match.group(0) if match else ''} found in {path.name}",
             )
 
+        # Ensure updated 6-layout specification is reflected and WCAG jargon removed from listings/thumbnails
+        for path in (
+            KIT_DIR / "01_COCONALA_LISTING.md",
+            KIT_DIR / "02_LANCERS_PACKAGE.md",
+            KIT_DIR / "03_BOOTH_LISTING.md",
+            KIT_DIR / "generate_listing_thumbnails.py",
+        ):
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("6配置", text, f"Missing '6配置' in {path.name}")
+            self.assertNotIn("WCAG", text, f"Technical jargon 'WCAG' should be phrased plainly in {path.name}")
+
     def test_rights_disclaimer_present(self) -> None:
         targets = [
             PROJECT_DIR / "CLIENT_HEARING_SHEET.md",

@@ -108,7 +108,7 @@ sequenceDiagram
   - **全角 (日本語) も使用可能** (例: `20261228-田中整体` / `20261228-cc-01`)。*※納品ZIP名や `PJ-004` の Cloudflare 公開名に流用する場合は半角英数字ハイフンが無難。*
   - **販売チャネルの指定は不要** (`README_DELIVERY.md` は外部URLなしの全チャネル共通安全版が自動生成されるため、取り違え事故が起きない)。
 - **1. 全チャネル共通で最初に送るもの**: ① [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) の案内文、② **「配色見本index.html」 (外部ファイル不要の1ファイル完結 / 受注毎に顧客属性に合わせてオーダーメイド生成、初回サンプルは任意)**。白紙から好みを聞くより、番号で選んでもらう方がやり取りが圧倒的に早くなる。
-  - **BOOTH / 自社サイト向け**: `HTML一式.zip` をブラウザ内処理で読み込み100配色・12スタイルを着せ替え確認できる **配色確認用サイト** (公開済: https://higash-lp-palette.pages.dev / ソース: [palette-previewer/public/](./palette-previewer/public/)) を案内する (**ココナラ / ランサーズは規約上対象外**)。
+  - **BOOTH / 自社サイト向け**: `HTML一式.zip` をブラウザ内処理で読み込み6配置・12スタイル・100配色を着せ替え確認できる **配色確認用サイト** (公開済: https://higash-lp-palette.pages.dev / ソース: [palette-previewer/public/](./palette-previewer/public/)) を案内する (**ココナラ / ランサーズは規約上対象外**)。
 - **チャネル別の違い**:
   - **ココナラ**: 購入通知から **48時間以内** にトークルームへ手動送信 (外部URL・メール誘導厳禁 / 拡張子制限回避のため `配色見本HTML.zip` [中に `index.html`] を添付 / ZIP添付 `100MB` 迄)。
   - **ランサーズ (パッケージ)**: 見積回答 → **「仮払い完了」を必ず確認してから** メッセージボードで送信 (仮払い前のデータ受取・着工厳禁 / `配色見本HTML.zip` [中に `index.html`] を添付 / ZIP添付 `100MB` 迄)。
@@ -132,7 +132,7 @@ sequenceDiagram
 
 #### (a) デザイン選定・画像調達・技術ルール
 - 詳細は **[DESIGN.md](./DESIGN.md)**、全100配色コード一覧は **[COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md)** に定義済み。
-  - **デザイン**: 12デザインスタイル (`T01` ビジネス系〜`T12` クリエイティブ系) × 100配色パレット (`WCAG AA` [コントラスト比 `4.5:1` 以上の読みやすさ国際基準])
+  - **デザイン**: 6レイアウト配置 (`L01`〜`L06`) × 12デザインスタイル (`T01` ビジネス系〜`T12` クリエイティブ系) × 100配色パレット (`WCAG AA` [コントラスト比 `4.5:1` 以上の読みやすさ国際基準])
   - **画像3層ルール** (外部フリー素材サイト探索なし): ①クライアント支給写真 (WebP化) → ②インラインSVG ＋ 汎用SEO/画像生成 → ③文字なしAI画像生成 (文字は必ずHTML/CSS重ね)
   - **技術**: ビルド不要の素の HTML / CSS / 最小JS ＋ Google Fonts (1〜2種) ＋ 原則ライトモード固定
 
@@ -221,7 +221,7 @@ python listing_kit\build_pdfs.py
 ```
 
 ### 4-3. 配色確認用サイトの更新・再公開 (`palette-previewer/`)
-`design-system/` の12スタイル・100配色や `demo/bilingual-lp/`、UI を更新した際に実行します。
+`design-system/` の6レイアウト配置・12スタイル・100配色や `demo/bilingual-lp/`、UI を更新した際に実行します。
 ```powershell
 python palette-previewer\build_previewer_assets.py
 cd palette-previewer
@@ -255,7 +255,7 @@ python -m unittest discover -s tools\tests -v
 ## 付録: 関連ドキュメント
 - [RunBookHub.bat](../../02_operations/order-hub/RunBookHub.bat) — 全PJ共通の起動ランチャー (黒い画面非表示・ブラウザ終了でサーバー自動停止)
 - [RunBookHub.html](../../02_operations/order-hub/RunBookHub.html) — 全PJ横断 受注一覧・実行・メンテナンス画面本体
-- [DESIGN.md](./DESIGN.md) — 用語メモ・CVにつなげるための7構成・12デザインスタイル定義・画像3層ルール・技術仕様・配色確認用サイト仕様
+- [DESIGN.md](./DESIGN.md) — 用語メモ・CVにつなげるための7構成・6レイアウト配置・12デザインスタイル定義・画像3層ルール・技術仕様・配色確認用サイト仕様
 - [COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) — 100配色パレット (`P001`〜`P100`) 一覧表
 - [CLIENT_HEARING_SHEET.md](./CLIENT_HEARING_SHEET.md) — Step 1 で依頼様へそのままコピペ送付するテンプレート
 - *(仮置き試作: `design-system/`・`tools/`・`demo/` は PO承認により仮置き維持中)*

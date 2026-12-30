@@ -28,7 +28,7 @@
 
   <text x="610.0" y="290" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="78" font-weight="800" fill="#0f4c81" letter-spacing="-1">スマホ対応LP制作</text>
   <text x="610.0" y="380" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="52" font-weight="800" fill="#13233b">HTML一式ZIP納品</text>
-  <text x="610.0" y="442" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="30" font-weight="700" fill="#465c78">12スタイル × 100配色から番号で選べる</text>
+  <text x="610.0" y="442" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="28" font-weight="700" fill="#465c78">6配置 × 12スタイル × 100配色から番号で選べる</text>
 
   <!-- Left Price Card -->
   <rect x="102.0" y="504" width="434.7" height="262" rx="22" ry="22" fill="#0f4c81" />
@@ -40,8 +40,8 @@
   <!-- Right Deliverables Card -->
   <rect x="564.7" y="504" width="553.3" height="262" rx="22" ry="22" fill="#f3f7fc" stroke="#b9d0ea" stroke-width="3" />
   <text x="596.7" y="552" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="24" font-weight="800" fill="#0f4c81">標準で含まれる内容</text>
-  <g font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="22" font-weight="700" fill="#1b304c">
-    <text x="596.7" y="596">✓ 12スタイル × 100配色 (WCAG AA)</text>
+  <g font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="21" font-weight="700" fill="#1b304c">
+    <text x="596.7" y="596">✓ 6配置 × 12スタイル × 100配色 (7,200通り)</text>
     <text x="596.7" y="636">✓ 支給原稿のレイアウト整理・見出し調整</text>
     <text x="596.7" y="676">✓ 定型ページ最大2P・SEO / OGP</text>
     <text x="596.7" y="716">✓ 3サイズ全画面スクショ事前確認</text>

@@ -540,7 +540,7 @@ sequenceDiagram
 - **自社サイト**: 準備中
 
 【無料ツール・関連記事】
-- **配色確認用サイト**(12スタイル×100配色・無料・ブラウザ完結): https://higash-lp-palette.pages.dev
+- **配色確認用サイト**(6配置×12スタイル×100配色・無料・ブラウザ完結): https://higash-lp-palette.pages.dev
 - **静的LP制作・自動品質チェックの仕組み(Zenn記事)**: `[PJ-007 Zenn記事公開後にURL記入]`
 
 #### まとめ
