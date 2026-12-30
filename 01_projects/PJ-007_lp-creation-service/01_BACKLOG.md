@@ -4,7 +4,7 @@
 
 ## Phase 1: 設計・整備 (基盤づくり) *(Sprint 002 継続 / Ready / Next)*
 - [ ] PBI-002b: **[Step 2 拡張 / Sprint 002 優先] LP制作方法・品質基準・制作パイプラインの確立** — `58,000〜60,000円` 単体商品として通用する12デザインスタイル×100配色・3層画像調達・Google Fonts・CVにつなげるための7構成・自動スクショ品質確認の確定 *(仕様正本 → [RunBook.md](./RunBook.md) / [DESIGN.md](./DESIGN.md) / [COLOR_PALETTES_100.md](./COLOR_PALETTES_100.md) / [sprint-002.md](./sprint-002.md))*
-- [ ] PBI-002c-1: **[Step 2 拡張 / 受注毎オーダーメイド] 1ファイル完結 `配色見本index.html`** — Step 1 送付用の1ファイル完結 `配色見本index.html` (`配色見本HTML.zip` 含む / 全チャネル共通)。基本は受注毎に顧客属性に合わせてオーダーメイド生成する方針 *(初回サンプル作成は任意)* *(仕様 → [DESIGN.md](./DESIGN.md) / [RunBook.md](./RunBook.md))*
+- [ ] PBI-002c-1: **[Step 2 拡張 / 受注毎オーダーメイド] 1ファイル完結 `配色見本HTML.zip`** — Step 1 送付用の1ファイル完結 `配色見本HTML.zip` (`配色見本HTML.zip` 含む / 全チャネル共通)。基本は受注毎に顧客属性に合わせてオーダーメイド生成する方針 *(初回サンプル作成は任意)* *(仕様 → [DESIGN.md](./DESIGN.md) / [RunBook.md](./RunBook.md))*
 
 ## Phase 2: 公開・集客 (認知と流入づくり) *(Next)*
 - [ ] PBI-003: **[Step 3] チャネル公開 (3チャネル出品キット作成・公開)** — **出品キット作成済・PO公開待ち** ([01_COCONALA_LISTING.md](./listing_kit/01_COCONALA_LISTING.md) `60,000円` / [02_LANCERS_PACKAGE.md](./listing_kit/02_LANCERS_PACKAGE.md) 3プラン `58,000円`・`118,000円`・`138,000円` / [03_BOOTH_LISTING.md](./listing_kit/03_BOOTH_LISTING.md) `58,000円` + 自動DL [はじめに.pdf](./listing_kit/booth_download/はじめに.pdf) / サムネ3種 / `PJ-004` 出品文への相互導線追記済)
