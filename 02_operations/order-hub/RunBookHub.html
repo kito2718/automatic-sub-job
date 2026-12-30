@@ -1331,7 +1331,7 @@ ${siteLabel}LPの初稿が仕上がりましたので、確認用資料をお送
 1. 文章・屋号・料金・連絡先などの誤字脱字や記載内容
 2. ボタン・リンク先・地図・動画などの動作や設置位置
 3. 全体の配色・雰囲気・スマートフォンでの見やすさ
-4. 支給原稿にない部分を仮案として補完した見出し・補足文言のニュアンス (変更希望があれば修正いたします)
+4. 受領原稿にない部分を仮案として補完した見出し・補足文言のニュアンス (変更希望があれば修正いたします)
 
 修正は標準2回まで無料で対応いたします (3回目以降は別途お見積り)。
 気になる箇所があれば、「どこを・どう変更したいか」を箇条書きでお知らせください。
@@ -1392,7 +1392,7 @@ ${savedMemo}
 
 厳守ルール:
 1. runbook_state.json は vars.structureMemo のみ更新し、他の項目は変更しないこと
-2. まず runbook_state.json 内 vars.structureMemo (RunBookHub 読み取り専用領域) に「1〜7構成の整理・想定内容 (支給原稿にない部分は仮案として補完し、仮案箇所を明記)」を追記し、それを元に public/index.html を制作 (DESIGN.md の7構成・6レイアウト配置 L01〜L06 準拠)
+2. まず runbook_state.json 内 vars.structureMemo (RunBookHub 読み取り専用領域) に「1〜7構成の整理・想定内容 (受領原稿にない部分は仮案として補完し、仮案箇所を明記)」を追記し、それを元に public/index.html を制作 (DESIGN.md の7構成・6レイアウト配置 L01〜L06 準拠)
 3. 素の HTML / CSS / 最小JS (ライトモード固定・Google Fonts 1〜2種) / 全URLは .html 付き・相対パス統一 (functions/ 非同梱)
 4. 画像3層ルール (支給写真WebP化 → SVG/SEO生成 → 文字なしAI画像) を適用し、generate_seo_assets.py で SEO / OGP / WebP を一括生成、verify_and_capture_lp.py で全項目 PASS を確認`;
       }

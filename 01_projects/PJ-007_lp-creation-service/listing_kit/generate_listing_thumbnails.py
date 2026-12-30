@@ -115,7 +115,7 @@ def build_single_plan_svg(w: int, h: int, price: str, footer_note: str, brand: s
   <text x="{right_x + 32:.1f}" y="{box_y + (56 if tall else 48)}" font-family="{FONT_FAMILY}" font-size="24" font-weight="800" fill="#0f4c81">標準で含まれる内容</text>
   <g font-family="{FONT_FAMILY}" font-size="{22 if tall else 21}" font-weight="700" fill="#1b304c">
     <text x="{right_x + 32:.1f}" y="{box_y + (108 if tall else 92)}">✓ 6配置 × 12スタイル × 100配色 (7,200通り)</text>
-    <text x="{right_x + 32:.1f}" y="{box_y + (154 if tall else 132)}">✓ 支給原稿のレイアウト整理・見出し調整</text>
+    <text x="{right_x + 32:.1f}" y="{box_y + (154 if tall else 132)}">✓ 受領原稿のレイアウト整理・見出し調整</text>
     <text x="{right_x + 32:.1f}" y="{box_y + (200 if tall else 172)}">✓ 定型ページ最大2P・SEO / OGP</text>
     <text x="{right_x + 32:.1f}" y="{box_y + (246 if tall else 212)}">✓ 3サイズ全画面スクショ事前確認</text>
   </g>
