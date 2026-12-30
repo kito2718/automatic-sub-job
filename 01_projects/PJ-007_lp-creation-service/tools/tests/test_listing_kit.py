@@ -40,17 +40,24 @@ class TestPJ007ListingKit(unittest.TestCase):
     def test_coconala_limits_and_compliance(self) -> None:
         text = (KIT_DIR / "01_COCONALA_LISTING.md").read_text(encoding="utf-8")
         title = _extract_code_block_after(text, r"サービスタイトル")
-        subtitle = _extract_code_block_after(text, r"サブタイトル")
+        subtitle = _extract_code_block_after(text, r"サブタイトル \(")
+        opt_name = _extract_code_block_after(text, r"有料オプション名")
         body = _extract_code_block_after(text, r"## 3\. サービス内容")
+        req = _extract_code_block_after(text, r"## 4\. 購入にあたってのお願い")
         estimate = _extract_code_block_after(text, r"## 7\. 見積りにあたってのお願い")
         post_msg = _extract_code_block_after(text, r"## 8\. 購入後初回メッセージ")
 
+        def _crlf_len(s: str) -> int:
+            return len(s.replace("\r\n", "\n").replace("\n", "\r\n"))
+
         self.assertLessEqual(len(title), 23, f"Title too long ({len(title)}): {title}")
         self.assertLessEqual(len(subtitle), 30, f"Subtitle too long ({len(subtitle)}): {subtitle}")
-        self.assertLessEqual(len(body), 1500, f"Body too long ({len(body)})")
-        self.assertLessEqual(len(estimate), 200, f"Estimate too long ({len(estimate)})")
+        self.assertLessEqual(len(opt_name), 50, f"Option name too long ({len(opt_name)}): {opt_name}")
+        self.assertLessEqual(_crlf_len(body), 1500, f"Body too long CRLF={_crlf_len(body)} LF={len(body)}")
+        self.assertLessEqual(_crlf_len(req), 1000, f"Req too long CRLF={_crlf_len(req)} LF={len(req)}")
+        self.assertLessEqual(_crlf_len(estimate), 200, f"Estimate too long CRLF={_crlf_len(estimate)}")
 
-        for block in (title, subtitle, body, estimate, post_msg):
+        for block in (title, subtitle, opt_name, body, req, estimate, post_msg):
             _assert_no_forbidden(self, block, "Coconala copy")
 
         # Also verify PJ-004 Coconala body stayed within 1,500 chars after cross-link edit
@@ -75,6 +82,13 @@ class TestPJ007ListingKit(unittest.TestCase):
         subtitle = _extract_code_block_after(text, r"サブタイトル")
         body = _extract_code_block_after(text, r"## 5\. パッケージ説明文")
         quote = _extract_code_block_after(text, r"## 6\. 見積もり・カスタマイズ相談")
+
+        def _crlf_len(s: str) -> int:
+            return len(s.replace("\r\n", "\n").replace("\n", "\r\n"))
+
+        self.assertLessEqual(len(title), 35, f"Lancers title too long ({len(title)}): {title}")
+        self.assertLessEqual(len(subtitle), 40, f"Lancers subtitle too long ({len(subtitle)}): {subtitle}")
+        self.assertLessEqual(_crlf_len(body), 2000, f"Lancers body too long CRLF={_crlf_len(body)} LF={len(body)}")
 
         for block in (title, subtitle, body, quote, *descs):
             _assert_no_forbidden(self, block, "Lancers public copy")
