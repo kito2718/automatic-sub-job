@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
+  <defs>
+    <linearGradient id="bgF9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="hubF9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <filter id="shF9" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="920" height="380" rx="18" fill="url(#bgF9)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="32" y="38" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="18" font-weight="700" fill="#0f172a">基本属性・管理項目の種キャンバス(断片 09・これから膨らませる)</text>
+
+  <!-- Connector lines from center hub -->
+  <line x1="460" y1="194" x2="196" y2="112" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <line x1="460" y1="194" x2="724" y2="112" stroke="#ec4899" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <line x1="460" y1="194" x2="196" y2="276" stroke="#8b5cf6" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <line x1="460" y1="194" x2="724" y2="276" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <line x1="460" y1="226" x2="460" y2="282" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6,4"/>
+
+  <!-- Center Hub -->
+  <g transform="translate(382, 146)" filter="url(#shF9)">
+    <rect x="0" y="0" width="156" height="84" rx="22" fill="url(#hubF9)" stroke="#a5b4fc" stroke-width="3"/>
+    <text x="78" y="38" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="17" font-weight="700" fill="#ffffff">人間トレカ</text>
+    <text x="78" y="60" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#c7d2fe">何を入れる?</text>
+  </g>
+
+  <!-- Island 1: Top-Left Basic Profile -->
+  <g transform="translate(34, 60)" filter="url(#shF9)">
+    <rect x="0" y="0" width="276" height="104" rx="14" fill="#ffffff" stroke="#818cf8" stroke-width="2"/>
+    <rect x="14" y="12" width="144" height="22" rx="11" fill="#e0e7ff"/>
+    <text x="86" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#3730a3">① 基本プロフィール</text>
+    <text x="16" y="56" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・表示名(本名 / ニックネーム)</text>
+    <text x="16" y="75" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・ふりがな / 顔写真 or アバター</text>
+    <text x="16" y="94" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・所属 / 役職 / 一言キャッチ</text>
+  </g>
+
+  <!-- Island 2: Top-Right Links -->
+  <g transform="translate(610, 60)" filter="url(#shF9)">
+    <rect x="0" y="0" width="276" height="104" rx="14" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
+    <rect x="14" y="12" width="118" height="22" rx="11" fill="#fce7f3"/>
+    <text x="73" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#9d174d">② つながる先</text>
+    <text x="16" y="56" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・Instagram / Facebook / X / LINE</text>
+    <text x="16" y="75" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・LinkedIn / YouTube / GitHub</text>
+    <text x="16" y="94" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・Web・ポートフォリオ / メール / 電話</text>
+  </g>
+
+  <!-- Island 3: Bottom-Left Character & Hooks -->
+  <g transform="translate(34, 198)" filter="url(#shF9)">
+    <rect x="0" y="0" width="276" height="118" rx="14" fill="#ffffff" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="14" y="12" width="192" height="22" rx="11" fill="#ede9fe"/>
+    <text x="110" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#5b21b6">③ トレカ個性・会話フック</text>
+    <text x="16" y="56" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・16タイプ性格 / 活動エリア・出身地</text>
+    <text x="16" y="75" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・しょうもない好き / 嫌い(偏愛)</text>
+    <text x="16" y="94" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・名前エピソード / 3秒声 / 印象シール</text>
+  </g>
+
+  <!-- Island 4: Bottom-Right Auto Log & Memo -->
+  <g transform="translate(610, 198)" filter="url(#shF9)">
+    <rect x="0" y="0" width="276" height="118" rx="14" fill="#ffffff" stroke="#2dd4bf" stroke-width="2"/>
+    <rect x="14" y="12" width="178" height="22" rx="11" fill="#ccfbf1"/>
+    <text x="103" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#115e59">④ 自動ログ &amp; 自分メモ</text>
+    <text x="16" y="56" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・交換日時 / エリア / シリアル番号</text>
+    <text x="16" y="75" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・再会回数 / イベント名タグ</text>
+    <text x="16" y="94" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#334155">・自由メモ(非公開) / お気に入り</text>
+  </g>
+
+  <!-- Island 5: Bottom-Center Open Seed Slots (?) -->
+  <g transform="translate(328, 266)" filter="url(#shF9)">
+    <rect x="0" y="0" width="264" height="94" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="132" y="24" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#b45309">⑤ これから膨らませるネタ枠(?)</text>
+    <rect x="14" y="34" width="76" height="22" rx="6" fill="#ffffff" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="52" y="49" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" fill="#92400e">誕生日・星座</text>
+    <rect x="96" y="34" width="54" height="22" rx="6" fill="#ffffff" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="123" y="49" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" fill="#92400e">口癖</text>
+    <rect x="156" y="34" width="94" height="22" rx="6" fill="#ffffff" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="203" y="49" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" fill="#92400e">ネタパラメータ</text>
+    <rect x="14" y="62" width="110" height="22" rx="6" fill="#ffffff" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="69" y="77" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" fill="#92400e">おすすめの一品</text>
+    <rect x="130" y="62" width="120" height="22" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,2"/>
+    <text x="190" y="77" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" font-weight="700" fill="#b45309">+ 新アイデア枠?</text>
+  </g>
+</svg>

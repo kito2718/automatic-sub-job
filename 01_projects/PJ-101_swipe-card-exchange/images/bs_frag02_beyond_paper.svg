@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+  <defs>
+    <linearGradient id="bgF2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#fdf2f8"/>
+    </linearGradient>
+    <linearGradient id="digiCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <filter id="shF2" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arrF2" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,1 L8,5 L0,9 Z" fill="#8b5cf6"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="920" height="340" rx="18" fill="url(#bgF2)" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="32" y="38" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="18" font-weight="700" fill="#0f172a">紙の名刺の延長じゃない! デジタルネイティブな広がり(断片 02)</text>
+
+  <!-- Left: Old flat paper card -->
+  <g transform="translate(46, 98)">
+    <rect x="0" y="0" width="214" height="132" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="107" y="28" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12" font-weight="700" fill="#475569">従来の紙の名刺</text>
+    <line x1="26" y1="42" x2="188" y2="42" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="26" y="66" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#64748b">・刷ったら情報はずっと固定</text>
+    <text x="26" y="88" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#64748b">・基本は連絡先だけ</text>
+    <text x="26" y="110" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" fill="#64748b">・しまい込んで忘れられる</text>
+    <text x="107" y="160" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#64748b">紙が無くても交換できる!</text>
+  </g>
+
+  <!-- Transform Arrow -->
+  <g transform="translate(284, 146)">
+    <line x1="0" y1="18" x2="62" y2="18" stroke="#8b5cf6" stroke-width="4" marker-end="url(#arrF2)"/>
+    <text x="31" y="6" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#6d28d9">発想転換</text>
+  </g>
+
+  <!-- Right Orbit Area -->
+  <!-- Orbit ring -->
+  <ellipse cx="628" cy="178" rx="224" ry="110" fill="none" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="6,6"/>
+
+  <!-- Center Digital Native Card -->
+  <g transform="translate(550, 128)" filter="url(#shF2)">
+    <rect x="0" y="0" width="156" height="98" rx="14" fill="url(#digiCard)" stroke="#ffffff" stroke-width="3"/>
+    <polygon points="0,36 74,0 108,0 0,60" fill="#ffffff" fill-opacity="0.28"/>
+    <text x="78" y="42" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="14" font-weight="700" fill="#ffffff">デジタル名刺</text>
+    <text x="78" y="62" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#f1f5f9">紙にはできない表現へ</text>
+    <rect x="34" y="72" width="88" height="18" rx="9" fill="#0f172a" fill-opacity="0.35"/>
+    <text x="78" y="84" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" font-weight="700" fill="#fde047">生きたカード</text>
+  </g>
+
+  <!-- Bubble 1: Top-Left SNS -->
+  <line x1="556" y1="138" x2="486" y2="108" stroke="#ec4899" stroke-width="2" stroke-dasharray="4,3"/>
+  <g transform="translate(364, 66)" filter="url(#shF2)">
+    <rect x="0" y="0" width="212" height="54" rx="14" fill="#ffffff" stroke="#f472b6" stroke-width="2"/>
+    <rect x="10" y="10" width="66" height="18" rx="9" fill="#e1306c"/>
+    <text x="43" y="23" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9" font-weight="700" fill="#ffffff">Instagram</text>
+    <rect x="82" y="10" width="62" height="18" rx="9" fill="#1877f2"/>
+    <text x="113" y="23" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9" font-weight="700" fill="#ffffff">Facebook</text>
+    <text x="106" y="44" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#1e293b">アプリ直飛びリンク(SNS巡回)</text>
+  </g>
+
+  <!-- Bubble 2: Top-Right AR 3案 -->
+  <line x1="700" y1="138" x2="740" y2="112" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/>
+  <g transform="translate(682, 66)" filter="url(#shF2)">
+    <rect x="0" y="0" width="206" height="54" rx="14" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+    <text x="103" y="24" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12" font-weight="700" fill="#0369a1">AR 3案(A・B・C)</text>
+    <text x="103" y="43" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#475569">スワイプ / 立体 / レーダー</text>
+  </g>
+
+  <!-- Bubble 3: Bottom-Left Glow / Live -->
+  <line x1="556" y1="216" x2="496" y2="250" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3"/>
+  <g transform="translate(364, 238)" filter="url(#shF2)">
+    <rect x="0" y="0" width="212" height="54" rx="14" fill="#ffffff" stroke="#fbbf24" stroke-width="2"/>
+    <text x="106" y="24" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12" font-weight="700" fill="#b45309">傾きで光る質感 &amp; ライブ属性</text>
+    <text x="106" y="43" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#475569">今日だけ更新・交換後も鮮度維持</text>
+  </g>
+
+  <!-- Bubble 4: Bottom-Right Attributes -->
+  <line x1="700" y1="216" x2="736" y2="246" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3"/>
+  <g transform="translate(682, 238)" filter="url(#shF2)">
+    <rect x="0" y="0" width="206" height="54" rx="14" fill="#ffffff" stroke="#818cf8" stroke-width="2"/>
+    <text x="103" y="24" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12" font-weight="700" fill="#4338ca">多彩な基本属性・管理項目</text>
+    <text x="103" y="43" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#475569">渡す情報 + 受取後の整理(断片09)</text>
+  </g>
+</svg>

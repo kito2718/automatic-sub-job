@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="holoCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,1 L8,5 L0,9 Z" fill="#6366f1"/>
+    </marker>
+    <marker id="pinkArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0.5 L7,4 L0,7.5 Z" fill="#ec4899"/>
+    </marker>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1e293b" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Outer background -->
+  <rect x="0" y="0" width="920" height="340" rx="18" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Title & OS badge -->
+  <text x="32" y="38" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="18" font-weight="700" fill="#0f172a">AR一貫体験イメージ: 探す(C) → 飛ばす(A) → 味わう(B)</text>
+  <rect x="692" y="18" width="198" height="28" rx="14" fill="#0f172a"/>
+  <text x="791" y="36" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">iOS / Android 意識させない</text>
+
+  <!-- Panel 1: 探す (案C: ARレーダー) -->
+  <g transform="translate(28, 60)">
+    <rect x="0" y="0" width="268" height="252" rx="14" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <rect x="14" y="12" width="110" height="24" rx="12" fill="#e0e7ff"/>
+    <text x="69" y="28" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#3730a3">1. 探す(案C)</text>
+    <text x="134" y="54" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="13.5" font-weight="700" fill="#1e293b">ARレーダー</text>
+
+    <!-- Camera viewport illustration -->
+    <rect x="34" y="68" width="200" height="132" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <!-- Camera corner brackets -->
+    <path d="M44,86 L44,78 L52,78 M216,78 L224,78 L224,86 M44,182 L44,190 L52,190 M216,190 L224,190 L224,182" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+    <!-- Silhouette people -->
+    <circle cx="88" cy="148" r="10" fill="#475569"/>
+    <path d="M72,188 C72,168 104,168 104,188" fill="#475569"/>
+    <circle cx="152" cy="144" r="12" fill="#64748b"/>
+    <path d="M132,190 C132,166 172,166 172,190" fill="#64748b"/>
+    <circle cx="204" cy="154" r="8" fill="#334155"/>
+    <path d="M192,188 C192,172 216,172 216,188" fill="#334155"/>
+
+    <!-- Floating radar tags -->
+    <g>
+      <rect x="52" y="106" width="66" height="22" rx="11" fill="#38bdf8" fill-opacity="0.92"/>
+      <text x="85" y="121" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" font-weight="700" fill="#0f172a">サトウ</text>
+      <line x1="85" y1="128" x2="88" y2="137" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="2,2"/>
+    </g>
+    <g>
+      <rect x="114" y="86" width="84" height="26" rx="13" fill="#f472b6" fill-opacity="0.95" stroke="#fdf2f8" stroke-width="1.5"/>
+      <text x="156" y="103" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">ヤマダ(階段)</text>
+      <line x1="156" y1="112" x2="152" y2="131" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="2,2"/>
+    </g>
+    <circle cx="152" cy="144" r="20" fill="none" stroke="#f472b6" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <text x="134" y="222" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#475569">カメラを向けると近くの</text>
+    <text x="134" y="238" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#475569">相手タグが空間に浮かぶ</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="301" y1="186" x2="321" y2="186" stroke="#6366f1" stroke-width="3" marker-end="url(#arrowHead)"/>
+
+  <!-- Panel 2: 飛ばす (案A: ARスワイプ送受信) -->
+  <g transform="translate(326, 60)">
+    <rect x="0" y="0" width="268" height="252" rx="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="1.5"/>
+    <rect x="14" y="12" width="110" height="24" rx="12" fill="#fce7f3"/>
+    <text x="69" y="28" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#9d174d">2. 飛ばす(案A)</text>
+    <text x="134" y="54" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="13.5" font-weight="700" fill="#1e293b">ARスワイプ送受信</text>
+
+    <!-- Sender Phone -->
+    <rect x="24" y="120" width="54" height="82" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <rect x="29" y="127" width="44" height="66" rx="4" fill="#312e81"/>
+    <text x="51" y="216" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#64748b">自分</text>
+
+    <!-- Receiver Phone -->
+    <rect x="190" y="114" width="54" height="82" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <rect x="195" y="121" width="44" height="66" rx="4" fill="#0f766e"/>
+    <circle cx="217" cy="154" r="14" fill="#5eead4" fill-opacity="0.3"/>
+    <text x="217" y="158" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" font-weight="700" fill="#ccfbf1">パシッ!</text>
+    <text x="217" y="216" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#64748b">相手</text>
+
+    <!-- Parabolic glowing arc -->
+    <path d="M58,150 Q134,58 205,134" fill="none" stroke="url(#arcGrad)" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#pinkArrow)"/>
+
+    <!-- Flying tilted card -->
+    <g transform="translate(105, 86) rotate(-14)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="56" height="36" rx="5" fill="url(#holoCard)" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="6" y="7" width="16" height="16" rx="3" fill="#ffffff" fill-opacity="0.8"/>
+      <line x1="27" y1="11" x2="48" y2="11" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="27" y1="18" x2="44" y2="18" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round"/>
+      <line x1="6" y1="29" x2="46" y2="29" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Swipe label -->
+    <rect x="52" y="88" width="50" height="20" rx="10" fill="#6366f1"/>
+    <text x="77" y="102" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" font-weight="700" fill="#ffffff">シュッ!</text>
+
+    <!-- Sparkle near receiver -->
+    <path d="M184,118 L187,112 L190,118 L196,121 L190,124 L187,130 L184,124 L178,121 Z" fill="#f59e0b"/>
+
+    <text x="134" y="232" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#475569">弾いて飛ばす → 振動&amp;音で着弾</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="599" y1="186" x2="619" y2="186" stroke="#6366f1" stroke-width="3" marker-end="url(#arrowHead)"/>
+
+  <!-- Panel 3: 味わう (案B: 飛び出すAR名刺) -->
+  <g transform="translate(624, 60)">
+    <rect x="0" y="0" width="268" height="252" rx="14" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
+    <rect x="14" y="12" width="110" height="24" rx="12" fill="#e0f2fe"/>
+    <text x="69" y="28" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#075985">3. 味わう(案B)</text>
+    <text x="134" y="54" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="13.5" font-weight="700" fill="#1e293b">飛び出すAR名刺</text>
+
+    <!-- Table surface ellipse -->
+    <ellipse cx="134" cy="186" rx="86" ry="18" fill="#e2e8f0"/>
+    <ellipse cx="134" cy="186" rx="58" ry="10" fill="#cbd5e1" fill-opacity="0.7"/>
+
+    <!-- Hovering 3D holo card -->
+    <g transform="translate(76, 86)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="116" height="72" rx="8" fill="url(#holoCard)" stroke="#ffffff" stroke-width="2"/>
+      <rect x="8" y="10" width="30" height="30" rx="5" fill="#ffffff" fill-opacity="0.88"/>
+      <circle cx="23" cy="21" r="6" fill="#6366f1"/>
+      <path d="M13,36 C13,29 33,29 33,36" fill="#6366f1"/>
+      <line x1="46" y1="16" x2="104" y2="16" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+      <line x1="46" y1="26" x2="92" y2="26" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="46" y="34" width="46" height="12" rx="6" fill="#0f172a" fill-opacity="0.35"/>
+      <text x="69" y="43" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="8" font-weight="700" fill="#ffffff">INTP</text>
+      <text x="58" y="61" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">ホログラム回転</text>
+    </g>
+
+    <!-- Rotation arrows -->
+    <path d="M62,128 C52,148 64,170 92,174" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowHead)"/>
+    <path d="M206,128 C216,148 204,170 176,174" fill="none" stroke="#0284c7" stroke-width="2"/>
+
+    <!-- Floating SNS pills -->
+    <rect x="20" y="72" width="66" height="20" rx="10" fill="#e1306c"/>
+    <text x="53" y="86" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">Instagram</text>
+    <rect x="184" y="72" width="66" height="20" rx="10" fill="#1877f2"/>
+    <text x="217" y="86" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">Facebook</text>
+
+    <!-- Voice wave icon -->
+    <rect x="190" y="136" width="52" height="20" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="216" y="150" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" font-weight="700" fill="#92400e">♫ 3秒声</text>
+
+    <!-- Sparkle -->
+    <path d="M56,104 L58,98 L60,104 L66,106 L60,108 L58,114 L56,108 L50,106 Z" fill="#f59e0b"/>
+
+    <text x="134" y="222" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#475569">空間に浮かせ表裏回転・</text>
+    <text x="134" y="238" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#475569">3D演出・SNS直飛び</text>
+  </g>
+</svg>

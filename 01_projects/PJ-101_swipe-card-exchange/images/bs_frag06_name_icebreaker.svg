@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="920" height="360">
+  <defs>
+    <linearGradient id="bgF6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#ecfeff"/>
+    </linearGradient>
+    <filter id="shF6" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="920" height="360" rx="18" fill="url(#bgF6)" stroke="#bbf7d0" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="32" y="38" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="18" font-weight="700" fill="#0f172a">初対面の「気まずい3分間」を会話に変える糸口(断片 06)</text>
+
+  <!-- Awkward silence mini box top-right -->
+  <rect x="650" y="18" width="238" height="28" rx="14" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="769" y="36" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#991b1b">「……えっと……」を消滅させる!</text>
+
+  <!-- Left Person -->
+  <g transform="translate(56, 178)">
+    <circle cx="38" cy="34" r="24" fill="#0f766e"/>
+    <path d="M6,108 C6,68 70,68 70,108" fill="#0f766e"/>
+    <text x="38" y="128" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#134e4a">自分</text>
+  </g>
+  <!-- Left Speech Bubble -->
+  <g transform="translate(40, 82)" filter="url(#shF6)">
+    <rect x="0" y="0" width="206" height="66" rx="14" fill="#ffffff" stroke="#2dd4bf" stroke-width="2"/>
+    <polygon points="48,66 64,66 56,82" fill="#ffffff" stroke="#2dd4bf" stroke-width="2"/>
+    <line x1="50" y1="66" x2="62" y2="66" stroke="#ffffff" stroke-width="3"/>
+    <text x="103" y="28" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">「えっ、その漢字</text>
+    <text x="103" y="47" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">　どう読むんですか?」</text>
+  </g>
+
+  <!-- Right Person -->
+  <g transform="translate(788, 178)">
+    <circle cx="38" cy="34" r="24" fill="#2563eb"/>
+    <path d="M6,108 C6,68 70,68 70,108" fill="#2563eb"/>
+    <text x="38" y="128" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">初対面の相手</text>
+  </g>
+  <!-- Right Speech Bubble -->
+  <g transform="translate(674, 82)" filter="url(#shF6)">
+    <rect x="0" y="0" width="206" height="66" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+    <polygon points="142,66 158,66 150,82" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+    <line x1="144" y1="66" x2="156" y2="66" stroke="#ffffff" stroke-width="3"/>
+    <text x="103" y="28" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">「実は昔クラスに</text>
+    <text x="103" y="47" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">　同じ名字が4人いて…」</text>
+  </g>
+
+  <!-- Center Source Card & 3 Branches -->
+  <g transform="translate(336, 68)" filter="url(#shF6)">
+    <rect x="0" y="0" width="248" height="44" rx="12" fill="#0f172a"/>
+    <text x="124" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="13" font-weight="700" fill="#5eead4">名前エピソード &amp; 会話の糸口リスト</text>
+  </g>
+
+  <!-- Branch Lines -->
+  <line x1="380" y1="112" x2="294" y2="154" stroke="#10b981" stroke-width="2.5"/>
+  <line x1="460" y1="112" x2="460" y2="154" stroke="#06b6d4" stroke-width="2.5"/>
+  <line x1="540" y1="112" x2="626" y2="154" stroke="#3b82f6" stroke-width="2.5"/>
+
+  <!-- Branch 1: Rare name -->
+  <g transform="translate(158, 158)" filter="url(#shF6)">
+    <rect x="0" y="0" width="192" height="148" rx="14" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+    <rect x="14" y="12" width="144" height="22" rx="11" fill="#d1fae5"/>
+    <text x="86" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#065f46">珍しい名前エピソード</text>
+    <text x="16" y="58" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#334155">・歴代No.1の読み間違い</text>
+    <text x="16" y="80" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#334155">・電話で漢字説明する</text>
+    <text x="26" y="96" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#334155">鉄板フレーズ</text>
+    <text x="16" y="118" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#334155">・名字のルーツ / 地元</text>
+  </g>
+
+  <!-- Branch 2: Common name -->
+  <g transform="translate(364, 158)" filter="url(#shF6)">
+    <rect x="0" y="0" width="192" height="148" rx="14" fill="#ffffff" stroke="#22d3ee" stroke-width="2"/>
+    <rect x="14" y="12" width="148" height="22" rx="11" fill="#cffafe"/>
+    <text x="88" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#155e75">よくある名前エピソード</text>
+    <text x="16" y="58" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#334155">・同じ名字が何人いたか</text>
+    <text x="26" y="74" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#334155">最高記録(佐藤・鈴木等)</text>
+    <text x="16" y="96" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#334155">・呼び出しで別人反応事件</text>
+    <text x="16" y="118" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#334155">・同姓同名の有名人いじり</text>
+  </g>
+
+  <!-- Branch 3: Pair prompt & trivia -->
+  <g transform="translate(570, 158)" filter="url(#shF6)">
+    <rect x="0" y="0" width="192" height="148" rx="14" fill="#ffffff" stroke="#60a5fa" stroke-width="2"/>
+    <rect x="14" y="12" width="154" height="22" rx="11" fill="#dbeafe"/>
+    <text x="91" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#1e40af">2人の会話お題 &amp; 豆知識</text>
+    <text x="16" y="58" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#334155">・全国順位 / 多い地域</text>
+    <text x="26" y="74" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#64748b">(本人設定でON/OFF可)</text>
+    <text x="16" y="96" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#334155">・2人比較の1行お題!</text>
+    <text x="26" y="116" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">「階段好き vs EV派」</text>
+  </g>
+
+  <!-- Footer strip -->
+  <text x="460" y="336" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="600" fill="#0f766e">エピソード集そのものが「読み物 &amp; SNS拡散ネタ」になり、交換していない時も開きたくなる?</text>
+</svg>
