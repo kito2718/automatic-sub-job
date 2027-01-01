@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350">
+  <defs>
+    <linearGradient id="bgF10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="foilF10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="cardBodyF10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <filter id="shF10" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <marker id="arrF10" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,1 L8,5 L0,9 Z" fill="#0891b2"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="920" height="350" rx="18" fill="url(#bgF10)" stroke="#a5f3fc" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="32" y="38" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="18" font-weight="700" fill="#0f172a">紙名刺の表・裏を読み込んでトレカ召喚!(断片 10)</text>
+
+  <!-- Left: Camera scan frame enclosing Front & Back paper cards -->
+  <g transform="translate(34, 62)">
+    <rect x="0" y="0" width="318" height="222" rx="16" fill="#0f172a" fill-opacity="0.04" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <!-- Camera corner brackets -->
+    <path d="M12,30 L12,12 L30,12 M288,12 L306,12 L306,30 M12,192 L12,210 L30,210 M288,210 L306,210 L306,192" fill="none" stroke="#0891b2" stroke-width="3"/>
+
+    <!-- Paper Card FRONT -->
+    <g transform="translate(26, 26)" filter="url(#shF10)">
+      <rect x="0" y="0" width="194" height="108" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="12" y="12" width="44" height="18" rx="4" fill="#e2e8f0"/>
+      <text x="34" y="25" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" font-weight="700" fill="#334155">表面</text>
+      <text x="16" y="52" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">スズキ ケンタ</text>
+      <text x="16" y="70" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#64748b">株式会社〇〇 / 開発部</text>
+      <line x1="16" y1="84" x2="146" y2="84" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+      <line x1="16" y1="94" x2="112" y2="94" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Paper Card BACK (offset down-right) -->
+    <g transform="translate(96, 94)" filter="url(#shF10)">
+      <rect x="0" y="0" width="196" height="108" rx="7" fill="#fefce8" stroke="#fde047" stroke-width="1.5"/>
+      <rect x="12" y="10" width="44" height="18" rx="4" fill="#fef08a"/>
+      <text x="34" y="23" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" font-weight="700" fill="#854d0e">裏面</text>
+      <!-- Mini QR illustration -->
+      <rect x="138" y="16" width="44" height="44" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+      <rect x="143" y="21" width="12" height="12" fill="#0f172a"/>
+      <rect x="165" y="21" width="12" height="12" fill="#0f172a"/>
+      <rect x="143" y="43" width="12" height="12" fill="#0f172a"/>
+      <rect x="162" y="39" width="7" height="7" fill="#0f172a"/>
+      <rect x="171" y="48" width="6" height="6" fill="#0f172a"/>
+
+      <text x="14" y="46" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" font-weight="700" fill="#1e293b">X: @kenta_dev</text>
+      <text x="14" y="62" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" font-weight="700" fill="#be185d">IG: @kenta_photo</text>
+      <text x="14" y="80" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" fill="#475569">資格: AWS / 唎酒師</text>
+      <text x="14" y="96" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" fill="#64748b">※裏面に宝の山がある!</text>
+    </g>
+
+    <!-- Scan laser line -->
+    <line x1="16" y1="128" x2="302" y2="128" stroke="#06b6d4" stroke-width="2.5" stroke-opacity="0.75"/>
+    <rect x="90" y="198" width="138" height="22" rx="11" fill="#0891b2"/>
+    <text x="159" y="213" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">表 → 裏 パシャッ!</text>
+  </g>
+
+  <!-- Center Arrow: OCR + QR decode -->
+  <g transform="translate(366, 128)">
+    <rect x="0" y="0" width="166" height="60" rx="14" fill="#ffffff" stroke="#22d3ee" stroke-width="2"/>
+    <text x="83" y="26" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12" font-weight="700" fill="#0e7490">OCR + QR同時解析</text>
+    <text x="83" y="45" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#475569">SNS・資格・所属を抽出</text>
+    <line x1="12" y1="78" x2="150" y2="78" stroke="#0891b2" stroke-width="3.5" marker-end="url(#arrF10)"/>
+    <text x="83" y="96" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#0891b2">トレカ化(召喚!)</text>
+  </g>
+
+  <!-- Right: Summoned Digital Trading Card -->
+  <g transform="translate(556, 56)" filter="url(#shF10)">
+    <rect x="0" y="0" width="328" height="232" rx="18" fill="url(#foilF10)"/>
+    <rect x="6" y="6" width="316" height="220" rx="13" fill="url(#cardBodyF10)"/>
+    <polygon points="6,66 130,6 184,6 6,104" fill="#ffffff" fill-opacity="0.14"/>
+
+    <text x="22" y="34" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="17" font-weight="700" fill="#ffffff">スズキ ケンタ</text>
+    <rect x="206" y="16" width="102" height="22" rx="11" fill="#0891b2"/>
+    <text x="257" y="31" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" font-weight="700" fill="#e0f2fe">紙から召喚済</text>
+
+    <text x="22" y="53" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#cbd5e1">株式会社〇〇 / 開発部</text>
+
+    <!-- Extracted SNS buttons -->
+    <rect x="22" y="68" width="134" height="28" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+    <text x="89" y="86" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#f8fafc">X: @kenta_dev</text>
+    <rect x="166" y="68" width="142" height="28" rx="8" fill="#e1306c"/>
+    <text x="237" y="86" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#ffffff">IG: @kenta_photo</text>
+
+    <!-- Extracted qualification badges -->
+    <text x="22" y="118" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#fde047">吸い上げた装備・資格バッジ</text>
+    <rect x="22" y="126" width="90" height="24" rx="12" fill="#312e81" stroke="#818cf8" stroke-width="1"/>
+    <text x="67" y="142" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#e0e7ff">AWS認定</text>
+    <rect x="120" y="126" width="76" height="24" rx="12" fill="#701a75" stroke="#f472b6" stroke-width="1"/>
+    <text x="158" y="142" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#fce7f3">唎酒師</text>
+
+    <!-- Original image kept + Evolution note -->
+    <rect x="22" y="164" width="286" height="46" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="34" y="183" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#86efac">紙の表・裏の原本画像も奥に保管</text>
+    <text x="34" y="200" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#94a3b8">→ 後日アプリ交換で「生きたカード」へ昇格!</text>
+  </g>
+
+  <!-- Bottom note strip -->
+  <rect x="34" y="298" width="850" height="34" rx="10" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.2"/>
+  <text x="459" y="320" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="600" fill="#0e7490">使い道が2倍: ① 相手からもらった紙名刺をバインダー召喚　|　② 自分の紙名刺を撮って3秒で初期マイカード作成</text>
+</svg>

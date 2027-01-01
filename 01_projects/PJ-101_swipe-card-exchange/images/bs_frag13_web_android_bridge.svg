@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370">
+  <defs>
+    <linearGradient id="bgF13" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <linearGradient id="hubF13" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <filter id="shF13" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrBi" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0.5 L7,4 L0,7.5 Z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arrBiStart" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto">
+      <path d="M8,0.5 L1,4 L8,7.5 Z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="920" height="370" rx="18" fill="url(#bgF13)" stroke="#c7d2fe" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="32" y="38" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="18" font-weight="700" fill="#0f172a">Androidアプリ × Webアプリ(iPhone対応) 連携構成(断片 13)</text>
+
+  <!-- Top Hub Diagram -->
+  <!-- Left Node: Android App -->
+  <g transform="translate(36, 72)" filter="url(#shF13)">
+    <rect x="0" y="0" width="196" height="92" rx="14" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/>
+    <rect x="14" y="12" width="112" height="22" rx="11" fill="#d1fae5"/>
+    <text x="70" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#065f46">Androidアプリ</text>
+    <text x="16" y="54" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">Kotlin / Compose</text>
+    <text x="16" y="73" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#64748b">+ Nearby(Android同士)</text>
+  </g>
+
+  <!-- Center Hub: Shared WebSocket Server -->
+  <g transform="translate(324, 58)" filter="url(#shF13)">
+    <rect x="0" y="0" width="272" height="120" rx="18" fill="url(#hubF13)" stroke="#818cf8" stroke-width="2.5"/>
+    <text x="136" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">共通リアルタイムサーバー</text>
+    <text x="136" y="50" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" fill="#c7d2fe">WebSocket + JSON</text>
+    <rect x="26" y="62" width="220" height="22" rx="11" fill="#065f46"/>
+    <text x="136" y="77" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" font-weight="700" fill="#a7f3d0">相手情報の自動更新もここで完結</text>
+    <text x="136" y="104" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" fill="#cbd5e1">Cloudflare Workers / Supabase 等(初期ほぼ無料)</text>
+  </g>
+
+  <!-- Right Nodes: Web App (iPhone Safari) & Web App (Other) -->
+  <g transform="translate(688, 56)" filter="url(#shF13)">
+    <rect x="0" y="0" width="196" height="58" rx="13" fill="#ffffff" stroke="#ec4899" stroke-width="2"/>
+    <text x="16" y="25" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#9d174d">Webアプリ(iPhone Safari)</text>
+    <text x="16" y="44" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#64748b">アプリ不要で即体験!</text>
+  </g>
+  <g transform="translate(688, 124)" filter="url(#shF13)">
+    <rect x="0" y="0" width="196" height="52" rx="13" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+    <text x="16" y="23" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">Webアプリ(他端末 / PC)</text>
+    <text x="16" y="40" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#64748b">Web⇔Web も同じ仕組み</text>
+  </g>
+
+  <!-- Bidirectional arrows -->
+  <line x1="242" y1="118" x2="314" y2="118" stroke="#4f46e5" stroke-width="3" marker-start="url(#arrBiStart)" marker-end="url(#arrBi)"/>
+  <line x1="606" y1="100" x2="678" y2="86" stroke="#4f46e5" stroke-width="2.5" marker-start="url(#arrBiStart)" marker-end="url(#arrBi)"/>
+  <line x1="606" y1="136" x2="678" y2="148" stroke="#4f46e5" stroke-width="2.5" marker-start="url(#arrBiStart)" marker-end="url(#arrBi)"/>
+
+  <!-- Divider label -->
+  <text x="460" y="206" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">「シュッと感」は同じにできる? 違いを正直に比較</text>
+
+  <!-- Bottom Left: Android <=> Android -->
+  <g transform="translate(36, 220)" filter="url(#shF13)">
+    <rect x="0" y="0" width="414" height="128" rx="14" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+    <rect x="16" y="14" width="248" height="24" rx="12" fill="#059669"/>
+    <text x="140" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Android ⇔ Android(ネイティブ同士)</text>
+
+    <rect x="16" y="50" width="182" height="60" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="107" y="72" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#047857">① 自動発見(0ステップ)</text>
+    <text x="107" y="92" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#475569">開くだけでレーダーに出現</text>
+
+    <text x="207" y="85" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="16" font-weight="700" fill="#059669">→</text>
+
+    <rect x="216" y="50" width="182" height="60" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+    <text x="307" y="72" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#047857">② いきなりシュッ!</text>
+    <text x="307" y="92" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#475569">振動 + 音 + 物理アニメ</text>
+  </g>
+
+  <!-- Bottom Right: Web <=> Android / Web <=> Web -->
+  <g transform="translate(470, 220)" filter="url(#shF13)">
+    <rect x="0" y="0" width="414" height="128" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+    <rect x="16" y="14" width="268" height="24" rx="12" fill="#e11d48"/>
+    <text x="150" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Web(iPhone) ⇔ Android / Web ⇔ Web</text>
+
+    <rect x="16" y="50" width="182" height="60" rx="10" fill="#ffffff" stroke="#fecdd3" stroke-width="1.2"/>
+    <text x="107" y="70" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#be123c">① 1ステップ合流</text>
+    <text x="107" y="88" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" fill="#475569">QR / 4桁コードで0.5秒合流</text>
+    <text x="107" y="102" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9" fill="#9f1239">(SafariはBLE/NFC非対応)</text>
+
+    <text x="207" y="85" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="16" font-weight="700" fill="#e11d48">→</text>
+
+    <rect x="216" y="50" width="182" height="60" rx="10" fill="#ffffff" stroke="#fecdd3" stroke-width="1.2"/>
+    <text x="307" y="70" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#be123c">② 合流後は爆速シュッ!</text>
+    <text x="307" y="88" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9.5" fill="#475569">WebSocket 0.1秒・合体OK</text>
+    <text x="307" y="102" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="9" fill="#9f1239">(振動なし→音&amp;アニメ補完)</text>
+  </g>
+</svg>

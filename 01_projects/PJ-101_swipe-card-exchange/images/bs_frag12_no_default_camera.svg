@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350">
+  <defs>
+    <linearGradient id="bgF12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f0fdf4"/>
+    </linearGradient>
+    <linearGradient id="fieldCardF12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="60%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <filter id="shF12" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrF12" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,1 L8,5 L0,9 Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="920" height="350" rx="18" fill="url(#bgF12)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="32" y="38" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="18" font-weight="700" fill="#0f172a">カメラはデフォルトOFF・必要な時だけON!(断片 12)</text>
+
+  <!-- Left Panel: 見送り (常時カメラ背景) -->
+  <g transform="translate(32, 60)" filter="url(#shF12)">
+    <rect x="0" y="0" width="388" height="260" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="18" y="16" width="184" height="26" rx="13" fill="#dc2626"/>
+    <text x="110" y="33" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">✕ 見送り: 常時カメラ背景</text>
+
+    <!-- Draining battery icon -->
+    <g transform="translate(24, 62)">
+      <rect x="0" y="0" width="76" height="36" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+      <rect x="76" y="10" width="7" height="16" rx="2" fill="#b91c1c"/>
+      <rect x="6" y="6" width="18" height="24" rx="3" fill="#ef4444"/>
+      <text x="44" y="22" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" font-weight="700" fill="#991b1b">12%</text>
+      <text x="98" y="16" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12" font-weight="700" fill="#991b1b">電池消費が大きい</text>
+      <text x="98" y="33" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#7f1d1d">交流会・展示会でバッテリー切れリスク</text>
+    </g>
+
+    <!-- Technical reality box -->
+    <rect x="20" y="118" width="348" height="84" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="34" y="140" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">位置同期の現実(OS横断では困難)</text>
+    <text x="34" y="160" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#475569">・BLE: 距離の目安は分かっても「方向角」は不明</text>
+    <text x="34" y="177" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#475569">・UWB: OS分断 &amp; 非対応端末あり(Pixel 4a等)</text>
+    <text x="34" y="194" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#475569">・顔照合: プライバシー / 遅延 / 発熱の壁が大</text>
+
+    <!-- Social awkwardness note -->
+    <rect x="20" y="212" width="348" height="32" rx="10" fill="#fee2e2"/>
+    <text x="194" y="232" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="600" fill="#991b1b">初対面の人にカメラを向ける心理的ハードルも高い</text>
+  </g>
+
+  <!-- Center Transition Arrow -->
+  <g transform="translate(430, 174)">
+    <line x1="0" y1="16" x2="54" y2="16" stroke="#059669" stroke-width="4" marker-end="url(#arrF12)"/>
+    <text x="27" y="4" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#047857">切り替え</text>
+  </g>
+
+  <!-- Right Panel: 採用方向 (軽量デフォルト + オンデマンドカメラ) -->
+  <g transform="translate(496, 60)" filter="url(#shF12)">
+    <rect x="0" y="0" width="392" height="260" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+    <rect x="18" y="16" width="246" height="26" rx="13" fill="#059669"/>
+    <text x="141" y="33" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">◎ 方向: 軽量背景 + 必要時だけカメラ</text>
+
+    <!-- Default screen box -->
+    <rect x="20" y="56" width="352" height="94" rx="12" fill="url(#fieldCardF12)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="34" y="68" width="152" height="20" rx="10" fill="#0284c7"/>
+    <text x="110" y="82" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" font-weight="700" fill="#f0f9ff">デフォルト交換画面</text>
+    <rect x="284" y="68" width="74" height="20" rx="10" fill="#065f46"/>
+    <text x="321" y="82" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" font-weight="700" fill="#a7f3d0">省電力・爆速</text>
+    <text x="34" y="110" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12" font-weight="700" fill="#f8fafc">トレカフィールド背景 + 上部レーダーチップ</text>
+    <text x="34" y="131" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#cbd5e1">ホロ演出・宇宙/質感グラデーションで十分気持ちよく飛ばせる!</text>
+
+    <!-- On-demand camera section -->
+    <text x="24" y="176" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11.5" font-weight="700" fill="#065f46">カメラは「押した時だけ」オンデマンド起動:</text>
+
+    <rect x="20" y="186" width="170" height="58" rx="11" fill="#ffffff" stroke="#34d399" stroke-width="1.5"/>
+    <text x="105" y="210" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#047857">① 紙名刺スキャン</text>
+    <text x="105" y="229" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#475569">表・裏パシャッ(断片10)</text>
+
+    <rect x="202" y="186" width="170" height="58" rx="11" fill="#ffffff" stroke="#34d399" stroke-width="1.5"/>
+    <text x="287" y="210" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#047857">② ARで眺める(案B)</text>
+    <text x="287" y="229" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#475569">机に浮かべて楽しむ時だけ</text>
+  </g>
+</svg>
