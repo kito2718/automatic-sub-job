@@ -10,6 +10,7 @@ import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.CollectionsBookmark
 import androidx.compose.material.icons.rounded.SwipeUp
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -26,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
@@ -57,6 +57,7 @@ fun ShuttoMeishApp() {
     val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
+    val colorScheme = MaterialTheme.colorScheme
 
     val repository = remember { CardRepository(context) }
     val transport = remember { NearbyConnectionsTransport(context) }
@@ -70,13 +71,11 @@ fun ShuttoMeishApp() {
     var currentTab by remember { mutableStateOf(AppTab.EXCHANGE) }
     var catchCardEvent by remember { mutableStateOf<ReceivedCard?>(null) }
 
-    var hasCameraPermission by remember { mutableStateOf(PermissionHelper.hasCameraPermission(context)) }
     var hasNearbyPermissions by remember { mutableStateOf(PermissionHelper.hasAllNearbyPermissions(context)) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
     ) {
-        hasCameraPermission = PermissionHelper.hasCameraPermission(context)
         hasNearbyPermissions = PermissionHelper.hasAllNearbyPermissions(context)
         if (hasNearbyPermissions) {
             transport.start(myCard)
@@ -102,7 +101,6 @@ fun ShuttoMeishApp() {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_START -> {
-                    hasCameraPermission = PermissionHelper.hasCameraPermission(context)
                     hasNearbyPermissions = PermissionHelper.hasAllNearbyPermissions(context)
                     if (hasNearbyPermissions) {
                         transport.start(repository.myCard.value)
@@ -125,10 +123,10 @@ fun ShuttoMeishApp() {
     }
 
     Scaffold(
-        containerColor = Color(0xFF0B1020),
+        containerColor = colorScheme.background,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            NavigationBar(containerColor = Color(0xFF0F172A)) {
+            NavigationBar(containerColor = colorScheme.surface) {
                 AppTab.entries.forEach { tab ->
                     NavigationBarItem(
                         selected = currentTab == tab,
@@ -155,7 +153,6 @@ fun ShuttoMeishApp() {
                     myCard = myCard,
                     peers = peers,
                     statusMessage = if (hasNearbyPermissions) statusMessage else "デモモード(権限許可で実機探索)",
-                    hasCameraPermission = hasCameraPermission,
                     hasNearbyPermissions = hasNearbyPermissions,
                     onRequestPermissions = {
                         permissionLauncher.launch(PermissionHelper.requiredExchangePermissions())

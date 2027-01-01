@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320">
+  <defs>
+    <linearGradient id="bgD3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="iconBgGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="52%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <radialGradient id="iconOrb" cx="78%" cy="22%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <filter id="iconShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#312e81" flood-opacity="0.24"/>
+    </filter>
+    <g id="heroIconFg">
+      <g transform="rotate(-16 64 64)">
+        <path d="M18,84 C26,79 34,75 42,73" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="4" stroke-linecap="round"/>
+        <path d="M22,68 C30,63 36,61 44,59" fill="none" stroke="#ffffff" stroke-opacity="0.62" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M28,96 C37,91 46,88 56,86" fill="none" stroke="#ffffff" stroke-opacity="0.54" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- Ghost trailing card -->
+        <rect x="29" y="45" width="66" height="48" rx="8" fill="#ffffff" fill-opacity="0.32"/>
+        <!-- Shadow -->
+        <rect x="38" y="38" width="70" height="52" rx="9" fill="#1e1b4b" fill-opacity="0.22"/>
+        <!-- Hero white card -->
+        <rect x="35" y="34" width="70" height="52" rx="9" fill="#ffffff"/>
+        <polygon points="35,60 70,34 86,34 35,72" fill="url(#sheenGrad)"/>
+        <!-- Avatar -->
+        <rect x="42" y="44" width="23" height="23" rx="5" fill="url(#avatarGrad)"/>
+        <circle cx="53.5" cy="52" r="4" fill="#ffffff"/>
+        <path d="M46.5,64 C46.5,59.5 60.5,59.5 60.5,64" fill="#ffffff"/>
+        <!-- Profile lines -->
+        <rect x="71" y="47" width="26" height="6" rx="3" fill="#1e293b"/>
+        <rect x="71" y="59" width="20" height="4.5" rx="2.25" fill="#64748b"/>
+        <!-- Bottom rarity bar -->
+        <rect x="42" y="74" width="38" height="5.5" rx="2.75" fill="#38bdf8"/>
+        <rect x="84" y="74" width="13" height="5.5" rx="2.75" fill="#ec4899"/>
+      </g>
+      <!-- Sparkles -->
+      <path d="M98,16 L101.6,26.4 L112,30 L101.6,33.6 L98,44 L94.4,33.6 L84,30 L94.4,26.4 Z" fill="#fde047"/>
+      <path d="M81,18 L82.8,22.8 L87.5,24.5 L82.8,26.2 L81,31 L79.2,26.2 L74.5,24.5 L79.2,22.8 Z" fill="#ffffff" fill-opacity="0.92"/>
+    </g>
+  </defs>
+
+  <!-- Outer background -->
+  <rect x="0" y="0" width="920" height="320" rx="18" fill="url(#bgD3)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="32" y="38" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="18" font-weight="700" fill="#0f172a">ShuttoMeish アプリアイコン見本(Adaptive Icon + テーマアイコン対応)</text>
+
+  <!-- Preview 1: Rounded Square -->
+  <g transform="translate(88, 66)">
+    <g filter="url(#iconShadow)">
+      <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#iconBgGrad)"/>
+      <rect x="0" y="0" width="128" height="128" rx="30" fill="url(#iconOrb)"/>
+      <use href="#heroIconFg"/>
+    </g>
+    <text x="64" y="158" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">角丸スクエア</text>
+    <text x="64" y="176" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#64748b">PWA / Web / ストア</text>
+  </g>
+
+  <!-- Preview 2: Circle (Pixel Standard) -->
+  <g transform="translate(396, 66)">
+    <g filter="url(#iconShadow)">
+      <circle cx="64" cy="64" r="64" fill="url(#iconBgGrad)"/>
+      <circle cx="64" cy="64" r="64" fill="url(#iconOrb)"/>
+      <use href="#heroIconFg"/>
+    </g>
+    <text x="64" y="158" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">サークル</text>
+    <text x="64" y="176" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#64748b">Pixel 標準ホーム</text>
+  </g>
+
+  <!-- Preview 3: Monochrome (Material You) -->
+  <g transform="translate(704, 66)">
+    <g filter="url(#iconShadow)">
+      <circle cx="64" cy="64" r="64" fill="#c7d2fe"/>
+      <g transform="rotate(-16 64 64)">
+        <path d="M22,82 C28,78 34,75 40,73" fill="none" stroke="#312e81" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M26,68 C32,64 37,62 43,60" fill="none" stroke="#312e81" stroke-width="3.4" stroke-linecap="round"/>
+        <rect x="36" y="36" width="68" height="48" rx="8" fill="none" stroke="#312e81" stroke-width="4.8"/>
+        <circle cx="53" cy="57" r="8" fill="#312e81"/>
+        <line x1="68" y1="52" x2="92" y2="52" stroke="#312e81" stroke-width="4.8" stroke-linecap="round"/>
+        <line x1="68" y1="62" x2="86" y2="62" stroke="#312e81" stroke-width="3.8" stroke-linecap="round"/>
+        <line x1="44" y1="74" x2="92" y2="74" stroke="#312e81" stroke-width="3.8" stroke-linecap="round"/>
+      </g>
+      <path d="M98,18 L101.2,26.8 L110,30 L101.2,33.2 L98,42 L94.8,33.2 L86,30 L94.8,26.8 Z" fill="#312e81"/>
+    </g>
+    <text x="64" y="158" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">モノクローム</text>
+    <text x="64" y="176" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10.5" fill="#64748b">Material You テーマ連動</text>
+  </g>
+
+  <!-- Motif footer strip -->
+  <rect x="32" y="266" width="856" height="36" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="460" y="289" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12" font-weight="600" fill="#3730a3">モチーフ: 空へシュッと飛ぶトレカ + 光の軌跡 + ホログラムのキラ星 (ライト/ダークどちらの壁紙でも映える配色)</text>
+</svg>

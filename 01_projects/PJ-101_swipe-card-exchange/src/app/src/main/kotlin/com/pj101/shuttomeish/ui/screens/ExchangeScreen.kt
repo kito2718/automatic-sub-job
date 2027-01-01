@@ -1,13 +1,10 @@
 package com.pj101.shuttomeish.ui.screens
 
-import androidx.camera.core.CameraSelector
-import androidx.camera.core.Preview
-import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.camera.view.PreviewView
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -34,10 +31,10 @@ import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,25 +45,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.pj101.shuttomeish.feedback.FeedbackEffects
 import com.pj101.shuttomeish.model.NearbyPeer
 import com.pj101.shuttomeish.model.ProfileCard
 import com.pj101.shuttomeish.model.ReceivedCard
 import com.pj101.shuttomeish.transport.CardTransport
 import com.pj101.shuttomeish.ui.components.TradingCardView
+import com.pj101.shuttomeish.ui.theme.LocalShuttoPalette
 import kotlinx.coroutines.launch
 
 @Composable
@@ -74,7 +69,6 @@ fun ExchangeScreen(
     myCard: ProfileCard,
     peers: List<NearbyPeer>,
     statusMessage: String,
-    hasCameraPermission: Boolean,
     hasNearbyPermissions: Boolean,
     onRequestPermissions: () -> Unit,
     onSendCard: (NearbyPeer, (Boolean, String) -> Unit) -> Unit,
@@ -83,7 +77,10 @@ fun ExchangeScreen(
     feedbackEffects: FeedbackEffects,
     onShowMessage: (String) -> Unit,
 ) {
+    val palette = LocalShuttoPalette.current
+    val colorScheme = MaterialTheme.colorScheme
     val scope = rememberCoroutineScope()
+
     val demoPeer = remember {
         NearbyPeer(
             endpointId = CardTransport.DEMO_ENDPOINT_ID,
@@ -131,11 +128,8 @@ fun ExchangeScreen(
             launch { cardScale.animateTo(0.45f, tween(durationMillis = 300)) }
             launch { cardAlpha.animateTo(0f, tween(durationMillis = 280)) }
 
-            latestOnSend(target) { ok, message ->
+            latestOnSend(target) { _, message ->
                 onShowMessage(message)
-                if (!ok) {
-                    // Already reset below for quick retry
-                }
             }
 
             kotlinx.coroutines.delay(340L)
@@ -154,37 +148,8 @@ fun ExchangeScreen(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // Background: CameraX preview (AR-style) or sleek dark gradient fallback
-        if (hasCameraPermission) {
-            CameraBackdrop(modifier = Modifier.fillMaxSize())
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                Color(0x99020617),
-                                Color(0x22020617),
-                                Color(0xAA020617),
-                            ),
-                        ),
-                    ),
-            )
-        } else {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                Color(0xFF0F172A),
-                                Color(0xFF1E1B4B),
-                                Color(0xFF020617),
-                            ),
-                        ),
-                    ),
-            )
-        }
+        // Lightweight, battery-friendly trading-card field background (no default camera)
+        TradingCardFieldBackground(modifier = Modifier.fillMaxSize())
 
         Column(
             modifier = Modifier
@@ -193,17 +158,17 @@ fun ExchangeScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            // Top AR radar bar
+            // Top proximity radar bar
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = Color(0xCC0F172A),
+                    color = palette.frostedBar,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, Color(0x447DD3FC), RoundedCornerShape(16.dp)),
+                        .border(1.dp, palette.subtleBorder.copy(alpha = 0.8f), RoundedCornerShape(16.dp)),
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
@@ -218,23 +183,23 @@ fun ExchangeScreen(
                             Icon(
                                 imageVector = Icons.Rounded.Radar,
                                 contentDescription = null,
-                                tint = if (peers.isNotEmpty()) Color(0xFF34D399) else Color(0xFF7DD3FC),
+                                tint = if (peers.isNotEmpty()) palette.liveDot else colorScheme.primary,
                                 modifier = Modifier.size(18.dp),
                             )
                             Text(
                                 text = statusMessage,
-                                color = Color.White,
+                                color = colorScheme.onSurface,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
-                        if (!hasCameraPermission || !hasNearbyPermissions) {
+                        if (!hasNearbyPermissions) {
                             Spacer(modifier = Modifier.width(8.dp))
                             Surface(
                                 shape = RoundedCornerShape(999.dp),
-                                color = Color(0xFF4F46E5),
+                                color = colorScheme.primary,
                                 modifier = Modifier.clickable { onRequestPermissions() },
                             ) {
                                 Row(
@@ -245,12 +210,12 @@ fun ExchangeScreen(
                                     Icon(
                                         imageVector = Icons.Rounded.Security,
                                         contentDescription = null,
-                                        tint = Color.White,
+                                        tint = colorScheme.onPrimary,
                                         modifier = Modifier.size(13.dp),
                                     )
                                     Text(
                                         text = "権限許可",
-                                        color = Color.White,
+                                        color = colorScheme.onPrimary,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                     )
@@ -270,17 +235,20 @@ fun ExchangeScreen(
                     allTargets.forEach { peer ->
                         val isSelected = peer.endpointId == selectedPeer.endpointId
                         val dotColor = when {
-                            peer.isDemo -> Color(0xFFFBBF24)
-                            peer.isConnected -> Color(0xFF22C55E)
-                            else -> Color(0xFF38BDF8)
+                            peer.isDemo -> palette.demoDot
+                            peer.isConnected -> palette.liveDot
+                            else -> colorScheme.primary
                         }
+                        val chipBg = if (isSelected) colorScheme.primary else palette.frostedChip
+                        val chipText = if (isSelected) colorScheme.onPrimary else colorScheme.onSurfaceVariant
+                        val chipBorder = if (isSelected) colorScheme.primary else palette.subtleBorder
                         Surface(
                             shape = RoundedCornerShape(999.dp),
-                            color = if (isSelected) Color(0xFF4F46E5) else Color(0xBB1E293B),
+                            color = chipBg,
                             modifier = Modifier
                                 .border(
                                     width = if (isSelected) 2.dp else 1.dp,
-                                    color = if (isSelected) Color(0xFFA5B4FC) else Color(0x55FFFFFF),
+                                    color = chipBorder,
                                     shape = RoundedCornerShape(999.dp),
                                 )
                                 .clickable { selectedEndpointId = peer.endpointId },
@@ -302,7 +270,7 @@ fun ExchangeScreen(
                                     } else {
                                         "${peer.displayName} (${peer.personalityType})"
                                     },
-                                    color = Color.White,
+                                    color = chipText,
                                     fontSize = 12.sp,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 )
@@ -373,7 +341,7 @@ fun ExchangeScreen(
             ) {
                 Text(
                     text = "上に向かってスワイプで「${selectedPeer.displayName}」へ飛ばす",
-                    color = Color(0xFFE2E8F0),
+                    color = colorScheme.onSurfaceVariant,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                 )
@@ -382,8 +350,8 @@ fun ExchangeScreen(
                     enabled = !isLaunching,
                     shape = RoundedCornerShape(999.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFEC4899),
-                        contentColor = Color.White,
+                        containerColor = palette.actionButton,
+                        contentColor = palette.onActionButton,
                     ),
                     modifier = Modifier.height(44.dp),
                 ) {
@@ -413,10 +381,49 @@ fun ExchangeScreen(
 }
 
 @Composable
+private fun TradingCardFieldBackground(modifier: Modifier = Modifier) {
+    val palette = LocalShuttoPalette.current
+    Box(
+        modifier = modifier.background(
+            Brush.verticalGradient(
+                colors = listOf(
+                    palette.canvasTop,
+                    palette.canvasMid,
+                    palette.canvasBottom,
+                ),
+            ),
+        ),
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(palette.glowA, Color.Transparent),
+                    center = Offset(size.width * 0.18f, size.height * 0.25f),
+                    radius = size.width * 0.72f,
+                ),
+                center = Offset(size.width * 0.18f, size.height * 0.25f),
+                radius = size.width * 0.72f,
+            )
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(palette.glowB, Color.Transparent),
+                    center = Offset(size.width * 0.85f, size.height * 0.72f),
+                    radius = size.width * 0.68f,
+                ),
+                center = Offset(size.width * 0.85f, size.height * 0.72f),
+                radius = size.width * 0.68f,
+            )
+        }
+    }
+}
+
+@Composable
 private fun CatchCardDialog(
     received: ReceivedCard,
     onDismiss: () -> Unit,
 ) {
+    val palette = LocalShuttoPalette.current
+    val colorScheme = MaterialTheme.colorScheme
     var flipped by remember(received.card.id, received.receivedAtMillis) { mutableStateOf(false) }
     val enterOffsetY = remember(received.receivedAtMillis) { Animatable(-480f) }
     val enterScale = remember(received.receivedAtMillis) { Animatable(0.6f) }
@@ -439,7 +446,7 @@ private fun CatchCardDialog(
         ) {
             Surface(
                 shape = RoundedCornerShape(999.dp),
-                color = Color(0xFFF59E0B),
+                color = palette.catchBadgeBg,
             ) {
                 Text(
                     text = if (received.exchangeCount > 1) {
@@ -447,7 +454,7 @@ private fun CatchCardDialog(
                     } else {
                         "パシッ! カードを受け取りました"
                     },
-                    color = Color(0xFF1E1B4B),
+                    color = palette.catchBadgeText,
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.ExtraBold,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
@@ -471,8 +478,8 @@ private fun CatchCardDialog(
                 onClick = onDismiss,
                 shape = RoundedCornerShape(999.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF38BDF8),
-                    contentColor = Color(0xFF082F49),
+                    containerColor = colorScheme.primary,
+                    contentColor = colorScheme.onPrimary,
                 ),
             ) {
                 Text(
@@ -483,47 +490,4 @@ private fun CatchCardDialog(
             }
         }
     }
-}
-
-@Composable
-private fun CameraBackdrop(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
-    val previewView = remember {
-        PreviewView(context).apply {
-            scaleType = PreviewView.ScaleType.FILL_CENTER
-        }
-    }
-
-    DisposableEffect(lifecycleOwner) {
-        val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
-        val executor = ContextCompat.getMainExecutor(context)
-        val listener = Runnable {
-            runCatching {
-                val provider = cameraProviderFuture.get()
-                val preview = Preview.Builder().build().also {
-                    it.surfaceProvider = previewView.surfaceProvider
-                }
-                provider.unbindAll()
-                provider.bindToLifecycle(
-                    lifecycleOwner,
-                    CameraSelector.DEFAULT_BACK_CAMERA,
-                    preview,
-                )
-            }
-        }
-        cameraProviderFuture.addListener(listener, executor)
-        onDispose {
-            runCatching {
-                if (cameraProviderFuture.isDone) {
-                    cameraProviderFuture.get().unbindAll()
-                }
-            }
-        }
-    }
-
-    AndroidView(
-        factory = { previewView },
-        modifier = modifier,
-    )
 }

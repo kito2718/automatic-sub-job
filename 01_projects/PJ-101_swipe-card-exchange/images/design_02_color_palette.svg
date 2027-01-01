@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+  <defs>
+    <linearGradient id="bgD2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="themeHolo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="themeCyber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="themeSunset" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="920" height="340" rx="18" fill="url(#bgD2)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="32" y="38" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="18" font-weight="700" fill="#0f172a">ShuttoMeish カラーパレット(Android / Web 共通トークン)</text>
+
+  <!-- Row 1: Light Mode (Default) -->
+  <text x="32" y="72" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12.5" font-weight="700" fill="#3730a3">Light Mode(デフォルト・明るめ)</text>
+  <g transform="translate(32, 82)">
+    <rect x="0" y="0" width="132" height="58" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="66" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#0f172a">Canvas</text>
+    <text x="66" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#475569">#F8FAFC</text>
+
+    <rect x="144" y="0" width="132" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="210" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#0f172a">Surface</text>
+    <text x="210" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#475569">#FFFFFF</text>
+
+    <rect x="288" y="0" width="132" height="58" rx="10" fill="#4f46e5"/>
+    <text x="354" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#ffffff">Primary</text>
+    <text x="354" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#e0e7ff">#4F46E5</text>
+
+    <rect x="432" y="0" width="132" height="58" rx="10" fill="#ec4899"/>
+    <text x="498" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#ffffff">Action</text>
+    <text x="498" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#fce7f3">#EC4899</text>
+
+    <rect x="576" y="0" width="132" height="58" rx="10" fill="#10b981"/>
+    <text x="642" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#ffffff">Live</text>
+    <text x="642" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#d1fae5">#10B981</text>
+
+    <rect x="720" y="0" width="132" height="58" rx="10" fill="#0f172a"/>
+    <text x="786" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#ffffff">Text</text>
+    <text x="786" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#cbd5e1">#0F172A</text>
+  </g>
+
+  <!-- Row 2: Dark Mode (Auto) -->
+  <text x="32" y="168" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12.5" font-weight="700" fill="#334155">Dark Mode(端末設定で自動追従)</text>
+  <g transform="translate(32, 178)">
+    <rect x="0" y="0" width="132" height="58" rx="10" fill="#0b1020" stroke="#475569" stroke-width="1.2"/>
+    <text x="66" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Canvas</text>
+    <text x="66" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#94a3b8">#0B1020</text>
+
+    <rect x="144" y="0" width="132" height="58" rx="10" fill="#111827" stroke="#475569" stroke-width="1.2"/>
+    <text x="210" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Surface</text>
+    <text x="210" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#94a3b8">#111827</text>
+
+    <rect x="288" y="0" width="132" height="58" rx="10" fill="#7dd3fc"/>
+    <text x="354" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#082f49">Primary</text>
+    <text x="354" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#0c4a6e">#7DD3FC</text>
+
+    <rect x="432" y="0" width="132" height="58" rx="10" fill="#f472b6"/>
+    <text x="498" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#500724">Action</text>
+    <text x="498" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#831843">#F472B6</text>
+
+    <rect x="576" y="0" width="132" height="58" rx="10" fill="#34d399"/>
+    <text x="642" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#064e3b">Live</text>
+    <text x="642" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#065f46">#34D399</text>
+
+    <rect x="720" y="0" width="132" height="58" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="786" y="30" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="11" font-weight="700" fill="#0f172a">Text</text>
+    <text x="786" y="46" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="10" fill="#475569">#F8FAFC</text>
+  </g>
+
+  <!-- Row 3: Trading-Card Foil Themes -->
+  <text x="32" y="264" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12.5" font-weight="700" fill="#334155">トレカ枠テーマ 3種(ライト背景でもしっかり映える発色)</text>
+  <g transform="translate(32, 274)">
+    <rect x="0" y="0" width="276" height="44" rx="12" fill="url(#themeHolo)"/>
+    <text x="138" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">ホロプリズム (HOLO_PRISM)</text>
+
+    <rect x="288" y="0" width="276" height="44" rx="12" fill="url(#themeCyber)"/>
+    <text x="426" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">サイバーブルー (CYBER_BLUE)</text>
+
+    <rect x="576" y="0" width="276" height="44" rx="12" fill="url(#themeSunset)"/>
+    <text x="714" y="27" text-anchor="middle" font-family="'Yu Gothic UI', 'Meiryo', 'Hiragino Sans', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">サンセットゴールド (SUNSET_GOLD)</text>
+  </g>
+</svg>

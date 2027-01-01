@@ -39,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -49,10 +50,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.pj101.shuttomeish.model.CardTheme
 import com.pj101.shuttomeish.model.FACEBOOK_BASE_URL
 import com.pj101.shuttomeish.model.INSTAGRAM_BASE_URL
 import com.pj101.shuttomeish.model.ProfileCard
 import com.pj101.shuttomeish.model.normalizeSocialUrl
+import com.pj101.shuttomeish.ui.theme.LocalShuttoPalette
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -67,6 +70,7 @@ fun TradingCardView(
     exchangeCount: Int? = null,
     enableTapToFlip: Boolean = true,
 ) {
+    val palette = LocalShuttoPalette.current
     val rotation by animateFloatAsState(
         targetValue = if (isFlipped) 180f else 0f,
         animationSpec = spring(
@@ -82,6 +86,9 @@ fun TradingCardView(
         end = Offset(600f, 900f),
     )
 
+    val cardShape = RoundedCornerShape(24.dp)
+    val shadowTint = card.theme.badgeColor
+
     val clickModifier = if (enableTapToFlip && onFlipToggle != null) {
         Modifier.clickable { onFlipToggle() }
     } else {
@@ -95,13 +102,19 @@ fun TradingCardView(
                 rotationY = rotation
                 cameraDistance = 12f * density
             }
-            .clip(RoundedCornerShape(24.dp))
+            .shadow(
+                elevation = if (palette.isDark) 10.dp else 14.dp,
+                shape = cardShape,
+                ambientColor = shadowTint,
+                spotColor = shadowTint,
+            )
+            .clip(cardShape)
             .background(borderBrush)
             .padding(5.dp)
             .then(clickModifier),
     ) {
         if (rotation <= 90f) {
-            TradingCardFront(card = card)
+            TradingCardFront(card = card, isDark = palette.isDark)
         } else {
             Box(
                 modifier = Modifier
@@ -110,6 +123,7 @@ fun TradingCardView(
             ) {
                 TradingCardBack(
                     card = card,
+                    isDark = palette.isDark,
                     receivedAtMillis = receivedAtMillis,
                     exchangeCount = exchangeCount,
                 )
@@ -119,21 +133,40 @@ fun TradingCardView(
 }
 
 @Composable
-private fun TradingCardFront(card: ProfileCard) {
+private fun TradingCardFront(
+    card: ProfileCard,
+    isDark: Boolean,
+) {
+    val surfaceColors = if (isDark) {
+        card.theme.surfaceColors
+    } else {
+        when (card.theme) {
+            CardTheme.HOLO_PRISM -> listOf(Color(0xFFFFFFFF), Color(0xFFF5F3FF), Color(0xFFE0F2FE))
+            CardTheme.CYBER_BLUE -> listOf(Color(0xFFFFFFFF), Color(0xFFECFEFF), Color(0xFFDBEAFE))
+            CardTheme.SUNSET_GOLD -> listOf(Color(0xFFFFFFFF), Color(0xFFFFFBEB), Color(0xFFFFF1F2))
+        }
+    }
     val surfaceBrush = Brush.linearGradient(
-        colors = card.theme.surfaceColors,
+        colors = surfaceColors,
         start = Offset.Zero,
         end = Offset(500f, 800f),
     )
     val sheenBrush = Brush.linearGradient(
         colors = listOf(
-            Color.White.copy(alpha = 0.22f),
-            Color.White.copy(alpha = 0.04f),
+            Color.White.copy(alpha = if (isDark) 0.22f else 0.6f),
+            Color.White.copy(alpha = if (isDark) 0.04f else 0.14f),
             Color.Transparent,
         ),
         start = Offset.Zero,
         end = Offset(480f, 420f),
     )
+
+    val titleColor = if (isDark) Color.White else Color(0xFF0F172A)
+    val subtitleColor = if (isDark) Color(0xFFCBD5E1) else Color(0xFF475569)
+    val accentTextColor = if (isDark) card.theme.accentColor else card.theme.badgeColor
+    val flavorBg = if (isDark) Color.Black.copy(alpha = 0.32f) else Color.White.copy(alpha = 0.9f)
+    val flavorBorder = if (isDark) Color.White.copy(alpha = 0.22f) else card.theme.badgeColor.copy(alpha = 0.24f)
+    val footerColor = if (isDark) Color.White.copy(alpha = 0.65f) else Color(0xFF64748B)
 
     Box(
         modifier = Modifier
@@ -163,7 +196,7 @@ private fun TradingCardFront(card: ProfileCard) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = card.displayName,
-                        color = Color.White,
+                        color = titleColor,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.ExtraBold,
                         maxLines = 1,
@@ -173,7 +206,7 @@ private fun TradingCardFront(card: ProfileCard) {
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = card.subtitle,
-                            color = Color(0xFFCBD5E1),
+                            color = subtitleColor,
                             fontSize = 12.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -204,15 +237,26 @@ private fun TradingCardFront(card: ProfileCard) {
                     .clip(RoundedCornerShape(16.dp))
                     .background(
                         Brush.radialGradient(
-                            colors = listOf(
-                                card.theme.borderColors.first().copy(alpha = 0.55f),
-                                Color(0xFF0F172A).copy(alpha = 0.72f),
-                            ),
+                            colors = if (isDark) {
+                                listOf(
+                                    card.theme.borderColors.first().copy(alpha = 0.55f),
+                                    Color(0xFF0F172A).copy(alpha = 0.72f),
+                                )
+                            } else {
+                                listOf(
+                                    card.theme.borderColors.first().copy(alpha = 0.24f),
+                                    card.theme.borderColors.last().copy(alpha = 0.14f),
+                                )
+                            },
                         ),
                     )
                     .border(
                         width = 1.5.dp,
-                        color = Color.White.copy(alpha = 0.35f),
+                        color = if (isDark) {
+                            Color.White.copy(alpha = 0.35f)
+                        } else {
+                            Color.White.copy(alpha = 0.9f)
+                        },
                         shape = RoundedCornerShape(16.dp),
                     ),
                 contentAlignment = Alignment.Center,
@@ -222,8 +266,18 @@ private fun TradingCardFront(card: ProfileCard) {
                         modifier = Modifier
                             .size(80.dp)
                             .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.14f))
-                            .border(2.dp, card.theme.accentColor.copy(alpha = 0.8f), CircleShape),
+                            .background(
+                                if (isDark) {
+                                    Color.White.copy(alpha = 0.14f)
+                                } else {
+                                    card.theme.badgeColor.copy(alpha = 0.9f)
+                                },
+                            )
+                            .border(
+                                2.dp,
+                                if (isDark) card.theme.accentColor.copy(alpha = 0.8f) else Color.White,
+                                CircleShape,
+                            ),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
@@ -241,12 +295,12 @@ private fun TradingCardFront(card: ProfileCard) {
                         Icon(
                             imageVector = Icons.Rounded.AutoAwesome,
                             contentDescription = null,
-                            tint = card.theme.accentColor,
+                            tint = accentTextColor,
                             modifier = Modifier.size(14.dp),
                         )
                         Text(
                             text = card.theme.displayName,
-                            color = card.theme.accentColor,
+                            color = accentTextColor,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                         )
@@ -259,17 +313,17 @@ private fun TradingCardFront(card: ProfileCard) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color.Black.copy(alpha = 0.32f))
+                    .background(flavorBg)
                     .border(
                         width = 1.dp,
-                        color = Color.White.copy(alpha = 0.22f),
+                        color = flavorBorder,
                         shape = RoundedCornerShape(12.dp),
                     )
                     .padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
                 Text(
                     text = "しょうもない好き / 嫌い",
-                    color = card.theme.accentColor,
+                    color = accentTextColor,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -280,7 +334,7 @@ private fun TradingCardFront(card: ProfileCard) {
                     } else {
                         "「まだ発掘中...」"
                     },
-                    color = Color.White,
+                    color = titleColor,
                     fontSize = 13.5.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 2,
@@ -298,14 +352,14 @@ private fun TradingCardFront(card: ProfileCard) {
             ) {
                 Text(
                     text = "FRONT / タップで裏返し",
-                    color = Color.White.copy(alpha = 0.65f),
+                    color = footerColor,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium,
                 )
                 Icon(
                     imageVector = Icons.Rounded.FlipCameraAndroid,
                     contentDescription = "裏返す",
-                    tint = Color.White.copy(alpha = 0.72f),
+                    tint = footerColor,
                     modifier = Modifier.size(15.dp),
                 )
             }
@@ -316,18 +370,31 @@ private fun TradingCardFront(card: ProfileCard) {
 @Composable
 private fun TradingCardBack(
     card: ProfileCard,
+    isDark: Boolean,
     receivedAtMillis: Long?,
     exchangeCount: Int?,
 ) {
     val context = LocalContext.current
+    val palette = LocalShuttoPalette.current
     val instaUrl = normalizeSocialUrl(card.instagramUrl, INSTAGRAM_BASE_URL)
     val fbUrl = normalizeSocialUrl(card.facebookUrl, FACEBOOK_BASE_URL)
+
+    val bgColor = if (isDark) Color(0xFF0F172A) else Color(0xFFFFFFFF)
+    val titleColor = if (isDark) Color.White else Color(0xFF0F172A)
+    val subtitleColor = if (isDark) Color(0xFF94A3B8) else Color(0xFF64748B)
+    val labelColor = if (isDark) Color(0xFF7DD3FC) else Color(0xFF4F46E5)
+    val hookBg = if (isDark) Color(0xFF1E293B) else Color(0xFFF1F5F9)
+    val hookBorder = if (isDark) Color(0xFF334155) else Color(0xFFCBD5E1)
+    val hookTitle = if (isDark) Color(0xFFFDE047) else Color(0xFFB45309)
+    val hookText = if (isDark) Color(0xFFE2E8F0) else Color(0xFF1E293B)
+    val logBg = if (isDark) Color(0xFF020617) else Color(0xFFF8FAFC)
+    val logText = if (isDark) Color(0xFFCBD5E1) else Color(0xFF475569)
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .clip(RoundedCornerShape(20.dp))
-            .background(Color(0xFF0F172A))
+            .background(bgColor)
             .padding(16.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -339,7 +406,7 @@ private fun TradingCardBack(
             ) {
                 Text(
                     text = "BACK / つながる先",
-                    color = Color(0xFF7DD3FC),
+                    color = labelColor,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -361,7 +428,7 @@ private fun TradingCardBack(
 
             Text(
                 text = card.displayName,
-                color = Color.White,
+                color = titleColor,
                 fontSize = 19.sp,
                 fontWeight = FontWeight.ExtraBold,
                 maxLines = 1,
@@ -370,7 +437,7 @@ private fun TradingCardBack(
             if (card.subtitle.isNotBlank()) {
                 Text(
                     text = card.subtitle,
-                    color = Color(0xFF94A3B8),
+                    color = subtitleColor,
                     fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -383,6 +450,7 @@ private fun TradingCardBack(
             SocialJumpButton(
                 label = if (instaUrl != null) "Instagram を開く" else "Instagram (未登録)",
                 enabled = instaUrl != null,
+                isDark = isDark,
                 containerColor = Color(0xFFE1306C),
                 onClick = { if (instaUrl != null) openExternalUrl(context, instaUrl) },
             )
@@ -390,6 +458,7 @@ private fun TradingCardBack(
             SocialJumpButton(
                 label = if (fbUrl != null) "Facebook を開く" else "Facebook (未登録)",
                 enabled = fbUrl != null,
+                isDark = isDark,
                 containerColor = Color(0xFF1877F2),
                 onClick = { if (fbUrl != null) openExternalUrl(context, fbUrl) },
             )
@@ -401,13 +470,13 @@ private fun TradingCardBack(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFF1E293B))
-                    .border(1.dp, Color(0xFF334155), RoundedCornerShape(12.dp))
+                    .background(hookBg)
+                    .border(1.dp, hookBorder, RoundedCornerShape(12.dp))
                     .padding(12.dp),
             ) {
                 Text(
                     text = "会話の糸口",
-                    color = Color(0xFFFDE047),
+                    color = hookTitle,
                     fontSize = 10.5.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -418,7 +487,7 @@ private fun TradingCardBack(
                     } else {
                         "まだ偏愛メモが登録されていません"
                     },
-                    color = Color(0xFFE2E8F0),
+                    color = hookText,
                     fontSize = 12.5.sp,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
@@ -431,7 +500,8 @@ private fun TradingCardBack(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF020617))
+                        .background(logBg)
+                        .border(1.dp, hookBorder.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
                         .padding(horizontal = 10.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -443,7 +513,7 @@ private fun TradingCardBack(
                         Icon(
                             imageVector = Icons.Rounded.Schedule,
                             contentDescription = null,
-                            tint = Color(0xFF94A3B8),
+                            tint = subtitleColor,
                             modifier = Modifier.size(13.dp),
                         )
                         Text(
@@ -452,18 +522,18 @@ private fun TradingCardBack(
                             } else {
                                 "交換済み"
                             },
-                            color = Color(0xFFCBD5E1),
+                            color = logText,
                             fontSize = 10.5.sp,
                         )
                     }
                     if (exchangeCount != null) {
                         Surface(
                             shape = RoundedCornerShape(999.dp),
-                            color = Color(0xFF065F46),
+                            color = palette.reunionContainer,
                         ) {
                             Text(
                                 text = "再会 ${exchangeCount}回",
-                                color = Color(0xFFA7F3D0),
+                                color = palette.reunionText,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
@@ -474,8 +544,8 @@ private fun TradingCardBack(
             } else {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "ShuttoMeish v0.01",
-                    color = Color(0xFF475569),
+                    text = "ShuttoMeish v0.02",
+                    color = subtitleColor,
                     fontSize = 10.sp,
                     textAlign = TextAlign.End,
                     modifier = Modifier.fillMaxWidth(),
@@ -489,6 +559,7 @@ private fun TradingCardBack(
 private fun SocialJumpButton(
     label: String,
     enabled: Boolean,
+    isDark: Boolean,
     containerColor: Color,
     onClick: () -> Unit,
 ) {
@@ -499,8 +570,8 @@ private fun SocialJumpButton(
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
             contentColor = Color.White,
-            disabledContainerColor = Color(0xFF1E293B),
-            disabledContentColor = Color(0xFF64748B),
+            disabledContainerColor = if (isDark) Color(0xFF1E293B) else Color(0xFFE2E8F0),
+            disabledContentColor = if (isDark) Color(0xFF64748B) else Color(0xFF94A3B8),
         ),
         modifier = Modifier
             .fillMaxWidth()

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-16">
+
+        <!-- Speed arcs -->
+        <path
+            android:pathData="M23,66 C27,63 31,61 35,60"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="3.0"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M26,56 C30,53 33,52 37,51"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2.4"
+            android:strokeLineCap="round" />
+
+        <!-- Card silhouette outline -->
+        <path
+            android:pathData="M39,35 L75,35 C77.76,35 80,37.24 80,40 L80,63 C80,65.76 77.76,68 75,68 L39,68 C36.24,68 34,65.76 34,63 L34,40 C34,37.24 36.24,35 39,35 Z"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="3.2"
+            android:strokeLineJoin="round" />
+
+        <!-- Avatar circle inside card -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M45.5,43.5 C48.54,43.5 51,45.96 51,49 C51,52.04 48.54,54.5 45.5,54.5 C42.46,54.5 40,52.04 40,49 C40,45.96 42.46,43.5 45.5,43.5 Z" />
+
+        <!-- Profile lines -->
+        <path
+            android:pathData="M57,45.5 L72,45.5"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="3.2"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M57,52.5 L68,52.5"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round" />
+
+        <!-- Bottom bar -->
+        <path
+            android:pathData="M40,61 L71,61"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round" />
+    </group>
+
+    <!-- 4-point sparkle -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M77,22 L79.2,28.0 L85,30 L79.2,32.0 L77,38 L74.8,32.0 L69,30 L74.8,28.0 Z" />
+</vector>

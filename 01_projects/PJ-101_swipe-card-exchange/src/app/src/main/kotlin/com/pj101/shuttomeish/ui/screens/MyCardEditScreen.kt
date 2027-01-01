@@ -27,6 +27,7 @@ import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -39,7 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -47,6 +47,7 @@ import com.pj101.shuttomeish.model.CardTheme
 import com.pj101.shuttomeish.model.PERSONALITY_TYPES
 import com.pj101.shuttomeish.model.ProfileCard
 import com.pj101.shuttomeish.ui.components.TradingCardView
+import com.pj101.shuttomeish.ui.theme.LocalShuttoPalette
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,6 +55,9 @@ fun MyCardEditScreen(
     myCard: ProfileCard,
     onSave: (ProfileCard) -> Unit,
 ) {
+    val colorScheme = MaterialTheme.colorScheme
+    val palette = LocalShuttoPalette.current
+
     var displayName by remember(myCard.id) { mutableStateOf(myCard.displayName) }
     var subtitle by remember(myCard.id) { mutableStateOf(myCard.subtitle) }
     var personalityType by remember(myCard.id) { mutableStateOf(myCard.personalityType) }
@@ -79,7 +83,7 @@ fun MyCardEditScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B1020))
+            .background(colorScheme.background)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -87,7 +91,7 @@ fun MyCardEditScreen(
     ) {
         Text(
             text = "マイカード編集",
-            color = Color.White,
+            color = colorScheme.onBackground,
             fontSize = 18.sp,
             fontWeight = FontWeight.ExtraBold,
             modifier = Modifier.fillMaxWidth(),
@@ -112,11 +116,11 @@ fun MyCardEditScreen(
                 val selected = option == theme
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = if (selected) Color(0xFF312E81) else Color(0xFF1E293B),
+                    color = if (selected) colorScheme.primaryContainer else colorScheme.surface,
                     modifier = Modifier
                         .border(
                             width = if (selected) 2.dp else 1.dp,
-                            color = if (selected) option.accentColor else Color(0xFF334155),
+                            color = if (selected) colorScheme.primary else palette.subtleBorder,
                             shape = RoundedCornerShape(12.dp),
                         )
                         .clickable { theme = option },
@@ -134,7 +138,7 @@ fun MyCardEditScreen(
                         )
                         Text(
                             text = option.displayName,
-                            color = Color.White,
+                            color = if (selected) colorScheme.onPrimaryContainer else colorScheme.onSurface,
                             fontSize = 12.sp,
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                         )
@@ -220,8 +224,8 @@ fun MyCardEditScreen(
             onClick = { onSave(draft) },
             shape = RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF38BDF8),
-                contentColor = Color(0xFF082F49),
+                containerColor = colorScheme.primary,
+                contentColor = colorScheme.onPrimary,
             ),
             modifier = Modifier
                 .fillMaxWidth()

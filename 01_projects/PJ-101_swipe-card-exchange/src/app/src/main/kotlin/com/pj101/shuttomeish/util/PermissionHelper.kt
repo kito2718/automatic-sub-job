@@ -7,8 +7,11 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 
 object PermissionHelper {
-    fun requiredExchangePermissions(): Array<String> = buildList {
-        add(Manifest.permission.CAMERA)
+    // Default Exchange screen uses a battery-friendly graphic field (no camera needed).
+    // Camera permission is reserved for on-demand features (paper card scan / optional AR view).
+    fun requiredExchangePermissions(): Array<String> = requiredNearbyPermissions()
+
+    fun requiredNearbyPermissions(): Array<String> = buildList {
         add(Manifest.permission.ACCESS_FINE_LOCATION)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             add(Manifest.permission.BLUETOOTH_SCAN)
@@ -19,9 +22,6 @@ object PermissionHelper {
             add(Manifest.permission.NEARBY_WIFI_DEVICES)
         }
     }.toTypedArray()
-
-    fun requiredNearbyPermissions(): Array<String> =
-        requiredExchangePermissions().filterNot { it == Manifest.permission.CAMERA }.toTypedArray()
 
     fun hasCameraPermission(context: Context): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
