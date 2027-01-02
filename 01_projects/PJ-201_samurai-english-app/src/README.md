@@ -46,9 +46,30 @@ APIキーをまだ取得していなくても、画面上部の「まずはキ�
 - **音声読み上げ(TTS)**: 通常再生 / 🐢ゆっくり再生(0.7x)
 - **今月の概算コスト表示**: ターン数・トークン数・有料枠換算の概算円表示
 
-## 5. スマホで毎日使うための次ステップ
+## 5. テスト公開(Cloudflare Pages / 無料・自動HTTPS)
 
-ローカルPCで1往復の感触を確認したら、**Cloudflare Pages** などにこの `src/` フォルダを静的デプロイ(無料・HTTPS自動付与)すれば、Android / iPhone のブラウザから開いて「ホーム画面に追加」でアプリのように毎日使えます。
+- **公開URL**: https://samurai-english-app.pages.dev
+- **Cloudflare Pages 管理画面**: https://dash.cloudflare.com/
+- **構成**: 静的6ファイル(`index.html`, `styles.css`, `app.js`, `manifest.json`, `sw.js`, `icon.svg`)＋検索避け用 `robots.txt`(`Disallow: /`)のみ公開。`start_local.bat` / `README.md` / APIキーは未公開。
 
-- 参考: APIキーを自分専用スマホで入力する形(BYOK)なら、公開URL側にもキーは一切置かずに安全に動かせます。
+### スマホで使い始める手順
+1. スマホのブラウザ(Brave / Chrome / Safari)で https://samurai-english-app.pages.dev を開く
+2. 右上の ⚙️(設定) → `🤖 AI・API` タブに自分の Gemini API キーを貼り付けて「キーを保存」(ブラウザ内 `localStorage` のみに保存)
+3. ブラウザメニューから「ホーム画面に追加」を押す
+
+### 再デプロイコマンド(更新時)
+
+```powershell
+$src = "d:\BizOwn\000_Biw2\53_SideJob-with-AI_2xx\automatic-sub-job\01_projects\PJ-201_samurai-english-app\src"
+$stage = Join-Path $env:TEMP "pj201-pages-deploy"
+if (Test-Path $stage) { Remove-Item -Path $stage -Recurse -Force }
+New-Item -ItemType Directory -Path $stage -Force | Out-Null
+foreach ($f in @("index.html","styles.css","app.js","manifest.json","sw.js","icon.svg")) {
+  Copy-Item -Path (Join-Path $src $f) -Destination (Join-Path $stage $f) -Force
+}
+[System.IO.File]::WriteAllText((Join-Path $stage "robots.txt"), "User-agent: *`nDisallow: /`n", [System.Text.Encoding]::UTF8)
+npx.cmd --yes wrangler pages deploy $stage --project-name=samurai-english-app --branch=main
+Remove-Item -Path $stage -Recurse -Force
+```
+
 - 注意: 公開URLを第三者へ広く配布する場合は、課金保護・キー管理(Workerプロキシ等)を別途設計します。
