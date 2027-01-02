@@ -103,7 +103,8 @@
     ttsVoice: 'Zephyr',
     ttsModel: '',
     showJa: true,
-    autoSpeak: false,
+    autoSpeak: true,
+    autoSpeakMigratedV1: true,
     speechRate: 0.9
   };
 
@@ -238,7 +239,10 @@
   let verifiedTtsModel = '';
   let discoveredTtsModels = [];
   let currentAudioEl = null;
+  let sharedAudioEl = null;
+  let audioUnlocked = false;
   const ttsAudioCache = new Map();
+  const SILENT_WAV_DATA_URL = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
   let selectedVoice = null;
   let toastTimer = null;
@@ -310,7 +314,14 @@
       state.apiKey = localStorage.getItem(KEYS.apiKey) || '';
       const rawSettings = localStorage.getItem(KEYS.settings);
       if (rawSettings) {
-        state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(rawSettings) };
+        const parsedSettings = JSON.parse(rawSettings);
+        state.settings = { ...DEFAULT_SETTINGS, ...parsedSettings };
+        // One-time migration: turn on autoSpeak by default for existing browsers
+        if (!parsedSettings.autoSpeakMigratedV1) {
+          state.settings.autoSpeak = true;
+          state.settings.autoSpeakMigratedV1 = true;
+          localStorage.setItem(KEYS.settings, JSON.stringify(state.settings));
+        }
       }
       const rawThreads = localStorage.getItem(KEYS.threads);
       if (rawThreads) {
@@ -1007,16 +1018,44 @@
 
     try {
       const { url } = await generateGeminiTtsUrl(text, voiceName);
-      const audio = new Audio(url);
+      const audio = sharedAudioEl || new Audio();
+      sharedAudioEl = audio;
+      audio.src = url;
       audio.playbackRate = rateOverride || state.settings.speechRate || 0.9;
       currentAudioEl = audio;
-      audio.addEventListener('ended', () => {
+      audio.onended = () => {
         if (currentAudioEl === audio) currentAudioEl = null;
-      });
-      await audio.play();
+      };
+      try {
+        await audio.play();
+      } catch (playErr) {
+        if (playErr && playErr.name === 'NotAllowedError') {
+          showToast('🔇 ブラウザの制限で自動再生できませんでした(「🔊 再生」ボタンから聴けます)', 3200);
+          return;
+        }
+        throw playErr;
+      }
     } catch {
       showToast('AI音声の生成に失敗したためブラウザ標準で再生します', 2600);
       speakWithBrowser(text, rateOverride);
+    }
+  }
+
+  function unlockAudioPlayback() {
+    if (audioUnlocked) return;
+    try {
+      if (!sharedAudioEl) sharedAudioEl = new Audio();
+      sharedAudioEl.src = SILENT_WAV_DATA_URL;
+      const p = sharedAudioEl.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          sharedAudioEl.pause();
+          sharedAudioEl.currentTime = 0;
+          audioUnlocked = true;
+        }).catch(() => {});
+      }
+    } catch {
+      // Ignore unlock errors on restricted environments
     }
   }
 
@@ -2720,6 +2759,9 @@
       saveMessages();
       renderChat();
       renderHeader();
+      if (state.settings.autoSpeak && data.reply_en) {
+        speakText(data.reply_en);
+      }
     }
   }
 
@@ -2893,6 +2935,7 @@
     $('topicChips').addEventListener('click', (e) => {
       const btn = e.target.closest('.chip');
       if (!btn) return;
+      unlockAudioPlayback();
       if (btn.dataset.missionId) {
         startMission(btn.dataset.missionId);
         return;
@@ -2926,11 +2969,15 @@
     // Mic & Recording
     $('micBtn').addEventListener('click', () => startRecording());
     $('cancelRecBtn').addEventListener('click', () => stopRecording(true));
-    $('stopSendRecBtn').addEventListener('click', () => stopRecording(false));
+    $('stopSendRecBtn').addEventListener('click', () => {
+      unlockAudioPlayback();
+      stopRecording(false);
+    });
 
     // Text form
     $('textForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      unlockAudioPlayback();
       const input = $('textInput');
       const val = input.value.trim();
       if (!val) return;
