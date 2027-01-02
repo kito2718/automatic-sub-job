@@ -93,6 +93,9 @@
 
   const MAX_RECORD_SECONDS = 60;
   const HISTORY_LIMIT = 8; // last 4 turns
+  const API_TIMEOUT_MS = 20000; // 20s per Gemini chat attempt
+  const PING_TIMEOUT_MS = 10000; // 10s for model ping
+  const TTS_TIMEOUT_MS = 15000; // 15s for Gemini TTS
 
   const DEFAULT_SETTINGS = {
     model: 'gemini-flash-latest',
@@ -231,11 +234,14 @@
   let fetchedModels = [];
   let verifiedModelsUpdatedAt = '';
   let isVerifyingModels = false;
-  const modelThinkingSupport = new Map();
+  const modelThinkingMode = new Map();
 
-  // Live sending elapsed timer
+  // Live sending elapsed timer & abort controller
   let sendingStartedAt = 0;
   let sendingTimerId = null;
+  let activeRequestController = null;
+  let sendingStatusPrefix = '相棒AIが聴いて考えています…';
+  let sendingAttemptModel = '';
 
   // Gemini TTS state & in-memory audio cache
   let verifiedTtsModel = '';
@@ -910,11 +916,23 @@
           }
         };
 
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
-        });
+        let res;
+        try {
+          res = await fetchWithTimeout(
+            url,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body)
+            },
+            TTS_TIMEOUT_MS
+          );
+        } catch (err) {
+          lastError = err && err.isTimeout
+            ? new Error(`${model}: タイムアウト(${Math.round(TTS_TIMEOUT_MS / 1000)}秒)`)
+            : new Error(`${model}: ${(err && err.message) || 'ネットワークエラー'}`);
+          break;
+        }
 
         if (res.ok) {
           const json = await res.json();
@@ -1131,7 +1149,9 @@
       }
 
       const row = el('div', `msg-row ${msg.role}`);
-      const elapsedTag = msg.elapsedSec ? ` (${msg.elapsedSec}秒)` : '';
+      const elapsedTag = msg.elapsedSec
+        ? ` (${msg.elapsedSec}秒${msg.model ? ` · ${msg.model}` : ''})`
+        : '';
       const meta = el(
         'div',
         'msg-meta',
@@ -1151,23 +1171,15 @@
           const heardText = (msg.heardText || fallbackHeard || '').trim();
           const isPending = state.isSending && idx === state.messages.length - 1 && !heardText && !msg.heardError;
 
-          const sentBubble = el('div', 'bubble bubble-user');
-          const sizeLabel = msg.sizeKB ? ` / ${msg.sizeKB}KB` : '';
-          sentBubble.appendChild(el('div', 'user-audio-tag', `🎤 音声 (${msg.durationSec || 0}秒${sizeLabel})`));
-          sentBubble.appendChild(el('div', '', '日英ミックス音声を送信しました'));
-          row.appendChild(sentBubble);
-
+          const bubble = el('div', 'bubble bubble-user');
           if (heardText) {
-            const heardBubble = el('div', 'bubble bubble-user-heard');
-            heardBubble.appendChild(el('div', 'user-heard-label', '🗣️ 話した内容'));
-            heardBubble.appendChild(el('div', '', heardText));
-            row.appendChild(heardBubble);
+            bubble.textContent = heardText;
           } else if (isPending) {
-            const pendingBubble = el('div', 'bubble bubble-user-heard pending');
-            pendingBubble.appendChild(el('div', 'user-heard-label', '🗣️ 話した内容'));
-            pendingBubble.appendChild(el('div', '', '聴き取り中…'));
-            row.appendChild(pendingBubble);
+            bubble.textContent = '聴き取り中…';
+          } else {
+            bubble.textContent = '音声メッセージ(聴き取りできませんでした)';
           }
+          row.appendChild(bubble);
         } else {
           const bubble = el('div', 'bubble bubble-user');
           bubble.textContent = msg.text;
@@ -1216,7 +1228,8 @@
       const bp = data.better_phrase;
       const hasBetterCard = !!(bp && bp.en);
       const hasSavedCard = Array.isArray(data.saved_expressions) && data.saved_expressions.length > 0;
-      const hasExtraFeedback = hasPronCard || isGuideHint || hasBetterCard || hasSavedCard;
+      const hasClearCard = !!data.mission_cleared;
+      const hasExtraFeedback = hasPronCard || isGuideHint || hasBetterCard || hasSavedCard || hasClearCard;
 
       const isFeedbackShown =
         state.feedbackVisibilityMap[msg.id] !== undefined
@@ -1292,8 +1305,8 @@
         feedback.appendChild(savedCard);
       }
 
-      // Mission Clear Celebration Card
-      if (data.mission_cleared) {
+      // Mission Clear Celebration Card (follows 解説 toggle)
+      if (isFeedbackShown && hasClearCard) {
         const clearCard = el('div', 'fb-card fb-clear');
         clearCard.appendChild(el('div', 'fb-title', '🎉 お助けミッション クリア!'));
         clearCard.appendChild(
@@ -1314,9 +1327,14 @@
       const card = el('div', 'thinking-card');
       card.appendChild(el('div', 'spinner'));
       const elapsedNow = sendingStartedAt ? ((Date.now() - sendingStartedAt) / 1000).toFixed(1) : '0.0';
-      const label = el('span', '', `相棒AIが聴いて考えています… (${elapsedNow}秒)`);
+      const modelTag = sendingAttemptModel ? ` · ${sendingAttemptModel}` : '';
+      const label = el('span', '', `${sendingStatusPrefix} (${elapsedNow}秒${modelTag})`);
       label.id = 'sendingElapsedLabel';
       card.appendChild(label);
+      const cancelBtn = el('button', 'thinking-cancel-btn', '中止');
+      cancelBtn.type = 'button';
+      cancelBtn.addEventListener('click', () => cancelActiveRequest());
+      card.appendChild(cancelBtn);
       loadRow.appendChild(card);
       timeline.appendChild(loadRow);
     }
@@ -1483,6 +1501,11 @@
       ? `\n\n【お助けミッション(ロールプレイ中)】\n- 場所・お題: ${activeMission.label}\n- あなたの役: ${activeMission.rolePrompt}\n- 達成ゴール: ${activeMission.goalJa}\n※ あなたは「困っている外国人観光客役」として reply_en / reply_ja を返してください。\n※ ユーザーが日本語で表現を質問した場合は、観光客役とは別に先生として answer_to_question_ja で優しく日本語回答してください。\n※ クリア判定は超甘め(心折れない基準)にしてください。完璧な英語でなくても、日本語交じりや単語だけでも観光客が助かるヒントをもらえたら(早ければ1〜2往復でも)躊躇せず mission_cleared=true にして、reply_en でも "Thank you so much! You saved me!" のように喜んで感謝し、mission_clear_message_ja に短いお祝いメッセージを日本語で書いてください。\n※ ただの質問だけのターンはまだ mission_cleared=false にしてください。`
       : `\n\n【現在のお題】${state.activeTopic || '自由トーク'}\n※ お助けミッション挑戦中ではないので mission_cleared=false、mission_clear_message_ja="" にしてください。`;
 
+    const conciseNote =
+      state.settings.showFeedback === false
+        ? '\n※ 解説表示がOFFのため、samurai_pronunciation・better_phrase・mission_clear_message_ja はごく短く(20〜35文字以内)返してください。'
+        : '';
+
     return `あなたは日本の英語超初心者を応援する、心折れない・優しい英会話相棒です。
 
 【基本ルール】
@@ -1496,8 +1519,8 @@
 4. ユーザーが日本語で質問している場合は answer_to_question_ja に分かりやすく短く日本語で答えてください。質問がない場合は空文字。
 5. ユーザーが言いたかったけど詰まった表現・日本語で質問した単語があれば saved_expressions に最大2件まで抽出してください(英語・日本語訳・短い例文・メモ理由)。特になければ空配列。
 6. better_phrase は「もっと自然な中学英語の言い換え」が役立つ時だけ入れてください。不要ならすべて空文字。
-7. 出力は次のJSON形式のみを返してください(前後に余計な説明やマークダウンは書かない):
-{"heard_text":"","reply_en":"","reply_ja":"","answer_to_question_ja":"","better_phrase":{"en":"","ja":"","tip_ja":""},"samurai_pronunciation":{"status":"pass","headline":"","note_ja":""},"saved_expressions":[],"mission_cleared":false,"mission_clear_message_ja":""}${missionBlock}${reviewBlock}`;
+7. 各JSON値はできる限り短く簡潔に書いて、次のJSON形式のみを返してください(前後に余計な説明やマークダウンは書かない):
+{"heard_text":"","reply_en":"","reply_ja":"","answer_to_question_ja":"","better_phrase":{"en":"","ja":"","tip_ja":""},"samurai_pronunciation":{"status":"pass","headline":"","note_ja":""},"saved_expressions":[],"mission_cleared":false,"mission_clear_message_ja":""}${conciseNote}${missionBlock}${reviewBlock}`;
   }
 
   // Build recent conversation text context (strictly alternating user/model, ending with current user turn)
@@ -1594,22 +1617,80 @@
     };
   }
 
-  function buildThinkingConfig(model) {
+  function getThinkingChain(model) {
     if (/2\.5/i.test(model)) {
-      return { thinkingBudget: 0 };
+      return ['budget0', 'minimal', 'none'];
     }
-    return { thinkingLevel: 'MINIMAL' };
+    return ['minimal', 'budget0', 'low', 'none'];
+  }
+
+  function buildThinkingConfigForMode(mode) {
+    if (mode === 'budget0') return { thinkingBudget: 0 };
+    if (mode === 'minimal') return { thinkingLevel: 'MINIMAL' };
+    if (mode === 'low') return { thinkingLevel: 'LOW' };
+    return null;
+  }
+
+  async function fetchWithTimeout(url, options = {}, timeoutMs = API_TIMEOUT_MS, externalSignal = null) {
+    if (externalSignal && externalSignal.aborted) {
+      const cErr = new Error('送信をキャンセルしました');
+      cErr.isUserCancel = true;
+      throw cErr;
+    }
+
+    const controller = new AbortController();
+    let timedOut = false;
+    const onExternalAbort = () => controller.abort();
+    if (externalSignal) {
+      externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, timeoutMs);
+
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } catch (err) {
+      if (externalSignal && externalSignal.aborted) {
+        const cErr = new Error('送信をキャンセルしました');
+        cErr.isUserCancel = true;
+        throw cErr;
+      }
+      if (timedOut) {
+        const tErr = new Error('REQUEST_TIMEOUT');
+        tErr.isTimeout = true;
+        throw tErr;
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
+      if (externalSignal) {
+        externalSignal.removeEventListener('abort', onExternalAbort);
+      }
+    }
+  }
+
+  function cancelActiveRequest() {
+    if (activeRequestController) {
+      activeRequestController.abort();
+    }
+  }
+
+  function updateSendingLabel() {
+    const lbl = $('sendingElapsedLabel');
+    if (lbl && sendingStartedAt) {
+      const sec = ((Date.now() - sendingStartedAt) / 1000).toFixed(1);
+      const modelTag = sendingAttemptModel ? ` · ${sendingAttemptModel}` : '';
+      lbl.textContent = `${sendingStatusPrefix} (${sec}秒${modelTag})`;
+    }
   }
 
   function startSendingTimer() {
     stopSendingTimer();
     sendingStartedAt = Date.now();
     sendingTimerId = setInterval(() => {
-      const lbl = $('sendingElapsedLabel');
-      if (lbl && sendingStartedAt) {
-        const sec = ((Date.now() - sendingStartedAt) / 1000).toFixed(1);
-        lbl.textContent = `相棒AIが聴いて考えています… (${sec}秒)`;
-      }
+      updateSendingLabel();
     }, 200);
   }
 
@@ -1620,26 +1701,32 @@
     }
   }
 
-  // Gemini REST API Call (minimal thinking for low latency, schema fallback, 404 model switch, 503 retry)
+  // Gemini REST API Call (timeout + failover, thinking fallback chain, schema fallback, 404 model switch, 503 retry)
   async function callGemini({
     parts,
     excludeMessageId = '',
     schemaMode = 'full',
-    useThinking = true,
+    thinkingModeOverride = '',
     allowModelRetry = true,
     overloadAttempt = 0,
-    modelOverride = ''
+    modelOverride = '',
+    signal = null
   }) {
     const model = modelOverride || activeModelName();
+    sendingAttemptModel = model;
+    updateSendingLabel();
+
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
 
-    const applyThinking = useThinking && modelThinkingSupport.get(model) !== false;
+    const chain = getThinkingChain(model);
+    const thinkingMode = thinkingModeOverride || modelThinkingMode.get(model) || chain[0];
     const generationConfig = {
-      maxOutputTokens: 1536,
+      maxOutputTokens: 640,
       temperature: 0.7
     };
-    if (applyThinking) {
-      generationConfig.thinkingConfig = buildThinkingConfig(model);
+    const thinkingCfg = buildThinkingConfigForMode(thinkingMode);
+    if (thinkingCfg) {
+      generationConfig.thinkingConfig = thinkingCfg;
     }
     if (schemaMode === 'full') {
       generationConfig.responseMimeType = 'application/json';
@@ -1656,11 +1743,49 @@
       generationConfig
     };
 
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
+    let res;
+    try {
+      res = await fetchWithTimeout(
+        url,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        },
+        API_TIMEOUT_MS,
+        signal
+      );
+    } catch (err) {
+      if (err && err.isUserCancel) {
+        throw err;
+      }
+      if (err && err.isTimeout) {
+        if (overloadAttempt === 0) {
+          const alt = fetchedModels
+            .filter((m) => m.id && m.id !== model)
+            .sort((a, b) => rankModelId(a.id) - rankModelId(b.id))[0];
+          if (alt) {
+            sendingStatusPrefix = '応答が遅いため別モデルへ切替中…';
+            sendingAttemptModel = alt.id;
+            updateSendingLabel();
+            return callGemini({
+              parts,
+              excludeMessageId,
+              schemaMode: 'full',
+              thinkingModeOverride: '',
+              allowModelRetry: false,
+              overloadAttempt: 1,
+              modelOverride: alt.id,
+              signal
+            });
+          }
+        }
+        throw new Error(
+          `タイムアウト(${Math.round(API_TIMEOUT_MS / 1000)}秒): モデル「${model}」から応答が返りませんでした。混雑中の可能性があるため、もう一度送るか⚙️設定の「🤖 AI・API」から別モデルへ切り替えてみてください。`
+        );
+      }
+      throw err;
+    }
 
     if (!res.ok) {
       let errText = '';
@@ -1674,15 +1799,18 @@
       // On HTTP 503 / 500 (temporary overload), retry once after 1.5s, then try an alternate verified model once
       if (res.status === 503 || res.status === 500) {
         if (overloadAttempt === 0) {
+          sendingStatusPrefix = '混雑中のため再試行中…';
+          updateSendingLabel();
           await new Promise((r) => setTimeout(r, 1500));
           return callGemini({
             parts,
             excludeMessageId,
             schemaMode,
-            useThinking,
+            thinkingModeOverride,
             allowModelRetry,
             overloadAttempt: 1,
-            modelOverride
+            modelOverride,
+            signal
           });
         }
         if (overloadAttempt === 1) {
@@ -1690,30 +1818,37 @@
             .filter((m) => m.id && m.id !== model)
             .sort((a, b) => rankModelId(a.id) - rankModelId(b.id))[0];
           if (alt) {
+            sendingStatusPrefix = '混雑中のため別モデルへ切替中…';
+            sendingAttemptModel = alt.id;
+            updateSendingLabel();
             return callGemini({
               parts,
               excludeMessageId,
               schemaMode: 'full',
-              useThinking: true,
+              thinkingModeOverride: '',
               allowModelRetry: false,
               overloadAttempt: 2,
-              modelOverride: alt.id
+              modelOverride: alt.id,
+              signal
             });
           }
         }
       }
 
-      // On HTTP 400, first drop thinkingConfig (and remember per model), then step down schema constraints
-      if (res.status === 400 && applyThinking) {
-        modelThinkingSupport.set(model, false);
+      // On HTTP 400, first step through thinkingConfig chain (and remember per model), then step down schema constraints
+      if (res.status === 400 && thinkingMode !== 'none') {
+        const curIdx = chain.indexOf(thinkingMode);
+        const nextMode = curIdx >= 0 && curIdx + 1 < chain.length ? chain[curIdx + 1] : 'none';
+        modelThinkingMode.set(model, nextMode);
         return callGemini({
           parts,
           excludeMessageId,
           schemaMode,
-          useThinking: false,
+          thinkingModeOverride: nextMode,
           allowModelRetry,
           overloadAttempt,
-          modelOverride
+          modelOverride,
+          signal
         });
       }
       if (res.status === 400 && schemaMode === 'full') {
@@ -1721,10 +1856,11 @@
           parts,
           excludeMessageId,
           schemaMode: 'json_only',
-          useThinking,
+          thinkingModeOverride,
           allowModelRetry,
           overloadAttempt,
-          modelOverride
+          modelOverride,
+          signal
         });
       }
       if (res.status === 400 && schemaMode === 'json_only') {
@@ -1732,10 +1868,11 @@
           parts,
           excludeMessageId,
           schemaMode: 'plain',
-          useThinking,
+          thinkingModeOverride,
           allowModelRetry,
           overloadAttempt,
-          modelOverride
+          modelOverride,
+          signal
         });
       }
 
@@ -1755,8 +1892,9 @@
             parts,
             excludeMessageId,
             schemaMode: 'full',
-            useThinking: true,
-            allowModelRetry: false
+            thinkingModeOverride: '',
+            allowModelRetry: false,
+            signal
           });
         }
       }
@@ -1775,6 +1913,7 @@
       throw new Error('AIから有効な返答が返ってきませんでした。もう一度試してみてください。');
     }
 
+    modelThinkingMode.set(model, thinkingMode);
     const parsed = normalizeAiResponse(parseJsonSafely(textPart.text));
 
     if (modelOverride && modelOverride !== activeModelName()) {
@@ -1784,7 +1923,8 @@
     return {
       data: parsed,
       inputTokens: usage.promptTokenCount || 0,
-      outputTokens: usage.candidatesTokenCount || 0
+      outputTokens: usage.candidatesTokenCount || 0,
+      usedModel: model
     };
   }
 
@@ -1807,12 +1947,13 @@
   }
 
   function rankModelId(id) {
-    if (id === 'gemini-flash-latest') return 0;
+    if (id === 'gemini-flash-lite-latest') return 0;
     if (/flash-lite/i.test(id)) return 1;
-    if (/flash/i.test(id) && !/thinking/i.test(id)) return 2;
-    if (/hydrogen/i.test(id)) return 3;
-    if (/pro/i.test(id)) return 4;
-    return 5;
+    if (id === 'gemini-flash-latest') return 2;
+    if (/flash/i.test(id) && !/thinking/i.test(id)) return 3;
+    if (/hydrogen/i.test(id)) return 4;
+    if (/pro/i.test(id)) return 5;
+    return 6;
   }
 
   function pickBestModelFromList(models) {
@@ -2217,6 +2358,9 @@
     if (!trimmed || state.isSending) return;
 
     state.isSending = true;
+    activeRequestController = new AbortController();
+    sendingStatusPrefix = '相棒AIが聴いて考えています…';
+    sendingAttemptModel = state.apiKey ? activeModelName() : '';
     startSendingTimer();
     updateSendAvailability();
 
@@ -2238,7 +2382,11 @@
     try {
       let result;
       if (state.apiKey) {
-        result = await callGemini({ parts: [{ text: trimmed }], excludeMessageId: currentUserMsgId });
+        result = await callGemini({
+          parts: [{ text: trimmed }],
+          excludeMessageId: currentUserMsgId,
+          signal: activeRequestController.signal
+        });
       } else {
         // Auto-enter demo mode cleanly when user tries chatting without a key
         if (!state.demoMode) {
@@ -2262,6 +2410,7 @@
         fromAudio: false,
         isDemo: !!result.isDemo,
         elapsedSec,
+        model: result.usedModel || '',
         data: result.data
       };
       state.messages.push(aiMsg);
@@ -2281,14 +2430,21 @@
         speakText(result.data.reply_en);
       }
     } catch (err) {
-      state.messages.push({
-        id: uid(),
-        role: 'error',
-        text: err.message || '通信エラーが発生しました。'
-      });
-      saveMessages();
+      if (err && err.isUserCancel) {
+        showToast('送信をキャンセルしました');
+      } else {
+        state.messages.push({
+          id: uid(),
+          role: 'error',
+          text: err.message || '通信エラーが発生しました。'
+        });
+        saveMessages();
+      }
     } finally {
       stopSendingTimer();
+      activeRequestController = null;
+      sendingAttemptModel = '';
+      sendingStatusPrefix = '相棒AIが聴いて考えています…';
       sendingStartedAt = 0;
       state.isSending = false;
       updateSendAvailability();
@@ -2300,6 +2456,9 @@
   async function handleSendAudio(blob, durationSec) {
     if (state.isSending) return;
     state.isSending = true;
+    activeRequestController = new AbortController();
+    sendingStatusPrefix = '相棒AIが聴いて考えています…';
+    sendingAttemptModel = state.apiKey ? activeModelName() : '';
     startSendingTimer();
     updateSendAvailability();
 
@@ -2307,7 +2466,7 @@
     const userMsg = {
       id: uid(),
       role: 'user',
-      text: '日英ミックス音声を送信しました',
+      text: '聴き取り中…',
       heardText: '',
       heardError: false,
       isAudio: true,
@@ -2335,7 +2494,11 @@
             }
           }
         ];
-        result = await callGemini({ parts, excludeMessageId: userMsg.id });
+        result = await callGemini({
+          parts,
+          excludeMessageId: userMsg.id,
+          signal: activeRequestController.signal
+        });
       } else {
         if (!state.demoMode) {
           state.demoMode = true;
@@ -2355,6 +2518,7 @@
         : '';
       if (heardText) {
         userMsg.heardText = heardText;
+        userMsg.text = heardText;
       }
 
       const elapsedSec = sendingStartedAt ? ((Date.now() - sendingStartedAt) / 1000).toFixed(1) : '';
@@ -2365,6 +2529,7 @@
         fromAudio: true,
         isDemo: !!result.isDemo,
         elapsedSec,
+        model: result.usedModel || '',
         data: result.data
       };
       state.messages.push(aiMsg);
@@ -2384,15 +2549,26 @@
         speakText(result.data.reply_en);
       }
     } catch (err) {
-      userMsg.heardError = true;
-      state.messages.push({
-        id: uid(),
-        role: 'error',
-        text: err.message || '音声の送信中にエラーが発生しました。'
-      });
-      saveMessages();
+      if (err && err.isUserCancel) {
+        const i = state.messages.indexOf(userMsg);
+        if (i >= 0) state.messages.splice(i, 1);
+        saveMessages();
+        showToast('送信をキャンセルしました');
+      } else {
+        userMsg.heardError = true;
+        userMsg.text = '音声メッセージ(聴き取りできませんでした)';
+        state.messages.push({
+          id: uid(),
+          role: 'error',
+          text: err.message || '音声の送信中にエラーが発生しました。'
+        });
+        saveMessages();
+      }
     } finally {
       stopSendingTimer();
+      activeRequestController = null;
+      sendingAttemptModel = '';
+      sendingStatusPrefix = '相棒AIが聴いて考えています…';
       sendingStartedAt = 0;
       state.isSending = false;
       updateSendAvailability();
@@ -2864,14 +3040,26 @@
 
   async function pingModel(key, model) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: 'Say OK in one word.' }] }],
-        generationConfig: { maxOutputTokens: 16 }
-      })
-    });
+    let res;
+    try {
+      res = await fetchWithTimeout(
+        url,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: 'Say OK in one word.' }] }],
+            generationConfig: { maxOutputTokens: 16 }
+          })
+        },
+        PING_TIMEOUT_MS
+      );
+    } catch (err) {
+      if (err && err.isTimeout) {
+        return { ok: false, status: 408, message: 'タイムアウト(10秒)' };
+      }
+      return { ok: false, status: 0, message: (err && err.message) || 'ネットワークエラー' };
+    }
     if (!res.ok) {
       let msg = '';
       try {
