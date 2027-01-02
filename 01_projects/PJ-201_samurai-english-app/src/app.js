@@ -11,7 +11,9 @@
     demoMode: 'samurai_demo_mode',
     verifiedModels: 'samurai_verified_models',
     verifiedTtsModel: 'samurai_verified_tts_model',
-    clearedMissions: 'samurai_cleared_missions'
+    clearedMissions: 'samurai_cleared_missions',
+    threads: 'samurai_threads',
+    activeThread: 'samurai_active_thread'
   };
 
   const MISSIONS = [
@@ -200,6 +202,8 @@
     isSending: false,
     activeTopic: '',
     activeMissionId: '',
+    activeThreadKey: 'free',
+    threads: {},
     clearedMissions: [],
     jaVisibilityMap: {}
   };
@@ -308,8 +312,38 @@
       if (rawSettings) {
         state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(rawSettings) };
       }
-      const rawMessages = localStorage.getItem(KEYS.messages);
-      if (rawMessages) state.messages = JSON.parse(rawMessages);
+      const rawThreads = localStorage.getItem(KEYS.threads);
+      if (rawThreads) {
+        const parsedThreads = JSON.parse(rawThreads);
+        if (parsedThreads && typeof parsedThreads === 'object') {
+          state.threads = parsedThreads;
+        }
+      } else {
+        // Migrate legacy single-timeline messages into the 'free' thread
+        const rawMessages = localStorage.getItem(KEYS.messages);
+        if (rawMessages) {
+          const parsedMsgs = JSON.parse(rawMessages);
+          if (Array.isArray(parsedMsgs) && parsedMsgs.length > 0) {
+            state.threads.free = parsedMsgs;
+          }
+        }
+      }
+
+      const savedThread = localStorage.getItem(KEYS.activeThread) || 'free';
+      state.activeThreadKey = savedThread;
+      if (getMissionById(savedThread)) {
+        const m = getMissionById(savedThread);
+        state.activeMissionId = m.id;
+        state.activeTopic = m.label;
+      } else if (savedThread === 'review') {
+        state.activeMissionId = '';
+        state.activeTopic = '前回詰まった表現をこっそり復習';
+      } else {
+        state.activeThreadKey = 'free';
+        state.activeMissionId = '';
+        state.activeTopic = '自由トーク';
+      }
+
       const rawExpr = localStorage.getItem(KEYS.expressions);
       if (rawExpr) state.expressions = JSON.parse(rawExpr);
       const rawStats = localStorage.getItem(KEYS.stats);
@@ -348,13 +382,122 @@
       // Ignore corrupt storage
     }
 
-    if (state.messages.length === 0) {
-      state.messages.push(createWelcomeMessage());
+    if (!Array.isArray(state.threads[state.activeThreadKey]) || state.threads[state.activeThreadKey].length === 0) {
+      const m = getMissionById(state.activeThreadKey);
+      if (m) {
+        state.threads[state.activeThreadKey] = [createMissionStarterMessage(m)];
+      } else if (state.activeThreadKey === 'review') {
+        state.threads.review = [];
+      } else {
+        state.threads.free = [createWelcomeMessage()];
+      }
     }
+    state.messages = state.threads[state.activeThreadKey];
+  }
+
+  function createMissionStarterMessage(mission) {
+    return {
+      id: uid(),
+      role: 'ai',
+      time: formatTime(),
+      isMissionStarter: true,
+      data: {
+        heard_text: '',
+        reply_en: mission.openingEn,
+        reply_ja: mission.openingJa,
+        answer_to_question_ja: `🎯 ミッション: ${mission.goalJa}(完璧な英語じゃなくてOK！日本語交じりや「〇〇って何て言うの？」と聞きながら助けてあげよう)`,
+        better_phrase: { en: '', ja: '', tip_ja: '' },
+        samurai_pronunciation: { status: 'text_only', headline: '', note_ja: '' },
+        saved_expressions: [],
+        mission_cleared: false,
+        mission_clear_message_ja: ''
+      }
+    };
   }
 
   function saveMessages() {
-    localStorage.setItem(KEYS.messages, JSON.stringify(state.messages));
+    state.threads[state.activeThreadKey] = state.messages;
+    try {
+      localStorage.setItem(KEYS.threads, JSON.stringify(state.threads));
+      localStorage.setItem(KEYS.activeThread, state.activeThreadKey);
+    } catch {
+      // Ignore storage quota issues
+    }
+  }
+
+  function switchThread(threadKey) {
+    const key = threadKey || 'free';
+    // Persist current active thread first
+    state.threads[state.activeThreadKey] = state.messages;
+
+    state.activeThreadKey = key;
+    const mission = getMissionById(key);
+    let createdFresh = false;
+
+    if (mission) {
+      state.activeMissionId = mission.id;
+      state.activeTopic = mission.label;
+      if (!Array.isArray(state.threads[key]) || state.threads[key].length === 0) {
+        state.threads[key] = [createMissionStarterMessage(mission)];
+        createdFresh = true;
+      }
+    } else if (key === 'review') {
+      state.activeMissionId = '';
+      state.activeTopic = '前回詰まった表現をこっそり復習';
+      if (!Array.isArray(state.threads[key])) {
+        state.threads[key] = [];
+        createdFresh = true;
+      } else if (state.threads[key].length === 0) {
+        createdFresh = true;
+      }
+    } else {
+      state.activeThreadKey = 'free';
+      state.activeMissionId = '';
+      state.activeTopic = '自由トーク';
+      if (!Array.isArray(state.threads.free) || state.threads.free.length === 0) {
+        state.threads.free = [createWelcomeMessage()];
+        createdFresh = true;
+      }
+    }
+
+    state.messages = state.threads[state.activeThreadKey];
+    saveMessages();
+    renderTopicChips();
+    renderChat();
+    renderHeader();
+    return createdFresh;
+  }
+
+  function resetCurrentThread() {
+    if (state.isSending) return;
+    const key = state.activeThreadKey;
+    const mission = getMissionById(key);
+
+    if (mission) {
+      state.threads[key] = [createMissionStarterMessage(mission)];
+      state.messages = state.threads[key];
+      saveMessages();
+      renderTopicChips();
+      renderChat();
+      showToast(`「${mission.label}」を最初からやり直します`);
+      if (state.settings.autoSpeak) speakText(mission.openingEn);
+      return;
+    }
+
+    if (key === 'review') {
+      state.threads.review = [];
+      state.messages = state.threads.review;
+      saveMessages();
+      startTopic('前回詰まった表現をこっそり復習');
+      return;
+    }
+
+    state.threads.free = [createWelcomeMessage()];
+    state.messages = state.threads.free;
+    saveMessages();
+    renderTopicChips();
+    renderChat();
+    showToast('自由トークを最初からやり直します');
   }
 
   function saveExpressions() {
@@ -416,21 +559,43 @@
       container.appendChild(btn);
     });
 
-    const reviewBtn = el('button', 'chip chip-review', '🔁 前回詰まった表現を復習');
+    const reviewBtn = el(
+      'button',
+      `chip chip-review${state.activeThreadKey === 'review' ? ' chip-active' : ''}`,
+      '🔁 前回詰まった表現を復習'
+    );
     reviewBtn.type = 'button';
     reviewBtn.dataset.topic = '前回詰まった表現をこっそり復習';
     container.appendChild(reviewBtn);
 
-    const freeBtn = el('button', `chip${!state.activeMissionId && state.activeTopic === '自由トーク' ? ' chip-active' : ''}`, '🌱 自由トーク');
+    const freeBtn = el(
+      'button',
+      `chip${state.activeThreadKey === 'free' ? ' chip-active' : ''}`,
+      '🌱 自由トーク'
+    );
     freeBtn.type = 'button';
     freeBtn.dataset.topic = '自由トーク';
     container.appendChild(freeBtn);
 
     if (goalBar) {
+      goalBar.innerHTML = '';
       const activeMission = getMissionById(state.activeMissionId);
       if (activeMission) {
         const doneTag = state.clearedMissions.includes(activeMission.id) ? ' [クリア済]' : '';
-        goalBar.textContent = `🎯 挑戦中${doneTag}: ${activeMission.label} — ${activeMission.goalJa}(日本語交じり・質問OK!)`;
+        const textSpan = el('span', '', `🎯 挑戦中${doneTag}: ${activeMission.label} — ${activeMission.goalJa}(日本語交じり・質問OK!)`);
+        const resetBtn = el('button', 'goal-reset-btn', '🔄 やり直す');
+        resetBtn.type = 'button';
+        resetBtn.addEventListener('click', resetCurrentThread);
+        goalBar.appendChild(textSpan);
+        goalBar.appendChild(resetBtn);
+        goalBar.classList.remove('hidden');
+      } else if (state.activeThreadKey === 'review') {
+        const textSpan = el('span', '', '🔁 復習モード: 表現メモ帳の言葉を会話でこっそり練習中');
+        const resetBtn = el('button', 'goal-reset-btn', '🔄 やり直す');
+        resetBtn.type = 'button';
+        resetBtn.addEventListener('click', resetCurrentThread);
+        goalBar.appendChild(textSpan);
+        goalBar.appendChild(resetBtn);
         goalBar.classList.remove('hidden');
       } else {
         goalBar.classList.add('hidden');
@@ -2485,62 +2650,38 @@
     }
   }
 
-  // Mission / Topic Starter
+  // Mission / Topic Starter (each topic has its own persistent thread)
   async function startMission(missionId) {
     if (state.isSending) return;
     const mission = getMissionById(missionId);
     if (!mission) return;
 
-    state.activeMissionId = mission.id;
-    state.activeTopic = mission.label;
-    renderTopicChips();
+    const createdFresh = switchThread(mission.id);
     switchTab('chat');
 
-    // Start immediately with zero API cost using the tourist's opening line
-    state.messages.push({
-      id: uid(),
-      role: 'ai',
-      time: formatTime(),
-      isMissionStarter: true,
-      data: {
-        heard_text: '',
-        reply_en: mission.openingEn,
-        reply_ja: mission.openingJa,
-        answer_to_question_ja: `🎯 ミッション: ${mission.goalJa}(完璧な英語じゃなくてOK！日本語交じりや「〇〇って何て言うの？」と聞きながら助けてあげよう)`,
-        better_phrase: { en: '', ja: '', tip_ja: '' },
-        samurai_pronunciation: { status: 'text_only', headline: '', note_ja: '' },
-        saved_expressions: [],
-        mission_cleared: false,
-        mission_clear_message_ja: ''
-      }
-    });
-    saveMessages();
-    renderChat();
-    renderHeader();
-
-    if (state.settings.autoSpeak) {
+    if (createdFresh && state.settings.autoSpeak) {
       speakText(mission.openingEn);
     }
   }
 
   async function startTopic(topicName) {
     if (state.isSending) return;
-    state.activeMissionId = '';
-    state.activeTopic = topicName;
-    renderTopicChips();
+    const targetKey = topicName === '前回詰まった表現をこっそり復習' ? 'review' : 'free';
+    const createdFresh = switchThread(targetKey);
+    switchTab('chat');
+
+    if (targetKey !== 'review') return;
+    if (!createdFresh && state.messages.length > 0) return;
 
     const learning = state.expressions.filter((e) => !e.mastered).slice(0, 3);
-    let promptText = `今日のお題「${topicName}」で、超初心者向けに優しく1〜2文の英語＋日本語訳で会話をスタートしてください。日本語交じりOKと一言安心させてくれると嬉しいです。`;
-    if (topicName === '前回詰まった表現をこっそり復習') {
-      if (learning.length === 0) {
-        showToast('まだ復習メモがありません。まずは普通にお話してみましょう!');
-        promptText = 'まだ復習メモがないので、「自由トーク」で優しく1つ質問して会話をスタートしてください。';
-      } else {
-        promptText = `表現メモ帳にある「${learning.map((e) => `${e.en}(${e.ja})`).join(' / ')}」を自然に1つ使えるような、優しいお題で会話をスタートしてください。`;
-      }
+    let promptText;
+    if (learning.length === 0) {
+      showToast('まだ復習メモがありません。まずは普通にお話してみましょう!');
+      promptText = 'まだ復習メモがないので、「自由トーク」で優しく1つ質問して会話をスタートしてください。';
+    } else {
+      promptText = `表現メモ帳にある「${learning.map((e) => `${e.en}(${e.ja})`).join(' / ')}」を自然に1つ使えるような、優しいお題で会話をスタートしてください。`;
     }
 
-    switchTab('chat');
     if (state.apiKey) {
       await handleSendText(promptText, { hideUserBubble: true, topic: topicName, isTopicStarter: true });
     } else {
@@ -2959,16 +3100,27 @@
     });
 
     $('resetChatBtn').addEventListener('click', () => {
-      if (!confirm('会話履歴をリセットしますか？(表現メモ帳・クリア実績・APIキーは残ります)')) return;
-      state.messages = [createWelcomeMessage()];
+      if (!confirm('全お題の会話履歴をリセットしますか？(表現メモ帳・クリア実績・APIキーは残ります)')) return;
+      state.threads = {};
       state.jaVisibilityMap = {};
-      state.activeTopic = '';
-      state.activeMissionId = '';
+      const mission = getMissionById(state.activeThreadKey);
+      if (mission) {
+        state.threads[state.activeThreadKey] = [createMissionStarterMessage(mission)];
+      } else if (state.activeThreadKey === 'review') {
+        state.activeThreadKey = 'free';
+        state.activeMissionId = '';
+        state.activeTopic = '自由トーク';
+        state.threads.free = [createWelcomeMessage()];
+      } else {
+        state.threads.free = [createWelcomeMessage()];
+      }
+      state.messages = state.threads[state.activeThreadKey];
+      localStorage.removeItem(KEYS.messages);
       saveMessages();
       renderTopicChips();
       renderChat();
       closeSettings();
-      showToast('会話履歴をリセットしました');
+      showToast('全お題の会話履歴をリセットしました');
     });
   }
 

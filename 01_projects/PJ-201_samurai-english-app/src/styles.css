@@ -352,6 +352,10 @@ html, body {
 }
 
 .mission-goal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   background: var(--teal-bg);
   border-bottom: 1px solid var(--teal-light);
   padding: 6px 12px;
@@ -359,6 +363,23 @@ html, body {
   font-weight: 700;
   color: var(--teal-dark);
   line-height: 1.4;
+}
+
+.goal-reset-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--teal);
+  background: var(--surface);
+  color: var(--teal-dark);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.goal-reset-btn:hover {
+  background: var(--teal-light);
 }
 
 /* Chat Timeline */
