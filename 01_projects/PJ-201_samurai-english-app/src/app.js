@@ -10,8 +10,60 @@
     stats: 'samurai_stats',
     demoMode: 'samurai_demo_mode',
     verifiedModels: 'samurai_verified_models',
-    verifiedTtsModel: 'samurai_verified_tts_model'
+    verifiedTtsModel: 'samurai_verified_tts_model',
+    clearedMissions: 'samurai_cleared_missions'
   };
+
+  const MISSIONS = [
+    {
+      id: 'fukuoka_airport',
+      label: '✈️ 福岡空港にて',
+      goalJa: '国際線から地下鉄(空港線)や博多駅への行き方を教えてあげよう',
+      openingEn: 'Excuse me! I just arrived at Fukuoka Airport. How can I go to Hakata Station?',
+      openingJa: 'すみません！福岡空港に着いたばかりなんです。博多駅へはどうやって行けますか？',
+      rolePrompt: 'あなたは福岡空港の国際線ターミナルに着いたばかりの外国人観光客。博多駅へ行きたい(無料連絡バスで国内線→地下鉄空港線2駅約5分、または直通バス/タクシー)。'
+    },
+    {
+      id: 'fukuoka_subway',
+      label: '🚇 福岡市営地下鉄にて',
+      goalJa: '切符の買い方や天神・博多への乗り方を教えてあげよう',
+      openingEn: 'Hi, sorry to bother you. I want to go to Tenjin by subway. How do I buy a ticket?',
+      openingJa: 'すみません、お邪魔します。地下鉄で天神へ行きたいのですが、切符はどうやって買いますか？',
+      rolePrompt: 'あなたは福岡市営地下鉄の券売機前で困っている外国人観光客。天神へ行きたいが切符の買い方(またはクレカタッチ/ICカード乗車、ホームの方向)が分からない。'
+    },
+    {
+      id: 'hakata_station',
+      label: '🚆 博多駅にて',
+      goalJa: 'コインロッカーや新幹線/JR乗り場の方向を案内してあげよう',
+      openingEn: 'Excuse me! My suitcase is very heavy. Where can I find a coin locker in Hakata Station?',
+      openingJa: 'すみません！スーツケースがとても重くて…。博多駅でコインロッカーはどこにありますか？',
+      rolePrompt: 'あなたは大きなスーツケースを持って博多駅でコインロッカーや乗り場を探している外国人観光客。'
+    },
+    {
+      id: 'nakasu_yatai',
+      label: '🍜 中洲・天神の屋台にて',
+      goalJa: '屋台の注文方法やおすすめ料理を教えてあげよう',
+      openingEn: "Hello! I really want to try a yatai food stall, but I'm nervous. What should I order first?",
+      openingJa: 'こんにちは！屋台に行ってみたいんですが緊張して…。最初に何を注文したらいいですか？',
+      rolePrompt: 'あなたは福岡の屋台(中洲・天神)に初めて挑戦したい外国人観光客。豚骨ラーメン・焼き鳥・明太子などおすすめや、並び方・現金払いなどのコツを聞きたい。'
+    },
+    {
+      id: 'konbini_help',
+      label: '🏪 コンビニにて',
+      goalJa: 'おにぎりの具や温め方・会計のコツを助けてあげよう',
+      openingEn: "Excuse me! I want to buy an onigiri, but I can't read Japanese. Which one is salmon or tuna?",
+      openingJa: 'すみません！おにぎりを買いたいんですが日本語が読めなくて…。鮭かツナはどれですか？',
+      rolePrompt: 'あなたは福岡のコンビニでおにぎりの具(鮭/ツナ/明太子など)やお弁当の温め方が分からず困っている外国人観光客。'
+    },
+    {
+      id: 'dazaifu_way',
+      label: '⛩️ 太宰府への行き方',
+      goalJa: '天神から西鉄電車で太宰府天満宮へ行くヒントを伝えよう',
+      openingEn: 'Hi! I want to visit Dazaifu Shrine today. Which train should I take from Tenjin?',
+      openingJa: 'こんにちは！今日、太宰府天満宮に行きたいんです。天神からどの電車に乗ればいいですか？',
+      rolePrompt: 'あなたは天神周辺で太宰府天満宮への行き方(西鉄福岡(天神)駅から西鉄電車、二日市で乗り換え等)に迷っている外国人観光客。'
+    }
+  ];
 
   const FALLBACK_TTS_MODELS = [
     'gemini-3.8-flash-lite-tts',
@@ -113,6 +165,14 @@
           },
           required: ['en', 'ja', 'example_en', 'reason_ja']
         }
+      },
+      mission_cleared: {
+        type: 'BOOLEAN',
+        description: 'お助けミッション挑戦中で、ユーザーが観光客の困りごとを解決するヒントを少しでも伝えられたら true。それ以外は false。'
+      },
+      mission_clear_message_ja: {
+        type: 'STRING',
+        description: 'mission_cleared が true のときのお祝い一言メッセージ(日本語)。false なら空文字。'
       }
     },
     required: [
@@ -122,7 +182,9 @@
       'answer_to_question_ja',
       'better_phrase',
       'samurai_pronunciation',
-      'saved_expressions'
+      'saved_expressions',
+      'mission_cleared',
+      'mission_clear_message_ja'
     ]
   };
 
@@ -137,6 +199,8 @@
     memoFilter: 'all',
     isSending: false,
     activeTopic: '',
+    activeMissionId: '',
+    clearedMissions: [],
     jaVisibilityMap: {}
   };
 
@@ -160,6 +224,11 @@
   let fetchedModels = [];
   let verifiedModelsUpdatedAt = '';
   let isVerifyingModels = false;
+  const modelThinkingSupport = new Map();
+
+  // Live sending elapsed timer
+  let sendingStartedAt = 0;
+  let sendingTimerId = null;
 
   // Gemini TTS state & in-memory audio cache
   let verifiedTtsModel = '';
@@ -270,6 +339,11 @@
         }
       }
       verifiedTtsModel = localStorage.getItem(KEYS.verifiedTtsModel) || '';
+      const rawCleared = localStorage.getItem(KEYS.clearedMissions);
+      if (rawCleared) {
+        const parsedCleared = JSON.parse(rawCleared);
+        if (Array.isArray(parsedCleared)) state.clearedMissions = parsedCleared;
+      }
     } catch {
       // Ignore corrupt storage
     }
@@ -295,6 +369,75 @@
     localStorage.setItem(KEYS.stats, JSON.stringify(state.stats));
   }
 
+  function saveClearedMissions() {
+    localStorage.setItem(KEYS.clearedMissions, JSON.stringify(state.clearedMissions));
+  }
+
+  function getMissionById(id) {
+    return MISSIONS.find((m) => m.id === id) || null;
+  }
+
+  function markMissionCleared(missionId) {
+    if (!missionId) return false;
+    if (!state.clearedMissions.includes(missionId)) {
+      state.clearedMissions.push(missionId);
+      saveClearedMissions();
+      renderTopicChips();
+      const mission = getMissionById(missionId);
+      showToast(`🎉 ミッションクリア! ${mission ? mission.label : ''}`, 3600);
+      return true;
+    }
+    renderTopicChips();
+    return false;
+  }
+
+  function renderTopicChips() {
+    const container = $('topicChips');
+    const progressEl = $('missionProgressLabel');
+    const goalBar = $('missionGoalBar');
+    if (!container) return;
+
+    container.innerHTML = '';
+    const clearedCount = MISSIONS.filter((m) => state.clearedMissions.includes(m.id)).length;
+    if (progressEl) {
+      progressEl.textContent = `${clearedCount} / ${MISSIONS.length} クリア`;
+    }
+
+    MISSIONS.forEach((m) => {
+      const isCleared = state.clearedMissions.includes(m.id);
+      const isActive = state.activeMissionId === m.id;
+      const cls = ['chip'];
+      if (isCleared) cls.push('chip-cleared');
+      if (isActive) cls.push('chip-active');
+      const btn = el('button', cls.join(' '), `${isCleared ? '✅ ' : ''}${m.label}`);
+      btn.type = 'button';
+      btn.dataset.missionId = m.id;
+      btn.title = m.goalJa;
+      container.appendChild(btn);
+    });
+
+    const reviewBtn = el('button', 'chip chip-review', '🔁 前回詰まった表現を復習');
+    reviewBtn.type = 'button';
+    reviewBtn.dataset.topic = '前回詰まった表現をこっそり復習';
+    container.appendChild(reviewBtn);
+
+    const freeBtn = el('button', `chip${!state.activeMissionId && state.activeTopic === '自由トーク' ? ' chip-active' : ''}`, '🌱 自由トーク');
+    freeBtn.type = 'button';
+    freeBtn.dataset.topic = '自由トーク';
+    container.appendChild(freeBtn);
+
+    if (goalBar) {
+      const activeMission = getMissionById(state.activeMissionId);
+      if (activeMission) {
+        const doneTag = state.clearedMissions.includes(activeMission.id) ? ' [クリア済]' : '';
+        goalBar.textContent = `🎯 挑戦中${doneTag}: ${activeMission.label} — ${activeMission.goalJa}(日本語交じり・質問OK!)`;
+        goalBar.classList.remove('hidden');
+      } else {
+        goalBar.classList.add('hidden');
+      }
+    }
+  }
+
   function activeModelName() {
     if (state.settings.model === 'custom') {
       return (state.settings.customModel || 'gemini-flash-latest').trim();
@@ -318,12 +461,14 @@
       time: formatTime(),
       data: {
         heard_text: '',
-        reply_en: "Hey! Nice to meet you. Don't worry about mistakes—let's chat together! What did you eat yesterday?",
-        reply_ja: 'やあ、はじめまして！間違いは気にせず一緒に話そうね。昨日は何を食べたの？',
-        answer_to_question_ja: '日本語交じりのままマイクで話してOKです。「『〇〇』って英語でなんて言うの？」とその場で質問しても大丈夫！上のお題チップを押しても始められます。',
+        reply_en: "Hi! Ready to help some lost tourists in Fukuoka? Pick a mission above and let's try!",
+        reply_ja: 'やあ！福岡で困っている外国人観光客を助ける準備はいい？上のお助けミッションから1つ選んでみよう！',
+        answer_to_question_ja: '「✈️ 福岡空港にて」「🚇 福岡市営地下鉄にて」などをタップすると観光客が話しかけてきます。日本語交じりでも、途中で「〇〇って何て言うの？」と質問してもOKです！',
         better_phrase: { en: '', ja: '', tip_ja: '' },
         samurai_pronunciation: { status: 'text_only', headline: '', note_ja: '' },
-        saved_expressions: []
+        saved_expressions: [],
+        mission_cleared: false,
+        mission_clear_message_ja: ''
       },
       isWelcome: true
     };
@@ -742,8 +887,8 @@
     const brandSub = $('brandSub');
     if (brandSub) {
       brandSub.textContent = state.apiKey
-        ? `本番AI: ${activeModelName()}`
-        : 'Proto v0.1 / デモモード(APIキー未設定)';
+        ? `Loser English · ${activeModelName()}`
+        : 'Loser English · デモモード';
     }
 
     // Banner / Mode bar
@@ -775,7 +920,14 @@
       }
 
       const row = el('div', `msg-row ${msg.role}`);
-      const meta = el('div', 'msg-meta', msg.role === 'user' ? `あなた · ${msg.time || ''}` : `相棒AI · ${msg.time || ''}${msg.isDemo ? ' (デモ)' : ''}`);
+      const elapsedTag = msg.elapsedSec ? ` (${msg.elapsedSec}秒)` : '';
+      const meta = el(
+        'div',
+        'msg-meta',
+        msg.role === 'user'
+          ? `あなた · ${msg.time || ''}`
+          : `相棒AI · ${msg.time || ''}${msg.isDemo ? ' (デモ)' : ''}${elapsedTag}`
+      );
 
       if (msg.role === 'user') {
         const bubble = el('div', 'bubble bubble-user');
@@ -892,6 +1044,16 @@
         feedback.appendChild(savedCard);
       }
 
+      // Mission Clear Celebration Card
+      if (data.mission_cleared) {
+        const clearCard = el('div', 'fb-card fb-clear');
+        clearCard.appendChild(el('div', 'fb-title', '🎉 お助けミッション クリア!'));
+        clearCard.appendChild(
+          el('div', '', data.mission_clear_message_ja || 'バッチリ伝わって観光客が助かりました！次のミッションにも挑戦してみよう！')
+        );
+        feedback.appendChild(clearCard);
+      }
+
       if (feedback.childNodes.length > 0) {
         row.appendChild(feedback);
       }
@@ -903,7 +1065,10 @@
       const loadRow = el('div', 'msg-row ai');
       const card = el('div', 'thinking-card');
       card.appendChild(el('div', 'spinner'));
-      card.appendChild(el('span', '', '相棒AIが聴いて考えています…'));
+      const elapsedNow = sendingStartedAt ? ((Date.now() - sendingStartedAt) / 1000).toFixed(1) : '0.0';
+      const label = el('span', '', `相棒AIが聴いて考えています… (${elapsedNow}秒)`);
+      label.id = 'sendingElapsedLabel';
+      card.appendChild(label);
       loadRow.appendChild(card);
       timeline.appendChild(loadRow);
     }
@@ -1065,7 +1230,10 @@
         ? `\n\n【できれば今回の会話で自然に再登場させたい復習リスト】\n${reviewItems.map((e) => `- ${e.en} (${e.ja})`).join('\n')}\n※ 無理に全部使わなくてよいので、文脈に合う時だけ1つこっそり使うか「この前出てきた表現を使ってみよう」と優しく促してください。`
         : '';
 
-    const topicBlock = state.activeTopic ? `\n【現在のお題】${state.activeTopic}` : '';
+    const activeMission = getMissionById(state.activeMissionId);
+    const missionBlock = activeMission
+      ? `\n\n【お助けミッション(ロールプレイ中)】\n- 場所・お題: ${activeMission.label}\n- あなたの役: ${activeMission.rolePrompt}\n- 達成ゴール: ${activeMission.goalJa}\n※ あなたは「困っている外国人観光客役」として reply_en / reply_ja を返してください。\n※ ユーザーが日本語で表現を質問した場合は、観光客役とは別に先生として answer_to_question_ja で優しく日本語回答してください。\n※ クリア判定は超甘め(心折れない基準)にしてください。完璧な英語でなくても、日本語交じりや単語だけでも観光客が助かるヒントをもらえたら(早ければ1〜2往復でも)躊躇せず mission_cleared=true にして、reply_en でも "Thank you so much! You saved me!" のように喜んで感謝し、mission_clear_message_ja に短いお祝いメッセージを日本語で書いてください。\n※ ただの質問だけのターンはまだ mission_cleared=false にしてください。`
+      : `\n\n【現在のお題】${state.activeTopic || '自由トーク'}\n※ お助けミッション挑戦中ではないので mission_cleared=false、mission_clear_message_ja="" にしてください。`;
 
     return `あなたは日本の英語超初心者を応援する、心折れない・優しい英会話相棒です。
 
@@ -1081,7 +1249,7 @@
 5. ユーザーが言いたかったけど詰まった表現・日本語で質問した単語があれば saved_expressions に最大2件まで抽出してください(英語・日本語訳・短い例文・メモ理由)。特になければ空配列。
 6. better_phrase は「もっと自然な中学英語の言い換え」が役立つ時だけ入れてください。不要ならすべて空文字。
 7. 出力は次のJSON形式のみを返してください(前後に余計な説明やマークダウンは書かない):
-{"heard_text":"","reply_en":"","reply_ja":"","answer_to_question_ja":"","better_phrase":{"en":"","ja":"","tip_ja":""},"samurai_pronunciation":{"status":"pass","headline":"","note_ja":""},"saved_expressions":[]}${topicBlock}${reviewBlock}`;
+{"heard_text":"","reply_en":"","reply_ja":"","answer_to_question_ja":"","better_phrase":{"en":"","ja":"","tip_ja":""},"samurai_pronunciation":{"status":"pass","headline":"","note_ja":""},"saved_expressions":[],"mission_cleared":false,"mission_clear_message_ja":""}${missionBlock}${reviewBlock}`;
   }
 
   // Build recent conversation text context (strictly alternating user/model, ending with current user turn)
@@ -1172,15 +1340,44 @@
               example_en: typeof item.example_en === 'string' ? item.example_en : '',
               reason_ja: typeof item.reason_ja === 'string' ? item.reason_ja : ''
             }))
-        : []
+        : [],
+      mission_cleared: !!src.mission_cleared,
+      mission_clear_message_ja: typeof src.mission_clear_message_ja === 'string' ? src.mission_clear_message_ja : ''
     };
   }
 
-  // Gemini REST API Call (with schema fallback, 404 model switch, and 503 overload retry)
+  function buildThinkingConfig(model) {
+    if (/2\.5/i.test(model)) {
+      return { thinkingBudget: 0 };
+    }
+    return { thinkingLevel: 'MINIMAL' };
+  }
+
+  function startSendingTimer() {
+    stopSendingTimer();
+    sendingStartedAt = Date.now();
+    sendingTimerId = setInterval(() => {
+      const lbl = $('sendingElapsedLabel');
+      if (lbl && sendingStartedAt) {
+        const sec = ((Date.now() - sendingStartedAt) / 1000).toFixed(1);
+        lbl.textContent = `相棒AIが聴いて考えています… (${sec}秒)`;
+      }
+    }, 200);
+  }
+
+  function stopSendingTimer() {
+    if (sendingTimerId) {
+      clearInterval(sendingTimerId);
+      sendingTimerId = null;
+    }
+  }
+
+  // Gemini REST API Call (minimal thinking for low latency, schema fallback, 404 model switch, 503 retry)
   async function callGemini({
     parts,
     excludeMessageId = '',
     schemaMode = 'full',
+    useThinking = true,
     allowModelRetry = true,
     overloadAttempt = 0,
     modelOverride = ''
@@ -1188,10 +1385,14 @@
     const model = modelOverride || activeModelName();
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
 
+    const applyThinking = useThinking && modelThinkingSupport.get(model) !== false;
     const generationConfig = {
-      maxOutputTokens: 2048,
+      maxOutputTokens: 1536,
       temperature: 0.7
     };
+    if (applyThinking) {
+      generationConfig.thinkingConfig = buildThinkingConfig(model);
+    }
     if (schemaMode === 'full') {
       generationConfig.responseMimeType = 'application/json';
       generationConfig.responseSchema = RESPONSE_SCHEMA;
@@ -1230,6 +1431,7 @@
             parts,
             excludeMessageId,
             schemaMode,
+            useThinking,
             allowModelRetry,
             overloadAttempt: 1,
             modelOverride
@@ -1244,6 +1446,7 @@
               parts,
               excludeMessageId,
               schemaMode: 'full',
+              useThinking: true,
               allowModelRetry: false,
               overloadAttempt: 2,
               modelOverride: alt.id
@@ -1252,12 +1455,25 @@
         }
       }
 
-      // On HTTP 400, step down schema constraints before trying model switch
+      // On HTTP 400, first drop thinkingConfig (and remember per model), then step down schema constraints
+      if (res.status === 400 && applyThinking) {
+        modelThinkingSupport.set(model, false);
+        return callGemini({
+          parts,
+          excludeMessageId,
+          schemaMode,
+          useThinking: false,
+          allowModelRetry,
+          overloadAttempt,
+          modelOverride
+        });
+      }
       if (res.status === 400 && schemaMode === 'full') {
         return callGemini({
           parts,
           excludeMessageId,
           schemaMode: 'json_only',
+          useThinking,
           allowModelRetry,
           overloadAttempt,
           modelOverride
@@ -1268,6 +1484,7 @@
           parts,
           excludeMessageId,
           schemaMode: 'plain',
+          useThinking,
           allowModelRetry,
           overloadAttempt,
           modelOverride
@@ -1290,6 +1507,7 @@
             parts,
             excludeMessageId,
             schemaMode: 'full',
+            useThinking: true,
             allowModelRetry: false
           });
         }
@@ -1592,6 +1810,38 @@
 
   // Demo Mode Mock Responses
   function buildDemoResponse({ text = '', isAudio = false, topic = '' }) {
+    const activeMission = getMissionById(state.activeMissionId);
+    if (activeMission && (text || isAudio) && !/なんて言う|教えて/.test(text)) {
+      return {
+        heard_text: text || `(${activeMission.label} で案内した音声)`,
+        reply_en: 'Thank you so much! That really helps me! Have a great day!',
+        reply_ja: '本当にありがとうございます！すごく助かりました！良い一日を！',
+        answer_to_question_ja: 'デモモードの応答です。APIキーを設定すると、あなたの案内内容に合わせて本物の観光客AIがリアルに反応します。',
+        better_phrase: {
+          en: 'You can take the subway from there.',
+          ja: 'そこから地下鉄に乗れますよ。',
+          tip_ja: '"You can take 〜" は道案内で万能に使えます!'
+        },
+        samurai_pronunciation: isAudio
+          ? {
+              status: 'pass',
+              headline: '侍イングリッシュ合格!',
+              note_ja: '観光客にバッチリ伝わりました(デモ判定)。'
+            }
+          : { status: 'text_only', headline: '', note_ja: '' },
+        saved_expressions: [
+          {
+            en: 'You can take the subway.',
+            ja: '地下鉄に乗れますよ。',
+            example_en: 'You can take the subway to Hakata Station.',
+            reason_ja: `${activeMission.label} で使える定番案内フレーズ(デモ)`
+          }
+        ],
+        mission_cleared: true,
+        mission_clear_message_ja: `${activeMission.label} クリア! 完璧じゃなくても気持ちが伝われば大成功です!`
+      };
+    }
+
     if (topic === '前回詰まった表現をこっそり復習' || /復習/.test(text)) {
       const learning = state.expressions.filter((e) => !e.mastered);
       const target = learning[0];
@@ -1603,43 +1853,24 @@
           answer_to_question_ja: 'デモモードの復習モードです。日本語交じりで「昨日 I went to 渋谷, and it was…」みたいに言ってみてね！',
           better_phrase: { en: '', ja: '', tip_ja: '' },
           samurai_pronunciation: { status: 'text_only', headline: '', note_ja: '' },
-          saved_expressions: []
+          saved_expressions: [],
+          mission_cleared: false,
+          mission_clear_message_ja: ''
         };
       }
     }
 
     if (topic && !text && !isAudio) {
-      const openers = {
-        '昨日の夕飯の話': {
-          en: "Let's talk about dinner! What did you eat last night? You can mix Japanese!",
-          ja: '夕飯の話をしよう！昨日の夜は何を食べた？日本語が混ざっていいよ！'
-        },
-        '最近ハマってること': {
-          en: "What are you into these days? Games, anime, or food?",
-          ja: '最近ハマってることは何？ゲーム、アニメ、それとも食べ物？'
-        },
-        'カフェで注文ごっこ': {
-          en: "Welcome! What can I get for you today?",
-          ja: 'いらっしゃいませ！今日は何になさいますか？'
-        },
-        '仕事・開発の話': {
-          en: "How is your work or project going? Just tell me in simple words!",
-          ja: 'お仕事や開発はどう？簡単な言葉で教えてね！'
-        },
-        '自由トーク': {
-          en: "Hey! Tell me anything about your day. Japanese is totally welcome!",
-          ja: 'やあ！今日のことを何でも話してね。日本語まじり大歓迎！'
-        }
-      };
-      const picked = openers[topic] || openers['自由トーク'];
       return {
         heard_text: '',
-        reply_en: picked.en,
-        reply_ja: picked.ja,
-        answer_to_question_ja: 'デモモードのお題スタートです。下の入力欄から「Yesterday 渋谷で ramen 食べて…『混んでた』って何て言うの？」と送ってみてください!',
+        reply_en: "Hey! Tell me anything about your day. Japanese is totally welcome!",
+        reply_ja: 'やあ！今日のことを何でも話してね。日本語まじり大歓迎！',
+        answer_to_question_ja: 'デモモードのお題スタートです。下の入力欄から日本語交じりで何でも送ってみてください!',
         better_phrase: { en: '', ja: '', tip_ja: '' },
         samurai_pronunciation: { status: 'text_only', headline: '', note_ja: '' },
-        saved_expressions: []
+        saved_expressions: [],
+        mission_cleared: false,
+        mission_clear_message_ja: ''
       };
     }
 
@@ -1738,6 +1969,7 @@
     if (!trimmed || state.isSending) return;
 
     state.isSending = true;
+    startSendingTimer();
     updateSendAvailability();
 
     let currentUserMsgId = '';
@@ -1774,18 +2006,23 @@
         };
       }
 
+      const elapsedSec = sendingStartedAt ? ((Date.now() - sendingStartedAt) / 1000).toFixed(1) : '';
       const aiMsg = {
         id: uid(),
         role: 'ai',
         time: formatTime(),
         fromAudio: false,
         isDemo: !!result.isDemo,
+        elapsedSec,
         data: result.data
       };
       state.messages.push(aiMsg);
       saveMessages();
 
       addSavedExpressions(result.data.saved_expressions);
+      if (result.data.mission_cleared && state.activeMissionId) {
+        markMissionCleared(state.activeMissionId);
+      }
       if (!result.isDemo) {
         recordTurnStats(result.inputTokens, result.outputTokens, true);
       } else {
@@ -1803,6 +2040,8 @@
       });
       saveMessages();
     } finally {
+      stopSendingTimer();
+      sendingStartedAt = 0;
       state.isSending = false;
       updateSendAvailability();
       renderChat();
@@ -1813,6 +2052,7 @@
   async function handleSendAudio(blob, durationSec) {
     if (state.isSending) return;
     state.isSending = true;
+    startSendingTimer();
     updateSendAvailability();
 
     const sizeKB = Math.max(1, Math.round((blob.size || 0) / 1024));
@@ -1863,18 +2103,23 @@
         };
       }
 
+      const elapsedSec = sendingStartedAt ? ((Date.now() - sendingStartedAt) / 1000).toFixed(1) : '';
       const aiMsg = {
         id: uid(),
         role: 'ai',
         time: formatTime(),
         fromAudio: true,
         isDemo: !!result.isDemo,
+        elapsedSec,
         data: result.data
       };
       state.messages.push(aiMsg);
       saveMessages();
 
       addSavedExpressions(result.data.saved_expressions);
+      if (result.data.mission_cleared && state.activeMissionId) {
+        markMissionCleared(state.activeMissionId);
+      }
       if (!result.isDemo) {
         recordTurnStats(result.inputTokens, result.outputTokens, true);
       } else {
@@ -1892,6 +2137,8 @@
       });
       saveMessages();
     } finally {
+      stopSendingTimer();
+      sendingStartedAt = 0;
       state.isSending = false;
       updateSendAvailability();
       renderChat();
@@ -2164,9 +2411,15 @@
 
     const mimeType = pickSupportedMimeType();
     try {
-      mediaRecorder = mimeType ? new MediaRecorder(mediaStream, { mimeType }) : new MediaRecorder(mediaStream);
+      const opts = { audioBitsPerSecond: 32000 };
+      if (mimeType) opts.mimeType = mimeType;
+      mediaRecorder = new MediaRecorder(mediaStream, opts);
     } catch {
-      mediaRecorder = new MediaRecorder(mediaStream);
+      try {
+        mediaRecorder = mimeType ? new MediaRecorder(mediaStream, { mimeType }) : new MediaRecorder(mediaStream);
+      } catch {
+        mediaRecorder = new MediaRecorder(mediaStream);
+      }
     }
 
     audioChunks = [];
@@ -2232,10 +2485,49 @@
     }
   }
 
-  // Topic Starter
+  // Mission / Topic Starter
+  async function startMission(missionId) {
+    if (state.isSending) return;
+    const mission = getMissionById(missionId);
+    if (!mission) return;
+
+    state.activeMissionId = mission.id;
+    state.activeTopic = mission.label;
+    renderTopicChips();
+    switchTab('chat');
+
+    // Start immediately with zero API cost using the tourist's opening line
+    state.messages.push({
+      id: uid(),
+      role: 'ai',
+      time: formatTime(),
+      isMissionStarter: true,
+      data: {
+        heard_text: '',
+        reply_en: mission.openingEn,
+        reply_ja: mission.openingJa,
+        answer_to_question_ja: `🎯 ミッション: ${mission.goalJa}(完璧な英語じゃなくてOK！日本語交じりや「〇〇って何て言うの？」と聞きながら助けてあげよう)`,
+        better_phrase: { en: '', ja: '', tip_ja: '' },
+        samurai_pronunciation: { status: 'text_only', headline: '', note_ja: '' },
+        saved_expressions: [],
+        mission_cleared: false,
+        mission_clear_message_ja: ''
+      }
+    });
+    saveMessages();
+    renderChat();
+    renderHeader();
+
+    if (state.settings.autoSpeak) {
+      speakText(mission.openingEn);
+    }
+  }
+
   async function startTopic(topicName) {
     if (state.isSending) return;
+    state.activeMissionId = '';
     state.activeTopic = topicName;
+    renderTopicChips();
 
     const learning = state.expressions.filter((e) => !e.mastered).slice(0, 3);
     let promptText = `今日のお題「${topicName}」で、超初心者向けに優しく1〜2文の英語＋日本語訳で会話をスタートしてください。日本語交じりOKと一言安心させてくれると嬉しいです。`;
@@ -2434,10 +2726,14 @@
       handleSendText('Yesterday 渋谷で ramen 食べて…あ、「混んでた」って何て言うの？');
     });
 
-    // Topic chips
+    // Mission & Topic chips
     $('topicChips').addEventListener('click', (e) => {
       const btn = e.target.closest('.chip');
       if (!btn) return;
+      if (btn.dataset.missionId) {
+        startMission(btn.dataset.missionId);
+        return;
+      }
       startTopic(btn.dataset.topic || '');
     });
 
@@ -2663,11 +2959,13 @@
     });
 
     $('resetChatBtn').addEventListener('click', () => {
-      if (!confirm('会話履歴をリセットしますか？(表現メモ帳とAPIキーは残ります)')) return;
+      if (!confirm('会話履歴をリセットしますか？(表現メモ帳・クリア実績・APIキーは残ります)')) return;
       state.messages = [createWelcomeMessage()];
       state.jaVisibilityMap = {};
       state.activeTopic = '';
+      state.activeMissionId = '';
       saveMessages();
+      renderTopicChips();
       renderChat();
       closeSettings();
       showToast('会話履歴をリセットしました');
@@ -2701,6 +2999,7 @@
     }
     bindEvents();
     renderHeader();
+    renderTopicChips();
     renderChat();
     renderMemos();
     renderModelVerifiedMeta();

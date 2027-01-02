@@ -1,4 +1,4 @@
-const CACHE_NAME = 'samurai-english-proto-v0-8';
+const CACHE_NAME = 'loser-english-proto-v0-12';
 const APP_SHELL = [
   './',
   './index.html',

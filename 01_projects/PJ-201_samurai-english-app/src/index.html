@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0F766E">
   <meta name="description" content="心折れない・月数百円・侍イングリッシュ公認。日本語交じりで話して詰まった表現だけが身につく超初心者向け英会話アプリ(Proto v0.1)">
-  <title>侍イングリッシュ相棒 (Proto v0.1)</title>
+  <title>負け組英語の悪あがき。 | Loser English</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
@@ -18,8 +18,8 @@
       <div class="brand">
         <img src="./icon.svg" alt="" class="brand-icon" width="34" height="34">
         <div class="brand-text">
-          <h1 class="brand-title">侍イングリッシュ相棒</h1>
-          <span id="brandSub" class="brand-sub">Proto v0.1 / 日英ミックスOK</span>
+          <h1 class="brand-title">負け組英語の悪あがき。</h1>
+          <span id="brandSub" class="brand-sub">Loser English</span>
         </div>
       </div>
       <div class="header-actions">
@@ -70,18 +70,14 @@
     <main class="main-area">
       <!-- Chat Panel -->
       <section id="chatPanel" class="panel active" role="tabpanel" aria-labelledby="tabChatBtn">
-        <!-- Topic Selector -->
+        <!-- Topic Selector (Tourist Help Missions) -->
         <div class="topic-bar">
-          <div class="topic-label">今日のゆるいお題(タップでAIから話しかけてきます)</div>
+          <div class="topic-label">お助けミッション (<strong id="missionProgressLabel">0 / 6 クリア</strong>) — タップで観光客が話しかけてきます</div>
           <div id="topicChips" class="chip-row">
-            <button type="button" class="chip" data-topic="昨日の夕飯の話">🍚 昨日の夕飯の話</button>
-            <button type="button" class="chip" data-topic="最近ハマってること">🎮 最近ハマってること</button>
-            <button type="button" class="chip" data-topic="カフェで注文ごっこ">☕ カフェで注文ごっこ</button>
-            <button type="button" class="chip" data-topic="仕事・開発の話">💻 仕事・開発の話</button>
-            <button type="button" class="chip chip-review" data-topic="前回詰まった表現をこっそり復習">🔁 前回詰まった表現を復習</button>
-            <button type="button" class="chip" data-topic="自由トーク">🌱 自由トーク</button>
+            <!-- Rendered by JS -->
           </div>
         </div>
+        <div id="missionGoalBar" class="mission-goal-bar hidden"></div>
 
         <!-- Chat Timeline -->
         <div id="chatTimeline" class="chat-timeline" aria-live="polite">
