@@ -103,6 +103,7 @@
     ttsVoice: 'Zephyr',
     ttsModel: '',
     showJa: true,
+    showFeedback: true,
     autoSpeak: true,
     autoSpeakMigratedV1: true,
     speechRate: 0.9
@@ -206,7 +207,8 @@
     activeThreadKey: 'free',
     threads: {},
     clearedMissions: [],
-    jaVisibilityMap: {}
+    jaVisibilityMap: {},
+    feedbackVisibilityMap: {}
   };
 
   // Recording & level meter state
@@ -1088,6 +1090,11 @@
     const learningCount = state.expressions.filter((e) => !e.mastered).length;
     $('memoCountBadge').textContent = String(learningCount);
 
+    const fbToggle = $('feedbackToggle');
+    if (fbToggle) {
+      fbToggle.checked = !!state.settings.showFeedback;
+    }
+
     const brandSub = $('brandSub');
     if (brandSub) {
       brandSub.textContent = state.apiKey
@@ -1201,9 +1208,33 @@
         renderChat();
       });
 
+      // Determine whether this AI message has optional explanation cards
+      const pron = data.samurai_pronunciation;
+      const hasPronCard = !!(pron && pron.status && pron.status !== 'text_only' && pron.note_ja);
+      const isGuideHint = !!(msg.isWelcome || msg.isMissionStarter) && !!data.answer_to_question_ja;
+      const isQuestionAnswer = !msg.isWelcome && !msg.isMissionStarter && !!data.answer_to_question_ja;
+      const bp = data.better_phrase;
+      const hasBetterCard = !!(bp && bp.en);
+      const hasSavedCard = Array.isArray(data.saved_expressions) && data.saved_expressions.length > 0;
+      const hasExtraFeedback = hasPronCard || isGuideHint || hasBetterCard || hasSavedCard;
+
+      const isFeedbackShown =
+        state.feedbackVisibilityMap[msg.id] !== undefined
+          ? state.feedbackVisibilityMap[msg.id]
+          : state.settings.showFeedback !== false;
+
       audioRow.appendChild(playBtn);
       audioRow.appendChild(slowBtn);
       if (data.reply_ja) audioRow.appendChild(jaToggleBtn);
+      if (hasExtraFeedback) {
+        const fbToggleBtn = el('button', 'ja-toggle-btn', isFeedbackShown ? '解説を隠す' : '💡 解説を見る');
+        fbToggleBtn.type = 'button';
+        fbToggleBtn.addEventListener('click', () => {
+          state.feedbackVisibilityMap[msg.id] = !isFeedbackShown;
+          renderChat();
+        });
+        audioRow.appendChild(fbToggleBtn);
+      }
       bubble.appendChild(audioRow);
 
       if (data.reply_ja && isJaShown) {
@@ -1212,9 +1243,8 @@
 
       row.appendChild(bubble);
 
-      // Samurai Pronunciation Card (no harsh red Xs!)
-      const pron = data.samurai_pronunciation;
-      if (pron && pron.status && pron.status !== 'text_only' && pron.note_ja) {
+      // Samurai Pronunciation Card (toggleable)
+      if (isFeedbackShown && hasPronCard) {
         const isPass = pron.status === 'pass';
         const pronCard = el('div', `fb-card ${isPass ? 'fb-pron-pass' : 'fb-pron-tip'}`);
         const icon = isPass ? '✅' : pron.status === 'fatal' ? '💡' : '✨';
@@ -1228,17 +1258,16 @@
         feedback.appendChild(pronCard);
       }
 
-      // Answer to Japanese Question Card
-      if (data.answer_to_question_ja) {
+      // Direct Japanese Q&A Answer (always shown) OR Welcome/Mission Guide Hint (toggleable)
+      if (isQuestionAnswer || (isFeedbackShown && isGuideHint)) {
         const ansCard = el('div', 'fb-card fb-answer');
-        ansCard.appendChild(el('div', 'fb-title', msg.isWelcome ? '💡 はじめに' : '🙋 日本語の質問への回答'));
+        ansCard.appendChild(el('div', 'fb-title', msg.isWelcome ? '💡 はじめに' : msg.isMissionStarter ? '🎯 ミッションのヒント' : '🙋 日本語の質問への回答'));
         ansCard.appendChild(el('div', '', data.answer_to_question_ja));
         feedback.appendChild(ansCard);
       }
 
-      // Better simple English phrase card
-      const bp = data.better_phrase;
-      if (bp && bp.en) {
+      // Better simple English phrase card (toggleable)
+      if (isFeedbackShown && hasBetterCard) {
         const bpCard = el('div', 'fb-card fb-better');
         bpCard.appendChild(el('div', 'fb-title', '📝 中学英語でこうも言えるよ'));
         const enLine = el('div', 'fb-en-line');
@@ -1253,8 +1282,8 @@
         feedback.appendChild(bpCard);
       }
 
-      // Auto-saved expression notice
-      if (Array.isArray(data.saved_expressions) && data.saved_expressions.length > 0) {
+      // Auto-saved expression notice (toggleable; expression memo saving still happens in background)
+      if (isFeedbackShown && hasSavedCard) {
         const savedCard = el('div', 'fb-card fb-saved');
         savedCard.appendChild(el('div', 'fb-title', `📒 表現メモ帳に自動保存 (${data.saved_expressions.length}件)`));
         data.saved_expressions.forEach((expr) => {
@@ -3110,6 +3139,15 @@
       state.jaVisibilityMap = {};
       saveSettings();
       renderChat();
+    });
+
+    $('feedbackToggle').addEventListener('change', () => {
+      const shown = $('feedbackToggle').checked;
+      state.settings.showFeedback = shown;
+      state.feedbackVisibilityMap = {};
+      saveSettings();
+      renderChat();
+      showToast(shown ? '解説: 表示モード' : '解説: 非表示(会話テンポ優先)', 2000);
     });
 
     $('autoSpeakToggle').addEventListener('change', () => {

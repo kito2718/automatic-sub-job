@@ -1,4 +1,4 @@
-const CACHE_NAME = 'loser-english-proto-v0-16';
+const CACHE_NAME = 'loser-english-proto-v0-17';
 const APP_SHELL = [
   './',
   './index.html',

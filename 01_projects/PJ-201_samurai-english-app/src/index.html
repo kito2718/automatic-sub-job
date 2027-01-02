@@ -72,7 +72,14 @@
       <section id="chatPanel" class="panel active" role="tabpanel" aria-labelledby="tabChatBtn">
         <!-- Topic Selector (Tourist Help Missions) -->
         <div class="topic-bar">
-          <div class="topic-label">お助けミッション (<strong id="missionProgressLabel">0 / 6 クリア</strong>) — タップで観光客が話しかけてきます</div>
+          <div class="topic-header-row">
+            <div class="topic-label">お助けミッション (<strong id="missionProgressLabel">0 / 6 クリア</strong>)</div>
+            <label class="inline-switch" title="発音・言い換え・メモ通知などの解説表示を切り替え">
+              <span class="switch-label">解説</span>
+              <input id="feedbackToggle" type="checkbox" checked>
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
           <div id="topicChips" class="chip-row">
             <!-- Rendered by JS -->
           </div>
