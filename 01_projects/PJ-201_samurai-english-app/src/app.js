@@ -1095,15 +1095,38 @@
       );
 
       if (msg.role === 'user') {
-        const bubble = el('div', 'bubble bubble-user');
         if (msg.isAudio) {
+          const idx = state.messages.indexOf(msg);
+          const nextMsg = idx >= 0 ? state.messages[idx + 1] : null;
+          const fallbackHeard =
+            nextMsg && nextMsg.role === 'ai' && nextMsg.fromAudio && nextMsg.data && nextMsg.data.heard_text
+              ? nextMsg.data.heard_text.trim()
+              : '';
+          const heardText = (msg.heardText || fallbackHeard || '').trim();
+          const isPending = state.isSending && idx === state.messages.length - 1 && !heardText && !msg.heardError;
+
+          const sentBubble = el('div', 'bubble bubble-user');
           const sizeLabel = msg.sizeKB ? ` / ${msg.sizeKB}KB` : '';
-          bubble.appendChild(el('div', 'user-audio-tag', `🎤 音声メッセージ (${msg.durationSec || 0}秒${sizeLabel})`));
-          bubble.appendChild(el('div', '', msg.text || '音声を送信しました'));
+          sentBubble.appendChild(el('div', 'user-audio-tag', `🎤 音声 (${msg.durationSec || 0}秒${sizeLabel})`));
+          sentBubble.appendChild(el('div', '', '日英ミックス音声を送信しました'));
+          row.appendChild(sentBubble);
+
+          if (heardText) {
+            const heardBubble = el('div', 'bubble bubble-user-heard');
+            heardBubble.appendChild(el('div', 'user-heard-label', '🗣️ 話した内容'));
+            heardBubble.appendChild(el('div', '', heardText));
+            row.appendChild(heardBubble);
+          } else if (isPending) {
+            const pendingBubble = el('div', 'bubble bubble-user-heard pending');
+            pendingBubble.appendChild(el('div', 'user-heard-label', '🗣️ 話した内容'));
+            pendingBubble.appendChild(el('div', '', '聴き取り中…'));
+            row.appendChild(pendingBubble);
+          }
         } else {
+          const bubble = el('div', 'bubble bubble-user');
           bubble.textContent = msg.text;
+          row.appendChild(bubble);
         }
-        row.appendChild(bubble);
         row.appendChild(meta);
         timeline.appendChild(row);
         return;
@@ -1112,14 +1135,6 @@
       // AI Message
       const data = msg.data || {};
       const feedback = el('div', 'feedback-stack');
-
-      // Show what AI heard for audio inputs
-      if (msg.fromAudio && data.heard_text) {
-        const heardCard = el('div', 'fb-card fb-heard');
-        heardCard.appendChild(el('div', 'fb-title', '👂 聴き取った内容'));
-        heardCard.appendChild(el('div', '', data.heard_text));
-        feedback.appendChild(heardCard);
-      }
 
       // Main English reply bubble
       const bubble = el('div', 'bubble bubble-ai');
@@ -1429,7 +1444,7 @@
       const role = m.role === 'user' ? 'user' : 'model';
       const text = (
         role === 'user'
-          ? m.text || m.heardText || ''
+          ? m.heardText || m.text || ''
           : (m.data && m.data.reply_en) || ''
       ).trim();
 
@@ -2225,6 +2240,8 @@
       id: uid(),
       role: 'user',
       text: '日英ミックス音声を送信しました',
+      heardText: '',
+      heardError: false,
       isAudio: true,
       durationSec,
       sizeKB,
@@ -2251,9 +2268,6 @@
           }
         ];
         result = await callGemini({ parts, excludeMessageId: userMsg.id });
-        if (result.data && result.data.heard_text) {
-          userMsg.heardText = result.data.heard_text;
-        }
       } else {
         if (!state.demoMode) {
           state.demoMode = true;
@@ -2266,6 +2280,13 @@
           outputTokens: 0,
           isDemo: true
         };
+      }
+
+      const heardText = result.data && typeof result.data.heard_text === 'string'
+        ? result.data.heard_text.trim()
+        : '';
+      if (heardText) {
+        userMsg.heardText = heardText;
       }
 
       const elapsedSec = sendingStartedAt ? ((Date.now() - sendingStartedAt) / 1000).toFixed(1) : '';
@@ -2295,6 +2316,7 @@
         speakText(result.data.reply_en);
       }
     } catch (err) {
+      userMsg.heardError = true;
       state.messages.push({
         id: uid(),
         role: 'error',

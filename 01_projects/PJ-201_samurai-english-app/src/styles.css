@@ -442,6 +442,30 @@ html, body {
   font-weight: 600;
 }
 
+.bubble-user-heard {
+  background: var(--teal-bg);
+  border: 1.5px solid var(--teal);
+  color: var(--text);
+  border-bottom-right-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  max-width: 100%;
+}
+
+.bubble-user-heard.pending {
+  color: var(--text-muted);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.user-heard-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 3px;
+}
+
 .bubble-ai {
   background: var(--surface);
   border: 1px solid var(--border);
