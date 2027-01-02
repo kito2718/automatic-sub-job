@@ -9,8 +9,16 @@
     expressions: 'samurai_expressions',
     stats: 'samurai_stats',
     demoMode: 'samurai_demo_mode',
-    verifiedModels: 'samurai_verified_models'
+    verifiedModels: 'samurai_verified_models',
+    verifiedTtsModel: 'samurai_verified_tts_model'
   };
+
+  const FALLBACK_TTS_MODELS = [
+    'gemini-3.8-flash-lite-tts',
+    'gemini-3.8-flash-tts',
+    'gemini-2.5-flash-preview-tts'
+  ];
+  const MAX_TTS_CACHE = 40;
 
   // Estimated paid-tier pricing (reference only, JPY/USD = 155)
   const USD_TO_JPY = 155;
@@ -27,6 +35,7 @@
   ];
 
   const MAX_VERIFY_CANDIDATES = 15;
+  const MODEL_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
   const MAX_RECORD_SECONDS = 60;
   const HISTORY_LIMIT = 8; // last 4 turns
@@ -35,6 +44,10 @@
     model: 'gemini-flash-latest',
     customModel: '',
     micDeviceId: '',
+    voiceURI: '',
+    ttsEngine: 'auto',
+    ttsVoice: 'Zephyr',
+    ttsModel: '',
     showJa: true,
     autoSpeak: false,
     speechRate: 0.9
@@ -145,6 +158,14 @@
 
   // Dynamic model options fetched from API
   let fetchedModels = [];
+  let verifiedModelsUpdatedAt = '';
+  let isVerifyingModels = false;
+
+  // Gemini TTS state & in-memory audio cache
+  let verifiedTtsModel = '';
+  let discoveredTtsModels = [];
+  let currentAudioEl = null;
+  const ttsAudioCache = new Map();
 
   let selectedVoice = null;
   let toastTimer = null;
@@ -239,8 +260,16 @@
       const rawVerified = localStorage.getItem(KEYS.verifiedModels);
       if (rawVerified) {
         const parsedModels = JSON.parse(rawVerified);
-        if (Array.isArray(parsedModels)) fetchedModels = parsedModels;
+        if (Array.isArray(parsedModels)) {
+          // Legacy format compatibility
+          fetchedModels = parsedModels;
+          verifiedModelsUpdatedAt = '';
+        } else if (parsedModels && Array.isArray(parsedModels.models)) {
+          fetchedModels = parsedModels.models;
+          verifiedModelsUpdatedAt = parsedModels.updatedAt || '';
+        }
       }
+      verifiedTtsModel = localStorage.getItem(KEYS.verifiedTtsModel) || '';
     } catch {
       // Ignore corrupt storage
     }
@@ -301,24 +330,341 @@
   }
 
   // Speech Synthesis (TTS)
-  function pickEnglishVoice() {
-    if (!('speechSynthesis' in window)) return;
-    const voices = window.speechSynthesis.getVoices() || [];
-    if (voices.length === 0) return;
-    selectedVoice =
-      voices.find((v) => v.lang === 'en-US' && /natural|google|samantha|aria/i.test(v.name)) ||
-      voices.find((v) => v.lang === 'en-US') ||
-      voices.find((v) => v.lang === 'en-GB') ||
-      voices.find((v) => v.lang.startsWith('en')) ||
-      null;
+  function scoreEnglishVoice(v) {
+    const name = v.name || '';
+    const lang = v.lang || '';
+    let score = 0;
+    if (/online.*natural|natural.*online/i.test(name)) score += 100;
+    else if (/google\s*(us|uk)\s*english/i.test(name)) score += 80;
+    else if (/samantha|daniel|alex|karen|moira|serena|martha/i.test(name)) score += 60;
+    if (/aria|jenny|guy|ava|andrew|emma|brian|steffan|natural/i.test(name)) score += 40;
+    if (/^en[-_]US$/i.test(lang)) score += 15;
+    else if (/^en[-_]GB$/i.test(lang)) score += 10;
+    else if (/^en[-_]/i.test(lang)) score += 5;
+    if (/desktop/i.test(name)) score -= 5;
+    return score;
   }
 
-  function speakText(text, rateOverride) {
-    if (!text) return;
+  function getEnglishVoices() {
+    if (!('speechSynthesis' in window)) return [];
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices
+      .filter((v) => /^en[-_]/i.test(v.lang || ''))
+      .sort((a, b) => scoreEnglishVoice(b) - scoreEnglishVoice(a) || a.name.localeCompare(b.name));
+  }
+
+  function pickEnglishVoice() {
+    if (!('speechSynthesis' in window)) return;
+    const enVoices = getEnglishVoices();
+    if (enVoices.length === 0) {
+      selectedVoice = null;
+      return;
+    }
+    const savedUri = state.settings.voiceURI || '';
+    if (savedUri) {
+      const matched = enVoices.find((v) => v.voiceURI === savedUri);
+      if (matched) {
+        selectedVoice = matched;
+        return;
+      }
+    }
+    selectedVoice = enVoices[0];
+  }
+
+  function populateVoiceSelect() {
+    const sel = $('voiceSelect');
+    const hint = $('voiceStatusHint');
+    if (!sel) return;
+
+    const enVoices = getEnglishVoices();
+    sel.innerHTML = '';
+
+    if (enVoices.length === 0) {
+      const opt = el('option', '', '英語音声が見つかりません(OS既定で再生)');
+      opt.value = '';
+      sel.appendChild(opt);
+      if (hint) {
+        hint.textContent = 'このブラウザには英語音声が入っていないため日本語訛りになる場合があります。Microsoft Edge や Google Chrome を使うと無料の自然な英語音声(Online Natural / Google US English)が使えます。';
+      }
+      return;
+    }
+
+    const best = enVoices[0];
+    const autoOpt = el('option', '', `自動選択 (おすすめ: ${best.name})`);
+    autoOpt.value = '';
+    sel.appendChild(autoOpt);
+
+    enVoices.forEach((v) => {
+      const tag = /online.*natural|natural.*online/i.test(v.name)
+        ? ' [自然◎]'
+        : /google/i.test(v.name)
+          ? ' [自然○]'
+          : '';
+      const opt = el('option', '', `${v.name} (${v.lang})${tag}`);
+      opt.value = v.voiceURI;
+      sel.appendChild(opt);
+    });
+
+    const savedUri = state.settings.voiceURI || '';
+    sel.value = enVoices.some((v) => v.voiceURI === savedUri) ? savedUri : '';
+
+    if (hint) {
+      const hasNatural = enVoices.some((v) => /online.*natural|google/i.test(v.name));
+      hint.textContent = hasNatural
+        ? `検出した英語音声: ${enVoices.length}件。「▶ 試聴」で好みの声を選べます(Microsoft Online Natural や Google US English がネイティブに近くておすすめです)。`
+        : `検出した英語音声: ${enVoices.length}件(標準音声のみ)。より自然なネイティブ発音で聴くなら Microsoft Edge の「Online (Natural)」音声や Google Chrome がおすすめです。`;
+    }
+  }
+
+  function clearTtsAudioCache() {
+    ttsAudioCache.forEach((url) => {
+      try {
+        URL.revokeObjectURL(url);
+      } catch {
+        // ignore
+      }
+    });
+    ttsAudioCache.clear();
+  }
+
+  function stopAllSpeech() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    if (currentAudioEl) {
+      try {
+        currentAudioEl.pause();
+        currentAudioEl.currentTime = 0;
+      } catch {
+        // ignore
+      }
+      currentAudioEl = null;
+    }
+  }
+
+  function rankTtsModelId(id) {
+    if (/flash-lite-tts/i.test(id)) return 0;
+    if (/flash-tts/i.test(id)) return 1;
+    if (/flash.*preview.*tts/i.test(id)) return 2;
+    if (/tts/i.test(id)) return 3;
+    return 9;
+  }
+
+  function renderTtsModelHint() {
+    const hint = $('ttsModelHint');
+    if (!hint) return;
+    const engine = state.settings.ttsEngine || 'auto';
+    const hasBrowserEn = getEnglishVoices().length > 0;
+    const modelLabel = verifiedTtsModel ? `検出済みモデル: ${verifiedTtsModel}` : 'モデル: 初回再生時に自動検出';
+    const cacheLabel = `キャッシュ: ${ttsAudioCache.size}件`;
+
+    if (!state.apiKey) {
+      hint.textContent = '※ APIキー未設定のため、現在はブラウザ標準音声で再生します。';
+      return;
+    }
+    if (engine === 'browser') {
+      hint.textContent = `現在はブラウザ標準を使用中(API消費0)。${modelLabel}`;
+      return;
+    }
+    if (engine === 'auto') {
+      hint.textContent = hasBrowserEn
+        ? `自動判定: このブラウザは英語音声があるため「ブラウザ標準(0秒・API消費0)」を使用中。AI音声を試すなら上を「常にGemini AIネイティブ音声」に変更できます。`
+        : `自動判定: このブラウザに英語音声がないため「Gemini AIネイティブ音声(無料枠)」を自動使用します! (${modelLabel} / ${cacheLabel})`;
+      return;
+    }
+    hint.textContent = `同じ文の再再生や「ゆっくり」はキャッシュから0秒・API消費0で再生されます。(${modelLabel} / ${cacheLabel})`;
+  }
+
+  function base64ToUint8Array(b64) {
+    const binary = atob(b64);
+    const len = binary.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  function pcm16ToWavBlob(pcmBytes, sampleRate = 24000, numChannels = 1) {
+    const bitsPerSample = 16;
+    const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+    const blockAlign = numChannels * (bitsPerSample / 8);
+    const header = new ArrayBuffer(44);
+    const view = new DataView(header);
+
+    const writeAscii = (offset, str) => {
+      for (let i = 0; i < str.length; i++) {
+        view.setUint8(offset + i, str.charCodeAt(i));
+      }
+    };
+
+    writeAscii(0, 'RIFF');
+    view.setUint32(4, 36 + pcmBytes.byteLength, true);
+    writeAscii(8, 'WAVE');
+    writeAscii(12, 'fmt ');
+    view.setUint32(16, 16, true); // PCM chunk size
+    view.setUint16(20, 1, true); // PCM format
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, byteRate, true);
+    view.setUint16(32, blockAlign, true);
+    view.setUint16(34, bitsPerSample, true);
+    writeAscii(36, 'data');
+    view.setUint32(40, pcmBytes.byteLength, true);
+
+    return new Blob([header, pcmBytes], { type: 'audio/wav' });
+  }
+
+  function audioInlineToBlobUrl(inlineData) {
+    const mimeRaw = String(inlineData.mimeType || inlineData.mime_type || 'audio/pcm');
+    const b64 = String(inlineData.data || '');
+    const bytes = base64ToUint8Array(b64);
+
+    if (/audio\/(wav|x-wav|mpeg|mp3|ogg|webm|mp4|aac|flac)/i.test(mimeRaw)) {
+      const cleanMime = mimeRaw.split(';')[0].trim();
+      return URL.createObjectURL(new Blob([bytes], { type: cleanMime }));
+    }
+
+    const rateMatch = mimeRaw.match(/rate=(\d+)/i);
+    const sampleRate = rateMatch ? Number(rateMatch[1]) || 24000 : 24000;
+    const wavBlob = pcm16ToWavBlob(bytes, sampleRate, 1);
+    return URL.createObjectURL(wavBlob);
+  }
+
+  async function resolveTtsModelCandidates(apiKey) {
+    const list = [];
+    const pushUnique = (id) => {
+      if (id && !list.includes(id)) list.push(id);
+    };
+
+    if (verifiedTtsModel) pushUnique(verifiedTtsModel);
+    discoveredTtsModels.forEach(pushUnique);
+
+    if (discoveredTtsModels.length === 0 && apiKey) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (res.ok) {
+          const json = await res.json();
+          const raw = Array.isArray(json.models) ? json.models : [];
+          discoveredTtsModels = raw
+            .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+            .map((m) => String(m.name || '').replace(/^models\//, ''))
+            .filter((id) => /gemini/i.test(id) && /tts/i.test(id))
+            .sort((a, b) => rankTtsModelId(a) - rankTtsModelId(b) || a.localeCompare(b));
+          discoveredTtsModels.forEach(pushUnique);
+        }
+      } catch {
+        // Use fallback list below
+      }
+    }
+
+    FALLBACK_TTS_MODELS.forEach(pushUnique);
+    return list;
+  }
+
+  async function generateGeminiTtsUrl(text, voiceOverride = '') {
+    const voiceName = voiceOverride || state.settings.ttsVoice || 'Zephyr';
+    const cacheKey = `${voiceName}::${text}`;
+    if (ttsAudioCache.has(cacheKey)) {
+      return { url: ttsAudioCache.get(cacheKey), cached: true };
+    }
+
+    const candidates = await resolveTtsModelCandidates(state.apiKey);
+    let lastError = null;
+
+    for (const model of candidates) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+        const body = {
+          contents: [{ parts: [{ text }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName }
+              }
+            }
+          }
+        };
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+
+        if (res.ok) {
+          const json = await res.json();
+          const cand = json.candidates && json.candidates[0];
+          const parts = (cand && cand.content && cand.content.parts) || [];
+          const audioPart = parts.find((p) => p.inlineData || p.inline_data);
+          const inlineData = audioPart && (audioPart.inlineData || audioPart.inline_data);
+
+          if (!inlineData || !inlineData.data) {
+            lastError = new Error(`音声データが返りませんでした(${model})`);
+            break;
+          }
+
+          const objUrl = audioInlineToBlobUrl(inlineData);
+
+          if (ttsAudioCache.size >= MAX_TTS_CACHE) {
+            const oldestKey = ttsAudioCache.keys().next().value;
+            const oldestUrl = ttsAudioCache.get(oldestKey);
+            ttsAudioCache.delete(oldestKey);
+            try {
+              URL.revokeObjectURL(oldestUrl);
+            } catch {
+              // ignore
+            }
+          }
+          ttsAudioCache.set(cacheKey, objUrl);
+
+          if (verifiedTtsModel !== model) {
+            verifiedTtsModel = model;
+            state.settings.ttsModel = model;
+            saveSettings();
+            localStorage.setItem(KEYS.verifiedTtsModel, model);
+          }
+
+          const usage = json.usageMetadata || {};
+          recordTtsTokens(usage.promptTokenCount || 0, usage.candidatesTokenCount || 0);
+          renderTtsModelHint();
+          return { url: objUrl, cached: false, model };
+        }
+
+        if ((res.status === 503 || res.status === 500) && attempt === 0) {
+          await new Promise((r) => setTimeout(r, 1200));
+          continue;
+        }
+
+        let errMsg = '';
+        try {
+          const j = await res.json();
+          errMsg = (j.error && j.error.message) || '';
+        } catch {
+          errMsg = '';
+        }
+        lastError = new Error(`${model}: HTTP ${res.status} ${errMsg}`);
+
+        // If rate-limited on all keys or unauthorized, stop cycling immediately
+        if (res.status === 401 || res.status === 403 || res.status === 429) {
+          if (res.status === 429) break; // try next TTS model just in case it has separate quota
+          throw lastError;
+        }
+        // Move on to next candidate model for 404/400/503
+        break;
+      }
+    }
+
+    throw lastError || new Error('Gemini TTSモデルが見つかりませんでした');
+  }
+
+  function speakWithBrowser(text, rateOverride) {
     if (!('speechSynthesis' in window)) {
       showToast('このブラウザは音声読み上げに対応していません');
       return;
     }
+    if (!selectedVoice) pickEnglishVoice();
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = selectedVoice ? selectedVoice.lang : 'en-US';
@@ -326,6 +672,42 @@
     utter.rate = rateOverride || state.settings.speechRate || 0.9;
     utter.pitch = 1.0;
     window.speechSynthesis.speak(utter);
+  }
+
+  async function speakText(text, rateOverride, options = {}) {
+    if (!text) return;
+    stopAllSpeech();
+
+    const engine = options.forceEngine || state.settings.ttsEngine || 'auto';
+    const hasBrowserEn = getEnglishVoices().length > 0;
+    const useGemini =
+      !!state.apiKey &&
+      (engine === 'gemini_tts' || (engine === 'auto' && !hasBrowserEn));
+
+    if (!useGemini) {
+      speakWithBrowser(text, rateOverride);
+      return;
+    }
+
+    const voiceName = options.voiceOverride || state.settings.ttsVoice || 'Zephyr';
+    const isCached = ttsAudioCache.has(`${voiceName}::${text}`);
+    if (!isCached) {
+      showToast('🔊 ネイティブ音声を生成中…', 2000);
+    }
+
+    try {
+      const { url } = await generateGeminiTtsUrl(text, voiceName);
+      const audio = new Audio(url);
+      audio.playbackRate = rateOverride || state.settings.speechRate || 0.9;
+      currentAudioEl = audio;
+      audio.addEventListener('ended', () => {
+        if (currentAudioEl === audio) currentAudioEl = null;
+      });
+      await audio.play();
+    } catch {
+      showToast('AI音声の生成に失敗したためブラウザ標準で再生します', 2600);
+      speakWithBrowser(text, rateOverride);
+    }
   }
 
   function getLastAiReplyEn() {
@@ -352,7 +734,7 @@
     }
 
     const yen = estimateCostJPY();
-    $('costPill').textContent = yen < 1 ? `今月 ¥${yen.toFixed(1)}` : `今月 ¥${Math.round(yen)}`;
+    $('costPill').textContent = yen < 1 ? `換算 ¥${yen.toFixed(1)}` : `換算 ¥${Math.round(yen)}`;
 
     const learningCount = state.expressions.filter((e) => !e.mastered).length;
     $('memoCountBadge').textContent = String(learningCount);
@@ -632,6 +1014,22 @@
     renderStatsModal();
   }
 
+  function recordTtsTokens(inputTokens = 0, outputTokens = 0) {
+    if (!inputTokens && !outputTokens) return;
+    const month = currentMonthKey();
+    if (state.stats.month !== month) {
+      state.stats.month = month;
+      state.stats.turns = 0;
+      state.stats.inputTokens = 0;
+      state.stats.outputTokens = 0;
+    }
+    state.stats.inputTokens += inputTokens;
+    state.stats.outputTokens += outputTokens;
+    saveStats();
+    renderHeader();
+    renderStatsModal();
+  }
+
   function addSavedExpressions(items) {
     if (!Array.isArray(items) || items.length === 0) return;
     let added = 0;
@@ -682,53 +1080,130 @@
 4. ユーザーが日本語で質問している場合は answer_to_question_ja に分かりやすく短く日本語で答えてください。質問がない場合は空文字。
 5. ユーザーが言いたかったけど詰まった表現・日本語で質問した単語があれば saved_expressions に最大2件まで抽出してください(英語・日本語訳・短い例文・メモ理由)。特になければ空配列。
 6. better_phrase は「もっと自然な中学英語の言い換え」が役立つ時だけ入れてください。不要ならすべて空文字。
-7. 出力は指定されたJSONスキーマに厳密に従ってください。${topicBlock}${reviewBlock}`;
+7. 出力は次のJSON形式のみを返してください(前後に余計な説明やマークダウンは書かない):
+{"heard_text":"","reply_en":"","reply_ja":"","answer_to_question_ja":"","better_phrase":{"en":"","ja":"","tip_ja":""},"samurai_pronunciation":{"status":"pass","headline":"","note_ja":""},"saved_expressions":[]}${topicBlock}${reviewBlock}`;
   }
 
-  // Build recent conversation text context (last 8 messages)
-  function buildHistoryContents(currentParts) {
-    const history = state.messages
-      .filter((m) => m.role === 'user' || m.role === 'ai')
-      .filter((m) => !m.isWelcome)
+  // Build recent conversation text context (strictly alternating user/model, ending with current user turn)
+  function buildHistoryContents(currentParts, excludeMessageId = '') {
+    const rawHistory = state.messages
+      .filter((m) => (m.role === 'user' || m.role === 'ai') && !m.isWelcome)
+      .filter((m) => !excludeMessageId || m.id !== excludeMessageId)
       .slice(-HISTORY_LIMIT);
 
-    const contents = history.map((m) => {
-      if (m.role === 'user') {
-        return {
-          role: 'user',
-          parts: [{ text: m.text || m.heardText || '(音声発話)' }]
-        };
-      }
-      return {
-        role: 'model',
-        parts: [{ text: m.data && m.data.reply_en ? m.data.reply_en : '' }]
-      };
-    });
+    const normalized = [];
+    for (const m of rawHistory) {
+      const role = m.role === 'user' ? 'user' : 'model';
+      const text = (
+        role === 'user'
+          ? m.text || m.heardText || ''
+          : (m.data && m.data.reply_en) || ''
+      ).trim();
 
-    contents.push({ role: 'user', parts: currentParts });
-    return contents;
+      if (!text) continue;
+
+      if (normalized.length > 0 && normalized[normalized.length - 1].role === role) {
+        // Merge consecutive same-role turns so API never receives invalid role sequence
+        normalized[normalized.length - 1].parts[0].text += `\n${text}`;
+      } else {
+        normalized.push({ role, parts: [{ text }] });
+      }
+    }
+
+    // Gemini API requires conversation history to start with 'user'
+    while (normalized.length > 0 && normalized[0].role === 'model') {
+      normalized.shift();
+    }
+    // Drop dangling trailing 'user' turns (e.g. previous turn failed with an error)
+    while (normalized.length > 0 && normalized[normalized.length - 1].role === 'user') {
+      normalized.pop();
+    }
+
+    normalized.push({ role: 'user', parts: currentParts });
+    return normalized;
   }
 
-  // Gemini REST API Call
-  async function callGemini({ parts, allowThinkingRetry = true, useThinkingZero = true, allowModelRetry = true }) {
-    const model = activeModelName();
+  function parseJsonSafely(rawText) {
+    const cleaned = String(rawText || '')
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/```\s*$/i, '')
+      .trim();
+    try {
+      return JSON.parse(cleaned);
+    } catch {
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace >= 0 && lastBrace > firstBrace) {
+        return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+      }
+      throw new Error('AIの返答(JSON)を読み取れませんでした。もう一度試してみてください。');
+    }
+  }
+
+  function normalizeAiResponse(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const bp = src.better_phrase && typeof src.better_phrase === 'object' ? src.better_phrase : {};
+    const pron = src.samurai_pronunciation && typeof src.samurai_pronunciation === 'object' ? src.samurai_pronunciation : {};
+    const validStatuses = ['pass', 'minor_tip', 'fatal', 'text_only'];
+    const status = validStatuses.includes(pron.status) ? pron.status : 'text_only';
+
+    return {
+      heard_text: typeof src.heard_text === 'string' ? src.heard_text : '',
+      reply_en: typeof src.reply_en === 'string' ? src.reply_en : '',
+      reply_ja: typeof src.reply_ja === 'string' ? src.reply_ja : '',
+      answer_to_question_ja: typeof src.answer_to_question_ja === 'string' ? src.answer_to_question_ja : '',
+      better_phrase: {
+        en: typeof bp.en === 'string' ? bp.en : '',
+        ja: typeof bp.ja === 'string' ? bp.ja : '',
+        tip_ja: typeof bp.tip_ja === 'string' ? bp.tip_ja : ''
+      },
+      samurai_pronunciation: {
+        status,
+        headline: typeof pron.headline === 'string' ? pron.headline : '',
+        note_ja: typeof pron.note_ja === 'string' ? pron.note_ja : ''
+      },
+      saved_expressions: Array.isArray(src.saved_expressions)
+        ? src.saved_expressions
+            .filter((item) => item && typeof item.en === 'string' && item.en.trim())
+            .slice(0, 2)
+            .map((item) => ({
+              en: item.en.trim(),
+              ja: typeof item.ja === 'string' ? item.ja : '',
+              example_en: typeof item.example_en === 'string' ? item.example_en : '',
+              reason_ja: typeof item.reason_ja === 'string' ? item.reason_ja : ''
+            }))
+        : []
+    };
+  }
+
+  // Gemini REST API Call (with schema fallback, 404 model switch, and 503 overload retry)
+  async function callGemini({
+    parts,
+    excludeMessageId = '',
+    schemaMode = 'full',
+    allowModelRetry = true,
+    overloadAttempt = 0,
+    modelOverride = ''
+  }) {
+    const model = modelOverride || activeModelName();
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
 
     const generationConfig = {
-      responseMimeType: 'application/json',
-      responseSchema: RESPONSE_SCHEMA,
       maxOutputTokens: 2048,
       temperature: 0.7
     };
-    if (useThinkingZero) {
-      generationConfig.thinkingConfig = { thinkingBudget: 0 };
+    if (schemaMode === 'full') {
+      generationConfig.responseMimeType = 'application/json';
+      generationConfig.responseSchema = RESPONSE_SCHEMA;
+    } else if (schemaMode === 'json_only') {
+      generationConfig.responseMimeType = 'application/json';
     }
 
     const body = {
       systemInstruction: {
         parts: [{ text: buildSystemInstruction() }]
       },
-      contents: buildHistoryContents(parts),
+      contents: buildHistoryContents(parts, excludeMessageId),
       generationConfig
     };
 
@@ -747,6 +1222,58 @@
         errText = await res.text().catch(() => '');
       }
 
+      // On HTTP 503 / 500 (temporary overload), retry once after 1.5s, then try an alternate verified model once
+      if (res.status === 503 || res.status === 500) {
+        if (overloadAttempt === 0) {
+          await new Promise((r) => setTimeout(r, 1500));
+          return callGemini({
+            parts,
+            excludeMessageId,
+            schemaMode,
+            allowModelRetry,
+            overloadAttempt: 1,
+            modelOverride
+          });
+        }
+        if (overloadAttempt === 1) {
+          const alt = fetchedModels
+            .filter((m) => m.id && m.id !== model)
+            .sort((a, b) => rankModelId(a.id) - rankModelId(b.id))[0];
+          if (alt) {
+            return callGemini({
+              parts,
+              excludeMessageId,
+              schemaMode: 'full',
+              allowModelRetry: false,
+              overloadAttempt: 2,
+              modelOverride: alt.id
+            });
+          }
+        }
+      }
+
+      // On HTTP 400, step down schema constraints before trying model switch
+      if (res.status === 400 && schemaMode === 'full') {
+        return callGemini({
+          parts,
+          excludeMessageId,
+          schemaMode: 'json_only',
+          allowModelRetry,
+          overloadAttempt,
+          modelOverride
+        });
+      }
+      if (res.status === 400 && schemaMode === 'json_only') {
+        return callGemini({
+          parts,
+          excludeMessageId,
+          schemaMode: 'plain',
+          allowModelRetry,
+          overloadAttempt,
+          modelOverride
+        });
+      }
+
       // Auto-retry once with an available model if current model returns 404 or model-unsupported 400
       if (
         allowModelRetry &&
@@ -761,26 +1288,11 @@
           showToast(`使えるモデル(${fetched.bestModel})に自動で切り替えました`);
           return callGemini({
             parts,
-            allowThinkingRetry,
-            useThinkingZero,
+            excludeMessageId,
+            schemaMode: 'full',
             allowModelRetry: false
           });
         }
-      }
-
-      // Auto-retry once without thinkingConfig if model rejects it
-      if (
-        res.status === 400 &&
-        allowThinkingRetry &&
-        useThinkingZero &&
-        /thinking/i.test(errText)
-      ) {
-        return callGemini({
-          parts,
-          allowThinkingRetry: false,
-          useThinkingZero: false,
-          allowModelRetry
-        });
       }
 
       const error = new Error(formatApiError(res.status, errText, model));
@@ -797,12 +1309,10 @@
       throw new Error('AIから有効な返答が返ってきませんでした。もう一度試してみてください。');
     }
 
-    let parsed;
-    try {
-      parsed = JSON.parse(textPart.text);
-    } catch {
-      const cleaned = textPart.text.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
-      parsed = JSON.parse(cleaned);
+    const parsed = normalizeAiResponse(parseJsonSafely(textPart.text));
+
+    if (modelOverride && modelOverride !== activeModelName()) {
+      showToast(`混雑中のため別モデル(${modelOverride})で返答しました`);
     }
 
     return {
@@ -817,6 +1327,7 @@
     if (status === 401 || status === 403) return `APIキーが無効または権限不足です(${status})。右上の⚙️設定からキーを確認してください。`;
     if (status === 404) return `モデル「${model}」が見つかりません(404)。右上の⚙️設定 →「🔍 使えるモデルだけを自動検出」を押してください。`;
     if (status === 429) return '無料枠の回数制限(429)に一時的に当たりました。少しだけ待って(30〜60秒後)もう一度話しかけてみてください。';
+    if (status === 503 || status === 500) return 'GoogleのAIサーバーが一時的に混み合っています(503)。数秒待ってもう一度送るか、⚙️設定の「🤖 AI・API」から別モデルへ切り替えてみてください。';
     return `API通信エラー(${status}): ${detail || '不明なエラー'}`;
   }
 
@@ -882,24 +1393,69 @@
     $('customModelInput').classList.toggle('hidden', sel.value !== 'custom');
   }
 
-  async function fetchAvailableModels(apiKey, { updateStatus = true, verifyEach = true } = {}) {
+  function renderModelVerifiedMeta() {
+    const metaEl = $('modelVerifiedMeta');
+    if (!metaEl) return;
+    if (isVerifyingModels) {
+      metaEl.textContent = '🔄 使えるモデルを背後で確認しています…';
+      return;
+    }
+    if (fetchedModels.length === 0) {
+      metaEl.textContent = '保持中の検出結果: まだ自動検出していません(APIキー設定後に自動で実行されます)。';
+      return;
+    }
+    if (verifiedModelsUpdatedAt) {
+      const dt = new Date(verifiedModelsUpdatedAt);
+      const formatted = Number.isNaN(dt.getTime())
+        ? verifiedModelsUpdatedAt
+        : dt.toLocaleString('ja-JP', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+      metaEl.textContent = `保持中の検出結果: ${formatted} (${fetchedModels.length}件確認済 / 24時間以内は起動時の再検出をスキップ)`;
+    } else {
+      metaEl.textContent = `保持中の検出結果: ${fetchedModels.length}件確認済`;
+    }
+  }
+
+  function isModelCacheStale() {
+    if (fetchedModels.length === 0) return true;
+    if (!verifiedModelsUpdatedAt) return true;
+    const t = new Date(verifiedModelsUpdatedAt).getTime();
+    if (Number.isNaN(t)) return true;
+    return Date.now() - t >= MODEL_CACHE_TTL_MS;
+  }
+
+  async function fetchAvailableModels(apiKey, { updateStatus = true, verifyEach = true, background = false } = {}) {
     const key = (apiKey || state.apiKey || '').trim();
     const statusEl = $('modelFetchStatus');
     const fetchBtn = $('fetchModelsBtn');
     const testBtn = $('testKeyBtn');
+    const showUi = updateStatus && !background && statusEl;
 
     if (!key) {
-      if (updateStatus && statusEl) {
+      if (showUi) {
         statusEl.textContent = '先にGemini APIキーを入力(または保存)してください。';
         statusEl.className = 'test-status err';
       }
       return { ok: false, models: [], error: 'no_key' };
     }
 
-    if (fetchBtn) fetchBtn.disabled = true;
-    if (testBtn) testBtn.disabled = true;
+    if (isVerifyingModels) {
+      return { ok: false, models: [], error: 'already_running' };
+    }
+    isVerifyingModels = true;
+    renderModelVerifiedMeta();
 
-    if (updateStatus && statusEl) {
+    if (!background) {
+      if (fetchBtn) fetchBtn.disabled = true;
+      if (testBtn) testBtn.disabled = true;
+    }
+
+    if (showUi) {
       statusEl.textContent = 'モデル候補を取得中…';
       statusEl.className = 'test-status ok';
     }
@@ -916,7 +1472,7 @@
           msg = '';
         }
         const errText = formatApiError(res.status, msg, 'models.list');
-        if (updateStatus && statusEl) {
+        if (showUi) {
           statusEl.textContent = `❌ ${errText}`;
           statusEl.className = 'test-status err';
         }
@@ -935,7 +1491,7 @@
         .sort((a, b) => rankModelId(a.id) - rankModelId(b.id) || a.id.localeCompare(b.id));
 
       if (candidates.length === 0) {
-        if (updateStatus && statusEl) {
+        if (showUi) {
           statusEl.textContent = '⚠️ 英会話に使える Gemini モデル候補が見つかりませんでした。';
           statusEl.className = 'test-status err';
         }
@@ -954,7 +1510,7 @@
 
         for (let i = 0; i < toCheck.length; i++) {
           const m = toCheck[i];
-          if (updateStatus && statusEl) {
+          if (showUi) {
             statusEl.textContent = `確認中 (${i + 1}/${toCheck.length}): ${m.id} / 現在 ${verified.length}件OK`;
             statusEl.className = 'test-status ok';
           }
@@ -973,7 +1529,7 @@
         skippedCount = rawModels.length - verified.length - notCheckedCount;
 
         if (usable.length === 0) {
-          if (updateStatus && statusEl) {
+          if (showUi) {
             statusEl.textContent = `❌ テストした${toCheck.length}件すべて接続できませんでした。最後のエラー: ${lastErrorMsg || '不明なエラー'}`;
             statusEl.className = 'test-status err';
           }
@@ -983,8 +1539,12 @@
 
       fetchedModels = usable;
       if (verifyEach) {
+        verifiedModelsUpdatedAt = new Date().toISOString();
         try {
-          localStorage.setItem(KEYS.verifiedModels, JSON.stringify(usable));
+          localStorage.setItem(
+            KEYS.verifiedModels,
+            JSON.stringify({ updatedAt: verifiedModelsUpdatedAt, models: usable })
+          );
         } catch {
           // Ignore storage quota issues
         }
@@ -1004,7 +1564,7 @@
       renderHeader();
       renderStatsModal();
 
-      if (updateStatus && statusEl) {
+      if (showUi) {
         if (verifyEach) {
           statusEl.textContent = `✅ 実際に使える ${usable.length}件 のモデルだけをリストに表示しました(有料専用・非対応など ${skippedCount}件 は非表示 / 現在: ${activeModelName()}${switched ? '・自動切替済' : ''})`;
         } else {
@@ -1017,12 +1577,14 @@
 
       return { ok: true, models: usable, bestModel: nextModel, switched };
     } catch {
-      if (updateStatus && statusEl) {
+      if (showUi) {
         statusEl.textContent = '❌ ネットワークエラーが発生しました。ネット接続を確認してください。';
         statusEl.className = 'test-status err';
       }
       return { ok: false, models: [], error: 'network' };
     } finally {
+      isVerifyingModels = false;
+      renderModelVerifiedMeta();
       if (fetchBtn) fetchBtn.disabled = false;
       if (testBtn) testBtn.disabled = false;
     }
@@ -1178,14 +1740,17 @@
     state.isSending = true;
     updateSendAvailability();
 
+    let currentUserMsgId = '';
     if (!options.hideUserBubble) {
-      state.messages.push({
+      const userMsg = {
         id: uid(),
         role: 'user',
         text: trimmed,
         time: formatTime(),
         isAudio: false
-      });
+      };
+      currentUserMsgId = userMsg.id;
+      state.messages.push(userMsg);
       saveMessages();
     }
     renderChat();
@@ -1193,7 +1758,7 @@
     try {
       let result;
       if (state.apiKey) {
-        result = await callGemini({ parts: [{ text: trimmed }] });
+        result = await callGemini({ parts: [{ text: trimmed }], excludeMessageId: currentUserMsgId });
       } else {
         // Auto-enter demo mode cleanly when user tries chatting without a key
         if (!state.demoMode) {
@@ -1274,13 +1839,13 @@
             text: '添付したユーザーの音声(日本語と英語が混ざっている可能性あり)を直接聴き、ルールに従ってJSONで返答・発音フィードバック・表現メモ抽出を行ってください。'
           },
           {
-            inline_data: {
-              mime_type: normalizedMime,
+            inlineData: {
+              mimeType: normalizedMime,
               data: base64Data
             }
           }
         ];
-        result = await callGemini({ parts });
+        result = await callGemini({ parts, excludeMessageId: userMsg.id });
         if (result.data && result.data.heard_text) {
           userMsg.heardText = result.data.heard_text;
         }
@@ -1724,22 +2289,45 @@
     $('statEstCost').textContent = `¥${estimateCostJPY().toFixed(2)}`;
   }
 
-  function openSettings() {
+  function switchSettingsTab(tabName) {
+    const target = tabName || 'api';
+    if (target !== 'audio' && isMicTesting) {
+      stopMicTest();
+    }
+    document.querySelectorAll('.modal-tab-btn').forEach((btn) => {
+      const active = btn.dataset.settingsTab === target;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('.settings-tab-panel').forEach((panel) => {
+      panel.classList.toggle('active', panel.dataset.settingsPanel === target);
+    });
+    if (target === 'audio') {
+      refreshMicDevices(false);
+      populateVoiceSelect();
+      renderTtsModelHint();
+    }
+  }
+
+  function openSettings(defaultTab = 'api') {
     $('apiKeyInput').value = state.apiKey;
     $('apiKeyInput').type = 'password';
     $('toggleKeyVisBtn').textContent = '表示';
     populateModelSelect(state.settings.model || 'gemini-flash-latest');
+    renderModelVerifiedMeta();
     $('customModelInput').value = state.settings.customModel || '';
     $('customModelInput').classList.toggle('hidden', $('modelSelect').value !== 'custom');
     $('showJaToggle').checked = !!state.settings.showJa;
     $('autoSpeakToggle').checked = !!state.settings.autoSpeak;
+    $('ttsEngineSelect').value = state.settings.ttsEngine || 'auto';
+    $('ttsVoiceSelect').value = state.settings.ttsVoice || 'Zephyr';
     $('speechRateRange').value = String(state.settings.speechRate || 0.9);
     $('speechRateVal').textContent = `${Number(state.settings.speechRate || 0.9).toFixed(2).replace(/0$/, '')}x`;
     $('keyTestStatus').classList.add('hidden');
     $('modelFetchStatus').classList.add('hidden');
     $('micTestStatus').classList.add('hidden');
-    refreshMicDevices(false);
     renderStatsModal();
+    switchSettingsTab(defaultTab);
     $('settingsModal').classList.remove('hidden');
   }
 
@@ -1827,14 +2415,17 @@
     $('tabChatBtn').addEventListener('click', () => switchTab('chat'));
     $('tabMemoBtn').addEventListener('click', () => switchTab('memo'));
 
-    $('openSettingsBtn').addEventListener('click', openSettings);
+    $('openSettingsBtn').addEventListener('click', () => openSettings('api'));
     $('closeSettingsBtn').addEventListener('click', closeSettings);
     $('settingsModal').addEventListener('click', (e) => {
       if (e.target === $('settingsModal')) closeSettings();
     });
+    document.querySelectorAll('.modal-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchSettingsTab(btn.dataset.settingsTab || 'api'));
+    });
 
-    $('bannerSetupBtn').addEventListener('click', openSettings);
-    $('modeSetupLink').addEventListener('click', openSettings);
+    $('bannerSetupBtn').addEventListener('click', () => openSettings('api'));
+    $('modeSetupLink').addEventListener('click', () => openSettings('api'));
     $('bannerDemoBtn').addEventListener('click', () => {
       state.demoMode = true;
       localStorage.setItem(KEYS.demoMode, 'true');
@@ -1926,6 +2517,7 @@
 
     $('saveKeyBtn').addEventListener('click', () => {
       const val = $('apiKeyInput').value.trim();
+      const keyChanged = val !== state.apiKey;
       state.apiKey = val;
       state.settings.model = $('modelSelect').value || state.settings.model || 'gemini-flash-latest';
       if (state.settings.model === 'custom') {
@@ -1936,7 +2528,18 @@
         localStorage.setItem(KEYS.apiKey, val);
         state.demoMode = false;
         localStorage.setItem(KEYS.demoMode, 'false');
-        showToast(`APIキーを保存しました(モデル: ${activeModelName()})`);
+        if (keyChanged) {
+          fetchedModels = [];
+          verifiedModelsUpdatedAt = '';
+          localStorage.removeItem(KEYS.verifiedModels);
+          renderModelVerifiedMeta();
+          showToast('APIキーを保存しました。使えるモデルを背後で自動検出します…', 3200);
+          setTimeout(() => {
+            fetchAvailableModels(val, { updateStatus: false, verifyEach: true, background: true });
+          }, 300);
+        } else {
+          showToast(`APIキーを保存しました(モデル: ${activeModelName()})`);
+        }
       } else {
         localStorage.removeItem(KEYS.apiKey);
         showToast('APIキーを空にしました(デモモード利用可)');
@@ -1963,10 +2566,17 @@
     $('deleteKeyBtn').addEventListener('click', () => {
       state.apiKey = '';
       fetchedModels = [];
+      verifiedModelsUpdatedAt = '';
+      verifiedTtsModel = '';
+      discoveredTtsModels = [];
+      clearTtsAudioCache();
       $('apiKeyInput').value = '';
       localStorage.removeItem(KEYS.apiKey);
       localStorage.removeItem(KEYS.verifiedModels);
+      localStorage.removeItem(KEYS.verifiedTtsModel);
       populateModelSelect('gemini-flash-latest');
+      renderModelVerifiedMeta();
+      renderTtsModelHint();
       $('keyTestStatus').classList.add('hidden');
       $('modelFetchStatus').classList.add('hidden');
       renderHeader();
@@ -2008,6 +2618,42 @@
       saveSettings();
     });
 
+    $('ttsEngineSelect').addEventListener('change', () => {
+      state.settings.ttsEngine = $('ttsEngineSelect').value || 'auto';
+      saveSettings();
+      renderTtsModelHint();
+    });
+
+    $('ttsVoiceSelect').addEventListener('change', () => {
+      state.settings.ttsVoice = $('ttsVoiceSelect').value || 'Zephyr';
+      saveSettings();
+      renderTtsModelHint();
+    });
+
+    $('testAiVoiceBtn').addEventListener('click', () => {
+      if (!state.apiKey) {
+        showToast('AIネイティブ音声を試すには先にAPIキーを設定してください');
+        return;
+      }
+      speakText("Hey! Nice to meet you. Let's enjoy speaking English together!", null, {
+        forceEngine: 'gemini_tts',
+        voiceOverride: $('ttsVoiceSelect').value || 'Zephyr'
+      });
+    });
+
+    $('voiceSelect').addEventListener('change', () => {
+      state.settings.voiceURI = $('voiceSelect').value || '';
+      saveSettings();
+      pickEnglishVoice();
+    });
+
+    $('testVoiceBtn').addEventListener('click', () => {
+      pickEnglishVoice();
+      speakText("Hey! Nice to meet you. Let's enjoy speaking English together!", null, {
+        forceEngine: 'browser'
+      });
+    });
+
     $('resetStatsBtn').addEventListener('click', () => {
       state.stats = createEmptyStats();
       saveStats();
@@ -2044,14 +2690,28 @@
     }
     populateModelSelect(state.settings.model || 'gemini-flash-latest');
     pickEnglishVoice();
+    populateVoiceSelect();
+    renderTtsModelHint();
     if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = pickEnglishVoice;
+      window.speechSynthesis.onvoiceschanged = () => {
+        pickEnglishVoice();
+        populateVoiceSelect();
+        renderTtsModelHint();
+      };
     }
     bindEvents();
     renderHeader();
     renderChat();
     renderMemos();
+    renderModelVerifiedMeta();
     registerServiceWorker();
+
+    // Background model verification on startup (only if never checked or cache > 24h)
+    if (state.apiKey && isModelCacheStale()) {
+      setTimeout(() => {
+        fetchAvailableModels(state.apiKey, { updateStatus: false, verifyEach: true, background: true });
+      }, 800);
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);

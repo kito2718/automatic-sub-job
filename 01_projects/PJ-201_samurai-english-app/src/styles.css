@@ -975,12 +975,54 @@ html, body {
   font-size: 16px;
 }
 
+.modal-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 6px;
+}
+
+.modal-tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 10px 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+
+.modal-tab-btn:hover {
+  color: var(--text);
+}
+
+.modal-tab-btn.active {
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+  background: var(--surface);
+}
+
 .modal-body {
   padding: 14px 18px 20px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  gap: 14px;
+}
+
+.settings-tab-panel {
+  display: none;
+  flex-direction: column;
   gap: 16px;
+}
+
+.settings-tab-panel.active {
+  display: flex;
 }
 
 .setting-group {
