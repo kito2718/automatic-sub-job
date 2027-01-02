@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F766E">
+  <meta name="description" content="心折れない・月数百円・侍イングリッシュ公認。日本語交じりで話して詰まった表現だけが身につく超初心者向け英会話アプリ(Proto v0.1)">
+  <title>侍イングリッシュ相棒 (Proto v0.1)</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="./icon.svg" alt="" class="brand-icon" width="34" height="34">
+        <div class="brand-text">
+          <h1 class="brand-title">侍イングリッシュ相棒</h1>
+          <span id="brandSub" class="brand-sub">Proto v0.1 / 日英ミックスOK</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status-pills">
+          <span id="streakPill" class="pill pill-streak" title="連続学習日数">🔥 0日</span>
+          <span id="todayPill" class="pill pill-today" title="今日の達成状況">今日: あと1往復</span>
+          <span id="costPill" class="pill pill-cost" title="今月の概算(有料枠換算の目安)">今月 ¥0</span>
+        </div>
+        <button id="openSettingsBtn" class="icon-btn" type="button" aria-label="設定を開く" title="設定">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tab-bar" role="tablist" aria-label="メインタブ">
+      <button id="tabChatBtn" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="chatPanel">
+        💬 会話する
+      </button>
+      <button id="tabMemoBtn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="memoPanel">
+        📒 表現メモ帳 <span id="memoCountBadge" class="badge">0</span>
+      </button>
+    </nav>
+
+    <!-- file:// Warning Banner -->
+    <div id="fileProtocolBanner" class="file-warning-banner hidden">
+      <strong>⚠️ この開き方ではマイクが使えません(file://)</strong>
+      <span>フォルダ内の <strong>start_local.bat</strong> をダブルクリックして、<code>http://localhost:8765</code> から開いてください。</span>
+    </div>
+
+    <!-- API Key Notice Banner (shown when API key is not set) -->
+    <div id="apiKeyBanner" class="api-banner hidden">
+      <div class="api-banner-text">
+        <strong>まずは気軽に試せます!</strong>
+        <span>Gemini APIキー未設定のため「デモモード」で動いています(無料枠のキーを登録すると本物の音声AIと会話できます)。</span>
+      </div>
+      <div class="api-banner-actions">
+        <button id="bannerDemoBtn" class="btn btn-soft btn-sm" type="button">まずはキーなしでデモ体験</button>
+        <button id="bannerSetupBtn" class="btn btn-primary btn-sm" type="button">APIキーを設定する</button>
+      </div>
+    </div>
+
+    <!-- Demo Mode Active Strip -->
+    <div id="modeBadgeBar" class="mode-bar hidden">
+      <span id="modeBadgeText">✨ デモモード体験中(AIキー不要)</span>
+      <button id="modeSetupLink" class="link-btn" type="button">APIキーを設定して本番AIに切り替える</button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- Chat Panel -->
+      <section id="chatPanel" class="panel active" role="tabpanel" aria-labelledby="tabChatBtn">
+        <!-- Topic Selector -->
+        <div class="topic-bar">
+          <div class="topic-label">今日のゆるいお題(タップでAIから話しかけてきます)</div>
+          <div id="topicChips" class="chip-row">
+            <button type="button" class="chip" data-topic="昨日の夕飯の話">🍚 昨日の夕飯の話</button>
+            <button type="button" class="chip" data-topic="最近ハマってること">🎮 最近ハマってること</button>
+            <button type="button" class="chip" data-topic="カフェで注文ごっこ">☕ カフェで注文ごっこ</button>
+            <button type="button" class="chip" data-topic="仕事・開発の話">💻 仕事・開発の話</button>
+            <button type="button" class="chip chip-review" data-topic="前回詰まった表現をこっそり復習">🔁 前回詰まった表現を復習</button>
+            <button type="button" class="chip" data-topic="自由トーク">🌱 自由トーク</button>
+          </div>
+        </div>
+
+        <!-- Chat Timeline -->
+        <div id="chatTimeline" class="chat-timeline" aria-live="polite">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Quick Escape Chips -->
+        <div class="quick-bar">
+          <span class="quick-label">逃げ道:</span>
+          <button type="button" class="quick-chip" data-template="「〇〇」って英語でなんて言うの？">「〜」って英語でなんて言う？</button>
+          <button type="button" class="quick-chip" data-send="もっと簡単な中学英語の言い方を教えて！">もっと簡単な言い方は？</button>
+          <button type="button" class="quick-chip" data-action="slow-replay">ゆっくり言い直して</button>
+        </div>
+
+        <!-- Input Dock -->
+        <div class="input-dock">
+          <!-- Recording Status Overlay -->
+          <div id="recordingBar" class="recording-bar hidden" aria-live="assertive">
+            <div class="rec-indicator">
+              <span class="rec-dot"></span>
+              <span class="rec-label">録音中(日本語交じりOK!)</span>
+              <span id="recTimer" class="rec-timer">00:00 / 01:00</span>
+            </div>
+            <div class="rec-meter-wrap" aria-label="マイク音量">
+              <div class="level-meter"><div id="recLevelFill" class="level-fill"></div></div>
+            </div>
+            <div class="rec-actions">
+              <button id="cancelRecBtn" class="btn btn-soft btn-sm" type="button">やめる</button>
+              <button id="stopSendRecBtn" class="btn btn-primary btn-sm" type="button">停止して送信</button>
+            </div>
+          </div>
+
+          <!-- Standard Input Controls -->
+          <div id="dockControls" class="dock-controls">
+            <button id="micBtn" class="mic-btn" type="button" aria-label="録音して話す">
+              <span class="mic-emoji" aria-hidden="true">🎤</span>
+              <span id="micBtnLabel">押して話す</span>
+            </button>
+            <form id="textForm" class="text-form">
+              <textarea
+                id="textInput"
+                class="text-input"
+                rows="1"
+                placeholder="日本語交じりでOK! 例: Yesterday 渋谷で ramen 食べて…「混んでた」って何て言うの？"
+                aria-label="メッセージ入力"
+              ></textarea>
+              <button id="sendBtn" class="send-btn" type="submit" aria-label="送信">送信</button>
+            </form>
+          </div>
+          <div id="dockHint" class="dock-hint">
+            ※ 1往復するだけで「今日達成」! 訛りはOK、気楽に声を出してみましょう。
+          </div>
+        </div>
+      </section>
+
+      <!-- Expression Memo Panel -->
+      <section id="memoPanel" class="panel" role="tabpanel" aria-labelledby="tabMemoBtn">
+        <div class="memo-header">
+          <div>
+            <h2 class="memo-title">詰まった表現メモ帳</h2>
+            <p class="memo-desc">会話中に詰まった表現や質問した単語が自動でたまります。未習得のメモは、次の会話にAIがこっそり混ぜて再登場させてくれます。</p>
+          </div>
+          <button id="startReviewChatBtn" class="btn btn-primary" type="button">このメモを混ぜて会話スタート</button>
+        </div>
+
+        <div class="memo-filter-row">
+          <button type="button" class="filter-chip active" data-filter="all">すべて</button>
+          <button type="button" class="filter-chip" data-filter="learning">まだ復習したい</button>
+          <button type="button" class="filter-chip" data-filter="mastered">言えた!</button>
+        </div>
+
+        <div id="memoList" class="memo-list">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsTitle">⚙️ 設定</h2>
+        <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- API Key -->
+        <div class="setting-group">
+          <label for="apiKeyInput" class="setting-label">Gemini API キー(このブラウザ内にのみ保存)</label>
+          <div class="key-input-row">
+            <input id="apiKeyInput" type="password" class="input-field" placeholder="AIza..." autocomplete="off">
+            <button id="toggleKeyVisBtn" class="btn btn-soft btn-sm" type="button">表示</button>
+          </div>
+          <p class="setting-help">
+            キー取得はこちら(まずは無料枠・クレカ不要):
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio (APIキー作成)</a><br>
+            ※ 無料枠は会話内容がサービス改善に利用される場合があります。機密情報や個人情報は話さないでください。
+          </p>
+          <div class="key-actions">
+            <button id="saveKeyBtn" class="btn btn-primary btn-sm" type="button">キーを保存</button>
+            <button id="testKeyBtn" class="btn btn-soft btn-sm" type="button">接続テスト</button>
+            <button id="deleteKeyBtn" class="btn btn-ghost btn-sm" type="button">キーを削除</button>
+          </div>
+          <div id="keyTestStatus" class="test-status hidden"></div>
+        </div>
+
+        <!-- Model Selection -->
+        <div class="setting-group">
+          <label for="modelSelect" class="setting-label">使用モデル</label>
+          <select id="modelSelect" class="input-field">
+            <option value="gemini-flash-latest">gemini-flash-latest (初期値 / 自動検出で更新)</option>
+            <option value="custom">カスタム入力</option>
+          </select>
+          <input id="customModelInput" type="text" class="input-field mt-8 hidden" placeholder="例: gemini-flash-latest">
+          <div class="key-actions">
+            <button id="fetchModelsBtn" class="btn btn-soft btn-sm" type="button">🔍 使えるモデルだけを自動検出</button>
+          </div>
+          <div id="modelFetchStatus" class="test-status hidden"></div>
+          <p class="setting-help">
+            ※ APIキーで実際に通信できたモデルだけをリストに残します(有料枠専用・画像専用などは自動除外されます)。
+          </p>
+        </div>
+
+        <!-- Mic Settings & Diagnostics -->
+        <div class="setting-group">
+          <label for="micDeviceSelect" class="setting-label">🎤 マイク設定・テスト</label>
+          <select id="micDeviceSelect" class="input-field">
+            <option value="">既定のマイク(自動選択)</option>
+          </select>
+          <div class="key-actions">
+            <button id="refreshMicsBtn" class="btn btn-soft btn-sm" type="button">🔄 マイク一覧を更新</button>
+            <button id="micTestBtn" class="btn btn-primary btn-sm" type="button">🎤 マイクテスト開始</button>
+          </div>
+          <div class="mic-test-meter-row">
+            <span class="meter-caption">音量:</span>
+            <div class="level-meter level-meter-lg"><div id="testLevelFill" class="level-fill"></div></div>
+          </div>
+          <div id="micTestStatus" class="test-status hidden"></div>
+          <p class="setting-help">
+            ※ 声を出してバーが緑色に動けばマイクOKです。動かない場合は別のマイクを選ぶか、ブラウザのURLバー左のアイコン / Windows設定(プライバシーとセキュリティ → マイク)を確認してください。
+          </p>
+        </div>
+
+        <!-- Audio & Display Preferences -->
+        <div class="setting-group">
+          <div class="setting-label">会話・読み上げ設定</div>
+          <label class="toggle-row">
+            <span>日本語訳を最初から表示する</span>
+            <input id="showJaToggle" type="checkbox">
+          </label>
+          <label class="toggle-row">
+            <span>AIの返答を自動で読み上げる</span>
+            <input id="autoSpeakToggle" type="checkbox">
+          </label>
+          <div class="slider-row">
+            <label for="speechRateRange">読み上げ速度: <strong id="speechRateVal">0.9x</strong></label>
+            <input id="speechRateRange" type="range" min="0.7" max="1.1" step="0.05" value="0.9">
+          </div>
+        </div>
+
+        <!-- Monthly Usage Stats -->
+        <div class="setting-group">
+          <div class="setting-label">今月の利用統計(<span id="statsMonthLabel">-</span>)</div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-val" id="statTurns">0回</div>
+              <div class="stat-name">会話ターン数</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statInputTokens">0</div>
+              <div class="stat-name">入力トークン</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statOutputTokens">0</div>
+              <div class="stat-name">出力トークン</div>
+            </div>
+            <div class="stat-box stat-box-accent">
+              <div class="stat-val" id="statEstCost">¥0.0</div>
+              <div class="stat-name">有料枠換算の目安</div>
+            </div>
+          </div>
+          <p class="setting-help">
+            ※ 無料枠利用時は実費0円です。上記は有料枠単価の参考試算(1ドル=155円換算目安 / Flash: 入力$0.30・出力$2.50 per 1M tokens、Flash-Liteはさらに割安)。
+          </p>
+          <button id="resetStatsBtn" class="btn btn-ghost btn-sm" type="button">統計をリセット</button>
+        </div>
+
+        <!-- Conversation Reset -->
+        <div class="setting-group danger-zone">
+          <div class="setting-label">データ管理</div>
+          <div class="key-actions">
+            <button id="resetChatBtn" class="btn btn-soft btn-sm" type="button">会話履歴をリセット</button>
+          </div>
+          <p class="setting-help">※ 表現メモ帳とAPIキーは消えません。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

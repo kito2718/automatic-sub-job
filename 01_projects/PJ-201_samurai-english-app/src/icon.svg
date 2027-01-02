@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#115E59"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Speech bubble -->
+  <path d="M126 168 C126 130, 158 104, 198 104 L314 104 C354 104, 386 130, 386 168 L386 284 C386 322, 354 348, 314 348 L244 348 L178 404 L188 348 C152 344, 126 318, 126 284 Z" fill="#FFFFFF" opacity="0.96"/>
+  <!-- Samurai kabuto crest (kuwagata) -->
+  <path d="M256 184 C232 146, 194 126, 166 124 C178 158, 206 184, 240 198 Z" fill="#D97706"/>
+  <path d="M256 184 C280 146, 318 126, 346 124 C334 158, 306 184, 272 198 Z" fill="#D97706"/>
+  <circle cx="256" cy="186" r="16" fill="#F59E0B"/>
+  <!-- Kabuto helmet dome -->
+  <path d="M180 256 C180 210, 214 188, 256 188 C298 188, 332 210, 332 256 Z" fill="#0F766E"/>
+  <!-- Visor brim -->
+  <path d="M164 256 Q256 276 348 256 L342 276 Q256 296 170 276 Z" fill="#134E4A"/>
+  <!-- Three friendly dots / wave bars below -->
+  <rect x="210" y="302" width="16" height="22" rx="8" fill="#0D9488"/>
+  <rect x="248" y="294" width="16" height="30" rx="8" fill="#0F766E"/>
+  <rect x="286" y="302" width="16" height="22" rx="8" fill="#0D9488"/>
+</svg>

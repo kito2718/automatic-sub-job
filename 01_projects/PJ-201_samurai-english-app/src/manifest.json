@@ -1,0 +1,20 @@
+{
+  "name": "侍イングリッシュ相棒",
+  "short_name": "侍English",
+  "description": "心折れない・月数百円・侍イングリッシュ公認。日本語交じりで話して詰まった表現だけが身につく超初心者向け英会話アプリ(Proto v0.1)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F766E",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
